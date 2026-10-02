@@ -1,0 +1,153 @@
+{
+  "entry": 25,
+  "question": "R02",
+  "review_date": "2026-10-01",
+  "status": "provisional_source_plan_comparisons",
+  "source_note": "research/sources/atiqot41_iv11_iv17_review_2026-10-01.md",
+  "reading": {
+    "basis": "existing edition comparison, Milik1960 p140 recheck and directly checked Puech2015 pp59–60/p25sigla/VI drawing",
+    "alternatives": [
+      "cave-level eastward aspect",
+      "both mouths east-facing"
+    ],
+    "new_manuscript_verification": false,
+    "puech2015_scope_note": "research/measurements/cycle4/puech_entry25.md",
+    "both_mouths_east_required_by_puech_commentary": null,
+    "pillar_alternative": "platform/terrace interpretation discussed by Puech for Allegro; pillar preferred"
+  },
+  "group_anchor": {
+    "source": "Sion Hebrew p. 61, Fig. 12",
+    "coordinate_system": "Old Israel Grid",
+    "printed": "19030/14415",
+    "expanded_metres": {
+      "easting": 190300,
+      "northing": 144150
+    },
+    "role": "shared cave-group centre",
+    "entrance_accuracy_metres": null,
+    "wgs84": null
+  },
+  "depth_hypothesis": {
+    "cubits": 3,
+    "exploratory_metres_per_cubit": [
+      0.4,
+      0.6
+    ],
+    "distance_metres": [
+      1.2,
+      1.8
+    ],
+    "anchor": "contemporary northern threshold, currently unestablished",
+    "vertical_direction": "hypothesis requiring edition/context verification"
+  },
+  "candidates": [
+    {
+      "id": "Abu_Saraj_IV_11",
+      "source": "Feig Hebrew pp. 85–90; Plan 1 p. 85",
+      "observed": {
+        "pillar_height_metres": 2.5,
+        "pillar_position": "southwest hall",
+        "pillar_description": "natural below, rock-cut above",
+        "plan_scale_metres": [
+          0,
+          4
+        ],
+        "labelled_exterior_opening_pair": false
+      },
+      "assessment": {
+        "reading": "alternatives retained",
+        "site": "provisional",
+        "feature": "internal pillar; exterior pair not established",
+        "phase": "pillar/entrance/threshold chronology unresolved; upper-fill coins insufficient",
+        "position": "source-plan relations and shared group centre only"
+      },
+      "deposit_geometry": null
+    },
+    {
+      "id": "Abu_Saraj_IV_17",
+      "source": "Sion Hebrew pp. 63–64; Plan 5 p. 63; Fig. 12 p. 61",
+      "observed": {
+        "mouth_count": 2,
+        "cliff_aspect": "eastern cliff",
+        "exact_mouth_bearings_degrees": null,
+        "spaces": [
+          "northern",
+          "southern"
+        ],
+        "separating_feature": "rock-cut pillar",
+        "northern_mouth_width_metres": 0.8,
+        "southern_wall": {
+          "length_metres": 2.4,
+          "thickness_metres": 0.4,
+          "role": "partial mouth blocking"
+        },
+        "area_square_metres": 33.5,
+        "height_metres": [
+          1.4,
+          1.7
+        ],
+        "plan_scale_metres": [
+          0,
+          3
+        ],
+        "internal_connection_plan": "continuous route depicted behind pillar in Plan5; clearance and ancient phase unestablished"
+      },
+      "published_reconstruction": {
+        "use": "first half of second century to first half of first century BCE",
+        "wall_interpretation": "concealment during conflict involving Hasmoneans",
+        "wall_building_date_established": false
+      },
+      "assessment": {
+        "reading": "alternatives retained",
+        "site": "provisional comparison with no ancient-name identification",
+        "feature": "two mouths/pillar reported; northern aperture distinguished in source plan; current mouth bearings are southeast chord-normal proxies",
+        "phase": "first-century CE northern threshold and pillar-cutting chronology unresolved",
+        "position": "source plan and group-relative photograph only; no registered mouth points",
+        "conditional_assessment": "research/assessments/entry25_iv17/README.md"
+      },
+      "deposit_geometry": null,
+      "plan_measurement_pilot": {
+        "status": "independent_point_repeat_recorded; north_reference_and_architectural_phase_unresolved",
+        "packet": "research/measurements/iv17_packet.md",
+        "raw_annotations": "research/measurements/iv17_pilot.json",
+        "calculation": "research/measurements/iv17_recomputed.json",
+        "bearing_type": "outward local aperture-chord normals relative to unspecified published north; not surveyed true bearings",
+        "southern_aperture": "current remaining gap, not reconstructed original mouth",
+        "architectural_phase_verified": false,
+        "geographic_registration": null,
+        "repeat_raw": "research/measurements/cycle2/iv17_repeat.json",
+        "repeat_results": "research/measurements/cycle2/iv17_repeat_results.json",
+        "repeat_note": "research/measurements/cycle2/iv17_repeat_report.md",
+        "repeat_result": "point reproduction supporting; independent northern endpoint sensitivity exceeds first pilot's width/lower-bearing bounds",
+        "uncertainty_policy": "Preserve both pick sets and all sensitivity envelopes; no statistical or full-source accuracy claim"
+      },
+      "context_record_check": {
+        "note": "research/measurements/cycle3/iv17_phase.md",
+        "records": "research/measurements/cycle3/iv17_phase.json",
+        "status": "inconclusive_architectural_chronology",
+        "permit": "L-656",
+        "director": "Michael Dadon",
+        "survey_coin_registrations": [
+          "16541",
+          "22227"
+        ],
+        "excavated_arrowhead_baskets": [
+          "656.17",
+          "656.20"
+        ],
+        "field_file_inspected": false,
+        "published_wall_or_threshold_contacts": false
+      }
+    }
+  ],
+  "map_marker_changes": false,
+  "kpi_increment": {
+    "primary_page_figure_targets": 2,
+    "bounded_checks": 2,
+    "decisive_candidate_tests": 0,
+    "question_closures": 0
+  },
+  "last_measurement_update_utc": "2026-10-02",
+  "last_context_update_utc": "2026-10-02",
+  "last_assessment_update_utc": "2026-10-02"
+}

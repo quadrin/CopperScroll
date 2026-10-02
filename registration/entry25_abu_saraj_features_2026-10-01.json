@@ -89,7 +89,8 @@
         "plan_scale_metres": [
           0,
           3
-        ]
+        ],
+        "internal_connection_plan": "continuous route depicted behind pillar in Plan5; clearance and ancient phase unestablished"
       },
       "published_reconstruction": {
         "use": "first half of second century to first half of first century BCE",
@@ -99,9 +100,10 @@
       "assessment": {
         "reading": "alternatives retained",
         "site": "provisional comparison with no ancient-name identification",
-        "feature": "two mouths and separating pillar directly documented",
+        "feature": "two mouths/pillar reported; northern aperture distinguished in source plan; current mouth bearings are southeast chord-normal proxies",
         "phase": "first-century CE northern threshold and pillar-cutting chronology unresolved",
-        "position": "source plan and group-relative photograph only; no registered mouth points"
+        "position": "source plan and group-relative photograph only; no registered mouth points",
+        "conditional_assessment": "research/assessments/entry25_iv17/README.md"
       },
       "deposit_geometry": null,
       "plan_measurement_pilot": {
@@ -146,5 +148,6 @@
     "question_closures": 0
   },
   "last_measurement_update_utc": "2026-10-02",
-  "last_context_update_utc": "2026-10-02"
+  "last_context_update_utc": "2026-10-02",
+  "last_assessment_update_utc": "2026-10-02"
 }

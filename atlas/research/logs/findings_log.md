@@ -1,0 +1,1141 @@
+# Findings log
+
+## IV/17 conditional assessment — 2 October 2026, Los Angeles
+
+Reinspected existing Puech p. 59 and Sion p. 63 images; integrated prior independent plan picks and chronological audit. **Plan observation/inference:** the interior remains continuous behind the pillar in the drawn plan; passage clearance and ancient phase are unknown. **Measured proxy:** present mouths nominally face southeast relative to unspecified published north, without a surveyed true-bearing result. **Correction:** Sion’s reported use begins in the first half of the second century BCE. **Result:** two-mouth/pillar feature compatibility, unresolved site/phase/threshold; no deposit point. Second conditional assessment complete; all source/check/closure counters unchanged. [Full assessment](../assessments/entry25_iv17/README.md).
+
+A running record, newest session first. Each entry says whether it is **evidence** (what a
+source says, with page) or **inference** (with reason and confidence). "BK" marks background
+knowledge that does not come from the files in this repo.
+
+## Source trace — 2026-10-01 (after complete TIR map intake)
+
+See [Achor/Noorath and SWP illustration check](../sources/tir_achor_noorath_aqueduct_trace_2026-10-01.md).
+
+- **Evidence:** Klostermann 136.24–25 and 137.27–28 were visually inspected: Noorath's fifth-milestone distance gives no bearing or named water source. Achor 18.17–20 / 84.18–21 and their Latin counterparts were rechecked; these retain the north-of-Jericho / Galgala constraints. Jerome, Wolf and the ancient Greek belong to one textual tradition.
+- **Evidence / source lead:** Josephus 17.340 was inspected in electronic Greek/translation; diverted Neara water is described without a named spring or conduit. Taxel 2019 pp. 308–309 cites TIR 1994 p. 197 for Noorath; the gazetteer page remains unread. Archaeological alternatives linking Neara to ʿAuja and Noorath to Duq remain unverified leads.
+- **Inference, superseding the categorical part of F3.2:** a lower Nuweiʿimeh course on PEF XVIII does not establish precisely what TIR's Achor Vallis label by Noorath/Wadi Makukh covers. The claimed single-wadi identity is qualified pending its gazetteer explanation. Candidate rankings and map coordinates are unchanged.
+- **Evidence / bounded conflict:** original SWP p. 228's plan/elevation corresponds to the Jisr ed-Deir bridge described on p. 205. Its separate opposite-monastery wall description is not a wall section. Bridge dimensions cannot supply the target lower outlet or historical ground. Facing-pp. 222/225 aqueduct illustrations were also checked; no wall datum or wall-specific phase recovered.
+- **Progress:** three completed primary-source targets; five map intakes retained; no completed decisive candidate-location test or question closure. Original Qumran Schulz/Strobel drawings and the PEF manuscript item IDs remain outstanding.
+
+
+---
+
+## Review — 2026-09-28 (site identifications after Phase 5)
+
+See [site identification review](../sites/site_identification_review.md). This review checked the public Phase 3/5 records, Lefkovits's entry 49, and the full Siloam article and Ramat Raḥel preliminary report. The unpublished assessment and report tables were unavailable.
+
+- F5.10 (inference, medium confidence) **Entry 49 remains conditional on reading Siloam.** The site's name continuity cannot resolve the disputed reading in the scroll. The overall rating returns to medium, superseding F5.2. The pool/outlet setting fits; the particular trough remains unverified. The revised type-and-period counts are 4 full, 14 partial/undated, and 5 unreported/other-period matches.
+- F5.11 (evidence: Szanton 2023 pp. 35–42) **The full Siloam article is available.** Its two-pool distinction matters for the location; the review records the competing identifications. The bibliography's year is 2023.
+- F5.12 (evidence: Ramat Raḥel 2006–07 report, Area C1) **The burial fill contains pottery as late as the second century BCE.** This corrects F5.3's early-Hellenistic wording. The low verdict remains; the evidence concerns the known enclosure.
+- F5.13 (inference, medium confidence) **Regional and feature identifications need separate limits.** The current shortlist prioritizes Qumran's aqueduct, Doq, Choziba and the conditional Siloam setting. Hyrcania remains possible/low; the exact Kidron gorge stretch and Koḥlit remain unresolved. Missing Gerizim reports prevent a comprehensive negative claim about its installations.
+
+---
+
+## Session 2, continued — 2026-09-28 (Phase 5: the published archaeology)
+
+**Historical assessment:** F5.1–F5.3 are qualified or superseded by F5.10–F5.12 above. The current counts and verdicts are in `phase5_summary.md` and its index.
+
+See `phase5_summary.md` and `tables/phase5_archaeology_index.csv`.
+
+**Method note, 2026-09-28:** compare individual caves, cisterns, tombs, channels and other installations with the entries. Model directions, distances and depths as spatial constraints, documenting the reading, unit range, reference landmark, terrain assumptions and positional uncertainty. Record each candidate's supporting and conflicting evidence with source pages. See [research workflow](../../AGENTS.md).
+
+- F5.1 (test) **Only 5 of the 23 best-supported entries have their required landmark reported at the site and in use in the late Second Temple period:** 21 (Qumran aqueduct), 32 (Wadi el-Qelt), 49 (Siloam), 55 (Bethesda) and 58 (Beth Shean).
+  - All five are water installations.
+  - 13 entries are confirmed only in part or without a date.
+  - 5 are not confirmed: 1, 28, 38, 46 (earlier only) and 57 (later only).
+- F5.2 (evidence: Szanton, *ʿAtiqot* 113 (2024); *HA-ESI* 132, 134, 135; Wilson 1871 p. 22) **Siloam (49) is raised to high.**
+  - **[Superseded by F5.10–F5.11.]** The "monumental stepped pool" below is Reich and Shukron's pool at Birkat el-Ḥamra. The *HA-ESI* street reports call it the Siloam Pool. Szanton identifies it as Solomon's Pool and the smaller Silwan Pool at the tunnel outlet as Siloam (Szanton 2023 pp. 35, 38–42). The article is dated 2023.
+  - A monumental stepped pool, other pools and channels, and a 1st-century street to the Temple Mount are reported.
+  - With its full name-test pass, this is now the best-supported identification in the scroll.
+  - What remains is textual: the engraved ר for ו, and a restored של.
+- F5.3 (evidence: Lipschits et al., Ramat Raḥel 2006–07 report pp. 15–18; INJ 17 pp. 59–60) **Ramat Raḥel (46) is lowered to low.**
+  - Its large pools were buried by the early Hellenistic period.
+  - In the 1st century it was a small village.
+  - The identification of Beth ha-Kerem also rests partly on the scroll's own sequence (Lefkovits p. 333 n. 11).
+- F5.4 (evidence: SWP III p. 222) **Tell el-Qos (30) is lowered to weak.** It is a heap of stones, and no ancient remains are reported there.
+- F5.5 (evidence: Eshel CSS pp. 100–101; *ʿAtiqot* 41, Eisenberg p. 120; inference) **Doq (31).**
+  - The archaeology has a Hasmonean fortress on the summit, the landmark in Milik's reading, and nothing like Puech's drying floor.
+  - Rule 7 forbids letting this choose the reading, so the verdict and Q24 stay as they are.
+- F5.6 (evidence: Zias 2023) **The standing Kidron monument is 1st century CE by style, but its earliest labels name Zacharias, not Absalom.** The Absalom placement (48) still rests on the sequence.
+- F5.7 (evidence: Warren 1871 pp. 196–197) **A second twin pool stood in the same quarter as Bethesda.** So a "house of two reservoirs" does not single out St Anne's (55).
+- F5.8 (evidence: *ʿAtiqot* 41, Dahari pp. 233, 239; inference, medium confidence) **The Kidron is a canyon where it leaves the escarpment too.** So "the mouth of the gorge" (35) does not by itself fix the Mar Saba end.
+- F5.9 (inference, medium confidence) **Water installations dominate the confirmations.** They are also the kind of feature that survives and is dated most often. The result may show what archaeology can see as much as what the scroll describes.
+
+---
+
+## Session 2, continued — 2026-09-28 (Phase 4: the Greek letters)
+
+See `phase4_summary.md` and `tables/phase4_hypotheses.csv`.
+
+- F4.1 (evidence) **Seven groups, all at the end of an entry, all in columns I–IV.**
+  - The groups: ΚΕΝ I 4, ΧΑΓ I 12, ΗΝ II 2, ΘΕ II 4, ΔΙ II 9, ΤΡ III 7, (Ι)ΣΚ IV 2.
+  - Milik (DJD p. 221): "toujours à la fin des lignes et toujours à la fin de la description d'une cachette".
+  - The last group is at IV 2. Entries 16–20 follow on the same sheet without letters.
+  - Chance that all seven fall in columns I–IV if marked at random: 0.0003. Chance that all seven sit at line ends that end an entry: 0.0003.
+- F4.2 (evidence: DJD III pl. L; Puech 2015 facsimile; inference, high confidence) **II 4 reads ΘΕ, not ΞΕ.**
+  - Both facsimiles show an oval with a bar across it (Θ).
+  - ΞΕ would equal 65, the amount in that line. That is a numerical coincidence, and it must not choose the reading.
+- F4.3 (evidence and test) **The groups are not numerals for the amounts.**
+  - On standard values, 0 of the 5 comparable groups equals its amount.
+  - Only ΣΚ is a well-formed numeral (1.7 would be expected from random letters).
+  - Ullendorff's fit (via Lefkovits p. 499) needs at least four different rules for five groups.
+  - Milik (DJD p. 300): "cette hypothèse me paraît fausse".
+- F4.4 (evidence) **Lefkovits's table of values (p. 502) counts Σ as 6,** so it gives ΣΚ = 26. The standard value is 200 (BK), which gives 220. His conclusion does not change.
+- F4.5 (test; inference, medium–high confidence) **Name-matching gives almost no evidence.**
+  - 6 of the 7 groups open at least one proper noun in the Greek Josephus.
+  - But a random name-like two-letter group does so 87% of the time, and a three-letter group 22% of the time. About 4.8 of 7 matches are expected by chance.
+  - Only ΚΕΝ (Κενεδαῖος, BJ 2.520) adds weight.
+- F4.6 (evidence: Josephus BJ 5.474, Perseus/Niese text) **"Chageiras" is a restored name.**
+  - The text reads "καὶ ἀγίρας, ὅπερ σημαίνει χωλός" ("and agiras, which means 'lame'").
+  - Høgenhaven (p. 151 n. 40) reports a manuscript variant Κεαγιρας.
+  - Stegemann's ΧΑΓ = Chageiras (Adiabene) therefore rests on a restoration of the Josephus text, not on a printed name.
+- F4.7 (test) **No link to area or treasure.**
+  - In entries 1–15, marked and unmarked entries are spread alike over the Phase 3 areas (Fisher p = 0.60) and over the treasure features (all p ≥ 0.25).
+  - This supports Richey (via Høgenhaven pp. 150–153), and it does not support Pixner's "all near Jerusalem".
+- F4.8 (test; inference, low–medium confidence) **The opening columns differ in other formulae,** but not at the same point.
+  - The full word ככרין is in 7 of the first 16 entries and in 4 of the 45 later ones.
+  - ככ starts at III 7, חפור at II 14, and בבואך at IV 3.
+  - Weak support for a separate sub-list (Bar-Ilan; Puech 2006 p. 175, as a question).
+- F4.9 (test) **Anagram guard.** The 16 letters can spell 41 different Josephus proper-noun forms of 6 or more letters. Any hidden-name reading needs its target named in advance.
+- F4.10 (evidence) **The palaeographic claims conflict, and none dates the Greek forms.**
+  - Milik: the Greek is a book script (p. 221), the Hebrew is notarial (p. 216).
+  - Lefkovits: one hand engraved both (p. 503).
+  - Lika Tov: in I 4, ΚΕΝ is 2 mm lower (CSS p. 289).
+  - Puech: the Ι at IV 2 is engraved more deeply.
+
+---
+
+## Session 2, continued — 2026-09-28 (Phase 3: candidate sites, scored and mapped)
+
+See `phase3_summary.md`. The original Phase 3 maps and tables record site anchors. Follow-up spatial models use the scroll's distances and directions with explicit assumptions and uncertainty.
+
+- F3.1 (method) **Phase 3 scoring.**
+  - All 292 candidates that any source proposes for the 61 entries were scored against written rules:
+    - Elitzur's name test (F2.21);
+    - feature fit;
+    - sequence fit;
+    - reading dependence.
+  - Result: 23 best-supported, 88 possible, 141 weak, 40 ruled out.
+  - 23 entries have a best-supported place (16 medium, 7 low, none high). 37 have possible places only. Entry 41 has nothing to map.
+- F3.2 (evidence: PEF Sheet XVIII, read from the image; inference, medium–high confidence) **Wadi Nuweiʿimeh runs from NW to NE of Jericho.** **Later qualification, 1 October 2026:** its regional course does not prove the precise area intended by TIR's Achor Vallis label. See the source-trace update above; the map/gazetteer correlation remains open.
+  - Evidence: the sheet labels the springs ʿAin ed-Duk and ʿAin en-Nueiameh together NW of Jericho, and "Wady Nueiameh" east of Kh. el-Mefjer, NE of Jericho.
+  - Inference: TIR's "Achor Vallis" label (NW) and Milik's "Wadi Nuweiʿimeh, NE of Jericho" name two stretches of one wadi. They are not rival sites. This confirms the BK inference in F1.25.
+  - What stays open: the choice between the late-antique Achor (the Nuweiʿimeh) and the Iron Age Achor (the Buqeia). See Q13.
+- F3.3 (evidence) **Only two best-supported places pass both of Elitzur's conditions: Doq (31) and Siloam (49).**
+  - Kh. Ibziq for Bezek (59) also passes, but the name exists only in Puech's reading, so it stays "possible".
+  - Every other placement rests on the editors' agreement and the order of the entries, not on a surviving name.
+- F3.4 (evidence) **Puech's direction for Doq changed.**
+  - *Copper Scroll Studies* (2002) p. 83, which numbers the item 32: "at Doq to the north-east of Jericho".
+  - 2006 p. 192 and 2015 p. 15: north-west.
+  - Milik (ADAJ p. 148; DJD D19 p. 265) also says north-west.
+  - Inference (high confidence): the 2002 "north-east" is a slip. Jebel Qarantal and ʿAin Duk lie NW of Tell es-Sultan on PEF Sheet XVIII.
+- F3.5 (evidence) **ʿAṣla (18): two descriptions of the wadi.**
+  - Milik (DJD D6 p. 263) takes it as the middle part of one torrent, "successively Mukellik, ʿAṣla, Daber", with the spring ʿEin Nebi Musa.
+  - Clermont-Ganneau (SWP Memoirs III p. 200) went from Jericho towards Hajr el-Asbaʿ and Kh. Kumran. On the way he crossed "in succession the Wady el Kelt, the Wady Daber, and the little Wady el 'Asala", which reads as a separate small wadi near the coast.
+  - PEF Sheet XVIII labels only the hill "Jofet el Asla" (about 31.772 N, 35.451 E, georeferenced here), not the wadi.
+  - Inference (medium confidence): the placement can be given only at area level. See Q23.
+- F3.6 (evidence) **Errors found in the gazetteers.** See `phase3_summary.md` §6 for the full list.
+  - Pleiades 688571 (the Qumran aqueduct) has a rough placeholder location in Jerusalem.
+  - Pleiades Douka and Hyrkania lie 1.5 km and 1.7 km from the positions on PEF Sheet XVIII.
+  - Wikidata's Pool of Siloam item lies 1.6 km off.
+  - Wikidata "St George's Monastery" Q7588153 is a different monastery.
+  - Wikidata Q31248544 "Ibziq" is the modern village, 4.0 km from Kh. Ibziq.
+  - One reviewer cited Pleiades 687949 for Tell el-Aqabeh; 687949 is Kypros.
+  - Consequence: every coordinate was curated by hand, and automatic geocoding was not used.
+- F3.7 (method) **The georeference of PEF Sheet XVIII.** It is an affine fit to four control points (Qumran, Tell es-Sultan, Kh. el-Mafjar, Kh. Mird). The residuals are 15–106 m, which is adequate for site-level maps.
+- F3.8 (inference, medium confidence) **Where the feature fit is "unknown".** Seven best-supported placements (1, 17, 28, 36, 37, 46, 51) fix an area by name or by sequence, but no source describes the entry's landmark at the site. They are placements of an area, not of a landmark. These are the first questions for Phase 5.
+- F3.9 (evidence) **Two verdicts that depend on readings, reviewed.**
+  - Entry 55: the name "Bethesda" is Milik's emendation. The double pool fits Puech's reading "house of the two reservoirs" too (Puech 2015 p. 103: "not completely certain"). Best-supported stays at medium.
+  - Entry 37: only the landmark words depend on readings, and the place name is secure. Best-supported stays at low.
+
+---
+
+## Session 2 — 2026-09-28 (DJD III; Phase 2: landmark lexicon)
+
+### Method notes
+
+- F2.1 (evidence, corpus check) **A lemma search alone gives false attestations for many scroll terms.** The first concordance run matched the scroll words to Strong's lemmas and stems in the WLC, and to stems in the Mishnah. A check of the matched forms against the WLC lemmas showed that these are homographs, not the scroll's sense:
+
+  | Term (scroll sense) | What the Bible hits really are |
+  |---|---|
+  | אשיח/אשוח 'basin' | the verb שיח 'muse' (Strong 7878) |
+  | שית 'pit' | שיח 'bush' / 'complaint' |
+  | רובד 'pavement, terrace' | רביד 'necklace' |
+  | משח 'measure' | משח 'anoint' |
+  | יגר 'cairn' | the verbs 'fear' / 'sojourn' (only Gen 31:47 is relevant) |
+  | צוק 'cliff' | צוק 'distress' (the relevant verse is 1 Sam 14:5, מצוק) |
+  | חריץ 'trench' | 'threshing sledge', 'cheese slice' |
+  | שובך 'dovecote' | 'thick branches'; a personal name |
+  | כחלת (place name) | Ezek 23:40 'you painted (your eyes)' |
+  | נפש 'funerary monument' | 683 verses of 'soul, life' |
+  | יד 'monument' | 1,446 verses of 'hand' |
+
+  I corrected the search (`terms_fix` in the scratchpad) to use exact forms, phrases or chosen verses for these terms. Every change has a note that says why. **Consequence:** raw hit counts are not evidence of usage. The lexicon reports only hits checked for sense.
+
+### Eusebius on Achor (firsthand, Klostermann's Greek and Jerome's Latin)
+
+- F2.2 (evidence, firsthand: Klostermann, GCS 11.1, 1904) **Eusebius places Achor "north of Jericho" and "near Galgala".**
+  - Onom. 18.17–20 (Achor): κεῖται δὲ ἐν βορείοις Ἱεριχοῦς, "it lies to the north of Jericho", and the locals still call it so.
+  - Onom. 84.18–20 (Emekachor): πλησίον Ἱεριχοῦς … παρὰ τὴν Γάλγαλα, "near Jericho … beside Galgala".
+  - Jerome's Latin agrees: *ad septentrionem Iericus* (19.18–22) and *iuxta Iericho haud procul a Galgalis* (85.18–21).
+  - Eusebius puts Galgala "to the east of old Jericho, going toward the Jordan" (Wolf's translation, Wolf n. 311).
+  - This checks Milik 1960's citation (F1.25) against the text itself. **Eusebius says "north", not "north-east" or "north-west".** Milik writes that Jewish and Christian traditions placed the valley "au nord-est de Jéricho" (DJD III, section D no. 3, p. 262).
+  - (Inference, medium confidence) The "east" in Milik's wording probably comes from the link with Galgala, which lies east of Jericho. The Onomasticon itself fits both Milik's Wadi Nuweiʿimeh and TIR's label NW of Jericho. It does **not** fit the Buqeia, which is SW of Jericho. See Q13.
+  - (Inference, medium confidence) For the Copper Scroll this is late evidence (4th century CE). It shows where the *tradition* put Achor, not where the scroll's author put it.
+
+### DJD III (Milik 1962), read firsthand
+
+- F2.3 (evidence, firsthand: DJD III pp. 284–299) **Milik's own Hebrew text is now in the master table.**
+  - All 181 lines were transcribed from the page images. The line counts per column agree with Puech's: 15, 15, 13, 14, 14, 14, 16, 16, 17, 17, 17, 13.
+  - An automatic comparison flagged 69 lines that differ from Puech. By hand I list **84 differences in 49 entries**. Of these, **52 in 39 entries are substantive** (a different word, sense or figure). The others are spelling only (mostly waw/yod and final letters) or differ only in lacunae.
+  - **Figures.** Milik's numeral readings in DJD agree fully with Puech in 29 of 33 groups. Three differ, and they are the ones Milik already gave in 1960 (F1.23): III 13 = 13 (Puech 14), VII 16 = 60 (Puech 80), VIII 9 = 4 (Puech 7). At VII 2 Milik reads only the final 22; the rest is lost. Distances written in words also differ: IV 4 is 41 for Milik (restored ארבע[ין ואח]ת) and 14 for Puech (restored ארבע[ ע]סרה). At X 6 and X 13 Milik reads רגמות, "feet", where Puech reads אמות, "cubits".
+  - **Place names that depend on the edition** (important for Phase 3):
+    - Milik reads a place name where Puech reads common nouns:
+      - Tekelet ha-Šani (IX 4; Puech "the second terrace")
+      - Qobʿeh (IX 10; Puech "the hole")
+      - Kephar Nebo (IX 11; Puech "the bend of the conduit")
+      - Bet Eshdatain (XI 12; Puech "the House of the (two) reservoirs")
+      - Bet Ḥaṣor (VIII 1–2; Puech "the House of the Treasury")
+    - Puech restores a place name where Milik reads none: Koḥlit at IV 1 (Milik "[…]QH").
+    - The same position gives a different name in each edition:
+      - II 3: Bet ha-MDH (Puech) or Bet ha-MRH (Milik)
+      - VIII 2: Aḥiyah (Puech) or Ḥazor (Milik)
+      - IX 7: "Ḥorites" (Puech) or (Bet) Ḥoron (Milik)
+      - XII 8: ha-Bezek (Puech) or ha-Baruk (Milik)
+  - **Direction words that differ:** IX 7 ים "the Sea" (Milik; also Lefkovits) against דרום "south" (Puech). IX 12 מזרח "east" (Milik) against מרחב "distance" (Puech). X 8 המערבי "the western" (Milik; also Lefkovits) against מעינו "its spring" (Puech).
+- F2.4 (evidence, firsthand: Milik 1960 pp. 139–142 against DJD III pp. 285–298) **Milik's translation changed little between 1960 and 1962.** The item numbers and all treasure figures are the same; one distance changed (item 48). The changes are:
+  - item 5: "mine" became "fonderie";
+  - item 7: "Bet ha-*Mareh*" became the unvocalised "Bet ha-MRH";
+  - item 16: "under the *body*" became "sous la pierre (de l'ossuaire)". DJD reads המ‖דׄף (III 12–13); Lefkovits p. 152 reports Milik's earlier המת "the body";
+  - item 35: "*Ahsor* … *Ahzor*" became "Ḥaṣor … Ḥazor";
+  - item 45: "au nord de" was added before "l'entrée de la gorge";
+  - item 46: "second storey" became "deuxième montée";
+  - item 48: "twelve *feet*" became "dix pieds";
+  - item 62: "Bet-Shan" became "Bet Šam".
+- F2.5 (evidence; a correction to how the Phase 1 table labelled its sources) **Some "secondhand Milik" readings are Milik's early readings, not his DJD ones.** Lefkovits reports several readings from Milik's preliminary publications (*BA* 19, 1956; *SVT* 4, 1957), labelled "Milik (org.)":
+  - II 11: בשוח סלע and "six hundred";
+  - X 8: גיחן "Gihon";
+  - XII 10: בחלה.
+
+  He also reports alternatives Milik mentions, and readings of Milik's drawings. In the Phase 1 table these appeared simply as "Milik", and looked like conflicts with DJD. They are now labelled. After this correction, I read through the secondhand Milik column for all 61 rows and found no remaining conflict with the DJD text.
+
+### Phase 2: landmark lexicon
+
+- F2.6 (evidence, corpus check) **The English Josephus index contains Whiston's footnotes and his own spellings.**
+  - Hits at AJ 5.33 (Achor), AJ 8.81 (the east gate) and BJ 2.325 (Bethesda) are in the footnotes, not in Josephus.
+  - At AJ 6.78 Niese's Greek reads Βαλᾶ where Whiston has "Bezek".
+  - Josephus references in the lexicon are therefore checked against the Greek (Niese numbering).
+- F2.7 (evidence, firsthand: DJD III Addenda pp. 299–301) **Milik revised some of his own identifications in the Addenda:**
+  - X 8: גי איך is for an original איב, "the Vale of Job" = Bîr Ayyûb.
+  - X 17: he now restores [בברכת]ה, "its pool" = the pool of Siloam (Birket el-Ḥamrâ).
+  - XI 1: he returns to מקצועותיהם.
+  - XII 8: הברך = Hebron and בית הברך = Ramet el-Ḫalîl (Mamre), where p. 269 had Banî Naʿîm and Hebron.
+
+  Puech cites the Addenda (p. 205 n. 494, checked in the PDF). One lexicon agent had flagged Puech as misreporting Milik here; that flag was wrong and has been corrected.
+- F2.8 (result) **The lexicon of 121 terms is complete.** The meanings are rated high (47), medium (44) and low (30). For many low-rated terms, the editions' readings disagree so much that the kind of landmark changes (see `phase2_summary.md` §2.2).
+  - 18 of the 85 non-place terms are attested in neither the Bible nor the Mishnah in the scroll's sense.
+  - 15 are attested only in the Mishnah.
+  - (Inference, high confidence) The vocabulary for installations and tombs is post-biblical.
+- F2.9 (method) **Wording.** Ten lexicon sentences read like guidance for a physical search, for example "look for …". They were reworded so that they describe only what the text says. The lexicon interprets words; it does not point to places to dig.
+
+### New uploads after Phase 2 (Wolters 1994; *Copper Scroll Studies* preview; DJD VII)
+
+- F2.10 (evidence, firsthand: Wolters 1994, pp. 292–295) **Wolters's own readings from the metal (Amman, June 1991):**
+
+  | Line | Wolters 1994 | Wolters's translation | Puech and Milik |
+  |---|---|---|---|
+  | III 9 | *kly dmʿ lbwšy* | "vessels of tribute, my garments" | Puech <ו>לבושין "and garments"; Milik לכושי "resin of Aleppo pine" |
+  | VIII 3 | *kly dmʿ wspry wʾlt ks[p]* | "… and my scrolls, and a bar of silv[er]" | Puech וספרין אל תב/רקע[מ(?)]; Milik וספרין אל תב֯ס֯ |
+  | XI 9 | *thwrty bw kly dmʿ ʿz dmʿ swḥ* | "my pure things are in it …" | Puech בני העמ … ירחו; Milik בני העב֯ט הירחי |
+  | XII 2 (cited by Wolters as XII,1) | *kwzyn* "juglets" | — | Puech כוזין (the same word); Milik בידן |
+
+  - Wolters says the *kwzyn* reading is supported by "the original in Amman and two of the published facsimiles" (p. 294).
+  - (Inference, Wolters's own, stated as probable) The three "my" suffixes show that the author was "a high-ranking religious official, perhaps the High Priest" (p. 293).
+  - Patrich, in the discussion (p. 296), objects that a writer would not mark his own list items as "mine".
+- F2.11 (evidence: Wolters 1994, pp. 285–291; Brooke 2002, p. 8) **The history of the debate on whether the treasure is real.**
+  - Wolters groups the views of 1953–65 into six "paradigms" (pp. 290–291):
+    - The treasure is real, and it belonged to:
+      - A1: the Qumran sectarians;
+      - A2: the Temple, c. 68 CE;
+      - A3: the Bar Kokhba rebels, c. 135 CE;
+      - A4: Temple contributions after 70 CE.
+    - The treasure is not real, and the list was written:
+      - B1: by the Qumran sectarians;
+      - B2: by unknown people, c. 100 CE (Milik after 1959).
+  - Wolters judges only A1 and A2 viable, and himself prefers A2 (pp. 291–292). He rejects Milik's later date, citing Pixner's archaeological argument. In the discussion, Patrich says that "there is nothing against the possibility that the Copper Scroll was deposited later than the parchment scrolls" (p. 296).
+  - Brooke (*Copper Scroll Studies*, p. 8) reports the 1996 Manchester symposium:
+    - the text is a list and "very unlikely" fiction;
+    - most participants thought the treasure real;
+    - the majority connected it with the Temple, while "a strong minority" connected it with Qumran;
+    - nearly all dated it to the mid-first century CE.
+  - Brooke also reports that most participants thought it "very unlikely that anything would be found today", because the locations are "too general and vague" and any treasure was probably "recovered in antiquity".
+  - (Inference, medium confidence) These positions are scholars' judgements, not evidence about the sites. For Phase 3 they matter in only one way: a Temple origin (A2) favours Jerusalem-area readings, and a Qumran origin (A1) favours Qumran-area readings. Phase 3 must not let either assumption choose among the readings.
+- F2.12 (evidence: Wolters 1994, pp. 293–295, with the discussion) **The 1988 juglet of oil.** Patrich and Arubas (*IEJ* 39, 1989) published a Herodian juglet of oil found in a cave less than 200 m from Cave 3. Wolters argues that it is "likely" part of the scroll's treasure. The discussion disagrees:
+  - Donceel-Voûte: the oil was not identified as balsam, and this type of juglet is common.
+  - Patrich: he "cannot" confirm the link.
+
+  Logged for Phase 5 (archaeology, published reports only). It is a past excavation that is already published, not a lead.
+- F2.13 (evidence) **DJD VII is almost irrelevant to 3Q15.** Its only reference is a spelling parallel (p. 222, on 4Q511): רוש for ראש, as in 3Q15 V 1.
+
+### Second batch of uploads (Puech 2015; DJD III plates; *Copper Scroll Studies* complete; Høgenhaven 2020)
+
+- F2.14 (evidence, check by script) **Puech 2015 confirms the decoded Puech 2006 text.** Puech 2015's Hebrew is Unicode, so it gives an independent check of the tool that decoded the 2006 legacy font.
+  - 172 of 181 lines agree letter for letter. Seven more differ only by PDF layout.
+  - Two lines changed between the editions: I 12 (ה restored in the lacuna) and VIII 3 (the alternative ר dropped).
+  - (Inference, high confidence) The decoding is sound, and Puech 2006 remains a valid primary text. The 2015 changes are noted where they apply.
+- F2.15 (evidence: Puech 2015 pp. 151–152) **Puech's own corrigenda to 2006.**
+  - Hebrew: VII 6 should read [ואר]בע; the opening bracket is missing in the 2006 print. This is now applied in `puech_lines` and the master table.
+  - English translation: corrections at entries (15), (18), (27), (32) and (37), and the entry numbers on 2006 p. 211 (30)–(32).
+  - These are exactly the translation errors of Q10, so **Q10 is resolved by the author**.
+- F2.16 (evidence) **DJD III plates: a drawing and a photograph of each column** (pl. XLIII–LXXI).
+  - The scan is strongly compressed. The drawings are legible at about 150 dpi; the photographs are poor.
+  - The disputed words (Q11, Q14, Q15) can now be compared with Milik's drawing. The drawing is an editor's copy, so it cannot settle a reading alone.
+- F2.17 (evidence) **Two major secondary works are now available in full.** *Copper Scroll Studies* (2002/2004) and Høgenhaven 2020. The chapters on the Greek letters (Wolters ch. 22; Lika Tov ch. 20; Høgenhaven pp. 149–153) are the core material for Phase 4. The language chapters are being read for a Phase 2 addendum.
+
+- F2.18 (my own observation of the DJD III drawings, pl. LXIV and LXVI at about 150–300 dpi; low weight, because the drawings are an editor's copy and the scan is compressed) **What Milik's drawings show at the disputed words.**
+  - **IX 7 (Q14).** After הצופא the drawing has only two signs: a small yod/waw and a sign like bet/kaf/mem. This fits a two-letter word (ים, Milik and Lefkovits) better than the four letters of דרום (Puech). The drawing also shows ברוח (not בצריח) and החורין with yod. Milik's printed text inserts ṣade, ב<צ>ריח, and reads החורוׄן with a dotted waw. So Milik's drawing agrees with Puech's letters on those two words and differs from Milik's own transcription.
+  - **X 6 and X 13 (Q15).** Both lines show the same sequence: a waw/resh-like letter, then a gimel-shaped sign, then מות. Milik reads that as ר֯גמות "feet"; Puech and others take the gimel-shaped sign as a miswritten alef, אמות "cubits". The drawing reproduces the problem; it does not solve it.
+  - (Inference, medium confidence) For IX 7 the drawing somewhat favours ים. Puech says he used photographs and EDF images that the DJD team did not have. A check against Puech's own plates in the repo (vol. II) is still needed before this can count (Q11, Q14).
+
+### Phase 2 addendum: *Copper Scroll Studies* ch. 5–12 and Høgenhaven 2020 ch. 3–4
+
+- F2.19 (evidence; 314 records, each with author and page) **What the later studies add to the lexicon.** Each term now has a column `later_studies_2002_2020`.
+  - **Schiffman (CSS ch. 12, pp. 180–197)** compares about 45 of the scroll's building words with the Temple Scroll (11QT). Examples: מקצוע is an inner corner and פנה an outer corner; רובד means stepped, protruding courses of stone.
+  - **Elwolde (ch. 7)** places the vocabulary between Late Biblical and Mishnaic Hebrew, closest to the Temple Scroll and the Bar Kokhba texts.
+  - **Høgenhaven (2020, p. 155)** says that the scroll's treatment of pronouns and suffixes shows it "is not affiliated with the 'Qumran scribal school'".
+  - **Eshel (ch. 6, pp. 92–107)** reads several entries as aqueduct points:
+    - V 1: the Wadi Qumran aqueduct;
+    - IV 3: the northern aqueduct of Hyrcania;
+    - VII 3–7: Cypros, or "Qi[dron]";
+    - יגר: "dam", at IV 13 and VIII 8;
+    - Achor: el-Buqeʿa.
+
+    Høgenhaven calls these suggestions "plausible". A check of DJD III p. 263 shows that Milik reads יגר as "tumulus" (no. 8) and does not propose "dam". Eshel's n. 18 names Milik only for the aqueduct.
+  - **Puech's 2002 English paper (ch. 5)** is an earlier stage of his reading, and differs from Puech 2006 in several places:
+    - I 7 "sediment"; III 8 and III 11 "salt" rather than Millo;
+    - II 5, a personal name (Matthiyah);
+    - IX 4, the correction בחבלה;
+    - XII 10 שבנה;
+    - Doq north-east of Jericho.
+
+    Puech 2006 and 2015 are his later view. The 2002 readings are kept as history, not as variants of equal weight.
+  - **A new phrase** (repeated at V 7; XI 1, 4, 11, 15): Lange reads it as a distance, "at a given distance beside them"; Pfann reads it as "their accounts with them". It has no lexicon row yet.
+  - **Sixteen further words** are discussed as landmarks or positions but have no row: גל, חליא/חוליא, קרקע, ירך, שולי, אמצע, אצל, דרום, and others. They are listed in the addendum records as `NEW:`.
+- F2.20 (evidence) **ככ (Q7): the arguments on both sides.**
+  - **For "silver karsh"** (10 shekels, about 71 g):
+    - Lefkovits (CSS ch. 9, pp. 139–154): later hands corrected seven ככ to ככרין, while other ככ with room to spare were left; the Elephantine papyri abbreviate the karsh as כ; totals fall from about 200 tons to under 60.
+    - Puech's own note (CSS ch. 5, p. 80 n. 56): "I now differentiate between kkr = 'talent' and the abbreviation kk (= ksp krš …)". Puech 2006 and 2015 translate "k(arsh)".
+  - **For "talents":**
+    - Milik, Allegro, Eshel (ch. 6), and most scholars according to Høgenhaven.
+    - Høgenhaven (2020, pp. 157–158): ככ and ככרין look interchangeable (II 6 against IV 12); an added כסף would be redundant if ככ already meant "silver karsh"; XII 1 has זהב ככ, "gold, k.". He notes that Puech accepted Lefkovits's suggestion. He concedes that Lefkovits "does have a point", because only some ככ were corrected. In n. 66 he notes that the reinterpretation is driven by the size of the totals.
+  - (Inference, medium confidence) The question stays open. Both sides use the same scribal evidence. It matters for Phase 3 only indirectly: the size of the deposits bears on what kind of hiding place is plausible.
+
+### Elitzur 2004 and *ʿAtiqot* 41 (uploaded at the end of session 2)
+
+- F2.21 (evidence: Elitzur 2004 pp. 9, 12–13) **A test for "almost positive" identifications, adopted as the standard for Phase 3.**
+  - A modern Arabic name counts as evidence only if **both** conditions hold:
+    - (i) the ancient sources fix the area; and
+    - (ii) the Arabic name matches the ancient one in all or almost all letters, at or near that area.
+  - Name resemblance alone counts for nothing. Pottery supports but does not prove.
+  - (Inference, high confidence) Many Copper Scroll identifications rest on name resemblance alone (for example Kohlit, ʿAṣla, Qobʿeh). In Phase 3 each will be scored on (i) and (ii) separately.
+- F2.22 (evidence: Elitzur 2004 p. 139 n. 2, the note to entry 27; *corrected 2026-09-29* from "entry 28") **Dok.** Elitzur records that the Arabic *dūk / dyūk* for Dok near Jericho (1 Macc 16:15) is a popular etymology ("chickens"), and that both forms are still in living use. This supports the continuity of the name at ʿAin Duq. It does not by itself fix whether the scroll's Doq is the fortress on Jebel Qaranṭal (Milik) or the spring area (Puech).
+- F2.23 (evidence) **The *ʿAtiqot* 41 cave survey (Hebrew) does not discuss the Copper Scroll.** One cave, IV/11, is called "Cave of the Pillar" for its pillar. The name is a modern description, and the report makes no claim about the scroll.
+
+---
+
+## Session 1 — 2026-09-27 (Phase 1: master table)
+
+### Sources
+
+- F1.1 (evidence) The repo holds Puech 2006 (complete, 706 pp.) and Lefkovits 2000 (complete, 624 pp.). **Milik's DJD III edition and Wolters 1996 are not in the repo.** Milik and Wolters readings in the table are therefore secondhand, via Puech's commentary (pp. 179–206) and Lefkovits's commentary (pp. 29–442), and each one is labelled with the reporting source and page. See `sources.md`.
+- F1.2 (evidence) The TIR material consists of crops only. `north_samaria_jerusalem.jpeg` is legible and shows "Achor Vallis" NW of Jericho. **No crop covers Qumran, the Buqeia or the Dead Sea shore.**
+- F1.3 (evidence) Puech's Hebrew text is in a legacy font, and the numerals are partly vector drawings. It was decoded by script (`tools/puech_heb.py`), and all 181 lines were then checked against page images. Numeral values were checked against Puech's own totals (p. 173 nn. 27–34). All 33 numeral groups agree.
+
+### Entry count
+
+- F1.4 (evidence) There is no single agreed count of entries:
+  - Milik (editio princeps): 64
+  - Allegro: 61
+  - Luria: 60
+  - Wise: 65
+
+  These figures are reported by Lefkovits 2000, p. 17 n. 69, and for Milik also by Puech 2006, p. 173 n. 26 and p. 179.
+  - Puech: **60, or 61 if entry 12 is split into 12 + 12a** (pp. 173 n. 26, 179, 207).
+  - Lefkovits: **60**, with #9, #12 and #56 further divisible into sub-items (p. 17 n. 69).
+- F1.5 (evidence) Puech: every entry begins at the start of a line **except (3), which begins mid-line at I 6** (p. 179). The count depends on editorial judgement about where a new hiding place begins. The scroll has no explicit separators.
+
+### Readings and numerals
+
+- F1.6 (evidence) **ככ = "karsh", not "talents"**: Puech (p. 174 and n. 40) reads ככ as k(esef) k(arsh), 1 karsh = 10 shekels, 300 karsh = 1 talent. He credits Lefkovits with the idea first. Lefkovits (Appendix A, p. 481) proposes the same: ככ = כסף כרש "silver karsh". Milik and Allegro took ככ as an abbreviation of ככרין "talents" (Lefkovits p. 471 with nn. 1–2). This choice changes the totals by a factor of about 300 for 30 of the sums. The master table records the ככ sums as numbers and leaves the unit explicit.
+- F1.7 (evidence) Puech's totals, from his reading (p. 173 nn. 27–34): at least 1,672 talents of silver, 362 of gold, 1,504 unspecified; 5 karsh of gold, 507 karsh of silver, 606.5 karsh unspecified (+80/100/120 in lacunae); 165 gold ingots; 19 bars of silver; 4 staters; 20 minas. His n. 27–31 also gives Lefkovits's differing totals (Lefkovits 2002, 153).
+- F1.8 (evidence) Numerals are written sometimes in words and sometimes in numeral signs. In Puech's typesetting the signs are: unit stroke "|", a 10-sign (hook), a 20-sign (shaped like "3"), a 100-sign, a ½-sign (shaped like ף, IX 6). Ranges: Puech index p. 219; values checked against his translation.
+- F1.9 (evidence) **Greek letter groups: seven, all in columns I–IV**, always at the end of an entry: ΚΕΝ (I 4), ΧΑΓ (I 12), ΗΝ (II 2), ΘΕ (II 4), ΔΙ (II 9), ΤΡ (III 7), {Ι}ΣΚ (IV 2) (Puech index p. 219; p. 175). They occur in entries 1, 4, 6, 7, 9, 12a and 15. Puech notes that the last of them concerns Koḥlit (15).
+- F1.10 (evidence) **Errors inside Puech 2006.** His English translation (pp. 208–216) disagrees with his Hebrew and French:
+  - (15): EN "[20+29+(?)]", FR "[20+20+(?)]"
+  - (18): EN "two hundred talents", FR/Hebrew ככ = karsh
+  - (27): EN "22 k(arsh)", FR "27", numeral 27
+  - p. 211: EN entry numbers (31)–(33) should be (30)–(32)
+  - (32): EN "six cubits", Hebrew שלוש and FR "trois"
+  - (37): EN "79 k(arsh)", FR "70", numeral 70 and n. 30
+  - VII 6: the Hebrew print closes a lacuna ("ואר]בע") without opening it; FR "ving[t-qua]tre" shows where it opens.
+
+  **The table follows the Hebrew and the French.**
+
+### Topography flagged for later phases (not analysed yet)
+
+- F1.11 (evidence) On the Valley of Achor, Puech (p. 179) follows Milik and places it NE of Jericho (Wadi Nuweiʿimeh, the Byzantine monastery of Chorembe), citing Eusebius and Jerome. He explicitly rejects the Buqeia. Lefkovits (p. 29) reports that Allegro identified Achor with the Buqeia and that Luria put it near Jericho. The TIR crop (F1.2) labels "Achor Vallis" NW of Jericho. These are three placements to test in Phase 3.
+- F1.12 (evidence) Puech's overall geography (p. 175) has two groups.
+  - **Entries 1–15** are the ones carrying Greek letters. They are split between Ḥorebbeh in the Valley of Achor (1, 2, 3?) and three caches at or near Koḥlit (4, 11, 15). The rest are "probably" around the Temple enclosure in Jerusalem, following Milik's identifications, or "less easily" in the Jericho region. He adds: "leur localisation précise restera à jamais inconnue" — their exact location will remain unknown forever.
+  - **Entries 16–60** follow roughly Koḥlit → Achor (17) → wadi ʿAṣla (18) → Sokokah (= Kh. Qumran) and surroundings (20–27) → Jericho ford (28) → Jericho (29–30) → Doq (31) → Kozeba (32) → Kidron (35) → Shaveh (36–37) → Neṭofah (38) → Tekoa–Bethlehem (39–45) → Beth ha-Kerem (46) → south of Jerusalem (47–49) → around the city walls (50–56) → Gerizim (57) → Beth Sham (58) → Bezek (59) → Koḥlit (60).
+  - He identifies Koḥlit with Tell es-Sultan tentatively ("à titre d'hypothèse", p. 175 n. 49) and admits that the name "reste assez difficilement identifiable" (remains rather hard to identify).
+  - (Inference, low confidence, to be tested in Phase 3) The more a route is reconstructed from identifications that are themselves uncertain, the more circular it becomes. Puech's order is a hypothesis to test, not evidence.
+
+### Results of the full comparison (added at the end of session 1)
+
+- F1.13 (evidence, checked by script) **Puech and Lefkovits divide the text identically.** All 60 boundaries have the same line ranges. Puech's 12 + 12a = Lef. #12. The 60/64 difference with Milik is therefore a difference with *both* modern editions.
+- F1.14 (evidence; **superseded by F1.21**) **Where Milik divides more finely:**
+  - #9: two items (Lef. p. 126)
+  - #56: three items (Lef. p. 399)
+  - a new entry beginning with ובתכן at V 7 (Puech p. 189 n. 226)
+  - #12: two items, but Lef. p. 142 says only "the scholars", without naming Milik
+
+  Milik's last item is #64 in DJD III and was #62 in 1956–57 (Lef. p. 426 n. 2). The documented splits give 65, not 64, so one of them does not apply to Milik, or Milik merges two entries elsewhere. Unresolved without DJD III (Q4).
+- F1.15 (evidence, checked by script plus review of every flagged line) **Lefkovits vs Puech:**
+  - The consonantal text agrees on 108 of 181 lines.
+  - 70 lines differ in reading or restoration.
+  - In **22 entries** the difference changes a place, direction, distance/depth, quantity or kind of treasure: 1, 9, 10, 12, 14, 16, 28, 30, 31, 32, 37, 38, 40, 41, 44, 47, 49, 50, 52, 54, 56, 60. See the summary table, §3b.
+- F1.16 (evidence) **Numerals** differ between the two editions at III 13, IV 2, VII 2, VII 16 (80/60), VIII 13 (66/67) and XI 7 (none/10). Lefkovits reports that the three facsimile drawings (Baker, Milik, Allegro) themselves disagree at VII 16, VIII 9 (2/4/7), VIII 13 and X 11 (10/20).
+- F1.17 (evidence) **Name frequencies in Puech's text:**
+  - Koḥlit ×5 (4, 11, 15, 19, 60); the mention in 15 is partly restored.
+  - Sekakah ×4 (20, 21, 22, 24).
+
+  Both counts match Puech's own statement (p. 175 n. 49). **Jericho is preserved only in 24 and 54.** In 29 it is Puech's restoration "[של ירחו(?)]", and Lef. leaves that space unrestored.
+- F1.18 (evidence) **Lefkovits's notation is inconsistent.**
+  - He prints *corrected* forms in some places: אמות where the drawings have גמות (X 6, X 13); ככרין where the scroll has כררין (X 7); הדרומית for הדוומית (XI 2); agent notes on Lef. pp. 331–363.
+  - He prints *uncorrected* engraved forms in others: עכון, חפון (IV 6–7).
+
+  Anyone comparing his text letter by letter has to allow for this.
+- F1.19 (evidence) **More errors inside the books** (full lists in the extraction notes):
+  - Puech's commentary contradicts his printed text at: II 5, where the commentary prefers מתיה but the text keeps m(b)ty; VII 11 (hmšṭḥ with no waw vs printed hmšṭ<w>ḥ); XI 17 (m[ʿrʾ] vs m[ʿrh); XII 6 (the forgotten yod placed at l. 7).
+  - Puech's cross-references mis-number his own entries (VII 8 = (30), not (31); IX 17 = (44), not (45)).
+  - Lefkovits: his item 5 translation lines are swapped (p. 90); at 12:10 he places צפון "in line 12:11"; at 12:4 he prints גריזין although the scroll has גויזין; and he reports Wolters's reading two ways at I 1 and at I 2–3.
+- F1.20 (inference, medium) The editions disagree more on **meaning** than on letters. For example, שדת (I 3) is a "chest" for Puech and a "carrying chair" for Lef.; בדין/כדין (II 11, VII 10, IX 3) are "bars" (Puech) or "pitchers" (Lef.); ככ is karsh for both. Phase 2 (the lexicon) should treat these as a separate layer of uncertainty from the readings.
+
+### Milik 1960 (ADAJ 4–5), uploaded at the end of session 1
+
+- F1.21 (evidence, firsthand: Milik 1960, pp. 139–142) **Milik's 64 items are fully mapped.**
+  - Milik 1–8 = Puech 1–8.
+  - Milik 9 + 10 = Puech 9 (II 7–8 / II 9).
+  - Milik 11–12 = Puech 10–11.
+  - Milik 13 + 14 = Puech 12 + 12a.
+  - Milik 15–24 = Puech 13–22.
+  - Milik 25 = the ובתכן אצלם phrase at the end of V 7 + Puech 23.
+  - Milik 26–51 = Puech 24–49.
+  - Milik 52–57 = Puech 50–55, except that each בתכן phrase opens the next item.
+  - Milik 58 + 59 + 60 = Puech 56 (XI 16–XII 1a / XII 1b–2a / XII 2b–3). Milik 58 also takes the בתכן phrase of XI 15.
+  - Milik 61–64 = Puech 57–60.
+
+  So 64 = 60 + 1 + 1 + 2. **The ובתכן phrases move boundaries but add no items.** This clears up the "65 not 64" puzzle in F1.14: Puech's n. 226 describes a boundary shift, not an extra entry.
+- F1.22 (evidence, firsthand) **Milik 1960 translates ככ as "talents" everywhere** (e.g. items 16, 17, 22), which confirms F1.6 at first hand. He also calls entry 58 "five talents of gold" (XII 1), where Puech reads "gold 5 k(arsh)".
+- F1.23 (evidence, firsthand) **Milik 1960's figures that differ from Puech:**
+  - III 13: 13 talents (Puech 14).
+  - IV 4: "fort[y on]e cubits" (Puech 14; Lef. 40). This gives three readings of one distance.
+  - VII 16: 60 (Puech 80; Lef. 60). This matches Lef.'s report that Milik's drawing shows 60.
+  - VIII 9: 4 (Puech 7; Lef. 7). This matches Lef.'s report of Milik's drawing.
+  - X 6: "twelve *feet*" (Puech "ten cubits").
+  - X 13: "twelve *feet*" (Puech "twelve cubits"). Milik italicises "feet" as uncertain.
+  - IX 2: "dig two (cubits)" (Puech: "two holes").
+
+  He agrees with Puech on 23½ at IX 6, 66 at VIII 13 and 42 at XII 3.
+- F1.24 (evidence, firsthand) **Milik 1960's readings of disputed places**, in translation:
+  - item 40, IX 7: "facing the Sea", agreeing with Lef. against Puech's "south";
+  - item 46, IX 17: "aque[duct] of ha-Masad";
+  - item 49, X 8: "pool of the vale of …, on the west side", partly agreeing with Lef.'s "western side";
+  - item 51, X 15: "pool of the Baths of Siloah";
+  - item 56, XI 9: "the Sons of … of Yerah";
+  - item 64, XII 10: "the tunnel in the Smooth Rock to the north of Kohlit, which opens towards the north".
+
+  Their place identifications are in the commentary, pp. 143–155. It has been extracted for Phase 3 but not yet analysed.
+- F1.25 (evidence, firsthand: Milik 1960 commentary pp. 143–147; flagged for Phase 3, not analysed) **Achor and Sekakah in Milik 1960.**
+  - *Achor.* Milik accepts that the Iron Age "Valley of Trouble" is **el-Buqeiʿah**, SW of Jericho (citing Noth 1955; Cross and Milik 1956). He argues that the Copper Scroll's Valley of Achor is the later traditional one: "the broad **Wadi Nuweiʿimeh, northeast of Jericho**". His evidence is Josephus (AJ V 33, 42–4), Eusebius and Jerome (Onomasticon 18, 84: "north of Jericho", "near Galgala"), and Eusebius's remark that the natives still used the name. He places Ḥorebbeh = the Byzantine monastery of Chorembe (John Moschus) "with more probability" near Kh. el-Mafjar.
+  - *Sekakah.* Biblical Sekakah = **Kh. es-Samra**, the central ruin of the Buqeia. For the scroll's author, however, "Sekaka" named the whole torrent of **Wadi Qumran**, and "the vale of ha-Sekaka" is the wadi between the cliff and the Dead Sea (p. 146). The aqueduct of V 1–2 is the Qumran aqueduct, and "Solomon's Pool" (V 5–7) is "undoubtedly" the cistern SE of Kh. Qumran (p. 147).
+  - Consequence for rule 5: at least three placements of the scroll's Achor must be tested in Phase 3:
+    - Buqeia (Allegro, per Lef. p. 29; and a view the uploaded dossier records);
+    - Wadi Nuweiʿimeh NE of Jericho (Milik 1960; Puech p. 179);
+    - TIR's "Achor Vallis" label NW of Jericho (repo crop).
+  - (Inference, **BK**, low confidence, to check in Phase 3) Wadi Nuweiʿimeh is thought to rise NW of Jericho near Naʿaran/ʿAin Duk and run east past Kh. el-Mafjar. If so, TIR's "NW" and Milik's "NE" may label different stretches of one wadi rather than rival sites.
+
+
+## Feature investigation — 2026-09-28
+
+- F6.1 (evidence): the latest repository contains 37 Phase 5 assessments and 254 report records. Recovered and audited for entries 21, 32, 49, 31 and 55. Report counts include repeated editorial arguments and secondary summaries; they are not counts of independent confirmations.
+- F6.2 (evidence): Puech 2006 pp. 188, 192 and Lefkovits 2000 pp. 185, 236 were checked against page images; Milik 1960 pp. 147, 149 checked directly. The spatial and landmark disagreements remain. No new reading of the metal is claimed.
+- F6.3 (evidence, attributed): Stacey 2009, “The Dam,” reports that the Qumran dam had not survived. The inferred intake needs an original-plan check; its footprint is not a surveyed visible feature in this atlas.
+- F6.4 (evidence): SWP III pp. 227–228 distinguishes channel features at Wadi Qelt. A dated outlet–wall pairing is still needed. Its provisional masonry dating does not establish a particular Second Temple wall.
+- F6.5 (evidence): Szanton 2023 Figs. 1, 4, 6 visually checked. The photographed outlet stones are described as railing stones; they do not establish the scroll’s trough.
+- F6.6 (inference): keep all five site candidates medium and conditional. Their exact features remain unresolved. The atlas now separates reading, site and feature judgments, without increasing confidence or drawing unsupported feature boundaries.
+
+Sources, constraints, access gaps and pending specialist/field packets: [feature investigation](../sites/feature_investigation.md), [constraint register](../../tables/feature_constraints.csv).
+
+## Qumran reference and cluster follow-up — 2026-09-28
+
+- F6.7 (bibliographic evidence): ROMAQ confirms Ilan and Amit, “The Aqueduct of Qumran,” *The Aqueducts of Israel*, JRA Supplement 46 (2002), pp. 380–386. Kotar indexes the Hebrew chapter (1989), pp. 283–288, and Fig. 1; its public excerpt cites an earlier publication in *Teva va-Aretz* 24 (1982), pp. 118–122. The original plan remains inaccessible: Kotar’s reader requires registered access and ROMAQ supplies no PDF download.
+- F6.8 (edition evidence): Puech 2006 p. 189, visually checked, allows Shallum rather than Solomon in entry 23. The reservoir/channel link across entries 22–23 is conditional. Entry 22’s east relation and entry 24’s Jericho-to-Sekakah approach are retained explicitly in the atlas.
+- F6.9 (inference): the five Sekakah entries yield separate constraints but no new independently identified feature. Existing candidate confidence and map geometry are unchanged. Nine atlas evidence reviews and 21 constraints now include entries 20–24; original-plan georeferencing and independent specialist review remain pending.
+
+Full [reference trail, access record and constraint comparison](../sites/qumran_reference_review.md).
+
+
+## Plate check and ʿAtiqot 41 — 2026-09-29
+
+- F7.1 (evidence: Puech 2006 vol. II pls. CCCXXXIII–CCCLVI, CCCLIX–CCCLXXXI) **Puech's plates can be used for letter-level checks.** The copy photographs resolve letter shapes; the radiographs confirm stroke presence. The second copy series (pls. CCXCVI–CCCVII) is the same photograph, and is not independent evidence. [plate_check.md](../text/plate_check.md).
+- F7.2 (evidence: Puech 2006 p. 200) **Puech reads X 15 with a cursive waw.** He does not correct an engraved ר. He supplies a genitive של lost by haplography. Earlier project summaries misstated this.
+- F7.3 (inference, medium) **The plates lean to Puech at X 15 (Siloam) and VII 11 (*hmšṭḥ*), and against him at IX 7 (ים, not דרום).** None of the three is decisive, because this hand draws reš/waw and ḥet/he alike.
+- F7.4 (inference, medium-high) **Firmer plate results:**
+  - IX 6 ends with a distinct ½-type sign (its first sign, 20 or 10, is unresolved);
+  - VII 16 has four numeral signs after ככ (80 if all are 20-signs);
+  - II 4 begins with Θ, not Ξ.
+
+  Leaning results: XI 7 has two letters and no sum; XI 12's fifth letter looks like ח, against Milik's Bethesda.
+- F7.5 (evidence) **The X 16 sum is compatible with 17.** The copy shows three clear unit strokes, but radiograph pl. CCCLI shows at least five, possibly six. The first-draft doubt (Q43) is withdrawn.
+- F7.5a (method) **A verification pass against the same plates corrected eight first-draft statements:** VII 11 plate number, IX 7 wording, IX 6 tens sign, VII 16 "identical", XI 12 grade, XII 10 yod, III 7 wording and X 16 count. [plate_check.md](../text/plate_check.md) gives the corrected wording.
+- F7.6 (method) **Blind readers work for targeted shape questions, not whole-line transcription.** Both recognised the object; their independence from remembered readings cannot be verified. One answer was discarded because the reader examined the wrong ל.
+- F7.7 (evidence: Eisenberg 2002 p. 120; Aronshtam 2002 pp. 93–94; Index p. 260) **The entry 17 neighbour is V/48.** The gazetteer's Cave 38 is V/38 and is anchored only at its group's box centre. The printed points put V/48 about 71 m south-east of V/49 (0–141 m with rounding). V/49's mouths face north. [Extraction](../../registration/atiqot41_region_v_extracted.md).
+- F7.8 (evidence) **ʿAtiqot 41 does not describe the Doq fortress** (Region VII) **or the Qumran aqueduct** (Region XI). Region XIV's Kidron (South) cave site, 1st century CE to the Revolt, is a period site at the Kidron canyon relevant to Q34 (Dahari pp. 231–239). Amit 1989 Fig. 1 is still needed for entry 31.
+
+## Entry 40, Elitzur and outreach — 2026-09-29
+
+- F8.1 (evidence: Milik, *RB* 67 (1960) pp. 222–223) **Milik preferred the Horite tombs before DJD III appeared.** After reading Jeremias he judged "Tombs of the Horites" near Beit Guvrin and "Tombs of (Beth) Horon" "plausible to about the same degree", the first slightly more likely. DJD III still prints Beth-Horon (Puech 2006 p. 196). [Review](../sites/entry40_bethhoron_review.md).
+- F8.2 (evidence: t. Niddah 8; b. Niddah 61a) **The Tosefta spells Beth-Horon בית חורין.** The yod reading does not exclude Beth-Horon; the direction word and the article-for-"Beth" rule carry the weight.
+- F8.3 (evidence: IAA Benjamin survey site 143; Peleg, *HA-ESI* 116, 2004) **Rock-cut tombs exist at both Beth-Horon villages.**
+  - Upper: four undated bench tombs.
+  - Kh. ez-Zeit, 0.6 km SW: kokhim tombs; site pottery 70% Roman.
+  - Lower: a robbed kokhim tomb whose fill held pottery of the end of the Second Temple period.
+
+  No report gives a chamber facing west, a channel or a 16-cubit depth. The fit is at the level of type only.
+- F8.4 (inference, medium) **Entry 40 stays "possible only".** Beth-Horon, Beit Guvrin and ʿAin en-Naṭuf are all possible, low. Beth-Horon is added to the atlas as a village anchor (a post-Phase 3 revision in `atlas/research/build_atlas.py`).
+- F8.5 (evidence: Elitzur 2004 p. 16) **Elitzur's corpus includes Beth-Horon (no. 51), Bezek (no. 62) and Beth-shean (no. 63), but not Siloam or Dok.**
+  - The Phase 3 passes for Doq and Siloam are the project's application of his criteria, not his verdicts.
+  - Beth-shean's "partial" on condition (ii) reflects the scroll's spelling, not the Arabic name.
+- F8.6 (record) **Requests sent 29 September 2026 from the user's account:**
+  - to P. Reeder and H. Jol, for the 2002 Qumran aqueduct survey records;
+  - to J. Høgenhaven, for an independent reading of X 15, VII 11, IX 7 and XII 10.
+
+  No replies yet.
+
+## Source leads, Stacey 2007 and Zertal — 2026-09-29
+
+See [source_leads_2026-09-29.md](../sources/source_leads_2026-09-29.md).
+
+- F9.1 (evidence: Stacey 2007 pp. 222–228, 239) **Stacey dates the main Qumran aqueduct after the 31 BCE earthquake** and puts a wide run-off channel from "no. 16 eastward" before the dam and cliff tunnel. Point 16 (the right-angle bend in the 1989 numbering) becomes a concrete alternative "head" for entry 21. The dam intake (points 3/4) stays the lead. Both rest on Stacey's phasing, and the 2002–1989 point-number match is assumed, not checked. [Review](../sites/qumran_stacey2007_review.md).
+- F9.2 (evidence: Zertal 2008, Vol. 2, pp. 191–198, 104–107) **Neither Ibziq site reports a conduit.** Upper Ibziq (site 44) has no Hellenistic pottery and only two illustrated Early Roman sherds; Lower Ibziq (site 42) starts in the Byzantine period. Zertal calls the Biblical Bezeq identification "unfounded" (p. 197) and places Biblical Bezeq at Kh. Salhab (site 23), which has 15% Early Roman pottery.
+- F9.3 (inference, medium) **Entry 59: Ibziq stays "possible", lowered from medium to low.** Kh. Salhab is recorded as an alternative bearer of the name. Applied in the atlas (`atlas/research/build_atlas.py`, dated revision) and the entry 59 reading notes; Salhab is not mapped. The Phase 3 tables keep their original assessment. *Updated on merge, 2026-09-29:* the Phase 5 index, the entry 59 assessment row and the Phase 5 summary now carry the change, as they did for entry 49 (F5.10). *Revised later the same day:* *HA* 40 restores the period evidence, and Ibziq is medium again (F9.8).
+- F9.4 (inference, low) **Gerizim, Bezek and Beth Shean lie on one Roman road** (Neapolis–Scythopolis, road B7; Zertal & Bar 2019, Ch. 1). The scroll's order (Gerizim → Beth Sham → Bezek) does not follow it.
+- F9.5 (record) **Access leads for the other Phase 5 gaps** (Patrich on Hyrcania, Magen on Gerizim, *HA* 40 on Ibziq, the Herodium and Mar Saba maps, Ilan–Amit 2002) are listed with their access status.
+- F9.6 (lead, not read in full: Magen, NEAEHL Supplement 2008 pp. 1742–1748) **Gerizim has Hellenistic staircases** and a mansion with a courtyard cistern. The Hellenistic city ends about 111 BCE (BK), so these may be earlier than the scroll's period. The entry 57 verdict is unchanged; see Q47.
+- F9.7 (record) **Where the Stacey result is recorded.** Entry 21 keeps medium confidence. Its two possible "heads" (the dam intake at points 3/4; point 16 under Stacey's phasing) are a row in `tables/feature_constraints.csv`, a note in [ilan_amit_1989_plan_review.md](../sites/ilan_amit_1989_plan_review.md), an item in `registration/qumran_online_followup.json`, and the atlas text for entry 21.
+
+Added on merge with the [entry 59 review](../sites/entry59_bezek_review.md) and the [Stacey 2007 review](../sites/qumran_stacey2007_review.md), from a parallel session of the same day:
+
+- F9.8 (inference, medium) **Entry 59, revised: Kh. Ibziq returns to possible, medium; Kh. Salhab is added at possible, low.** This revises F9.3.
+  - The landmark is still unreported (F9.2).
+  - The period is attested by the 1971 tomb (F9.9). F9.3's weak period fit rested on Zertal's surface counts alone.
+  - The name evidence is Byzantine; it does not by itself date the name at Ibziq in the 1st century.
+  - Salhab is mapped from Zertal's grid 1853/1957 (converted with pyproj) as a post-Phase 3 revision in `atlas/research/build_atlas.py`. The Phase 5 index, the entry 59 assessment row and the Phase 5 summary carry the change.
+- F9.9 (evidence: *HA* 40 (1971) p. 22) **A kokhim tomb of the 1st–2nd centuries CE was excavated at Kh. Ibziq in 1971.**
+  - A hewn façade with a barrel vault; a 5 × 4 m chamber with kokhim; square closing stones; lamps and other Roman-period pottery; robbed in antiquity.
+  - Excavator ʿAbd el-Raʾuf Majed (SOA, L-52/1971). The catalogue grid places it at Upper Ibziq.
+  - This matches Puech's alternative reading of the second word (כוך, "burial chamber") in type and period. It does not identify the chamber.
+- F9.10 (evidence: Google Books full-text search of *The Aqueducts of Israel*, 29 September 2026) **Stacey's two citations of Ilan–Amit 2002 p. 385 could not be confirmed.**
+  - "Archelaus" occurs only on pp. 37 and 53 (introduction); "low dam" occurs only on p. 332, in a note on Hyrcania.
+  - The index may not cover pp. 380–386 fully, so this is not a disproof.
+  - p. 20 gives the 20 cisterns at Hyrcania a capacity of about 20,000 m³.
+  - *Superseded in part by F10.8:* a HathiTrust page-level search finds both words on p. 385.
+- F9.11 (evidence: Magen, NEAEHL Supplement, BAS Library preview) **Magen dates the destruction of the Gerizim temple and city to about 110 BCE by the coins.** Hellenistic staircases on the summit therefore need evidence of later use before they can serve entry 57 (Q47). A direct browser check shows only the History section without a login; the rest is paywalled. F9.6 and the source leads, which call the entry free online, rest on an automated summary of the page. *The full entry was read later the same day from a PDF extract (F10.1–F10.3); Q47 is answered.*
+
+
+## Source extractions — 2026-09-29 (second run)
+
+See [source_extractions_2026-09-29.md](../sources/source_extractions_2026-09-29.md). The extraction files are in `registration/`.
+
+- F10.1 (evidence: Magen, NEAEHL 5 (2008) pp. 1742, 1745–1747) **Gerizim's steps and cistern are Hellenistic, and the city was abandoned after about 110 BCE.**
+  - Three staircases: E1, 15 steps, 8 × 2 m (p. 1745); the precinct's southern wing, 9 m wide, seven steps preserved (pp. 1746–1747); the eastern approach, up to 23 × 34 m, about 57 steps (p. 1747).
+  - The mansion (Area P) has a courtyard cistern in building IV (p. 1745).
+  - "The city and temple stood abandoned through the Hasmonean and Roman periods" (p. 1742). The coins break "from after Jannaeus until the beginning of the fourth century CE" (p. 1747).
+  - No use or repair after 110 BCE is reported for any staircase or for the cistern.
+- F10.2 (evidence: Magen et al., JSP 19 (2021) pp. 58–59, 81–82, 159; corrected 1 October 2026) **Early Roman coins do not demonstrate a locus-level group.** Magen treats seven early Roman coins as chance finds (p. 59). Catalogue no. 413 records Festus specimen K35264 at P5178, basket 51777; its total of three is the database type count, not proof that all three share this context. The locus and deposit remain unidentified. See F42.7 and the [Gerizim follow-up](../sites/gerizim_locus5178_followup_2026-10-01.md).
+- F10.3 (inference, medium) **Entry 57 stays best-supported, medium.** Steps and cisterns of the required types stood on the summit in the scroll's period, but as ruins of a city abandoned about 110 BCE. The check moves from "later only" to "earlier (surviving as ruins) and later; not in use in the period". The verdict rests on the name, as before.
+- F10.4 (evidence: Garbrecht & Peleg, *BA* 57 (1994) pp. 164–170) **The fortress water systems, with a comparison table (p. 169).**
+  - Dok: a wadi diversion, a 500 m channel, nine cisterns of about 2,100 m³ (7–11 × 3–5 × 5–7 m). Dok "is apparently the only fort that was not later rebuilt by Herod" (p. 164).
+  - Hyrcania: diversion from two wadis (~2 km, ~9 km); a 112 m saddle bridge in two phases, "possibly" Hasmonean (four lower cisterns) and "possibly" Herodian (twelve upper cisterns); three rock-cut pools of about 18 × 15 × 5 m (about 4,000 m³); 16 cisterns in all, about 16,000 m³ (pp. 168–169).
+  - The article never mentions Qumran.
+- F10.5 (evidence: Patrich, JRA Suppl. 46 (2002) pp. 336–352, snippet images only) **Hyrcania's two aqueducts and its N pools.**
+  - The N aqueduct is "1950 m long" and "almost certainly the earlier" (p. 336).
+  - The aqueduct remains represent "Hasmonean, Herodian, and Byzantine" phases (p. 336), and there is a Byzantine channel at the W and E bridges (p. 338).
+  - "the N pools served as a kind of moat" on the western approach (p. 351).
+  - Feldman counted "20 rock-cut cisterns and 2 built pools", about "20,000 m³" (p. 351).
+  - Patrich 1989 (Hebrew) is still unread (Kotar blocked).
+- F10.6 (inference, low) **Hyrcania stays possible, low for 16, 29 and 35.** Its N pools are a period feature of the type entry 29's "northern reservoir" needs, but the link to entry 29 still rests on the restoration of קי[. The pool counts differ between the sources (Q49).
+- F10.7 (evidence: SWP II pp. 231, 237, 240; Guérin, *Samarie* I p. 355; *HA* 40 (1971) p. 22; Gaß, *WiBiLex* "Besek") **No conduit is reported at Kh. Salhab or Kh. Ibziq.**
+  - Salhab has "numerous cisterns" and silos (Guérin p. 355, quoted by SWP II p. 240).
+  - *HA* 40 reports an excavated burial cave at Kh. Ibziq with lamps and vessels of the 1st–2nd c. CE (p. 22; which Ibziq site is not stated).
+  - Entry 59 stays possible, low. Salhab is still unmapped; Gaß gives N 32°21′15″, E 35°22′25″.
+  - *On merge:* this run did not revisit the confidence, and it adds no evidence against the period fit. The entry 59 review had already restored Kh. Ibziq to possible, medium after *HA* 40 and mapped Salhab from Zertal's grid (F9.8). Gaß's coordinate lies about 130 m from that point. The *HA* 40 report does not name the Ibziq site; Greenberg and Keinan's grid for the licence is the Upper Ibziq point (F9.9).
+- F10.8 (evidence: HathiTrust page-level search of JRA Suppl. 46) **Ilan & Amit 2002 p. 385 contains "Archelaus", "Herod Archelaus" and "low dam".** The Qumran chapter runs pp. 380–386 (inference). Stacey's two citations (DSD 14, nn. 3, 29) are supported at word level; their wording is unverified. "Point 16" is not in the chapter. Entry 21 is unchanged.
+- F10.9 (evidence: Jeremias 1958 pp. 82–86; DJD III p. 268, via Internet Archive search-inside) **Entry 40.**
+  - Jeremias dates the Beit Guvrin shaft-tomb necropolis as "seleukidisch" (Hellenistic) and counts about 100 graves (p. 86).
+  - Milik's D32 prints Beth-Horon and cites Jeremias's *RB* 1960 as "Une localisation alternative, assez attrayante" (p. 268); the Addenda do not return to it.
+  - All three candidates stay possible, low.
+- F10.10 (evidence: Zissu 2023, pp. 185–215) **A synthesis with no coordinates.** Hiding caves between Jericho and the Benjamin slopes (Wadi Qelt, Naḥal Mikhmash) have cut cisterns and were "first hewn out in the Second Temple period" (p. 203). There is nothing on the Buqeia or Kidron / Mar Saba. No entry changes.
+- F10.11 (record) **No replies yet** from Reeder/Jol or Høgenhaven (checked 29 September 2026).
+
+## Source extractions — 2026-09-29 (third run)
+
+The same eight prompts, run again in another session. The files are in [registration/extractions_run3/](../../registration/extractions_run3); the comparison with the second run is in [source_extractions_2026-09-29.md](../sources/source_extractions_2026-09-29.md#third-run-the-same-eight-prompts-run-again).
+
+- F11.1 (evidence: Magen et al., JSP 19 (2021) pp. 39–40, 46, 104–105, 129) **A Hasmonean garrison stayed on Mount Gerizim after the destruction.**
+  - "Until the time of Alexander Jannaeus, and possibly even later, a Hasmonean garrison remained in the city to prevent the Samaritans from returning" (pp. 39–40).
+  - 528 coins of Jannaeus were found, against 68 of John Hyrcanus I and 3 of Aristobulus I (p. 104). 490 of them are the "anchor within circle / star within circle" type, "struck after 80/79 BCE" (p. 105). Bijovsky ties them to the garrison (pp. 105, 129).
+  - p. 46 places a Hasmonean-built fortress "on the northern slope of Mt. Gerizim that overlooks Neapolis", guarding the road.
+  - No find-spots are given for the Jannaeus coins in the text read, so nothing ties the garrison to the staircases or the mansion cistern.
+  - The garrison falls inside the project's period window (1st c. BCE–70 CE), but only in its first decades. From Pompey to 70 CE the volume reports seven stray coins only (p. 59).
+- F11.2 (evidence: *The Aqueducts of Israel* (JRA Suppl. 46) p. 17 table and pp. 336, 338, 344, snippets) **Hyrcania's two aqueducts.**
+  - The volume's summary table gives a 1.95 km aqueduct fed by run-off from Wadi Abu Shuʿla, dated Hasmonean, and a 9 km aqueduct from Nahal Qidron, dated Herodian (p. 17).
+  - Patrich's chapter calls the N aqueduct "the shorter and almost certainly the earlier … 1950 m long" (p. 336, second run). It says the water at the older bridge "came from the north, from the aqueduct of Wadi Abu Shula" (p. 344). It places the Qidron channel "on the S side … parallel to the Qidron streambed" (p. 338).
+  - Inference: the N aqueduct is the Wadi Abu Shuʿla line (Hasmonean) and the S aqueduct is the Qidron line (Herodian), as in Eshel's summary (Phase 5 assessments). The third run's table labels the short line "southern"; that label conflicts with pp. 336 and 344 and is not followed.
+  - This names Garbrecht & Peleg's second wadi (F10.4). Eshel ties entry 16 to the N aqueduct and entries 29 and 35 to the S one; the entries stay possible, low.
+- F11.3 (evidence: Patrich 2002 p. 336, seen in both runs) **Patrich says Hyrcania "seems to have been abandoned" after Herod's death.** It "is not mentioned among the desert fortresses nor was it used by the Zealots during the Great Revolt". Eshel has the fortresses garrisoned in the 1st c. CE (CSS p. 92). The Phase 5 period check for Hyrcania ("in use 1st c. BCE–70 CE") is therefore secure for the 1st c. BCE only. No confidence change; see Q49.
+- F11.4 (evidence: JRA Suppl. 46 pp. 18, 37–39, Google Books snippets) **Two search tools disagree on p. 385, and the editors give two dates.**
+  - Google Books' text has "Archelaus" on three pages of the book only, none in pp. 380–386. HathiTrust's text put it on p. 385 (F10.8). The third run could not re-check HathiTrust (bot check). Only a scan of p. 385 can decide.
+  - The editors' introduction calls the Qumran aqueduct "probably Herodian" (p. 18). Elsewhere it says the system "may date back to the Hellenistic period (see Ilan and Amit, below pp. 380-86)" (p. 38).
+  - p. 38 also takes the Copper Scroll's "aqueduct (*amat mayyim*) in the valley of Sekaka" as the only likely identification in the scroll, "apparently the site of Qumran". This is a published view, not new evidence for entry 21. p. 38 confirms that the chapter ends on p. 386.
+- F11.5 (evidence: Zertal, *Manasseh Hill Country Survey* 2, pp. 151–152, page images; SWP II pp. 231, 237, 240) **No conduit at Kh. Salhab, confirmed on the page images.** Site 23 has "Cisterns: 30", the nearest spring 10 km away, and "Previous surveys: Gophna and Porath 1972, no. 65". The word "conduit" occurs once in the volume, figuratively, on p. 35. This agrees with F9.2 and F10.7; entry 59 is unchanged. Google Books dates Vol. 2 to 2007; the project cites it as 2008, with the same pagination.
+- F11.6 (evidence: Jeremias 1958 p. 86; DJD III p. 268, search-inside OCR from two different Internet Archive copies) **The two runs read different measurements for the shaft tomb near Beit Guvrin.** The depth is "4,389 m" or "4,89 m"; the troughs are "1,30 m" or "1,80 m" long. The entry 40 review uses 4.89 m, which is also the figure in Jeremias's *RB* 1960 note (F8.1). A page image must decide the trough length. A new pointer: Zertal & Bar, *Manasseh Hill Country Survey* 9 (2026) p. 484 cites an IAA online version of part of the Benjamin survey (map 73); not opened.
+- F11.7 (evidence: Garbrecht & Peleg 1994 pp. 168, 170) **The third run agrees with F10.4 on every number.** It adds that the Hyrcania saddle substructure is 112 m long and 16.80 m high (p. 168). The regnal dates printed for Jannaeus on p. 170 ("134-107 BCE") repeat John Hyrcanus I's and should not be cited.
+- F11.8 (record) **Still no replies from Reeder/Jol or Høgenhaven**, and no bounce, at about 03:50 UTC on 30 September 2026.
+- F11.9 (inference, medium) **Entry 57 stays best-supported, medium; its period wording changes.** F10.3 said the steps and cistern stood as ruins, "not in use in the period". With F11.1, the period check becomes "earlier (standing as ruins) and later; a Hasmonean garrison into the 70s BCE, not tied to these features". The atlas text, the Phase 5 index and the assessment row carry the change.
+
+## Tests on old surveys and plans — 2026-09-30
+
+The fourth report of 30 September 2026, [leads_on_old_plans_2026-09-30.md](../sites/leads_on_old_plans_2026-09-30.md), takes the testable points of the [deeper analysis](../text/deeper_analysis_2026-09-30.md) to the *Survey of Western Palestine*, Warren's plans and the editions. These are the entries the report proposes (§10). No site confidence changes.
+
+- F12.1 (evidence: Lefkovits 2000 pp. 104, 145–146, 149, 183; Puech 2006 p. 184) **Lefkovits already proposed that the scroll's Melah is the City of Salt near Secacah.** p. 183: "If Melah, of the Scroll is identical with City of Salt, then it was located near Secacah". Pixner, Wolters, García Martínez and Wise translate a place "Milḥam" at III 11 (via Lefkovits p. 149). Puech prefers *mlh* "esplanade" and judges "dans la saline" "peu vraisemblable". This corrects the follow-up (§0.3) and the deeper analysis (§8.5): only the Kh. Qumran identification and the structural arguments (the north frame, the order) are new.
+- F12.2 (evidence: SWP *Memoirs* III pp. 206, 222–223) **At Tell es-Sultan: a reservoir on the east, ruins on the north, and a piped aqueduct to the north.** A shallow reservoir of 24 × 40 ft, of hewn stones, lies at ʿAin es-Sultan on the tell's east side, and ruins (Kh. Ras el-ʿAin) on its north side. A piped aqueduct from ʿAin es-Sultan joins the ʿAin el-ʿAujah line at Kh. el-Mafjar. None is dated.
+- F12.3 (inference, low) **The Koḥlit deposits would lie in the belt between the tell and Wadi Nuweiʿimeh.** All Koḥlit entries point north. Under Puech's Tell es-Sultan, with Achor at Wadi Nuweiʿimeh 1.4 km north (bearing about 345° on the project's coordinates), the next check for Koḥlit is that belt, not the palaces south of the tell. Tell es-Sultan stays possible, low.
+- F12.4 (evidence; negative: Warren, *Plans, Elevations, Sections* (PEF 1884) Pl. VI; SWP *Jerusalem* p. 221; Warren, *Recovery* pp. 154–156) **No recorded cistern lies 19 cubits from the Golden Gate.** On Plate VI at 1:1000, the nearest recorded cistern (Wilson No. 15) is 30.0 m from the gatehouse; Nos. 12–14 are 42–57 m away; no cistern lies within about 18 m. Outside the gate, Warren's gallery met a "tank or rock-cut tomb" about 38 m out. Entry 9's "nineteen cubits" (8.5–10 m) is met by no recorded cistern. The Temple placement is not refuted: only cisterns with open mouths were recorded, and 30–40 ft of debris lie in front of the gate. Recorded in [tables/feature_constraints.csv](../../tables/feature_constraints.csv); figure: [figures/entry9_golden_gate_plateVI.webp](../../figures/entry9_golden_gate_plateVI.webp).
+- F12.5 (inference, possible/low: SWP *Jerusalem* pp. 219–220; m. Eruvin 10:14) **Entry 3's "great cistern" could be tank No. 8, the "Great Sea".** It is the largest tank, with rock piers, a staircase from the south, several manholes and a conduit from the east. It lies under the southern outer court. Compare the Temple's "Great Cistern" in m. Eruvin 10:14. Not dated here, and not yet added to the atlas.
+- F12.6 (evidence: b. Taanit 27a) **Half of each priestly watch was at Jericho, supplying Jerusalem.** This gives a historical setting for the mixed first sub-list (deeper analysis §3).
+- F12.7 (evidence; not decided: Puech 2006 pls. CCCLXXIX–CCCLXXX) **The plates do not decide Q5.** The first and third letters of כתבן/בתכן look alike at XI 11.
+
+## Qumran entries 20–23 parallel pilot — 2026-09-30
+
+The [archive audit](../sites/qumran_new_archive_sources_2026-09-30.md), [visual crosswalk](../sites/qumran_visual_crosswalk_2026-09-30.md), [text-first audit](../text/qumran_20_23_blind_reading_2026-09-30.md), and [dependency test](../sites/qumran_cluster_dependency_audit_2026-09-30.md) were carried out as separate tracks and then compared. No candidate ranking, site confidence, or map geometry changes.
+
+- F13.1 (evidence plus conditional comparison: Masterman 1903 p. 267; Magen–Peleg 2018 p. 79) **Two reported breaks in the long Qumran tunnel nearly coincide along its length.** Masterman places them 11 and 23 ft from his entrance (about 3.35 and 7.01 m); Magen–Peleg places them 3.10 and 7.10 m from the western entrance. The differences are about 0.25 and 0.09 m, conditional on a common entrance and comparable path. Their total tunnel lengths differ about 0.71 m and no offset uncertainties are reported. The match strengthens the long-tunnel crosswalk, not a Copper Scroll fissure identification.
+- F13.2 (catalog and image evidence) **New archive locators, no new intake plan.** The IAA guest catalog exposes a 1993 Drori–Magen survey (`223-391-0008`), 2004 Magen excavation (`368-791-2715`), and 1951–56 de Vaux excavation (`791-127-9978`) without the needed plans or feature coordinates. ASOR 1952-20 independently shows the lower channel, not the upstream intake. An Azaria Alon aerial slide (`IL-AZAL-001-BYA-20229`) has restricted viewing and unconfirmed gorge coverage. Humbert–Chambon 1994 pp. 192 and 342 remain the priority source for deciding which dam Galor meant; their full text was not accessed.
+- F13.3 (plate audit, limited) **The discriminating words remain uncertain.** Earlier blind crops and a subsequent check of Puech's column V plates do not recover the lost conduit–Sekakah link, the noun after “great,” or the entry 21 depth number. The V 9 waw has no decisive word space, leaving Solomon and Shallum/Shalom live for entry 23. The work did not produce an independent new transcription. An apparent bet in the V 9 landmark word modestly favors Puech's reading but does not identify a physical stone.
+- F13.4 (dependency inference) **Entries 20–23 do not yet corroborate one another independently.** The four-entry Qumran model shares a Sekakah = Qumran premise and then requires separate reservoir-name, text-reading, survey-control, and endpoint assumptions. The entry 23 sixty cubits correspond to roughly 26.7–31.5 m under the project's working cubit range, but neither endpoint nor measurement path is fixed. No target radius or deposit point follows.
+
+## Qumran source acquisition follow-up — 2026-09-30
+
+- F13.5 (new primary evidence: IAA SRF 154, images `90424`–`90425`) **A 25 April 1946 site note describes a western water channel feeding the settlement reservoir from mountain runoff.** The observer's account predates de Vaux's excavation. The same archive file has a west-looking wadi photograph (`90428`) and a plastered reservoir photograph (`90431`). These document the settlement-side route, not the upper intake or the construction date. The 109 public SRF 154A thumbnails yielded no confidently identifiable intake or dam image. See the [archive audit](../sites/qumran_new_archive_sources_2026-09-30.md#follow-up-iaa-british-mandate-archive-files-inspected).
+- F13.6 (image-access evidence: Reed inventory; USC InscriptiFact) **Independent 1988 photographs of the copper strips exist, but public downloads are too small for the disputed column V strokes.** Reed maps column V to DJD III photograph pl. LVII and hand copy pl. LVI; the PAM identifiers often represent photos of those plates, not a separate witness. USC catalogs 1988 AWS 21–23 photographs of cuts 10–11, with 1200-ppi master scans. The two publicly downloaded study JPEGs were 575 × 1000 and 593 × 1000 pixels and did not support a new reading. See the [image-access audit](../text/column_v_image_access_2026-09-30.md).
+- F13.7 (source-access result: Humbert later essay) **Humbert later describes a dam in the gorge, but his 1994 pages 192 and 342 remain unread.** The retrospective phrase does not distinguish Ilan–Amit point 4, point 19, and Reeder–Jol's wall. No dam location or candidate ranking changes. See the [1994 access check](../sites/humbert_chambon_1994_dam_access_2026-09-30.md).
+- F13.8 (access record) **Three research inquiries were sent on 30 September 2026.** The IAA archive was asked for the 1993 Drori–Magen survey plans/data and related files; École biblique's library for lawful access to Humbert–Chambon 1994 pp. 192, 195–199, 342; and USC's West Semitic Research Project for study access to full-resolution AWS 21–23 images. Each inquiry asked for terms and fees before any copy or paid service is ordered. No reply or material has been received at this writing.
+
+## Three Kotar books — 30 September 2026
+
+See the [page-cited source intake and next tests](../sources/kotar_books_intake_2026-09-30.md). This is a targeted visual review, not a full-book transcription.
+
+- F14.1 (source evidence and dependency inference) **Modern Nahal Sekakah does not independently attest Sekakah at Qumran.** *Israel Guide* vol. 13 p. 176 derives the modern name from the proposed biblical identification and preserves competing settlement proposals. Count the map label as dependent on that identification.
+- F14.2 (source evidence) **The Abu Shuʿla dam has a specific source grid and system assignment.** The guide pp. 176–177 locates it at `1837.1261` and assigns its 1.2-km aqueduct to Hyrcania's northern water system. Compare endpoints with Patrich's reported 1.95-km line before interpreting the length difference. It is not a new Qumran intake.
+- F14.3 (source evidence; new test) **The Kidron guide supplies multiple canyon-boundary anchors.** Upper entrance `1808.1259`, upper canyon end `1819.1227`, basin transition `1839.1225`, lower canyon start `1897.1213`, and stream outlet `1925.1201` (*Israel Guide* 13 pp. 194–195). Retain the printed grids pending source-map/CRS checks. None establishes the entry 35 cairn, and entrance and outlet models must be tested separately.
+- F14.4 (source evidence) **Early material and later refuge evidence occur together in several named caves.** Porat, Eshel, Davidovich and Frumkin, *Ariel* 186 pp. 18–23, report early Roman/late Second Temple material at Salvadora, western Te'enim and Christmas cave, with distinct later evidence. Separate cave identities, mint dates and deposition contexts before matching any entry.
+- F14.5 (source dependence) **The Christmas entrance photograph is an inherited witness.** *Ariel* 186 p. 22 reproduces Allegro's 1965 cover image. Matching those two images is not independent corroboration of the entrance. The survey's schematic map (p. 11) does not support precise entrance coordinates.
+- F14.6 (access leads) **Historical shoreline work identifies concrete source records.** Klein pp. 33, 38 points to Masterman/PEF 1900–1913 measurements, Koppe's 1917 calibration and Rujm el-Bahr photographic comparisons. These can register modern historical imagery; they do not directly establish the first-century shoreline.
+- F14.7 (conflicting source evidence; model exclusion) **The older −330-m Herodian flood scenario is incompatible with the later reported lake-level range.** Klein pp. 41–44 infers flooding at Qumran from an ambiguously interpreted white band and historical reconstruction. Bookman et al. 2004's university-hosted abstract reports about −390 to −415 m for the late Holocene, based on 46 radiocarbon ages. The abstract, not the full sample table, was checked. Exclude the −330-m scenario from location models; do not infer an exact first-century level from the abstract.
+
+## Christmas Cave, Hyrcania and Derech Eretz — 30 September 2026
+
+See the [primary-source follow-up](../sites/christmas_hyrcania_primary_followup_2026-09-30.md) and [feature inventory](../../registration/christmas_hyrcania_primary_features_2026-09-30.json).
+
+- F15.1 (source access) **Patrich 1989 pp. 243–260 has now been directly read in full.** Earlier blocked-access and English-snippet notes are historical. Figs. 1 and 22 supply a numbered route and detailed pool/cistern plan; neither is geographically registered.
+- F15.2 (physical feature) **Hyrcania has distinct intake dams 1 and 44, downstream dam 42 and covered passage 49.** Primary locators now prevent merging the guide's northern intake with a southern feature, or its mysterious approximately 30-m tunnel with the 11.5-m southwest passage. Guide grid-to-station correspondence remains unverified.
+- F15.3 (source dependence) **Derech Eretz pp. 322–329 is Patrich's later synthesis.** The related construction interpretation and reconstruction drawing are dependent evidence. Its inventory count differs from the technical chapter; compare labeled objects rather than infer a missing installation.
+- F15.4 (text-dependent model) **Entry 16 retains 14, 40 and 41 cubits and a distance/depth ambiguity.** Under a conditional horizontal travel model from passage 49's entrance, 40/41 exceed its surviving length; 14 fits inside but identifies no feature. The filled end prevents claiming the original passage was only 11.5 m. This neither selects a reading nor rejects Hyrcania.
+- F15.5 (assessment) **Hyrcania's construction phases are clearer; use around CE 70 remains unresolved.** Herodian finds in C do not establish that deposit date. Patrich's abandonment interpretation still conflicts with a continuously active first-century system. Hyrcania remains possible, low; no deposit coordinates or site ratings change.
+- F15.6 (source access and context) **Christmas Cave's published plan distinguishes its two openings and neighboring caves.** The new review records the coin contexts, source grids and dating limitations. A catalog prefix and repeated sample measurements are not independent geographic or occupation witnesses. Christmas remains a regional source lead, without an assigned scroll entry.
+
+## Plan registration and cave collections - 30 September 2026
+
+See [three investigations](../sites/cave_plan_followup_2026-09-30.md) and their linked source/calculation records.
+
+- F16.1 (registration trial) **Hyrcania Fig. 1's scale/north/fort-anchor trial disagrees with the guide's interpreted dam grid by 244 m.** The guide point was withheld from fitting; an alternative approximate atlas fort anchor gives 271 m. This prevents using the trial for precise feature footprints. Cause and station-44 identity remain unresolved; no deposit coordinates inferred.
+- F16.2 (conditional text/geometry test) **The northern pool's reported sides are 19, 15, 18.2 and 16 m (Patrich p. 255), all beyond 24 cubits at 0.445-0.525 m/cubit.** A side-length or perimeter reading does not fit; an offset interpretation is not tested by these dimensions. Textual restoration, place association and first-century use remain unresolved. Hyrcania stays possible, low.
+- F16.3 (provenance) **Five Christmas Cave accessions now join to the UCI lab identifiers across 2011/2022.** Changed calendar intervals are recalibrations of the same measurements, not new objects or occupation events. Original bags and trench plans remain missing; QCC230 and QCC174 each occur with distinct sample identities.
+- F16.4 (source conflict) **The textile count 255 conflicts with period counts totaling 260; printed 58544 is not automatically IAA585440.** The 2010 count inconsistency is repeated in 2022. Identifier completion could wrongly merge a Chalcolithic attribution with a Roman-dated object. Preserve the unresolved conflict.
+- F16.5 (context) **Salvadora's full 2009 chapter locates the arrowhead crack in Fig. 4 and separates excavation layers, outside spoil and modern approach cairns.** The crack's sealed deposition is not established; Bar Kokhba refuge dating is the authors' archaeological interpretation. Original Bar-Adon records were not directly inspected. No entry assigned.
+- F16.6 (coordinate interpretation) **Christmas's old/new grids convert to cave anchors 2.24 m apart.** Cave-level WGS84 points are now recorded for Christmas and provisionally for Salvadora. This does not establish source accuracy, particular openings or independent surveys. Individual feature coordinates remain unset.
+- F16.7 (archive/caption check) **Christmas Day 1962 photographs captioned at Ein Feshkha do not document Christmas Cave excavation.** The Allegro image archive is a source trail; no precise Christmas trench notebook or bag-to-locus join was recovered.
+
+## Historical geography, Roman/Byzantine books and Siloam — 30 September 2026
+
+See the [targeted book and plan intake](../sources/roman_byzantine_books_siloam_2026-09-30.md); no confidence ratings or coordinates change.
+
+- F17.1 (geographical tradition): Avi-Yonah p. 119 separates Roman Jericho/Tulul Abu el-Alayiq from Tell es-Sultan and supplies Wadi en-Nu'eimeh as Achor in its aqueduct account. This records one competing tradition, not its resolution.
+- F17.2 (phase control): Avi-Yonah pp. 81–82 and archaeological volume II pp. 54–55, 57 require separate dating of routes, paving, initial aqueduct construction and repairs.
+- F17.3 (comparison features): volume II's Samaria E22 courtyard/cistern (p. 144, third century), Beth She'arim layouts (p. 147), and Ein Yabrud repeated burials (p. 384, fourth–fifth centuries) provide architectural comparisons without Beth Horon or Kidron feature identifications.
+- F17.4 (source access): Jerusalem pp. 161–163 and 321–322 distinguish source, pools, overflow possibilities and later rebuilding; the p. 331 Kidron section failed to render. This remains targeted coverage.
+- F17.5 (primary source / revision): directly inspected Bliss–Dickie Plate XI, Plate XVIII and General Plans I–II. The small cement tank with a grooved outlet channel (pp. 134–135) lies in the southern drain-exit sector by gate d2, southwest of the Old Pool. The 1898 account withdraws the 1895 catch-pit interpretation and places the tank after drainage disuse; no calendar date or registered modern footprint established.
+- F17.6 (feature separation): the 2014 Silwan report dates a separate gate-tower reservoir within the Second Temple sequence and records blocked channel L133 and stepped pool L124. It does not identify or date the small grooved tank. Retain the tank as an undated comparison; entry 49's reading, site and exact-feature limits remain.
+- F17.7 (access limit / dependence): Guthe's pool corners were checked through Bliss–Dickie's discussion, not the original Guthe plate. The repo's earlier Szanton 2023 plan review remains prior work; repeated synthesis is not a fresh excavation witness.
+
+## Guthe and roads follow-up — 2026-09-30
+
+- F18.1 (original source access): Guthe ZDPV 5 plate II directly inspected, pp. 65–68 read. Basin GHJK and its adjacent broad channel provide an outlet comparison. This closes F17.7's access gap; no entry 49 match or secure calendar date established.
+- F18.2 (dating limit): Weksler-Bdolah–Hagbi 2022 report L408/Fig. 7 records a southern outlet drainage channel with no finds dating the segment. W50/L124's late Second Temple dating belongs to a separate stepped pool. Neither identifies the small grooved tank of Q52.
+- F18.3 (route evidence): Tepper–Tepper pp. 101–105 record stepped approaches near Upper Beth Horon and the Modi'in region, with a proposed distinction between earlier pilgrimage paths and later Roman paving. No tomb/channel/sixteen-cubit correspondence for entry 40; confidence and geometry unchanged.
+- F18.4 (route evidence): Tepper–Tepper pp. 151–153, Figs. 55–56, supply Adummim and Tariq el-Hindi route leads. No Doq feature or entry 32 outlet-wall match. Targeted coverage, not a whole-volume scan.
+
+[Full source and access record](../sources/guthe_roads_followup_2026-09-30.md).
+
+## Entry 40 tomb-plan check — 2026-09-30
+
+- F19.1 (source access): IAA site 143/record 9199 reread to its end; no tomb drawings, entrance bearings or dimensions displayed. Printed volume located in the NLI catalogue, but site pages/plans not accessed; existence of printed tomb plans is unverified.
+- F19.2 (plan observation): Peleg 2004 Fig. 1 directly inspected. Its north arrow establishes a south-facing exterior entrance at the Lower Beth Horon tomb. A/B are niches in the west wall. This refines prior evidence rather than adding another excavation witness. No reported channel or sixteen-cubit shaft; pottery is from robbed-cave accumulations.
+- F19.3 (conditional model): this tomb fails a west-facing exterior-entrance model; ברוח may refer to another directional relationship. Beth Horon's site rating and atlas anchor remain unchanged.
+
+[Source/access record](../sources/entry40_tomb_plan_check_2026-09-30.md).
+
+## Entry 32 original plan review — 2026-10-01
+
+- F20.1 (primary plan): Meshel–Amit 1989 Fig. 1 and point 25's section directly inspected. A later lower channel modifies the earlier tunnel outlet; paired pipes occur after its exit.
+- F20.2 (dating distinction): authors attribute the pipe aqueduct to the seventh–eighth centuries CE on architectural/historical grounds. Relative superposition is observed; calendar dating of every proposed outlet and wall remains unestablished.
+- F20.3 (text and position): three cubits is digging depth; entry 32 supplies no bearing or outlet-to-wall distance. SWP wall correlation remains pending. Confidence and geometry unchanged.
+
+[Source record](../sources/entry32_wadi_qelt_plan_review_2026-10-01.md).
+
+## Entry 32 wall correlation — 2026-09-30, Los Angeles
+
+- F21.1 (primary images): SWP wall description and bridge illustration checked. They describe separate structures; no wall footprint recovered.
+- F21.2 (dependence): Milik 1960 p. 149 directly checked; his retaining-wall proposal cites SWP. No independent wall dating supplied.
+- F21.3 (conditional model): lower culvert emergence at the monastery-opposite wall is a provisional relative anchor. Ein Fawwar/Cypros point 25 remains uncorrelated with the Ein Qelt wall; three-cubit depth, ground surface and stone-course relationship remain untested. Confidence and geometry unchanged.
+
+[Review](../sources/entry32_wadi_qelt_wall_correlation_2026-09-30.md).
+
+## Entry 32 historical-image check — 2026-09-30, Los Angeles
+
+- F22.1 (image access): AWM 004050, B00044 and B00043 plus Basel Bonfils 1045 directly inspected. No culvert-exit correspondence established. Catalogue period labels supply no construction sequence.
+- F22.2 (original report): Conder 1874 pp. 43–44 directly read; lower channel described within the cliffside wall. His bridge lies east of the monastery, whereas SWP III p. 205 says west. Preserve this unresolved discrepancy before plan registration.
+- F22.3 (dependence/access): SWP p. 180 repeats Conder's account; Bonfils recto and calibrated scan repeat one photograph. Schneider 1931 metadata located, full article not accessed. Atlas geometry and confidence unchanged.
+
+[Access and image record](../sources/entry32_wadi_qelt_wall_correlation_2026-09-30.md).
+
+## Entry 32 published survey alignment — 2026-09-30, Los Angeles
+
+- F23.1 (primary cartography): PEF Sheet XVIII directly inspected in the full-resolution scan. The labelled bridge crossing lies southwest of the monastery sector, supporting SWP's western placement. Conder's eastern wording remains a recorded conflict.
+- F23.2 (scale/access): 1:63,360 published alignment recovered; original manuscript field drawing remains unaccessed. Map distinguishes regional channels and tunnels without the wall's culvert footprint or phase. Confidence and atlas coordinates unchanged.
+
+[Map record and inspection bounds](../sources/entry32_wadi_qelt_wall_correlation_2026-09-30.md).
+
+
+## Entry 32 aqueduct archive check — 2026-10-01
+
+- F24.1 (image observation): separate regional aqueduct diagram directly inspected. Bridge A and Bridge B elevations are not sections of the monastery-opposite wall; no culvert mouth or ground datum recovered. Publication page/plate provenance remains unverified.
+- F24.2 (archive testimony): Cobbing, printed p. 10, confirms two regional aqueduct plans (one a proof), four Sheet 18 tracings and original field reports in PEF collections. Collection series identified on p. 3; exact aqueduct-plan item identifiers remain pending. Monastery-plan references and the road tracing must not be assigned to the target wall.
+- F24.3 (result): measured wall plan and construction sequence remain unavailable. Existing PEF material is one source lineage; confidence and atlas geometry unchanged.
+
+[Inspection and retrieval targets](../sources/entry32_wadi_qelt_wall_correlation_2026-09-30.md).
+
+
+## Other books resumed — 2026-09-30, Los Angeles
+
+- F25.1 (new page access): Jerusalem volume p. 331 directly read. Byzantine reuse of Second Temple tombs and later stairway witnesses supply phase controls; no desert Kidron gorge-mouth feature identified.
+- F25.2 (new page access): archaeology volume II p. 56 directly inspected. Bethlehem upper-aqueduct siphon caption and lower-aqueduct tunnel descriptions recovered. No outlet plan or construction phase assigned to a Scroll entry.
+- F25.3 (access limit): burial p. 145 remains unread after an account/subscription gate. Ratings and atlas geometry unchanged.
+
+[Pages and bibliography](../sources/roman_byzantine_books_siloam_2026-09-30.md).
+
+
+## Political/social volume and desert contents — 2026-09-30
+
+- F26.1 (further reading): Safrai's economic-recovery section, printed pp. 37–38, directly inspected. Regional institutional and agricultural continuity adds context without dating a candidate feature.
+- F26.2 (access): desert collection contents identify the springs/baths essay at p. 84. Account/subscription gate prevents reading it. No feature or geometry change.
+
+[Political/social reading](../sources/roman_byzantine_books_siloam_2026-09-30.md); [desert contents/access](../sources/kotar_books_intake_2026-09-30.md).
+
+
+## Dead Sea springs and baths — 2026-10-01
+
+- F27.1 (source coverage): account gate resolved; Gavish/Shein chapter in *Perach Bar Bamidbar*, printed pp. 84–99, visually scanned. Further reading ends on p. 99; following page is a different item.
+- F27.2 (regional leads): pp. 85–87 distinguish eastern Callirrhoe and inland Zarqa-Maʿin from western spring groups, including Ein Feshkha, Qaneh and Samar. No Scroll name equivalence established.
+- F27.3 (historical source leads): 1925 concession plan at 1:5000 (p. 88); labelled Kalya 1931 photograph (p. 90); Ein Feshkha 1947 photograph (p. 91); 1969 Ein Bokek/Hamei Zohar aerials (pp. 94, 96). Recover original provenance/control points before registration. These dates do not constrain first-century outlets or installations.
+- F27.4 (next sources): p. 99 refers to Gavish/Shein's fuller 2007 baths history and Dvorjetski's 1992 dissertation on ancient healing baths. Unread leads. No feature, geometry or rating change.
+
+[Chapter observations and limits](../sources/kotar_books_intake_2026-09-30.md#springs-and-baths-chapter--resumed-1-october-2026).
+
+
+## Ancient-baths retrieval and Callirrhoe reports — 2026-09-30 (Los Angeles)
+
+- F28.1 (access): dissertation catalogue identified; full text remains unread. Brill 2007 book contents inspected; chapter retrieval returned 403. Indexed p. 175 excerpt inspected only; its PDF currently returns 404.
+- F28.2 (source distinction): indexed p. 175 treats a surviving Callirrhoe rock-cut installation identification as tentative. No visual page, measured plan or phase verified.
+- F28.3 (primary institutional lead): DEI excavation archive describes probable Herodian villa, baths and associated harbour installations at Callirrhoe/Ain ez-Zara; points to Clamer 1997 and Strobel/Wimmer 2003. Installation-level dating and geometry require those reports.
+- F28.4 (scope): no Scroll match, feature registration or rating change.
+
+[Access record and source observations](../sources/kotar_books_intake_2026-09-30.md#ancient-baths-source-follow-up--30-september-2026-los-angeles).
+
+
+## Clamer original excavation report — 2026-09-30 (Los Angeles)
+
+- F29.1: 1997 monograph remains unread; all pages of Clamer 1989, ADAJ 33, pp. 217–225, visually inspected from the official archive.
+- F29.2: specific pool lead and competing shoreline interpretations documented in the source note; preserve final-report and registration prerequisites.
+- F29.3: no Scroll entry assignment, candidate coordinates or rating change.
+
+[Feature observations and plan/datum limits](../sources/kotar_books_intake_2026-09-30.md#clamer-excavation-follow-up--30-september-2026-los-angeles).
+
+
+## Pool 338 entry comparison — 2026-09-30 (Los Angeles)
+
+- F30.1: reviewed project translation and relevant editorial variants before testing the archaeological pool. Entry 49's bathhouse-basin variant gives a functional resemblance; its trough and named association remain unestablished.
+- F30.2: entries 3, 11, 30, 45, 47, 50, 55 and 58 retain unresolved feature, name or spatial constraints. A/B building count supplies no twin-pool evidence.
+- F30.3: Pool 338 remains an unassigned archaeological feature lead. No entry rating, candidate geometry or atlas placement changes.
+
+[Readings, constraints and next discriminating evidence](../sources/kotar_books_intake_2026-09-30.md#pool-338-against-entry-readings--30-september-2026-los-angeles).
+
+
+## Burial chapter completed — 2026-10-01
+
+- F31.1 (source access): user-supplied scans provide complete visual reading of Tsafrir's volume II burial chapter, printed pp. 143–164. Page 145 is recovered; F25.3's access gap is resolved. This is further access to the same volume.
+- F31.2 (correction): Samaria's courtyard/cistern tomb is E220, explicitly labelled on p. 144 and dated there to the third century CE. Earlier E22 wording corrected in the source note and mirror.
+- F31.3 (plan controls): Beth She'arim cave 14 and cave 20 plans traced to Avigad III, figs. 18 and 43; courtyard/facade reconstructions distinguished from excavation photographs. Cave 20's northern courtyard wall must not be converted into a north-facing exterior entrance.
+- F31.4 (dating): Mount of Olives Birds Cave is dated third–fourth century; Or Ha-Ner probably fourth century; Mazor second half of third–fourth century by architectural style. Generic tomb similarity supplies no first-century feature phase.
+- F31.5 (primary leads): original Beth She'arim, Nahal Raqafot, Manahat, Birds Cave and Sebastya reports remain unread in this pass. No Scroll entry assignment, candidate rating or atlas geometry change.
+
+[Chapter observations, page mapping and primary references](../sources/roman_byzantine_books_siloam_2026-09-30.md#burial-chapter-completed-from-supplied-scans--1-october-2026).
+
+
+## Late-antiquity volume A: agriculture chapter — 2026-09-30, Los Angeles
+
+- F32.1 (new source access): 2022 *ארץ־ישראל בשלהי העת העתיקה*, part A, Kotar 111219827. Title/imprint, contents, p. 16 map and Gideon Avni's complete agriculture chapter, pp. 609–644, visually inspected from supplied scans. Remaining chapters unread.
+- F32.2 (dating controls): pp. 614–616 compare settlement-based terrace chronologies with OSL results from selected Judaean hills. Record sampled deposit, region and relationship to masonry; later terrace construction can coexist with earlier agricultural use.
+- F32.3 (regional sequences): pp. 617–622 distinguish Negev runoff fields, Petra spring-fed irrigation, Jordan-valley earlier systems and early Islamic qanats. A regional irrigation history supplies no date for a particular surviving outlet or pool.
+- F32.4 (functional controls): pp. 624–635 distinguish processing surfaces and vats; some installations could serve both grapes and olives. Basin shape alone establishes neither water storage nor Scroll correspondence.
+- F32.5 (follow-up): original soil-dating and Jordan-valley irrigation studies identified but unread. No entry assignment, candidate rating or atlas geometry change.
+
+[Edition, chapter findings, figure provenance and retrieval targets](../sources/roman_byzantine_books_siloam_2026-09-30.md#late-antiquity-volume-a-agriculture-and-installation-dating--30-september-2026-los-angeles).
+
+
+## Late-antiquity urban archaeology — 2026-09-30, Los Angeles
+
+- F33.1 (coverage): Patrich's chapter 12, pp. 441–527, selectively read at pp. 441–442, 457–465, 476–481, 485–502 and 527 (36 full-sized pages). Contact sheets of other pages served navigation only; complete chapter reading remains pending.
+- F33.2 (plan controls): Jerusalem p. 458 distinguishes excavated paving and conjectured street alignments; Caesarea and Beth She'an plans provide urban-scale feature relationships and named illustration sources. No deposit footprint registered.
+- F33.3 (water supply): p. 485 describes successive pipe-fed and water-wheel supply at a Caesarea private bath. P. 479 n. 94 identifies Patrich's original private-bathhouse supply study, independently unread.
+- F33.4 (phase separation): fourth–fifth-century Jerusalem residences and roof-fed cisterns, continuing earlier bath/latrine buildings, later wall construction and processional street development require separate dating. No first-century feature match established.
+- F33.5 (result): no entry assignment, candidate rating or atlas geometry change. Original bathhouse supply and excavation-phase records are the next discriminating sources.
+
+[Pages, plan provenance and retrieval targets](../sources/roman_byzantine_books_siloam_2026-09-30.md#late-antiquity-volume-a-urban-archaeology--30-september-2026-los-angeles).
+
+
+## Supplied book archives surveyed — 2026-10-01 (UTC)
+
+- F34.1 (inventory): nine ZIPs contain eight distinct books. All 174 JPEGs in archive 09 match archive 02 byte-for-byte. Duplicate packaging supplies no independent corroboration.
+- F34.2 (coverage): all eight books' front matter/contents surveyed; selected relevant pages read. New reading includes part B burial pp. 983–996 and pilgrimage pp. 1113–1118; roads pp. 148–150, 186–190; Ariel articles pp. 52–57 and 58–66 plus TIR review p. 203. Full-volume reading remains incomplete; extracted/contact-sheet pages are not counted as read.
+- F34.3 (burial controls): Avni p. 992 reports regional ossuary continuation into the second–fourth centuries. Ossuary presence alone supplies no Second Temple date; tomb and deposit phases require separate evidence.
+- F34.4 (route controls): Tepper–Tepper distinguish local steps to cisterns, caves and presses from proposed pilgrimage-route steps, acknowledge dating difficulties and identify unverified survey segments. Preserve observed form, proposed function and chronology separately.
+- F34.5 (Jericho and baths): Schwartz's Ariel essay supplies priestly/agricultural context and abbreviates the 1988 JQR paper. Dvorjetski separates imperial-visit traditions and later pilgrimage accounts from archaeological evidence. Neither establishes a Scroll feature.
+- F34.6 (retrieval): TIR review identifies an approximately 1,250-site gazetteer and five maps. Original gazetteer unread. New burial primary-report leads recorded with access status.
+- F34.7 (result): no entry assignment, candidate confidence or atlas geometry changes.
+
+[Archive inventory, page coverage and combined findings](../sources/uploaded_books_survey_2026-10-01.md).
+
+
+## Burial primary-source follow-up — 2026-10-01, Los Angeles
+
+- F35.1 (coverage): prior pass completed Avni 2022 burial continuation pp. 997–1018 from supplied scans. Together with pp. 983–996, the chapter is complete; the volume is not.
+- F35.2 (access): IAA Reports 36 chapter downloads returned 403; chapter openings were accessible in the publisher-hosted JSTOR overview. The 1999 Migdal Ashqelon original remains bibliographically identified, independently unread.
+- F35.3 (earlier group): the 2008 chronology opening identifies reused Hellenistic caves I.89–I.92 with first–fourth-century reuse. Preserve this group separately from the later South Cemetery lamp chronology; individual construction phases remain unresolved.
+- F35.4 (observed control): Ben ‘Amar Street 2023 report text and Fig. 2 visually inspected. Observed chamber/vault relationships differ in evidential status from dashed reconstructed outlines; vault ceramics date later use and do not individually date initial walls.
+- F35.5 (result): no Scroll feature match, assignment, confidence or geometry change. Prioritize I.89–I.92 original contexts and the 1999 plan phase key.
+
+[Coverage, source URLs, observations and access limits](../sources/burial_primary_followup_2026-10-01.md).
+
+
+## Maresha northern tomb reuse — 2026-10-01 (UTC)
+
+- F36.1 (coverage): Zissu–Kloner 2015 publisher PDF retrieved; northern-necropolis discussion pp. 111–113 read and photographs Fig. 15, p. 114, visually inspected. Oren–Rappaport 1984 remains unread.
+- F36.2 (observed sequence): supplementary firsthand observations identify Roman entrance reduction, surviving closure, bone repositories and interconnected access in Tomb 515. Preserve original tomb cutting and reuse separately.
+- F36.3 (limits): lamps from looter debris do not securely date construction; broad cemetery chronology partly inherits the 1984 source. Mapping to 2008 caves I.89–I.92 remains unverified.
+- F36.4 (result): no entry assignment, confidence or geometry change. Obtain catalogue cross-reference and original phase contexts before testing a specific Scroll feature.
+
+[Source, exact pages, figure and dating limits](../sources/burial_primary_followup_2026-10-01.md#maresha-northern-necropolis-firsthand-supplementary-observations).
+
+
+## Beth Guvrin numbering cross-reference attempt — 2026-10-01, Los Angeles
+
+- F37.1 (partial cross-reference): indexed publisher text of the 2008 chronology chapter explicitly links I.92 to Oren–Rappaport 1984 Cave V. Full page inspection remains pending; retain index-excerpt access status.
+- F37.2 (provenance): indexed appendix assigns I.90–I.92 to “OR 1984”; this does not resolve the later 500-series numbering.
+- F37.3 (access and result): publisher downloads returned 403. Original 1984 plans remain unread; I.92/Cave V ↔ Tomb 515 remains unverified. No candidate, phase-date or geometry change.
+
+[Attempt, sources and unresolved mappings](../sources/burial_primary_followup_2026-10-01.md#catalogue-cross-reference-attempt--1-october-2026-los-angeles).
+
+
+## Kotar Maresha cross-reference and original-plan reprints — 2026-10-01, Los Angeles
+
+- F38.1 (coverage): 2023 Kloner–Graicer–Zissu Maresha volume found on Kotar; printed pp. 134–136, opening p. 137 and attribution p. 189 visually read after sign-in. Full volume unread.
+- F38.2 (mapping): p. 136 explicitly gives 515 = Oren–Rappaport N.V. Combined with the indexed 2008 I.92 = Cave V reference, this supports I.92 = 515; earlier unresolved status is superseded for this chain. I.89–I.91 equivalents remain open.
+- F38.3 (plans): Fig. 210, p. 136, is a reprint of the 1984 plan/sections, confirmed by p. 189. Fig. 211a–b supplies entrance/interior photographs. Preserve the 2015 upper-level omission warning.
+- F38.4 (dates): 2023 p. 137 gives first-century-BCE to second-century-CE reuse; differing assemblage dates need contextual review. Individual alteration dates remain unresolved. No assignment, confidence or geometry changes.
+
+[Exact pages, reference chain and illustration provenance](../sources/burial_primary_followup_2026-10-01.md#kotar-resolves-tomb-515-cross-reference--1-october-2026-los-angeles).
+
+
+## Maresha northern section completed — 2026-10-01 (UTC)
+
+- F39.1 (coverage): remaining descriptions pp. 137–138 read through Kotar accessible text; p. 138 heading, description, Fig. 214 and upper Fig. 215 visually inspected. Selected northern section complete; volume incomplete. Fig. 211 photographs are both on p. 136.
+- F39.2 (contexts): 513, 514 and 515 have specifically described closed bone repositories. Preserve their deposit contexts separately from disturbed 2015 finds and from construction dates.
+- F39.3 (chronology): 514's reported second–third-century-CE reuse differs from 515's first-century-BCE–second-century-CE range. 510 and 520 descriptions supply Hellenistic use, with no separate Roman reuse claim.
+- F39.4 (access/result): Kotar title-phrase searches found citation-bearing books, not standalone originals. I.89–I.91 crosswalk and individual alteration dates remain unresolved. No assignment, confidence or geometry changes.
+
+[Page-specific contexts and coverage](../sources/burial_primary_followup_2026-10-01.md#northern-cemetery-continuation-and-context-distinctions--1-october-2026-utc).
+
+
+## Maresha second numbering chain — 2026-10-01, Los Angeles
+
+- F40.1 (cross-reference): indexed IAA Chapter 4 explicitly identifies I.90 as Oren–Rappaport Cave III. The directly read Kotar p. 134 heading gives 513 = N.III; together these support I.90 = 513. Full 2008 page inspection remains pending.
+- F40.2 (sequence): the indexed passage distinguishes three burial stages at I.90, starting in the Hellenistic period. The remaining sequence and stage dates are incompletely accessible; do not fill truncated text from the 2023 summary.
+- F40.3 (limits): I.89 and I.91 equivalents remain unresolved. Chapter 4 still returns 403; original 1984 article remains unread. No new construction context, assignment, confidence or geometry change.
+
+[Access status and source chain](../sources/burial_primary_followup_2026-10-01.md#second-explicit-catalogue-chain-i90--cave-iii--513--1-october-2026-los-angeles).
+
+
+## Entry 25 cave access test — 2026-10-01, Los Angeles
+
+- F41.1 (reading status): existing Puech–Lefkovits comparison and edition-based atlas transcription reviewed; original entry-25 edition pages remain unavailable. Distinguish eastward cave aspect from a model placing both exterior openings on the east wall.
+- F41.2 (Maresha): 2015 p. 113 and Fig. 15, p. 114 visually rechecked. Tomb 515's western blocked entrance and connection through a niche to 514 supply no demonstrated paired east-facing exterior openings. No positive entry-25 identification.
+- F41.3 (spatial model): northern opening and period-specific entrance surface remain unlocated. Three cubits yields 1.20–1.80 m under exploratory 0.40–0.60 m units; downward measurement remains an explicit hypothesis.
+- F41.4 (follow-up): IV/11 publisher metadata verified, PDFs 403; earlier pillar observation requires original-plan and phase review. Kotar guest access prevented a fresh northern-section plan inspection. No candidate, confidence or geometry changes.
+
+## Parallel source checks — 1 October 2026
+
+- F42.1 (cave comparison): Taylor p. 17 / Fig. 1.4 and Eshel p. 22 locate Bar-Adon's Twin Cave proposal near and south of 11Q. Keep it separate from Abu Saraj IV/11 and manuscript cave 3Q. The 2022 parks guide conflates Twin Cave with 3Q. Bar-Adon, *ʿAtiqot* HS 9 (1989), pp. 15–17 is the precise original-report target; its entrance drawings remain unread. [Cave follow-up](../sites/entry25_twin_cave_followup_2026-10-01.md).
+- F42.2 (reading recheck): Milik 1960 p. 140, item 27, directly rechecked from the existing scan. His translation gives a cave with eastward aspect, northern entrance, three cubits, a jar containing a book, and 42 talents. The duplicate-Copper-Scroll interpretation in later narrative sources requires a separate argument. No new manuscript transcription is claimed.
+- F42.3 (wall access): Schneider 1931's original article and plates inspected. The church plan and burial-cave section do not supply the opposite-bank culvert or datum. Porath's route distinctions prevent assigning every south-bank channel to the Cypros supply. The PEF manuscript identifiers remain unrecovered. [Wall follow-up](../sources/entry32_parallel_followup_2026-10-01.md).
+- F42.4 (Qumran access): de Vaux 1953 Fig. 1 p. 311 and pool alterations p. 312 newly read; de Vaux 1955 and Reeder 2011 also checked. Original illustration indexes identify Schulz 1960 p. 53 and Strobel 1972 Fig. 1 p. 56 as the next water-system drawing targets; their drawings remain unread. The inspected reports provide settlement context without a demonstrated connection to the upstream wall/boulder and entry 22's eastern fissure. [Qumran follow-up](../sites/qumran_parallel_followup_2026-10-01.md).
+- F42.5 (Beth Horon): 1997 survey pp. 303–304 refer back to original site 143 without supplying its tomb plan. Hawari's citation improves the original 142/28* locator. Beit Iksa Tomb 101 Fig. 7 is a drainage comparison, with a loculus mouth distinct from an exterior chamber entrance. New preliminary-report targets are *HA* 85 (1984) p. 31 and 31/32 (1969) p. 13; original text access is unresolved. [Tomb follow-up](../sources/entry40_parallel_followup_2026-10-01.md).
+- F42.6 (assessment): the checks add source access, feature comparisons and precise retrieval targets. Existing candidate scores and map coordinates remain unchanged. No new outreach was sent.
+
+
+- F42.7 (Gerizim correction): catalogue methodology pp. 81–82 overturns the earlier three-coin-group inference at P5178. Retrieval key K35264 / basket 51777 is precise; mansion feature and stratigraphy remain unknown. JSP 20, the final private-dwellings report, is an additional architectural target. [Follow-up](../sites/gerizim_locus5178_followup_2026-10-01.md).
+- F42.8 (Horite alternative): Jeremias–Milik 1960 pp. 220–223 visually inspected; p. 221 n. 1 prints funerary trough length 1.80 m. Vertical roof access and cemetery position west of a road do not establish a west-facing doorway or water basin. German 1958 p. 86 remains image-unverified. [Follow-up](../sources/entry40_horite_followup_2026-10-01.md).
+
+
+## Michigan TIR map intake — 1 October 2026
+
+Five user-supplied map images were identified and checksummed. The high-resolution Churches in Byzantine Palestine sheet's title, scale (main map 1:400,000), credits, legend and selected Gerizim/Judaea/Jericho regions were visually inspected. Four other images are previews. The legend distinguishes ancient/modern names, attested/inferred roads and churches known only from sources. This advances map access and R07; it establishes no individual Scroll feature or first-century installation date. Tracker totals: 7 In progress, 5 Queued; one cartographic-reference intake since tracker creation, with no new original excavation inspections or decisive candidate tests. Candidate rankings and coordinates unchanged. [Exact coverage and inventory](../sources/tir_umich_map_intake_2026-10-01.md). Credit: University of Michigan Library (Stephen S. Clark Library). The public update includes project-authored notes and metadata; supplied map images/crops are excluded.
+
+
+## Full-resolution TIR South received — 1 October 2026
+
+The later South upload opened as a 15075 × 11146 RGB TIFF, 504200490 bytes, 400 dpi. Header, legend and selected northern regions were visually inspected. The general-sheet scale is 1:250,000, separate from the churches layer's 1:400,000. The legend distinguishes attested/inferred aqueducts and roads; combined Hellenistic/Roman/Byzantine coverage requires feature-specific dating. South acquisition is complete; general North remains needed for Qumran/Jericho/Wadi Qelt/Beth-Horon/Gerizim detail. Cartographic-reference intake count is now 2; decisive tests and question closures remain zero. [Intake details](../sources/tir_umich_map_intake_2026-10-01.md#full-resolution-south-sheet-received--1-october-2026). Required credit: University of Michigan Library (Stephen S. Clark Library). No supplied images/crops, geographic coordinates or ranking changes are included in this update.
+
+
+## Full-resolution TIR North received — 1 October 2026
+
+The user supplied a 14630 × 11163 RGB TIFF, 490066390 bytes, 400 dpi. Header, 1:250,000 legend/credits and selected Qumran–Jericho, Jerusalem–Beth-Horon and Gerizim regions were visually inspected. The map credits Tsvika Tsuk for aqueducts and distinguishes attested/inferred lines. Achor Vallis is printed near Noorath/Wadi Makukh northwest of Jericho, giving a specific gazetteer/source target; it does not settle the Scroll identification. North/South acquisition is complete; gazetteer and feature-specific reports remain needed. Tracker cartographic-reference intakes: 3; original excavation/text inspections, decisive candidate tests and closures in the tracker interval remain zero. Rankings and coordinates unchanged. [Coverage](../sources/tir_umich_map_intake_2026-10-01.md#full-resolution-north-sheet-received--1-october-2026). Credit: University of Michigan Library (Stephen S. Clark Library). No supplied TIFFs/crops are included in the public update.
+
+
+## Full-resolution TIR Synagogues received — 1 October 2026
+
+The 7425 × 10926 TIFF opened correctly; header, 1:400,000 legend/credits and selected Galilee/Judaea/Beth-Shean windows were inspected. The legend separates Second Temple, Mishnah/Talmud and Samaritan categories. Herodion carries the Second Temple symbol; Hiericho/Naʿaran carry the later symbol. These remain map classifications pending original report verification. Cartographic-reference intakes: 4; no newly inspected original excavation/text targets, decisive candidate tests or question closures since tracker creation. Rankings and coordinates unchanged. [Coverage](../sources/tir_umich_map_intake_2026-10-01.md#full-resolution-synagogue-sheet-received--1-october-2026). Credit: University of Michigan Library (Stephen S. Clark Library). No supplied map images/crops are published in this update.
+
+
+## Complete readable TIR map set — 1 October 2026
+
+The Eretz Israel/Sinai upload opened as a 7029 × 10909 RGB TIFF, 230155840 bytes, 400 dpi. Header, 1:1,000,000 legend/scale/credits and selected Judaea/Dead Sea window were inspected. All five components are now readable. Acquisition is complete; detailed coverage remains selective, and gazetteer/source-tracing remains needed. General sheets are 1:250,000 and church/synagogue sheets 1:400,000. Tracker cartographic-reference intakes: 5; no original excavation/text target, decisive candidate test or question closure in that interval. Rankings and coordinates unchanged. [Record](../sources/tir_umich_map_intake_2026-10-01.md). Credit: University of Michigan Library (Stephen S. Clark Library). Public update includes notes/metadata only.
+
+
+## Gazetteer and Choziba section follow-up; progress correction — 1 October 2026
+
+The preceding source-trace update duplicated the SWP p. 228 drawing-identity check already recorded on 30 September. Correct its increment from 3 primary targets / 3 bounded checks to 2 / 2; preserve the substantive bridge-versus-wall distinction. De Marco 2026 pp. 85–92 / Figs. 1–5 is a newly inspected target with a negative coverage check: its Mar Saba/St. Theodosius surveys do not supply the Choziba wall section. TIR p. 197 and Achor Vallis remain unread. PADIS supplies Patrich 1990 p. 208 n. 24 and ESI 6 p. 66 as precise Roman-evidence retrieval targets, without a wall-specific dating result. IAA's ESI download returned 403 and its catalogue pagination needs verification. Corrected totals: 3 primary targets, 5 map intakes, 3 bounded checks; 0 decisive tests or closures. Reading/site/feature/position assessments and geometry unchanged. [Coverage and access](../sources/tir_gazetteer_choziba_followup_2026-10-01.md).
+
+
+## ESI 6 cave survey original inspected — 1 October 2026
+
+The user-supplied English original is read at printed pp. 66–70 / PDF pp. 76–80, including Figs. 26–29. Q39 / R03: p. 66's Roman pottery is a rim from a natural cave east of the monastery; no association dates the opposite-monastery wall. R02: Fig. 29 belongs to 3Q; the separate Twin Cave account reports no indicative finds from that season and gives no measured, dated entrance arrangement. The geniza explanation and roof-collapse sequence concern 3Q, with the former retained as interpretation. ESI access and English pagination are resolved; Patrich 1990 p. 208 n. 24 and Bar-Adon pp. 15–17 remain unread targets. Added one primary target and two bounded checks; totals: 4 primary targets, 5 map intakes, 5 bounded checks, no decisive candidate test or question closure. Rankings, confidence assessments and geometry unchanged. [Source and tests](https://github.com/quadrin/CopperScroll/blob/main/research/sources/esi6_cave_survey_review_2026-10-01.md).
+
+
+## Twin Cave plan access and coordinate check — 1 October 2026
+
+R02's original-plan test is Blocked. Bar-Adon pp. 15–17 and English p. 5* remain unread; PDF routes returned HTML. Feig/Sion's advertised downloads returned 403. Greenberg–Keinan's catalogue is inspected at the stated reference coverage, providing licence and page leads. Its site-centre convention cannot locate the northern opening; one bounded precision check is complete. This compiled record adds no independent excavation observation. Totals: 4 primary targets / 5 map intakes / 6 bounded checks / 0 decisive candidate tests / 0 closures. Status totals: 6 In progress, 5 Queued, 1 Blocked. Rankings and geometry unchanged. [Evidence and next targets](https://github.com/quadrin/CopperScroll/blob/main/research/sources/twin_cave_plan_access_2026-10-01.md).
+
+
+## Supplied ʿAtiqot 41 correction — later 1 October 2026
+
+The source register already records the user's complete Hebrew issue of *ʿAtiqot* 41 (2002): 25 PDF files, 295 pages, supplied in session 2 and re-supplied on 29 September. Its Feig IV/11 report is included. The register also preserves a descriptive observation about the cave's 2.5 m pillar; calling that report wholly unread or never supplied was incorrect. The [Region V extraction](https://github.com/quadrin/CopperScroll/blob/main/registration/atiqot41_region_v_extracted.md) documents prior original-page inspection and the reassembled archive checksum, `576e957af0c1cfeac7a9c2a2425b42ef10fd97c99a460b7d7bfb6f0527378f67`.
+
+The current handoff preserves notes and provenance, but not the original 25 PDFs. The supplied Hebrew issue must therefore be recovered or reattached for a fresh, page-and-figure-specific IV/11 entrance/phase test. Publisher HTTP 403 responses describe that retrieval route; they do not establish that the user never supplied the report. The English issue was not uploaded. Sion's supplied Hebrew Regions IV/VI report is an alternative to the unavailable English p. 52 and needs its own page locator. Bar-Adon's *ʿAtiqot*, Hebrew Series 9 (1989), is a separate volume and remains an unread original-plan target.
+
+This is a continuity/access correction, with no new original-page inspection, measured candidate test or closure. Cumulative KPI counts remain 4 primary targets / 5 map intakes / 6 bounded checks / 0 decisive candidate tests / 0 closures. R02 remains Blocked on the currently missing original drawings, with an explicit recovery route; rankings, confidence assessments and geometry are unchanged.
+
+
+## Supplied ʿAtiqot 41 originals inspected — later 1 October 2026
+
+All six archive parts reassembled with the recorded SHA-256; 25 PDFs / 295 PDF pages are intact. Feig's Hebrew pp. 85–90 / Plan 1 and Figs. 1–6 are now inspected. IV/11 has an internal southwest pillar; the report does not document a pair of exterior mouths. Its upper-fill coins cannot date the entrance arrangement. Sion's Hebrew pp. 61–64 / Fig. 12 / Plan 5 are inspected to the stated cave/context coverage. They identify a separate IV/17 comparison: two openings in the eastern cliff, northern and southern spaces separated by a rock-cut pillar, and a partly walled southern mouth. The published Hellenistic-use interpretation does not establish the relevant first-century threshold or pillar-cutting date. Preserve reading alternatives and separate confidence for reading, site, feature, phase and position.
+
+R02 returns to In progress, with IV/17 threshold/phase records and the directional apparatus as next tests. The shared group coordinate is not an entrance point; source-plan observations are recorded without new WGS84 mouth or deposit geometry. Bar-Adon 1989 pp. 15–17 / English p. 5* remain unread Twin Cave targets. Two newly completed scoped primary targets and two bounded checks bring totals to 6 primary targets / 5 map intakes / 8 bounded checks / 0 decisive candidate tests / 0 closures. Status totals: 7 In progress / 5 Queued / 0 Blocked. Prior recovery/403 dependencies for the supplied Hebrew issue are superseded. [Pages, evidence labels and limits](https://github.com/quadrin/CopperScroll/blob/main/research/sources/atiqot41_iv11_iv17_review_2026-10-01.md).
+
+
+## Bar-Adon 1989 detailed summary supplied — later 1 October 2026
+
+The supplied twelve-page analytical summary identifies the correct 1989 report. Its p. 4 reports two eastern Twin Cave entrances divided by a pillar, a northern single-level unit about 35 m long / 4 m average width, a southern unit with two levels, mixed-period deposits and inadequately recorded locus boundaries. Treat these as reported source claims pending original-page inspection; the assistant-authored summary adds no independent excavation observation. Its 1982 negative-season claim must remain separate from ESI 6's inspected 1986 account. Obtain original printed pp. 15–17, Fig. B1, captions and notes; the summary's ten-leaf viewer offset gives pages 25–27, subject to verification. Figure type/scale, cavity connectivity, entrance bearings and the period northern threshold remain unresolved. R02 remains In progress. KPI counts remain 6 primary targets / 5 map intakes / 8 bounded checks / 0 decisive candidate tests / 0 closures; no ranking or geometry change. [Intake, exact claims and source limits](https://github.com/quadrin/CopperScroll/blob/main/research/sources/baradon1989_supplied_summary_review_2026-10-01.md).
+
+
+## Twin Cave original-page extraction supplied — later 1 October 2026
+
+The user supplied a page-image-checked note for Bar-Adon 1989 printed pp. [15]–17, verified as JSTOR viewer pages 25–27. Credit the source reader's original-page inspection; this integrating session has not independently inspected/exported those images. The extraction supports two openings facing east toward the Dead Sea, a thick dividing rock pillar, a single-level northern cavity 35 m long / 4 m average width, and a southern two-level unit. Entrance dimensions, mouth spacing, internal communication and architectural chronology remain unreported in that coverage. Fig. B1 is an exterior photograph viewed from the southeast, with no scale or orientation labels; it supplies no measured plan/section. The catalogue's Cave A/B must not be equated with north/south, and its “pillar” locus cannot date pillar construction.
+
+Late Second Temple-compatible ceramic parallels establish use, with no dated northern threshold or entrance phase. Editorial note 1 says diaries recorded areas and depths but omitted precise locus boundaries. Dung, burning, rubble and ash do not establish a specific disturbance mechanism or fully mixed deposit. The general several-metre deposit cannot supply a three-cubit northern-opening datum. The original-page reading/figure-identity dependency is satisfied through the supplied extraction; next locate measured survey/sections and original field records linked to an identifiable northern threshold and phase. R02 remains In progress. Record 1 supplied image-checked primary-page extraction separately from 6 directly inspected primary targets; direct bounded checks remain 8, map intakes 5, decisive tests and R-question closures 0. No numerical ranking, mapped mouth or deposit geometry is added. [Full integration and verification links](https://github.com/quadrin/CopperScroll/blob/main/research/sources/twin_cave_supplied_image_checked_review_2026-10-01.md).
+
+
+## Supplied Bar-Adon capture inspected directly — later 1 October 2026
+
+The 97-page supplied screen-capture PDF now provides legible original Hebrew images. Capture PDF pp. 24–26 jointly cover printed pp. [15]–17 / Figs. B1–B2, catalogue and notes; these capture-page numbers differ from JSTOR viewer 25–27. All stated target text/figures were read directly. The description confirms the pillar and two openings facing east, northern cavity 35 m / 4 m average, and the distinction between recorded areas/depths and missing precise locus boundaries. The original grid string is `1937/1293`, a cave locator rather than an individual-mouth survey. Fig. B1 remains a photograph; period-compatible pottery still leaves architecture/threshold chronology unresolved.
+
+The p. [15] excavation credit gives Jones-associated volunteer-team and season leads for field records. A separate indexed 2023 paper acknowledges Bar-Adon private-archive records; that concerns a different cave and does not establish that Twin Cave plans survive. The focused search recovered no usable Twin Cave measured survey in this pass. Next recover measured survey/sections and cave-specific areas/depth diaries for the northern threshold. Earlier source-page access limits are superseded by the supplied capture to the inspected coverage. Upgrade the existing supplied extraction target to direct inspection: 7 direct primary targets / 0 supplied-only pending targets; 7 unique completed primary targets, unchanged. Bounded checks remain 8, map intakes 5, decisive tests and R-question closures 0. R02 remains In progress; no numeric ranking or deposit geometry change. [Checksum, page mapping and direct evidence](https://github.com/quadrin/CopperScroll/blob/main/research/sources/baradon1989_capture_direct_review_2026-10-01.md).
+
+
+## Qumran drawing access and bounded phase check — later 1 October 2026
+
+R01 / historical Q38, Q41–Q42: completed a text-only inspection of Taylor–Gibson 2011 manuscript p. 22 / note 85 and one inconclusive phase check. Original Schulz p. 53 and Strobel Fig. 1 p. 56 remain unread. The next field-record task requires an exact identifier and coverage check. Totals: 8 direct primary targets, 5 map intakes, 9 bounded checks, 0 decisive candidate tests, 0 question closures; 7 In progress / 5 Queued. No feature geometry or ranking changes. [Evidence, provenance, access results and next test](https://github.com/quadrin/CopperScroll/blob/main/research/sources/qumran_drawings_phase_check_2026-10-01.md).
+
+
+## Supplied Qumran drawings and published phase account — later 1 October 2026
+
+R01 / Q38, Q41–Q42: three supplied PDFs resolve the drawing/2020-offprint access tasks. Schulz pp. 52–57 / Fig. 2 is a compass-oriented route sketch and northern-side-branch account; natural fissure B and apparently artificial A are separately described. Strobel Fig. 1/p. 56 is a de Vaux-derived settlement plan; pp. 65–68 and plates 7–10 separately support checking the basin/channel height and a speculative lifting model. Taylor–Gibson 2020 pp. 196–201, 213, 215–216/note 58 was read to water-system scope. Note 58 reports the 2009 dam/loop/spillway disagreement and Peleg's already prepared map; no map or archive identifier was recovered.
+
+Completed three bounded checks: Schulz figure/feature coverage (partial support, control missing), Strobel Fig. 1 upper-gorge coverage (excluded as that frame), and a conditional Schulz/Magen offset crosswalk (mixed/inconclusive: about 0.95 m first-offset discrepancy, 0.05 m second-offset difference). The 2020 report expands the same visit recorded in the 2011 manuscript; the old dating check is refined, not counted twice. Current totals: 11 scoped direct primary targets / 5 map intakes / 12 bounded checks / 0 decisive tests / 0 closures; 7 In progress / 5 Queued. Actual drawing access is closed; geographic feature identity, named reservoir and phase remain open. [Page mappings, checksums, observations and next tests](https://github.com/quadrin/CopperScroll/blob/main/research/sources/qumran_supplied_originals_review_2026-10-01.md).
+
+
+## Peleg aqueduct map retrieval search — later 1 October 2026
+
+R01 / Q38, Q41–Q42: no digital map, drawing/file identifier or confirmed custodian recovered. Verified the Staff Officer's scientific-archive route and Gibson's current institution. An exact indexed NLI record, 990044096250205171, describes the separate 88 × 57 cm pocket sheet with JSP 18; this improves the old lead without inspecting the map or proving identity with Peleg's 2009 aqueduct drawing. The prepared-map statement remains the direct evidence. Preserve the 2009 reported no-dam opinion and 2018 surmised-dam account as different published positions, without inferring an undocumented revision.
+
+The new Schulz photographic montage opens at 236 × 2048 pixels; captions and individual-opening identification remain unresolved. Recorded public preface/plan access failures and an exact archive-enquiry specification; no message sent. Counts remain 11 direct primary targets / 5 map intakes / 12 bounded checks / 0 decisive tests / 0 question closures; 7 In progress / 5 Queued. [Search, verified routes, unread links and next retrieval test](https://github.com/quadrin/CopperScroll/blob/main/research/sources/peleg_aqueduct_map_search_2026-10-01.md).
+
+
+## Full JSP 18 report: preface and missing pocket sheet — later 1 October 2026
+
+The supplied 483-page full report was checked for the separate folded plan and inspected at production credits, preface XI–XII/XVI–XVII, the unnumbered aerial spread, and water-system pp. 75–80. No separate pocket-plan page or embedded attachment occurs in this PDF. The preface now supplies direct provenance: Magen says he completed and edited the report after Peleg's death; its joint author line alone therefore cannot show that Peleg revised his 2009 dam position. Alina Pikovsky's graphic-artist acknowledgement and Keterpress's production credits provide workflow leads, without identifying a map's drafter or custodian. Ask for the JSP 18 pocket-sheet artwork and drawing/version records. Peleg's 2009 map remains unrecovered.
+
+Count one newly inspected preface/production target from the same publication (new pages), plus one negative pocket-sheet payload check. The already inspected water-system pages add no second target. Totals: 12 primary targets / 5 map intakes / 13 bounded checks / 0 decisive tests / 0 closures; 7 In progress / 5 Queued. [Checksum, page mapping, scope and next retrieval specification](https://github.com/quadrin/CopperScroll/blob/main/research/sources/magen2018_full_report_map_check_2026-10-01.md).
+
+
+## R01 / Q38, Q41–Q42 — Online map and production-artwork search, 2 October 2026 (UTC)
+
+No identifiable 2009 Peleg aqueduct map, separate 2018 pocket sheet or production artwork was recovered through the checked public routes. Downloaded and inspected IES preview assets as front/back covers; recovered 2007 Fig. 35 water-system aerial and Fig. 4 settlement-plan comparison images. Those older reproductions add no independent source target. Artist/gallery profile supplies a specific JSP print-production lead, without map-specific authorship or custody confirmation. NLI and Haifa catalogue records and the artist's Behance portfolio remain reader-limited; exact links and superseded image-access failures are recorded in the [retrieval note](https://github.com/quadrin/CopperScroll/blob/main/research/sources/peleg_aqueduct_map_search_2026-10-01.md).
+
+Next obtain the physical sheet by NLI 990044096250205171 or a map-specific archive/production identifier and test its upper-gorge coverage. R01 stays In progress; cumulative totals remain 12 primary targets / 5 map intakes / 13 bounded checks / 0 decisive tests / 0 closures; 7 In progress / 5 Queued. Candidate confidence, rankings and coordinates are unchanged. No contact was made or image file republished in the repository.
+
+
+## Supplied-book plans clarified — later 1 October 2026 (America/Los_Angeles)
+
+All 483 supplied PDF pages were visually screened as contact sheets, with full-page checks of the general plan at PDF p. 35 / Fig. 9 and the water-system plan at PDF p. 144 / printed p. 121 / Fig. 121. These are available settlement plans. No additional foldout scan was identified; whether the in-text drawings reproduce the pocket sheet's artwork remains untested. Retain the negative payload check only for an additional separate sheet or attachment. “2009 aqueduct map” refers to Peleg's prepared drawing reported in Taylor–Gibson note 58, which he intended to revise after the November 2009 research visit; the date does not describe aqueduct construction. Prioritize missing upper-gorge coverage and drawing/version records. Same-file reinspection adds no KPI count, confidence or geographic change. [Full clarification](https://github.com/quadrin/CopperScroll/blob/main/research/sources/magen2018_full_report_map_check_2026-10-01.md).
+
+
+## R01 / Q38, Q41–Q42 — Construction phases and parked map retrieval, 2 October 2026 (UTC)
+
+At the user's direction, parked Peleg's prepared-map and separate pocket-sheet hunt. The next action now tests a construction contact using available records. Rechecked the supplied report's local channel/floor/cistern evidence and preserved the missing external-to-internal link. Component chronology and spatial candidate confidence remain unresolved; no ranking or coordinate change.
+
+Read Stacey's 2017 authored construction-phase response as one new source target, with provenance explicitly limited to reanalysis. Humbert 2016 pp. 425–432 and Mizzi 2022 remain unread; publisher/repository access limits and direct links are recorded. Reinspection of already used pages adds no count. Totals: 13 direct primary targets / 5 map intakes / 13 bounded checks / 0 decisive tests / 0 closures; 7 In progress / 5 Queued. [Phase evidence, chronological dependencies and next L117 contact test](https://github.com/quadrin/CopperScroll/blob/main/research/sources/qumran_construction_phase_review_2026-10-02.md).
+
+
+## R01 / Q38, Q41–Q42 — Northern dump and overflow contact tests, 2 October 2026 (UTC)
+
+Checked the original 2007 dump pages/captions/note and the 2018 northern-dump catalogue/pottery record. Corrected the 2007 p. 8 date referent to the separate northwestern dump. The inspected northern-overflow descriptions and broad find lists do not establish a dated sealed construction contact. Keep Trench A and the separately listed Northern trench assemblages distinct.
+
+Three completed scoped source targets, including the original de Vaux book inspection and two bounded checks (conflicting date attribution; inconclusive construction-contact dating). R01 remains In progress; no candidate ranking/coordinate change or question closure. Next test L117's outlet/raised-rim/step relationship. Totals: 16 direct targets / 5 map intakes / 15 bounded checks / 0 decisive tests / 0 closures; 7 In progress / 5 Queued. [Original-page mapping, correction and test scope](https://github.com/quadrin/CopperScroll/blob/main/research/sources/qumran_northern_dump_contact_test_2026-10-02.md).
+
+
+## R01 / Q38, Q41–Q42 and R03 / Q39 — L117 illustration test and Wadi Qelt access, 2 October 2026 (UTC)
+
+Magen–Peleg 2018 Figs. 57–58 (pp. 53–54) locate and section L117. The inspected section and de Vaux Plates VI, VIIa, XVII do not establish a dated common alteration of outlet, raised sides and added steps. De Vaux p. 9's explicit heightening concerns L110; do not transfer that observation to L117 without a supporting record. The bounded construction-linkage check is inconclusive; the available illustration pass is parked pending a specific joint/context record.
+
+R03 becomes P1 / In progress. Patrich 1990 p. 208 n. 24 remains unread. ESI 7–8's exact publisher download returned 403 through the web reader and an ordinary direct request; cited pp. 92–95 remain unread. The Hebrew pp. 179–193 parallel is bibliographic only. No new Wadi archaeological observation, source-inspection count or feature test is added.
+
+Add 1 conservative primary section target / 1 bounded check. Cumulative totals: 17 direct targets / 5 map intakes / 16 bounded checks / 0 decisive tests / 0 R closures; 7 In progress / 5 Queued. Reading alternatives, candidate ranks, confidence and geography remain unchanged. [L117 original-page coverage](https://github.com/quadrin/CopperScroll/blob/main/research/sources/qumran_l117_outlet_joint_test_2026-10-02.md); [unread Wadi links and test requirements](https://github.com/quadrin/CopperScroll/blob/main/research/sources/wadi_qelt_source_access_2026-10-02.md).
+
+
+## R03 / Q39 — Supplied ESI 7–8 cave-survey original, 2 October 2026 (UTC)
+
+Directly inspected printed pp. 92–95 / PDF pp. 103–106 and title/publication leaves in the supplied 220-page scan (SHA-256 `7e245f8ef79f32858a7ef3733c6e93670b6a06cde0794fcacc1626425ee0b0a0`). Wadi Qilt Cave 20's lamp is assigned to the second century CE; the Roman arrowhead is a path find. Neither supplies the proposed opposite-monastery wall's construction contact. Fig. 78 belongs to Ramot; Figs. 79–80 concern Na'aran/lower Makkuk. The cave article ends before Hirschfeld's separate monastery survey on p. 95.
+
+Complete one scoped primary-source inspection and one bounded wall-section/dated-contact coverage check (candidate phase remains inconclusive). The supplied original supersedes the publisher 403 reading dependency; park this inspected report as a wall-section lead. Patrich 1990 p. 208 n. 24 remains unread. Next seek a measured wall record and exact PEF aqueduct/tracing items. R03 remains P1 / In progress; confidence, ranks and geometry unchanged.
+
+Totals: 18 direct primary targets / 5 map intakes / 17 bounded checks / 0 decisive tests / 0 R closures; 7 In progress / 5 Queued. [Original-page evidence and distinctions](https://github.com/quadrin/CopperScroll/blob/main/research/sources/esi78_cave_survey_review_2026-10-02.md).
+
+
+## R03 / Q39 — Public PEF catalogue and parked retrieval leads, 2 October 2026 (UTC)
+
+Patrich 1990 p. 208 n. 24 remains unavailable and parked. Recovered OpenJerusalem's selected PEF EAD export and searched 562 component descriptions, without an exact match for the regional aqueduct plans/proof or four SWP Sheet XVIII tracings. Ain es Sultan's mound/pottery tracings and Warren's inscription/Haram Sheet XVIII items are distinct records. This selected inventory cannot establish absence from the full archive. Original drawing images remain unread.
+
+Park this catalogue pass; resume R03 on an exact item reference or measured wall record. Prioritize R02's available directional apparatus. R03 moves to P2 / In progress. Retrieval adds no primary inspection, bounded feature check, closure, candidate confidence or geography change. Totals remain 18 direct targets / 5 map intakes / 17 bounded checks / 0 decisive tests / 0 closures; 7 In progress / 5 Queued. [Catalogue URLs, export checksum and scope](https://github.com/quadrin/CopperScroll/blob/main/research/sources/wadi_qelt_source_access_2026-10-02.md).
+
+
+## R02 — Entry 25 direction and atlas wording, 2 October 2026 (UTC)
+
+Milik 1960 p. 140, item 27, attaches the eastward aspect to the cave. His p. 147 reference to two east-facing caves concerns successive entries VI 2 and VI 8/9, not two mouths of entry 25. Both pages were rechecked in the official PDF images. Kept the existing cave-level reading and stricter east-facing-mouth model distinct; corrected the atlas scene label/assumptions and added a Text-tab interpretation note. Twin Cave has published support for both east-facing openings; IV/17 still needs mouth bearings and threshold/phase control; IV/11 still lacks a documented exterior pair. Puech/Lefkovits original apparatus and comparison-row access remain pending, with direct links in the note.
+
+Repeat inspection and model clarification add no counted source, bounded check, decisive test or closure. Totals remain 18 direct targets / 5 map intakes / 17 bounded checks / 0 decisive tests / 0 closures; 7 In progress / 5 Queued. R02 stays P1. Next prioritize measured Twin Cave survey/northern-threshold records and separate IV/17 bearing/phase checks. No candidate ranking, coordinate or deposit geometry changed. [Evidence, provenance and access limits](https://github.com/quadrin/CopperScroll/blob/main/research/sources/entry25_direction_review_2026-10-02.md).
+
+
+## R02/R08/R10 — Parallel measurement worklist, 2 October 2026 UTC / 1 October Los Angeles
+
+Prepared six independent tracks for Twin Cave, IV/17, Qumran gorge, Hyrcania registration, entry-order sensitivity and cubit/datum models. Five workers prepared independent packets concurrently; integration added the unit sweep, reproducible IV/17 computation and machine-readable queue. Each packet specifies target, evidence/readiness, method, uncertainty and completion criterion. Four tracks have pilot/audit outputs; Twin Cave and fresh gorge geometry await measured source controls. Future runs are unscheduled.
+
+IV/17 Plan 5 pilot measures current gaps about 0.85 m / 1.2 m and midpoint separation about 4.2 m; local outward-normal proxies round to 125° relative to unspecified published north, with broad judgment bounds. Independent annotation and ancient threshold/phase remain pending. Hyrcania audit reproduces the approximately 244 m separation of stored WGS84 points without rerunning datum conversion or accepting a fit. Sixteen sequence scenarios reproduce legacy distance baselines and record anchor sensitivity; legacy 'strict' includes low-confidence associations. Unit sweeps remain conditional on translation choices and the exploratory 0.40–0.60 m range.
+
+Re-ran all four published computations successfully. Original page images are outside the research commit. Raw annotations, inputs, source hashes and scripts preserve reproducibility. Source-native geometry, archaeological phase and geographic registration remain separate. No candidate confidence, site marker or deposit geometry changed.
+
+R08 and R10 move to In progress: 9 In progress / 3 Queued. Keep setup measures separate from archaeological KPIs: 18 primary targets / 5 map intakes / 17 bounded source checks / 0 decisive tests / 0 closures, unchanged. [Worklist and packets](https://github.com/quadrin/CopperScroll/blob/main/research/measurements/README.md).
+
+
+## Measurement cycle 2 — 2 October 2026 UTC / 1 October Los Angeles
+
+Independent IV/17 endpoint picks reproduce the first point widths/separation (approximately 0.86 m / 1.16 m / 4.23 m). Northern-mouth corner sensitivity slightly exceeds the original width/lower-bearing envelope; retain both annotation sets, wider sensitivity and unquantified north/scan/phase errors. The unchanged raw annotation includes audited feature-label and timestamp errors; no coordinate was silently revised. This is supporting narrow point reproduction, not independent archaeology or an ancient-mouth/threshold determination.
+
+Actual Hyrcania EPSG:28191 conversion reproduces the stored guide point and approximately 244 m residual. Under the retained 100 m interpretation, rounding and truncation cells leave approximately 175 m separation from the fixed prediction. Quantization alone conflicts with that prediction; feature identity and source/anchor/scale/north errors remain unbounded. Original Fig.22 is absent from current inputs; published dimensions and historical pixel picks remain previous records. No accepted new geographic fit results.
+
+The sequence lane freezes all 61 project slots (1–60 plus 12a) and executes 64 coarse grouping/division cases. Current atlas entry46 is low, correcting the legacy table's medium for this experiment. Excluding low assignments reduces longest runs to three; 30–32 survives all cases only as existing coarse Jericho membership. Fine districts, independent associations, unresolved phrase/subspan assignments and held-out itinerary tests remain pending. The full generated assignment JSON is regenerable from the committed ledger/script; original source snapshots remain local with pinned URLs/hashes.
+
+Four follow-up computations ran successfully. Frozen annotation/ledger/output hashes match; the grid-edge optimizer agrees numerically with a dense edge sample. Added two bounded checks: IV/17 point reproduction and conditional Hyrcania quantization-alone test. Added no primary target, decisive candidate test or R closure. Totals: 18 direct targets / 5 cartographic intakes / 19 bounded checks / 0 decisive tests / 0 closures; 9 In progress / 3 Queued. Candidate confidence, site markers and deposit geometry remain unchanged. [Reports, scripts and limitations](https://github.com/quadrin/CopperScroll/blob/main/research/measurements/cycle2/README.md).
+
+
+
+## Evidence cycle 3 — 2 October 2026 UTC
+
+IV/17's survey catalogue and Table 1 supply no dated wall/threshold contact. Newly scoped Sion pp. 81–82 identify Michael Dadon / L-656 and the archive class holding his file; survey registrations 16541/22227 and excavation baskets 656.17/656.20 are separate retrieval keys. Bar-Adon's general personal archive is Gnazim fonds 717; no Twin Cave item was recovered. Tell el-Qos remains weak/low after an independent association audit: Palmer's descriptive Arabic name gloss and PADIS's Byzantine remains do not identify the required estate/cave. Doq's literary regional anchor leaves the installation and phase open. Atlas entries 30–32 now state these limits.
+
+One scoped primary target and two inconclusive bounded checks added. Totals: 19 directly inspected primary targets / 5 cartographic intakes / 21 bounded checks / 0 decisive candidate tests / 0 closures. Question states remain 9 In progress / 3 Queued. General archive metadata, catalogue synthesis, repeated pages and literary assertion reinspection are separately labelled; grades and geographic markers remain unchanged. [Evidence, accounting and unread links](https://github.com/quadrin/CopperScroll/blob/main/research/measurements/cycle3/README.md).
+
+
+## Evidence cycle 4 — 2 October 2026, Los Angeles
+
+Direct Puech 2015 page review verifies entry 25 commentary and sigla, and entries 30–32 readings. Direction attachment remains open; double brackets mark an editorial correction. Narrow the p. 101 Ha-Qos citation to contextual evidence, add Puech 2015 fortress association, and retain above-outlet/toward/wall-or-mountain models. Original Amit pp. 223–224 were inspected in the prior upload turn: Fig. 1 photograph, Fig. 2 plan. The remaining chapter and source reload are pending. Gerico remains parked. Added two scoped primary targets (combined Puech and partial Amit), zero additional bounded checks / decisive tests / closures. Totals: 21 primary targets / 5 map intakes / 21 bounded checks / 0 decisive tests / 0 closures; 9 In progress / 3 Queued. Candidate grades and coordinates unchanged. [Evidence and limitations](https://github.com/quadrin/CopperScroll/blob/main/research/measurements/cycle4/README.md).
+
+
+
+## 2026-10-02 UTC — Entry 29 northern Jericho pool assessment
+
+Completed parallel reading, geometry and phase reviews. Northern pool remains a low-confidence provisional feature candidate. The perpendicular model samples visible long-wall stubs against the reconstructed central route in Figs. 20–22, with southern-pool control and 24/27-cubit sensitivity. Nominal phase-3/5 farther-side distance about 15.7 m misses the 24-cubit 9.6–14.4 m range under the tight manual envelope but overlaps under the wider stress envelope. The 27-cubit branch overlaps both pools. Phase 6 line identity remains unresolved, and original inlets are explicitly unpreserved. No geographic coordinate or grade change. Counters: 22 direct targets / 5 map intakes / 22 bounded checks / 0 decisive tests / 0 closures. [Packet](https://github.com/quadrin/CopperScroll/blob/main/research/assessments/entry29_jericho_pools/README.md).
+
+
+
+## Kotar follow-up — 2 October 2026, Los Angeles
+
+Netzer’s 1983 original chapter now supplies a complete plan (p. 100), approximately 18 × 13 m for each early pool (p. 101), and a later plan/text identifying Herod’s joining of the pair into one approximately 32 × 18 m basin (pp. 105–106, footnote). This adds a specific conflict with assuming survival of two separate reservoirs into a later-use model. A merged northern basin is a separate possible hypothesis and changes which sides are longer; the earlier offset calculations cannot transfer to it. Candidate confidence remains low and the assessment inconclusive. One new source target and one bounded survival check bring totals to 23 direct targets / 5 map intakes / 23 bounded checks / 0 decisive tests / 0 closures. [Image-checked observations, exact pages and remaining source limits](https://github.com/quadrin/CopperScroll/blob/main/research/assessments/entry29_jericho_pools/kotar-netzer1983.md).
+
+
+## 2 October 2026 — Netzer original-book intake and supply-phase check
+
+Both supplied books opened. Final-report pp. 74, 82, 84–85 image-checked: preserved final Hasmonean supply branches are distinguished from explicitly unresolved Herodian combined-pool supply. W57/W43 tentative channel-base interpretation becomes a separate plan target. Source/test totals 24/24, with 5 map intakes, 0 decisive tests and 0 closures. [Exact scope](https://github.com/quadrin/CopperScroll/blob/main/research/assessments/entry29_jericho_pools/netzer2001-first-pass.md).
