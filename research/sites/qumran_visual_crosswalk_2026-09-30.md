@@ -57,3 +57,18 @@ I rechecked the public 800-pixel [Davey CJD980](https://dqcaas.com/photographic-
 3. **The complete Ilan–Amit 2002 English Fig. 1 and original image plates:** compare its feature numbers and captions with the 1989 Hebrew plan. At present the later chapter has only a [word-level p. 385 check](../../registration/ilan_amit2002_p385_check.md); identical numbering and linework should not be assumed.
 
 None of the checked material justifies changing site confidence, drawing precise map geometry, or claiming discovery of a deposit. The productive near-term task is to tie the photographs to **named survey stations and construction phases**, then test the scroll readings against those separately identified features.
+
+
+## Schulz A/B and 2009 phase models: original-source follow-up (1 October 2026)
+
+[Direct inspection of the supplied originals](https://github.com/quadrin/CopperScroll/blob/main/research/sources/qumran_supplied_originals_review_2026-10-01.md) adds Schulz p. 55's explicitly labelled eastern/western mouths and internal offsets. Reversing his upstream traverse gives a conditional western sequence B then A. B is about 4.05 m from the west; A is about 4.05 + 3.00 = 7.05 m. The derived total is about 11.55 m, compared with Magen–Peleg's 12.40 m. This is approximate arithmetic, without survey-error estimates or independently verified common endpoints.
+
+| Conditional long-tunnel position | Schulz 1960 p. 55, newly read | Magen–Peleg 2018 p. 79, previous extraction | Absolute difference |
+| --- | ---: | ---: | ---: |
+| B / first from west | about 4.05 m | 3.10 m | about 0.95 m |
+| A / second from west | about 7.05 m, derived | 7.10 m, derived | about 0.05 m |
+| Tunnel span / reported length | about 11.55 m, derived | 12.40 m | about 0.85 m |
+
+Schulz p. 56 attributes B to a natural fissure crossed by dressed stones/mortar, while A appears artificial; Magen–Peleg describes both western-order breaks as natural cracks. The second offset's agreement does not settle the first break, the description conflict or individual image identities. Existing Masterman/Magen agreement remains the previously inspected baseline. Preserve separate letter labels, ordinal labels and mouth references.
+
+Strobel's Fig. 1 covers the settlement, with a de Vaux 1956 dependency; his separate gorge text and plates document a higher channel and lower natural basin without registering Reeder's wall. Taylor–Gibson 2020 note 58 is the detailed account of the same 2009 visit referenced in the earlier manuscript. It supplies a prepared-map lead and competing dam/loop/spillway models, without a dated upper construction sequence. These source additions retain low exact-feature confidence and conditional entry 22 reservoir/fissure comparison. No geographic transformation or new control point is generated.
