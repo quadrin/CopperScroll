@@ -130,7 +130,7 @@ There are three placements:
 
 - **Result: unknown.** Twelve candidates are recorded. No ancient source outside the scroll places Koḥlit.
 - **Leading working hypothesis:** Tell es-Sultan (Puech; Høgenhaven), rated possible, low.
-- **Why the others fail.** Milik's Carmel spring, Goranson's Transjordan, and Zissu's Samarian desert break the sequence of the entries.
+- **Competing proposals:** Carmel, Transjordan and the Samarian desert remain unresolved. Earlier sequence-based exclusions are historical model results, not independent geographic disproof. Outside rabbinic name witnesses remain geographically unlocated. [Current candidate/dependency screen](../measurements/cycle7/kohlit_pool.md).
 
 ### 4.3 Sekakah and Qumran (20–23)
 
