@@ -1981,7 +1981,13 @@
       "research/logs/findings_log.md",
       "research/sites/site_identification_review.md",
       "tables/landmark_lexicon_index.csv"
-    ]
+    ],
+    "spatial_model_audit": {
+      "source": "Eshel2002 pp102–103, supplied2004 edition",
+      "datum": "trail/northern-aqueduct intersection west of Hyrcania",
+      "passage49_is_eshel_datum": false,
+      "note": "research/assessments/entry29_hyrcania/reading.md"
+    }
   },
   {
     "id": "e16-distance",
@@ -3096,7 +3102,15 @@
       "research/sources/sources.md",
       "tables/phase5_assessments.csv",
       "tables/phase3_site_index.csv"
-    ]
+    ],
+    "spatial_model_audit": {
+      "source": "Eshel pp103–105",
+      "model": "24cubits north of northern double-pool member; left/north alternative retained",
+      "datum_selected": false,
+      "north_reference_verified": false,
+      "side_length_tests_apply_to_this_offset_model": false,
+      "note": "research/assessments/entry29_hyrcania/README.md"
+    }
   },
   {
     "id": "e30-coolroom",
@@ -3768,7 +3782,14 @@
       "tables/phase5_reports.csv",
       "tables/landmark_lexicon_index.csv",
       "research/logs/findings_log.md"
-    ]
+    ],
+    "edition_commentary_audit": {
+      "source": "Puech2015 printed69/73",
+      "preferred_landmark": "burial mound at Kidron gorge entrance",
+      "dam_rejection_basis": "flood-loss argument; not archaeological observation",
+      "eshel_dam_branch": "southern intake station1",
+      "note": "research/assessments/entry29_hyrcania/puech-entry35.md"
+    }
   },
   {
     "id": "e35-gorge",

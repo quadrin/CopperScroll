@@ -43,3 +43,8 @@ These conditional failures reduce the usefulness of a simple dimensional match; 
 ## Best next source
 
 Obtain the excavation team's georeferenced plan or control coordinates for bridge 48 and both pools, plus phase/context records. Excavation is current enough to warrant asking for these: a [2023 university partner report](https://www.cn.edu/historic-archeological-dig-connects-judean-desert-to-east-tennessee/) describes the new project, and a [March 2026 firsthand account](https://www.cn.edu/beneath-the-collapse/) records fieldwork on 26 February 2026. Neither reviewed account supplies a surveyed pool plan or proves use of this water system around CE 70. The 1996 book's excavation-status statement is historical.
+
+
+## Model-scope clarification — 2 October 2026
+
+[Conditional Hyrcania assessment](../assessments/entry29_hyrcania/README.md) separates Eshel’s entry-29 northward offset from earlier pool-side/perimeter tests. His entry-16 trail–northern-aqueduct origin differs from the passage-49 proxy used here. Those numerical results remain valid only for their stated proxy/model. New northern-pool loci retain competing centre/rim datums and a page-up orientation proxy; no geographic fit or deposit point is accepted. [Reading provenance](../assessments/entry29_hyrcania/reading.md).
