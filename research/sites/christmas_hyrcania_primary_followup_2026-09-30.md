@@ -73,3 +73,8 @@ For a **sensitivity test**, use 0.445–0.525 m per cubit, without claiming that
 3. Obtain Feldman's 1974 Hyrcania water-system study, pp. 316–335, cited by Patrich (1989 p. 260), and the relevant original survey/phase records. Test use around the first century CE independently of the identification proposed for the scroll.
 
 The site-association ratings and deposit coordinates remain unchanged. Source access and physical-feature specificity have improved; those are distinct from evidence identifying a scroll location.
+
+
+## Model-scope clarification — 2 October 2026
+
+[Conditional Hyrcania assessment](../assessments/entry29_hyrcania/README.md) separates Eshel’s entry-29 northward offset from earlier pool-side/perimeter tests. His entry-16 trail–northern-aqueduct origin differs from the passage-49 proxy used here. Those numerical results remain valid only for their stated proxy/model. New northern-pool loci retain competing centre/rim datums and a page-up orientation proxy; no geographic fit or deposit point is accepted. [Reading provenance](../assessments/entry29_hyrcania/reading.md).
