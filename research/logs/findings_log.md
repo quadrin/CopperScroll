@@ -1,5 +1,9 @@
 # Findings log
 
+## IV/17 conditional assessment — 2 October 2026, Los Angeles
+
+Reinspected existing Puech p. 59 and Sion p. 63 images; integrated prior independent plan picks and chronological audit. **Plan observation/inference:** the interior remains continuous behind the pillar in the drawn plan; passage clearance and ancient phase are unknown. **Measured proxy:** present mouths nominally face southeast relative to unspecified published north, without a surveyed true-bearing result. **Correction:** Sion’s reported use begins in the first half of the second century BCE. **Result:** two-mouth/pillar feature compatibility, unresolved site/phase/threshold; no deposit point. Second conditional assessment complete; all source/check/closure counters unchanged. [Full assessment](../assessments/entry25_iv17/README.md).
+
 A running record, newest session first. Each entry says whether it is **evidence** (what a
 source says, with page) or **inference** (with reason and confidence). "BK" marks background
 knowledge that does not come from the files in this repo.
