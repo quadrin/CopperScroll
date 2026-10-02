@@ -96,9 +96,9 @@ Counts of entries with each direction word (evidence; ים "sea" is counted as w
   - This favours a named place in the Jericho district over the Temple Esplanade of Milik (DJD pp. 272–274) and Puech 2006 (p. 184).
   - It does not decide which place. Candidates in the City of Salt tradition are Kh. Qumran (Noth; Cross & Milik 1956) and ʿAin el-Ghuweir (Bar-Adon; Puech p. 176 n. 62).
   - Kh. Qumran conflicts with Secacah = Qumran (Puech; the project's anchors 21–22). Milik's own view makes Secacah the whole Wadi Qumran (ADAJ p. 146), which lessens the conflict but does not remove it.
-- **Consequence for Koḥlit (spatial inference).** Any candidate for Koḥlit must have its conduit, cistern, pits and tombs on the north side of the reference landmark. For Puech's Tell es-Sultan:
-  - The frame points **north** of the tell. There the project already records a cemetery north and west of the tell, with tombs down to the Roman period (Sala 2014 p. 117, via `phase5_summary.md`). That fits "tombs at its mouth" (60) and "north of Koḥlit" (19, 60).
-  - It points away from the Hasmonean–Herodian palaces **south** of the tell. So the palaces' pools and aqueducts should not be counted as support for the Koḥlit entries. Phase 5 already keeps them apart.
+- **Consequence for Koḥlit (spatial inference).** Apply each directional clause to its own anchor. The pool in entry11 is east of Koḥlit; its northern corner is an internal pool position. Entry15’s site direction/name are restored, with an additional cistern/pillar-relative north clause. North-word occurrence alone does not place every feature north of the site. [Cycle7 qualification](../measurements/cycle7/kohlit_pool.md). For Puech's Tell es-Sultan:
+  - Entries19/60 conditionally point **north** of the tell. There the project already records a cemetery north and west of the tell, with tombs down to the Roman period (Sala 2014 p. 117, via `phase5_summary.md`). That fits "tombs at its mouth" (60) and "north of Koḥlit" (19, 60).
+  - The Hasmonean–Herodian palaces **south** of the tell supply a separate hydraulic control. Their pools do not independently identify the eastern spring reservoir or the features north of the tell; phase and channel links remain necessary.
   - Entry 11, "the pool **east** of Koḥlit", fits the spring at the tell's east foot. The reservoir there is undated (`readings.json`, e11).
 
 ### 2.2 East and west: a gradual change, not a switch at the district boundary
