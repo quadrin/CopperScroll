@@ -1,5 +1,7 @@
 # DRAFT: Koḥlit rarity count east of the Jordan (region R3), pre-registration for the owner's approval
 
+**Superseded (9 October 2026):** the owner approved this plan with all recommended defaults. The approved copy is [research/preregistration/kohlit_rarity_r3_2026-10-09.md](../../preregistration/kohlit_rarity_r3_2026-10-09.md). This draft is kept unchanged below for the record.
+
 **Status: DRAFT. Not approved. Nothing has been counted, matched or scored. Do not run.** Drafted 9 October 2026 UTC by the peraea worker. It follows the approved [R1 pre-registration](../../preregistration/kohlit_rarity_2026-10-08.md) and its [Stage 2 protocol](../../rarity/kohlit/stage2/PROTOCOL.md). Every section says only what differs from them. The decisions in §8 are for Alex.
 
 **Question.** Within a fixed region east of the Jordan, how many settlements have a pool to the east (entry 11) and a pit to the north with graves at its mouth (entry 60)? Report "k of N, m unknown", as for R1. Rarity alone identifies nothing (R1 §6).
