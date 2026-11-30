@@ -220,7 +220,10 @@ for r in rows('phase3_site_index.csv'):
         conf=confidence if preferred else 'medium' if (eid,pid) in [('17','buqeia'),('18','asla'),('30','jericho_area'),('59','ibziq')] else 'low'
         conf=revised_candidate_confidence.get((eid,pid),conf)
         status='preferred' if preferred else 'weak' if pid=='tell_el_qos' else 'possible'
-        candidates.append({'placeId':pid,'status':status,'confidence':conf})
+        cand={'placeId':pid,'status':status,'confidence':conf}
+        # 30 November 2026 (evidence tiers): 'preferred' is the editors' current placement, not an evidence rating.
+        if status=='preferred': cand['statusBasis']='editorial model'
+        candidates.append(cand)
     evidence=primary['landmark_reported_at_site'].capitalize()+'.' if primary else 'The public site index retains these candidates for comparison. It supplies no uniquely identified landmark for this entry.'
     caution='The placement remains at site or district level. The scroll’s individual feature has not been identified.'
     if eid in specific: evidence,caution=specific[eid]
@@ -249,7 +252,14 @@ for entry in entries:
     if entry['id']=='29':
         entry['period'] = 'Tested pools Hasmonean (Jericho 103–67 BCE, joined under Herod; Hyrcania, abandoned after Herod)'
         entry['sources'] += '; Trümper 2018 pp. 280–286; Netzer 1983 pp. 101, 105–106; Patrich 1989 pp. 255–256, Fig. 22; Patrich 2002 p. 336; entry-29 assessments (2 October 2026)'
-out={'snapshot':'e3b51ce6523e947fe217a630d64fa16486fc3c7c','reviewDate':'12 October 2026','entries':entries,'places':list(places.values())}
+# 30 November 2026 (evidence tiers): the region of an entry and the 'preferred' candidate come from editors'
+# placements and entry order. They are kept as navigation aids and are labelled as an editorial model.
+for entry in entries:
+    entry['regionBasis']='unplaced' if entry['region']=='unplaced' else 'editorial model'
+editorial_model={'note':"Region, 'preferred' status, entry status and the low/medium confidence labels record the editors' placements and entry order. They are models to test, not evidence. The evidence components are the rating.",
+                 'fields':['entries[].region','entries[].status','entries[].confidence','entries[].candidates[].status','entries[].candidates[].confidence'],
+                 'rules':'https://github.com/quadrin/CopperScroll/blob/main/research/EVIDENCE_TIERS.md'}
+out={'snapshot':'e3b51ce6523e947fe217a630d64fa16486fc3c7c','reviewDate':'12 October 2026','editorialModel':editorial_model,'entries':entries,'places':list(places.values())}
 assert len(entries)==61 and len(places)==42
 assert all(c['placeId'] in places for e in entries for c in e['candidates'])
 (root.parent/'app/atlas-data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
