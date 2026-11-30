@@ -21,7 +21,7 @@ All 93 candidates were re-rated under [rubric amendment A1](RUBRIC.md#amendment-
 - **F** is open in 19 rows where no feature of the kind is reported. One row keeps F 0 and is the only "none": 43 Tell el-Ful, where the entry needs the mouth of a gorge and the land has none (no cliff or scarp within 1 km on the 1:20,000 sheet; steepest slope 27 degrees on the 30 m model).
 - **D** is open in 17 rows where the only date is a survey label, surface pottery or nothing.
 - Each row keeps its old basis text. Each changed component has `previous_level` and a short `a1` reason, and each row has a dated line in `review`.
-- **The atlas is not updated.** `atlas/app/atlas-components.json` still holds the ratings from before A1, because the atlas model does arithmetic on the levels and cannot read an open component yet. `tools/build_evidence_components.py` writes the atlas copy only with `--atlas`.
+- **The atlas reads the new ratings.** `atlas/app/atlas-components.json` holds an open component as `null` and lists it in `open`. The atlas shows it as a dashed ring with the word "open", in grey, apart from "none" (a recorded contradiction, red).
 
 ## Result
 

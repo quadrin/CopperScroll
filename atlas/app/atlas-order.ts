@@ -3,9 +3,10 @@ import { candidateScore, evidenceScore } from "./atlas-components-model";
 
 export type SortOrder = "scroll" | "confidence" | "ancient" | "candidate" | "region";
 export const sortLabels: Record<SortOrder, string> = {
-  scroll: "Scroll order", confidence: "Evidence · weakest link highest first", ancient: "Ancient name · A–Z", candidate: "Candidate name · A–Z", region: "Region · A–Z",
+  scroll: "Scroll order", confidence: "Evidence · weakest link highest first", ancient: "Ancient name · A–Z", candidate: "Candidate name · A–Z", region: "Editors’ region (model) · A–Z",
 };
-const statusRank: Record<string, number> = { preferred: 2, possible: 1, weak: 0 };
+// "preferred" is the editors' placement. It does not outrank another candidate (evidence tiers, 30 Nov 2026).
+const statusRank: Record<string, number> = { preferred: 1, possible: 1, weak: 0 };
 const regionNames: Record<string,string> = {jericho:"Jericho & Qumran",jerusalem:"Jerusalem",region:"Judean hills & north",unplaced:"Unplaced"};
 const compare = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" });
 export function sortEntries(entries: Entry[], order: SortOrder, places: Record<string, Place>) {

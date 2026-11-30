@@ -1,6 +1,17 @@
 {
   "snapshot": "e3b51ce6523e947fe217a630d64fa16486fc3c7c",
   "reviewDate": "12 October 2026",
+  "editorialModel": {
+    "note": "Region, 'preferred' status, entry status and the low/medium confidence labels record the editors' placements and entry order. They are models to test, not evidence. The evidence components are the rating.",
+    "fields": [
+      "entries[].region",
+      "entries[].status",
+      "entries[].confidence",
+      "entries[].candidates[].status",
+      "entries[].candidates[].confidence"
+    ],
+    "rules": "https://github.com/quadrin/CopperScroll/blob/main/research/EVIDENCE_TIERS.md"
+  },
   "entries": [
     {
       "id": "1",
@@ -15,7 +26,8 @@
         {
           "placeId": "nuweimeh",
           "status": "preferred",
-          "confidence": "low"
+          "confidence": "low",
+          "statusBasis": "editorial model"
         },
         {
           "placeId": "buqeia",
@@ -33,7 +45,8 @@
       "landmark": "a ruin; steps",
       "period": "No feature dated. Valley only: Early Roman houses and a stepped cistern on the south bank, a late Hellenistic tomb on the north bank (Taha 2020 pp. 277–278)",
       "sources": "Milik DJD D4 p. 263; SWP III p. 226; ʿAtiqot 41 (Aronshtam) pp. 91, 99",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "2",
@@ -61,7 +74,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "3",
@@ -89,7 +103,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "4",
@@ -112,7 +127,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "5",
@@ -135,7 +151,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "6",
@@ -158,7 +175,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "7",
@@ -181,7 +199,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "8",
@@ -204,7 +223,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "9",
@@ -219,7 +239,8 @@
         {
           "placeId": "jer_east_gate",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "Milik and Puech take the gate as the Temple’s East Gate (Puech 2006 p. 184). Warren records many undated rock-cut cisterns with feed channels under the platform (Recovery pp. 204 ff.).",
@@ -227,7 +248,8 @@
       "landmark": "a cistern with a channel, opposite the gate",
       "period": "not stated",
       "sources": "Warren 1871 pp. 153–158, 204 ff.",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "10",
@@ -242,7 +264,8 @@
         {
           "placeId": "jer_east_gate",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "Warren describes rock scarps and the masonry of the east wall and its south-east angle (Recovery pp. 135–141, 153–158), and undated cisterns with channels under the platform (pp. 204 ff.).",
@@ -250,7 +273,8 @@
       "landmark": "a cistern under the wall; a rock spur; a threshold",
       "period": "not stated",
       "sources": "Warren 1871 pp. 135–141, 204 ff.",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "11",
@@ -273,7 +297,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "12",
@@ -296,7 +321,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "12a",
@@ -324,7 +350,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "13",
@@ -347,7 +374,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "14",
@@ -370,7 +398,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "15",
@@ -393,7 +422,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "16",
@@ -421,7 +451,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "17",
@@ -436,7 +467,8 @@
         {
           "placeId": "nuweimeh",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         },
         {
           "placeId": "buqeia",
@@ -454,7 +486,8 @@
       "landmark": "two cavities (Puech) / tamarisks (Milik) / buildings (Lefkovits)",
       "period": "in use 1st c. BCE–70 CE (Nuweiʿimeh cliff caves)",
       "sources": "ʿAtiqot 41 (Aronshtam pp. 98, 101; Eisenberg p. 120; Sion pp. 80–81)",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "18",
@@ -477,7 +510,8 @@
       "landmark": "an earth pit",
       "period": "not stated",
       "sources": "SWP III p. 200; Milik DJD D6; ʿAtiqot 41 (Yitah et al.) pp. 180–185",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "19",
@@ -500,7 +534,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "20",
@@ -515,7 +550,8 @@
         {
           "placeId": "wadi_qumran",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         },
         {
           "placeId": "kh_qumran",
@@ -528,7 +564,8 @@
       "landmark": "a cairn (Milik, Puech) or a dam (Eshel)",
       "period": "in use 1st c. BCE–70 CE",
       "sources": "Eshel CSS pp. 94–95; SWP III p. 210; ʿAtiqot 41 (Baruch et al.) pp. 197–198; Puech 2006 pp. 187–189; Qumran reference review (28 September 2026)",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "21",
@@ -543,7 +580,8 @@
         {
           "placeId": "kh_qumran",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "Qumran’s water system supplies a plausible conduit-head setting. Ilan–Amit’s 1989 plan puts the visible intake beside a reconstructed dam. Stacey (2007) dates the main aqueduct after the 31 BCE earthquake and makes the dam and the cliff tunnel a later stage.",
@@ -551,7 +589,8 @@
       "landmark": "the head of a water conduit",
       "period": "in use 1st c. BCE–70 CE",
       "sources": "Eshel CSS pp. 94–95; ʿAtiqot 41 preface p. viii; Milik DJD D9; Puech 2006 pp. 187–189; Qumran reference review (28 September 2026); Lefkovits 2000 pp. 185–189; Stacey 2009, The Dam; Stacey 2007, DSD 14 pp. 222–243",
-      "featured": true
+      "featured": true,
+      "regionBasis": "editorial model"
     },
     {
       "id": "22",
@@ -566,7 +605,8 @@
         {
           "placeId": "kh_qumran",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "Qumran’s reservoirs provide a setting to test against the fissure east of the named reservoir.",
@@ -574,7 +614,8 @@
       "landmark": "a fissure; a reservoir (\"of Solomon\")",
       "period": "in use 1st c. BCE–70 CE",
       "sources": "Cohen & Porat, HA-ESI 132 (2020); Milik 1960 p. 147; SWP III p. 210; Puech 2006 pp. 187–189; Qumran reference review (28 September 2026)",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "23",
@@ -597,7 +638,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon; Puech 2006 pp. 187–189; Qumran reference review (28 September 2026)",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "24",
@@ -612,7 +654,8 @@
         {
           "placeId": "kuteif",
           "status": "preferred",
-          "confidence": "low"
+          "confidence": "low",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "The wording permits a regional approach test from Jericho toward Sekakah. Wadi Kuteif remains a published proposal.",
@@ -620,7 +663,8 @@
       "landmark": "a tomb",
       "period": "chamber undated; pit tombs in the wadi Early Islamic (WBADB E508)",
       "sources": "SWP III p. 220; Milik DJD D12; Puech 2006 pp. 187–189; Qumran reference review (28 September 2026)",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "25",
@@ -648,7 +692,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon; Sion 2002, ʿAtiqot 41 pp. 61–64, Plan 5 p. 63; existing IV/17 assessment (2 October 2026)",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "26",
@@ -671,7 +716,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "27",
@@ -704,7 +750,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "28",
@@ -719,7 +766,8 @@
         {
           "placeId": "jordan_ford",
           "status": "preferred",
-          "confidence": "low"
+          "confidence": "low",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "Not reported.",
@@ -727,7 +775,8 @@
       "landmark": "a cairn at a ford",
       "period": "not stated",
       "sources": "SWP III p. 170",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "29",
@@ -765,7 +814,8 @@
       "landmark": "",
       "period": "Tested pools Hasmonean (Jericho 103–67 BCE, joined under Herod; Hyrcania, abandoned after Herod)",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon; Trümper 2018 pp. 280–286; Netzer 1983 pp. 101, 105–106; Patrich 1989 pp. 255–256, Fig. 22; Patrich 2002 p. 336; entry-29 assessments (2 October 2026)",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "30",
@@ -793,7 +843,8 @@
       "landmark": "a cave next to a cool room of a house",
       "period": "district in use 1st c. BCE–70 CE; estate and cave undated",
       "sources": "Eshel CSS pp. 99–100; Puech 2015 pp. 36, 101",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "31",
@@ -808,7 +859,8 @@
         {
           "placeId": "doq",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         },
         {
           "placeId": "ain_duk",
@@ -821,7 +873,8 @@
       "landmark": "the corner of a fortress (Milik) or a drying floor (Puech)",
       "period": "Hasmonean fortress; later use not shown; required feature undated",
       "sources": "Eshel CSS pp. 92, 100–101; Milik DJD D19; SWP III p. 205; ʿAtiqot 41 (Eisenberg p. 120); Garbrecht & Peleg, BA 57 (1994) pp. 164–165",
-      "featured": true
+      "featured": true,
+      "regionBasis": "editorial model"
     },
     {
       "id": "32",
@@ -836,7 +889,8 @@
         {
           "placeId": "choziba",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "Choziba preserves a related name, attested from the 5th-century monastery. The Wadi Qelt aqueducts were built under the Hasmoneans and Herod and used in the period (Eshel CSS pp. 97–100). SWP describes a channel head at ʿAin Qelt, a division at Jisr ed-Deir and a cliffside wall opposite Deir el-Kelt.",
@@ -844,7 +898,8 @@
       "landmark": "a water outlet; a retaining wall",
       "period": "Qelt aqueducts in use 1st c. BCE–70 CE; outlet and wall undated",
       "sources": "Eshel CSS pp. 97–100; SWP III pp. 205–206, 227–228; Milik DJD D20",
-      "featured": true
+      "featured": true,
+      "regionBasis": "editorial model"
     },
     {
       "id": "33",
@@ -867,7 +922,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "34",
@@ -900,7 +956,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "35",
@@ -915,7 +972,8 @@
         {
           "placeId": "mar_saba",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         },
         {
           "placeId": "hyrcania",
@@ -928,7 +986,8 @@
       "landmark": "a cairn at the mouth of the gorge",
       "period": "no cairn reported; Herodian aqueduct passes this stretch (Eshel CSS p. 95); other remains Byzantine or later",
       "sources": "SWP III pp. 3, 219; ʿAtiqot 41 (Dahari) pp. 233, 239",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "36",
@@ -943,7 +1002,8 @@
         {
           "placeId": "jer_shaveh",
           "status": "preferred",
-          "confidence": "low"
+          "confidence": "low",
+          "statusBasis": "editorial model"
         },
         {
           "placeId": "jer_baqa",
@@ -961,7 +1021,8 @@
       "landmark": "fallow land; an underground chamber",
       "period": "valley unlocated; Kidron tombs of the period (abstract only)",
       "sources": "Avni & Greenhut 1996; SWP III pp. 53–54",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "37",
@@ -976,7 +1037,8 @@
         {
           "placeId": "jer_shaveh",
           "status": "preferred",
-          "confidence": "low"
+          "confidence": "low",
+          "statusBasis": "editorial model"
         },
         {
           "placeId": "jer_baqa",
@@ -989,7 +1051,8 @@
       "landmark": "irrigated land; a chamber or cippus",
       "period": "not stated",
       "sources": "Wilson 1871 pp. 21–22; SWP III pp. 53–54",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "38",
@@ -1004,7 +1067,8 @@
         {
           "placeId": "natuf",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "The spring name and the Khareitun setting support a candidate in this district.",
@@ -1012,7 +1076,8 @@
       "landmark": "a dovecote (or cave opening) at the spring",
       "period": "not stated",
       "sources": "SWP III pp. 357–376; Milik 1960 p. 150; Milik DJD C4",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "39",
@@ -1035,7 +1100,8 @@
       "landmark": "an underground chamber facing east, in a terrace",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "40",
@@ -1063,7 +1129,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "41",
@@ -1080,7 +1147,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "unplaced"
     },
     {
       "id": "42",
@@ -1103,7 +1171,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "43",
@@ -1131,7 +1200,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "44",
@@ -1154,7 +1224,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "45",
@@ -1182,7 +1253,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "46",
@@ -1197,7 +1269,8 @@
         {
           "placeId": "ramat_rahel",
           "status": "preferred",
-          "confidence": "low"
+          "confidence": "low",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "Ramat Rahel has an earlier pool-and-channel enclosure and later settlement.",
@@ -1205,7 +1278,8 @@
       "landmark": "a pool or basin (Puech, Lefkovits); a large reservoir in Milik’s gloss (C70)",
       "period": "earlier enclosure (burial fill includes 2nd-c. BCE pottery)",
       "sources": "Lipschits et al., Ramat Raḥel 2006–07 report pp. 15–18; INJ 17 pp. 59–60; HA-ESI 137",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "47",
@@ -1228,7 +1302,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "48",
@@ -1243,7 +1318,8 @@
         {
           "placeId": "jer_kidron_mon",
           "status": "preferred",
-          "confidence": "low"
+          "confidence": "low",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "The standing Kidron monument is dated to the first century CE by its architectural style (Zias 2023; Kloner–Zissu pp. 142–143).",
@@ -1251,7 +1327,8 @@
       "landmark": "a free-standing monument named for Absalom",
       "period": "1st c. CE, by architectural style",
       "sources": "Zias 2023; Høgenhaven p. 79 n. 67; Lefkovits p. 348",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "49",
@@ -1266,7 +1343,8 @@
         {
           "placeId": "jer_siloam",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "The tunnel outlet and surrounding pools supply a compatible water-installation setting. Szanton distinguishes the smaller Silwan pool from Birkat el-Hamra.",
@@ -1274,7 +1352,8 @@
       "landmark": "a water outlet; pools; a trough",
       "period": "in use 1st c. BCE–70 CE (pool/outlet setting); small-pool floor laid in or after 69/70 CE",
       "sources": "Szanton 2023 pp. 35–42; Lefkovits pp. 352–354; Puech 2015 p. 92; see site_identification_review.md",
-      "featured": true
+      "featured": true,
+      "regionBasis": "editorial model"
     },
     {
       "id": "50",
@@ -1297,7 +1376,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "51",
@@ -1330,7 +1410,8 @@
       "landmark": "a tomb with a vestibule and pillar",
       "period": "in use 1st c. BCE–70 CE",
       "sources": "Avni & Greenhut 1996; Milik DJD pp. 270–271; Warren 1871 pp. 135–141; HA-ESI 136; Jeremias 1958 pp. 65–66; Kloner & Zissu pp. 143–146",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "52",
@@ -1345,7 +1426,8 @@
         {
           "placeId": "jer_kidron_east",
           "status": "preferred",
-          "confidence": "low"
+          "confidence": "low",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "The Kidron’s east side is a west-facing rock slope with rock-cut tombs (Milik DJD III pp. 270–271; Avni & Greenhut 1996, abstract). At the Silwan necropolis anchor the survey records Iron Age II monuments and kokhim “apparently from the Herodian period” (ASI 102/420).",
@@ -1353,7 +1435,8 @@
       "landmark": "a west-facing rock opposite Zadok's court",
       "period": "tombs of the period in the Kidron generally; at this anchor kokhim only “apparently Herodian” (ASI 102/420)",
       "sources": "Milik DJD pp. 270–271; Avni & Greenhut 1996; Zias 2023",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "53",
@@ -1381,7 +1464,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "54",
@@ -1409,7 +1493,8 @@
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon; Puech 2015 p. 101",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "55",
@@ -1424,7 +1509,8 @@
         {
           "placeId": "jer_bethesda",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "The editors report a double pool at St Anne’s, with a smaller northern basin, in use in the 1st century (John 5:2; Milik DJD III pp. 271–272; Høgenhaven p. 84). They rely on excavation reports not read in the repository (Vincent and Abel 1926; Jeremias 1949/1966).",
@@ -1432,7 +1518,8 @@
       "landmark": "a double reservoir with a smaller basin",
       "period": "in use 1st c. BCE–70 CE",
       "sources": "Milik DJD pp. 271–272; Høgenhaven p. 84; Warren 1871 pp. 196–197",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "56",
@@ -1460,7 +1547,8 @@
       "landmark": "",
       "period": "No feature dated. Sites only: Bethesda pools in 1st-c. use (John 5:2, via editors); Silwan kokhim “apparently Herodian” (ASI 102/420)",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "57",
@@ -1475,7 +1563,8 @@
         {
           "placeId": "gerizim",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         },
         {
           "placeId": "jericho_gerizim",
@@ -1488,7 +1577,8 @@
       "landmark": "a step; an upper pit",
       "period": "earlier (standing as ruins) and later; a Hasmonean garrison into the 70s BCE (coins), not tied to these features; stray coins only in the 1st c. CE",
       "sources": "Magen, NEAEHL 5 (2008) pp. 1742–1747; Magen et al., JSP 19 (2021) pp. 39–40, 46, 58–59, 104–105, 159; SWP II pp. 187–190; Lefkovits p. 412; Milik DJD p. 274; Magen 2008, JSP 8, fig. 267 (printed p. 143), pp. 267–268; Gerizim corrections D35–D36",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "58",
@@ -1503,7 +1593,8 @@
         {
           "placeId": "beth_shean",
           "status": "preferred",
-          "confidence": "medium"
+          "confidence": "medium",
+          "statusBasis": "editorial model"
         }
       ],
       "evidence": "Several perennial springs are recorded at Beisan, among them ʿAin el-Melab by the theatre (SWP II pp. 81, 102–107). The town was in use in the period: a dam and pool of the 1st c. BCE–1st c. CE in its farmland (Har’el 2016) and a mausoleum of the later 1st c. BCE (Tzin and Najar 2022).",
@@ -1511,7 +1602,8 @@
       "landmark": "the mouth of a spring",
       "period": "in use 1st c. BCE–70 CE",
       "sources": "SWP II pp. 81, 102–107; Har'el, HA-ESI 2016; Horowitz & Atrash, HA-ESI 2016",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "59",
@@ -1539,7 +1631,8 @@
       "landmark": "a great conduit",
       "period": "partly: Roman kokhim tomb of the 1st–2nd c. CE (HA 40 p. 22); few Early Roman surface sherds (Upper Ibziq: two ER vessels illustrated; Lower Ibziq from Byzantine)",
       "sources": "HA 40 (1971) p. 22; Zertal 2008 (MHCS 2) pp. 104–107, 151–153, 191–198; SWP II pp. 237, 240; see entry59_bezek_review.md, source_leads_2026-09-29.md and source_extractions_2026-09-29.md",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     },
     {
       "id": "60",
@@ -1562,7 +1655,8 @@
       "landmark": "",
       "period": "North-slope graves 1st c. CE by grave-type comparison only; quarry pits undated; the tell itself EB only in WBADB",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
-      "featured": false
+      "featured": false,
+      "regionBasis": "editorial model"
     }
   ],
   "places": [
