@@ -105,6 +105,7 @@ Basis: [Evidence tiers](../../EVIDENCE_TIERS.md). The text above is kept as the 
   - Level 3 is unchanged.
   - Level 2 needs a late name survival at the place. "Most editors accept" no longer counts.
   - Level 1 is only for a tie in the entry's own words: the entry itself links the name to another named place or a stated route. Entry order is not such a tie.
+  - Level 1 applies only when the linked anchor place itself has P 2 or P 3, that is, an independent location (for example Jericho). If the anchor is open (for example Koḥlit or Sekakah), the dependent candidate stays **u**. Record the dependency as metadata: name the anchor and say that its location is unproven.
   - Entry order never gives a P level, with or without a place name. Record a placement from entry order as model metadata: name the entry it depends on and say that the dependency is unproven.
   - An identification proposed by editors, with no surviving name and no independent tie, is **u**, whatever the number of editors. Record the editor and the page as metadata, not as a level.
   - If the entry names no place, or the name is not located anywhere, P is **u**.
