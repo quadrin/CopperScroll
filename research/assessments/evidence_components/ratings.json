@@ -5310,11 +5310,12 @@
   },
   "P": {
    "level": 1,
-   "basis": "Milik places Zadok's tomb on the west bank below the south-east corner from texts and traditions; no excavated tomb is cited. Jeremias puts it among the east-bank monuments. Which stoa is meant (Solomon's Portico on the east, or a southern one) is also an editorial choice. Live alternatives of similar weight.",
+   "basis": "Milik places Zadok's tomb on the west bank below the south-east corner from texts and traditions; no excavated tomb is cited. Jeremias puts it among the east-bank monuments. Which stoa is meant (Solomon's Portico on the east, or a southern one) is also an editorial choice. Live alternatives of similar weight. Addition, 30 Nov 2026 (edit-log row B448): Pixner 1983 also places Zadok's tomb below the south-east corner of the Temple, at the east end of the Royal Stoa (p. 355 n. 45), though he translates 'the Southern Portico'. A named proposer; P stays 1.",
    "sources": [
     "tables/phase5_reports.csv line 190 (Milik DJD III pp. 270-271, 273)",
     "tables/landmark_lexicon_index.csv line 105",
-    "text/readings.json e51-zadok-tomb note"
+    "text/readings.json e51-zadok-tomb note",
+    "registration/pixner1983_extracted.md (p. 355 n. 45); Pixner 1983 PDF p. 355 (owner's Downloads, read 30 Nov 2026)"
    ]
   },
   "F": {
@@ -5354,7 +5355,8 @@
   ],
   "review": [
    "16 Oct 2026: D 1→2 after Perlego read",
-   "16 Oct 2026: Pixner attribution corrected after the direct read (level kept)"
+   "16 Oct 2026: Pixner attribution corrected after the direct read (level kept)",
+   "30 Nov 2026 (owner's word 30 Nov 2026, 09:24 PT, row B448): Pixner 1983 recorded as a proposer of this placement; levels kept"
   ]
  },
  {
@@ -5463,7 +5465,7 @@
   },
   "P": {
    "level": 1,
-   "basis": "Here the stoa is taken as a southern portico at the Huldah Gates and Royal Stoa. No proposer is named in the files read, and the Zadok name is unlocated. This is an inference from the scroll's own wording, against Milik's and Puech's Solomon's Portico on the east. Correction, 29 Nov 2026 (edit-log row D80): the reading has named proposers. Lefkovits 2000 p. 363 nn. 2 and 6 (page image read 29 Nov): 'below the corner of the southern Portico/Stoa' is Pixner (p. 355 and n. 45, 'the Southern Portico (of the Temple)') and Vermes (p. 377). No source read names a tomb at the southern wall. P stays 1.",
+   "basis": "Here the stoa is taken as a southern portico at the Huldah Gates and Royal Stoa. No proposer is named in the files read, and the Zadok name is unlocated. This is an inference from the scroll's own wording, against Milik's and Puech's Solomon's Portico on the east. Correction, 29 Nov 2026 (edit-log row D80): the reading has named proposers. Lefkovits 2000 p. 363 nn. 2 and 6 (page image read 29 Nov): 'below the corner of the southern Portico/Stoa' is Pixner (p. 355 and n. 45, 'the Southern Portico (of the Temple)') and Vermes (p. 377). No source read names a tomb at the southern wall. P stays 1. Correction, 30 Nov 2026 (edit-log row D88): Pixner 1983 is held; he reads 'the Southern Portico' but places the tomb below the south-east corner (p. 355 n. 45), so his placement belongs to jer_se_corner. Vermes is The Dead Sea Scrolls in English, rev. 4th ed., Sheffield 1995, pp. 372-378 (not held). P stays 1.",
    "sources": [
     "tables/phase5_assessments.csv line 28 (Milik and Puech: Solomon's Portico, east side)",
     "tables/phase3_places.csv line 5",
@@ -5503,12 +5505,13 @@
   "decisive_next": "Any recorded tomb with a pillared vestibule within reach of the southern wall. None is in the tomb lane, and the walled city is outside ASI coverage.",
   "flags": [
    "The files read name no proposer or basis for the south-wall candidate (phase3_places line 5 lists it only as 51(low) 53(low)).",
-   "Corrected 29 Nov 2026 (row D80): the flag above is out of date; Pixner 1983 p. 355 and Vermes p. 377 propose the southern-portico reading (Lefkovits p. 363). Neither is held."
+   "Corrected 29 Nov 2026 (row D80): the flag above is out of date; Pixner 1983 p. 355 and Vermes p. 377 propose the southern-portico reading (Lefkovits p. 363). Corrected 30 Nov 2026 (row D88): Pixner 1983 is held and places the tomb below the SE corner (jer_se_corner); Vermes 1995 (4th ed., pp. 372-378) is not held."
   ],
   "review": [
    "16 Oct 2026: D 1→2 after Perlego read",
    "16 Oct 2026: Pixner attribution corrected after the direct read (level kept)",
-   "29 Nov 2026 (owner's word 29 Nov 2026, 18:46 PT, row D80): proposers of the southern-portico reading recorded; row not eliminated; levels kept"
+   "29 Nov 2026 (owner's word 29 Nov 2026, 18:46 PT, row D80): proposers of the southern-portico reading recorded; row not eliminated; levels kept",
+   "30 Nov 2026 (owner's word 30 Nov 2026, 09:24 PT, row D88): Pixner's placement moved to jer_se_corner; levels kept"
   ]
  },
  {
