@@ -3,7 +3,7 @@
 
 Input:  research/assessments/evidence_components/ratings.json (reviewed ratings, one row per atlas candidate)
 Output: research/assessments/evidence_components/ratings.csv
-        atlas/app/atlas-components.json (compact copy for the atlas)
+        atlas/app/atlas-components.json (compact copy for the atlas; only with --atlas)
 
   python3 tools/build_evidence_components.py            # validate and write outputs
   python3 tools/build_evidence_components.py --check    # validate and fail if outputs are stale
@@ -23,6 +23,7 @@ ATLAS_OUT = ROOT / "atlas/app/atlas-components.json"
 LABELS = {3: "strong", 2: "partial", 1: "weak", 0: "none"}
 U_VALUES = {"discriminates", "not unique", "conditionally excluded", "untested"}
 LEVEL_KEYS = ("R", "P", "F", "D")
+OPEN = "u"  # rubric amendment A1: open, not observed
 
 
 def key(row):
@@ -30,15 +31,32 @@ def key(row):
 
 
 def finish(row):
-    """Recompute the derived fields so they always follow the levels."""
-    levels = [row[k]["level"] for k in LEVEL_KEYS if row.get(k) and row[k].get("level") is not None]
+    """Recompute the derived fields so they always follow the levels (rubric amendment A1, 30 Nov 2026).
+
+    A level is 0-3 or "u" (open: not observed). A 0 always gives "none". "Partial" needs P, F and D at 2 or
+    higher and no levelled component below 2; "strong" needs all four at 3. Fewer than two levels gives "open".
+    """
     if row["candidate"] is None:
         row["weakest"], row["label"], row["limited_by"] = None, "unplaced", []
         return row
-    w = min(levels)
+    lv = {k: row[k]["level"] for k in LEVEL_KEYS}
+    known = [v for v in lv.values() if v != OPEN]
+    row["open"] = [k for k in LEVEL_KEYS if lv[k] == OPEN]
+    w = min(known) if known else None
     row["weakest"] = w
-    row["label"] = LABELS[w]
-    row["limited_by"] = [k for k in LEVEL_KEYS if row[k]["level"] == w]
+    two_plus = lambda k: lv[k] != OPEN and lv[k] >= 2
+    if 0 in known:
+        label = "none"
+    elif len(known) < 2:
+        label = "open"
+    elif all(lv[k] == 3 for k in LEVEL_KEYS):
+        label = "strong"
+    elif w >= 2 and two_plus("P") and two_plus("F") and two_plus("D"):
+        label = "partial"
+    else:
+        label = "weak"
+    row["label"] = label
+    row["limited_by"] = [k for k in LEVEL_KEYS if lv[k] == w] if w is not None else []
     return row
 
 
@@ -55,7 +73,7 @@ def validate(rows, atlas):
         if r["candidate"] is not None:
             for c in LEVEL_KEYS:
                 lv = r.get(c, {}).get("level")
-                if lv not in (0, 1, 2, 3):
+                if lv not in (0, 1, 2, 3, OPEN):
                     errors.append(f"{k}: {c} level {lv!r}")
                 if not r.get(c, {}).get("sources"):
                     errors.append(f"{k}: {c} has no source")
@@ -85,14 +103,14 @@ def render_csv(rows):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["entry", "lines", "candidate", "candidate_name", "R", "P", "F", "D", "U", "weakest", "label",
-                "limited_by", "R_basis", "P_basis", "F_basis", "D_basis", "U_basis", "decisive_next",
+                "limited_by", "open", "R_basis", "P_basis", "F_basis", "D_basis", "U_basis", "decisive_next",
                 "atlas_status", "atlas_confidence"])
     for r in rows:
         g = lambda c: r[c]["level"] if r.get(c) and r[c].get("level") is not None else ""
         b = lambda c: r[c]["basis"] if r.get(c) else ""
         w.writerow([r["entry"], r["lines"], r["candidate"] or "", r.get("candidate_name") or "", g("R"), g("P"), g("F"),
                     g("D"), r["U"]["value"] if r.get("U") else "", "" if r["weakest"] is None else r["weakest"],
-                    r["label"], " ".join(r["limited_by"]), b("R"), b("P"), b("F"), b("D"), b("U"),
+                    r["label"], " ".join(r["limited_by"]), " ".join(r.get("open") or []), b("R"), b("P"), b("F"), b("D"), b("U"),
                     r.get("decisive_next") or "", r.get("atlas_status") or "", r.get("atlas_confidence") or ""])
     return buf.getvalue()
 
@@ -134,6 +152,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--merge", metavar="DIR")
+    ap.add_argument("--atlas", action="store_true", help="also write atlas/app/atlas-components.json")
     a = ap.parse_args()
     atlas = json.loads(ATLAS_DATA.read_text(encoding="utf-8"))
     order = entry_order(atlas)
@@ -148,8 +167,13 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         sys.exit(1)
-    outputs = {CSV_OUT: render_csv(rows), ATLAS_OUT: render_atlas(rows),
+    outputs = {CSV_OUT: render_csv(rows),
                ATLAS_OUT.with_name("atlas-secacah-comparison.json"): render_secacah_comparison()}
+    # The atlas model (atlas-components-model.ts) does arithmetic on the levels. It cannot read an open
+    # component yet, so the atlas copy is written only on request. Until the model changes, the atlas shows
+    # the ratings from before amendment A1.
+    if a.atlas:
+        outputs[ATLAS_OUT] = render_atlas(rows)
     if a.merge:
         outputs[RATINGS] = json.dumps(rows, ensure_ascii=False, indent=1) + "\n"
     if a.check:
