@@ -254,8 +254,9 @@ export default function AtlasMap(props:Props) {
     if(!ready)return;
     for(const m of markers.current){
       const candidate=entry.candidates.find(c=>c.placeId===m.place.id);
-      const preferred=entries.some(e=>e.candidates.some(c=>c.placeId===m.place.id&&c.status==="preferred"));
-      m.button.className=`site-pin ${candidate?.status||(preferred?"preferred":"possible")} ${focusId===m.place.id?"selected":""}`;
+      // The editors' "preferred" placement gets no pin style of its own (evidence tiers, 30 Nov 2026).
+      const pinStatus=candidate?.status==="weak"?"weak":"possible";
+      m.button.className=`site-pin ${pinStatus} ${focusId===m.place.id?"selected":""}`;
       // Searching entries must not silently remove other sites from the map.
       m.button.style.display="flex";
       m.button.setAttribute("aria-pressed",String(focusId===m.place.id));
