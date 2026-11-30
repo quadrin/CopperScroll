@@ -3939,7 +3939,7 @@
    "a1": "Guard post: the plate check leans to \"drying place\"."
   },
   "P": {
-   "level": "u",
+   "level": 3,
    "basis": "Dok is named in 1 Macc 16:15 (and Josephus, AJ 13.230) as a fortress by Jericho. The name survives at ʿAin Duk below the mountain.",
    "sources": [
     "research/phases/phase3_summary.md §4.6 (SWP III p. 173; Elitzur p. 139)",
@@ -3947,12 +3947,7 @@
     "research/measurements/cycle3/doq_anchor.md 'What the ancient references establish'"
    ],
    "previous_level": 3,
-   "a1": "The toponym match depends on a disputed or unverified reading.",
-   "metadata": {
-    "kind": "conditional_toponym",
-    "detail": "Dok: 1 Macc 16:15; Josephus AJ 13.230; the name survives at ʿAin Duk. The reading of the entry is disputed (the plate check leans to \"drying place\").",
-    "level_if_reading_holds": 3
-   }
+   "a1": "Level kept: the name Doq is attested (1 Macc 16:15) and survives at ʿAin Duk. All editions read דוק; only the landmark word is disputed, and that dispute is rated under R. The project has no plate check of the toponym itself."
   },
   "F": {
    "level": 1,
@@ -3998,11 +3993,9 @@
    "17 Oct 2026: D 1→2 after Amit 1989 pp. 223-228 was read (Herodian rooms on the NE spur, Netzer 1982; continued use of the Hasmonean system). Calibration example 31 in RUBRIC.md records the 15 October value.",
    "30 Oct 2026: Fig. 2 'dike' is a siege wall in the 2002 legend (EXPOSED); levels kept",
    "29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B380): F 2→1 under the adopted drying-place reading; label stays weak",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D2, weak. P 3 kept by owner decision: the dispute is in the landmark word, not in the name."
   ],
-  "open": [
-   "P"
-  ]
+  "open": []
  },
  {
   "entry": "31",
@@ -4032,19 +4025,14 @@
    "a1": "Guard post: the plate check leans to \"drying place\"."
   },
   "P": {
-   "level": "u",
+   "level": 3,
    "basis": "Dok is attested in 1 Macc 16:15, and the name survives at the spring itself (ʿAin Duk).",
    "sources": [
     "research/phases/phase3_summary.md §4.6",
     "research/logs/open_questions.md line 54 (Q24)"
    ],
    "previous_level": 3,
-   "a1": "The toponym match depends on a disputed or unverified reading.",
-   "metadata": {
-    "kind": "conditional_toponym",
-    "detail": "Dok: 1 Macc 16:15; the name survives at the spring ʿAin Duk. The reading of the entry is disputed (the plate check leans to \"drying place\").",
-    "level_if_reading_holds": 3
-   }
+   "a1": "Level kept: the name Doq is attested (1 Macc 16:15) and survives at ʿAin Duk. All editions read דוק; only the landmark word is disputed, and that dispute is rated under R. The project has no plate check of the toponym itself."
   },
   "F": {
    "level": 1,
@@ -4080,11 +4068,9 @@
   "decisive_next": "A dated plan of Kh. Abu Lahm (wall, ditch, tower) near ʿAin Duk. That would decide Q24 (summit versus spring) for the guard-post reading.",
   "flags": [],
   "review": [
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D1, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D1, weak. P 3 kept by owner decision: the dispute is in the landmark word, not in the name."
   ],
-  "open": [
-   "P"
-  ]
+  "open": []
  },
  {
   "entry": "32",
