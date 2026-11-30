@@ -34,8 +34,9 @@ def to_ll(pt):
     if pt[0] == 'll':
         return pt[1], pt[2], pt[3], 'site point (WBADB)'
     import pyproj
-    lon, lat = pyproj.Transformer.from_crs('EPSG:2039', 'EPSG:4326', always_xy=True).transform(pt[1], pt[2])
-    return lat, lon, pt[3], 'map reference printed in the source (ITM)'
+    crs, label = ('EPSG:2039', 'ITM') if pt[0] == 'itm' else ('EPSG:28191', 'Old Israel Grid')
+    lon, lat = pyproj.Transformer.from_crs(crs, 'EPSG:4326', always_xy=True).transform(pt[1], pt[2])
+    return lat, lon, pt[3], f'map reference printed in the source ({label})'
 
 
 def lit_rows():
