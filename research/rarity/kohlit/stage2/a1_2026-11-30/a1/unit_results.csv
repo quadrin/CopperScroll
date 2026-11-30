@@ -2869,15 +2869,15 @@ S2565,Kh. et-Tinat,C2_tomb_shafts,with,True,True,True,full,to Stage 2,UNKNOWN,MA
 S2565,Kh. et-Tinat,C2_tomb_shafts,without,True,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2565,Kh. et-Tinat,dated_only,with,True,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2565,Kh. et-Tinat,dated_only,without,True,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-S2589,Kypros,primary,with,True,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-S2589,Kypros,primary,without,True,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+S2589,Kypros,primary,with,True,True,True,full,to Stage 2,MATCH,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MATCH
+S2589,Kypros,primary,without,True,True,True,full,to Stage 2,MATCH,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MATCH
 S2589,Kypros,C1_0.5km,with,True,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2589,Kypros,C1_0.5km,without,True,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2589,Kypros,C1_2km,with,True,True,True,full,to Stage 2,MATCH,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MATCH
 S2589,Kypros,C1_2km,without,True,True,True,full,to Stage 2,MATCH,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MATCH
-S2589,Kypros,C2_tomb_shafts,with,True,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-S2589,Kypros,C2_tomb_shafts,without,True,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-S2589,Kypros,dated_only,with,True,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+S2589,Kypros,C2_tomb_shafts,with,True,True,True,full,to Stage 2,MATCH,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MATCH
+S2589,Kypros,C2_tomb_shafts,without,True,True,True,full,to Stage 2,MATCH,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MATCH
+S2589,Kypros,dated_only,with,True,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2589,Kypros,dated_only,without,True,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2605,Kh. Mugheifir,primary,with,True,True,False,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2605,Kh. Mugheifir,primary,without,True,True,False,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
@@ -4719,15 +4719,15 @@ S2288,Spot Height -292,C2_tomb_shafts,with,False,True,False,partial,not recorded
 S2288,Spot Height -292,C2_tomb_shafts,without,False,True,False,partial,not recorded,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2288,Spot Height -292,dated_only,with,False,True,False,partial,not recorded,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2288,Spot Height -292,dated_only,without,False,True,False,partial,not recorded,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-E334,Tell es-Sultan,primary,with,False,True,True,none,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+E334,Tell es-Sultan,primary,with,False,True,True,none,to Stage 2,MATCH,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 E334,Tell es-Sultan,primary,without,False,True,True,none,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-E334,Tell es-Sultan,C1_0.5km,with,False,True,True,none,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+E334,Tell es-Sultan,C1_0.5km,with,False,True,True,none,to Stage 2,MATCH,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 E334,Tell es-Sultan,C1_0.5km,without,False,True,True,none,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-E334,Tell es-Sultan,C1_2km,with,False,True,True,none,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+E334,Tell es-Sultan,C1_2km,with,False,True,True,none,to Stage 2,MATCH,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 E334,Tell es-Sultan,C1_2km,without,False,True,True,none,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-E334,Tell es-Sultan,C2_tomb_shafts,with,False,True,True,none,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+E334,Tell es-Sultan,C2_tomb_shafts,with,False,True,True,none,to Stage 2,MATCH,MATCH,MATCH,UNKNOWN,MATCH,UNKNOWN,MATCH
 E334,Tell es-Sultan,C2_tomb_shafts,without,False,True,True,none,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-E334,Tell es-Sultan,dated_only,with,False,True,True,none,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+E334,Tell es-Sultan,dated_only,with,False,True,True,none,to Stage 2,UNKNOWN,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 E334,Tell es-Sultan,dated_only,without,False,True,True,none,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2362,Ard el-Mafjir,primary,with,False,True,False,partial,not recorded,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2362,Ard el-Mafjir,primary,without,False,True,False,partial,not recorded,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
@@ -4787,7 +4787,7 @@ S2547,-,C1_2km,with,False,True,True,full,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOW
 S2547,-,C1_2km,without,False,True,True,full,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2547,-,C2_tomb_shafts,with,False,True,True,full,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2547,-,C2_tomb_shafts,without,False,True,True,full,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-S2547,-,dated_only,with,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+S2547,-,dated_only,with,False,True,True,full,to Stage 2,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2547,-,dated_only,without,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2594,-,primary,with,False,True,False,full,to Stage 2,UNKNOWN,MATCH,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2594,-,primary,without,False,True,False,full,to Stage 2,UNKNOWN,MATCH,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
@@ -4819,13 +4819,13 @@ S2653,Wadi Fara,C2_tomb_shafts,with,False,True,False,full,to Stage 2,UNKNOWN,MAT
 S2653,Wadi Fara,C2_tomb_shafts,without,False,True,False,full,to Stage 2,UNKNOWN,MATCH,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2653,Wadi Fara,dated_only,with,False,True,False,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2653,Wadi Fara,dated_only,without,False,True,False,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-S2811,'En Hogla,primary,with,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+S2811,'En Hogla,primary,with,False,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2811,'En Hogla,primary,without,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-S2811,'En Hogla,C1_0.5km,with,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+S2811,'En Hogla,C1_0.5km,with,False,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2811,'En Hogla,C1_0.5km,without,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-S2811,'En Hogla,C1_2km,with,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+S2811,'En Hogla,C1_2km,with,False,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2811,'En Hogla,C1_2km,without,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
-S2811,'En Hogla,C2_tomb_shafts,with,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+S2811,'En Hogla,C2_tomb_shafts,with,False,True,True,full,to Stage 2,UNKNOWN,MATCH,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2811,'En Hogla,C2_tomb_shafts,without,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2811,'En Hogla,dated_only,with,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
 S2811,'En Hogla,dated_only,without,False,True,True,full,to Stage 2,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
