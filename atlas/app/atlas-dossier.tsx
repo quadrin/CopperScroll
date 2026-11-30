@@ -33,7 +33,7 @@ function ConfidenceAxes({ entry, place, comparison }: { entry: Entry; place: Pla
   const axes = comparison ? [
     { label: "Reading", value: "Branch-dependent" }, { label: "Site association", value: "Comparison only" }, { label: "Exact feature", value: "Unresolved" }, { label: "Position", value: "Not assigned" },
   ] : [
-    { label: "Reading", value: review?.reading ?? "Edition-based" }, { label: "Site association", value: review?.site ?? (components ? `Place ${components.levels.P}/3 · weakest link ${components.label}` : "Unassigned") }, { label: "Exact feature", value: review?.feature ?? "Unresolved" }, { label: "Position", value: place?.precision ?? "Not assigned" },
+    { label: "Reading", value: review?.reading ?? "Edition-based" }, { label: "Site association", value: review?.site ?? (components ? `Place ${components.levels.P === null ? "open" : `${components.levels.P}/3`} · ${components.label === "open" ? "open: too little observed" : components.label === "none" ? "none: contradicted" : `weakest link ${components.label}`}` : "Unassigned") }, { label: "Exact feature", value: review?.feature ?? "Unresolved" }, { label: "Position", value: place?.precision ?? "Not assigned" },
   ];
   return <><section className="ds-confidence" aria-label="Separate assessment axes">{axes.map(axis => <div key={axis.label}><span>{axis.label}</span><strong>{axis.value}</strong></div>)}</section>{!comparison && <EvidenceComponents entryId={entry.id} placeId={place?.id} />}</>;
 }
