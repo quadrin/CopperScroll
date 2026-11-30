@@ -1535,10 +1535,20 @@
    "P"
   ],
   "decisive_next": "A new imaging source for the IV 3 lacuna (pool vs Hyrcania). The plate check on the radiographs could not decide (tables/plate_check.csv, IV 3); without a reading the TS branch has no place anchor.",
-  "flags": [],
+  "flags": [
+   "ELIMINATED as a rival (owner's word 29 Nov 2026, 17:42 PT, row B379). Row and levels kept for history."
+  ],
   "review": [
-   "P 1→0: Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence)."
-  ]
+   "P 1→0: Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence).",
+   "29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B379): row eliminated as a rival; levels unchanged"
+  ],
+  "eliminated": {
+   "date": "2026-11-29",
+   "row": "B379",
+   "by": "owner's word 29 Nov 2026, 17:42 PT",
+   "basis": "P 0 with no place anchor; only a new reading of the IV 3 lacuna could reopen it",
+   "levels_kept": true
+  }
  },
  {
   "entry": "16",
@@ -3248,15 +3258,16 @@
    ]
   },
   "F": {
-   "level": 2,
-   "basis": "Under the guard-post reading, a Hasmonean fortress with its water system (weir, 500 m channel, nine cisterns) is reported on the summit. Its corners and an eastern corner are not documented, and Amit's Fig. 2 plan does not identify a guard post or drying room. Nothing like a drying place is reported. Amit 1989 (p. 225) says the two small pools by the aqueduct served the nearby buildings and the 'guard soldiers stationed in this sector'. That is his reading of what the pools were for, not a recorded guard post at a corner, so F stays 2. EXPOSED (held Jericho-escarpment material, read for its measurements): the 2002 English version of Amit's chapter labels the Fig. 2 double line 'Siege wall' (The Aqueducts of Israel p. 331), where the 1989 Hebrew legend has 'dike'; its two 'towers' are therefore probably siege-work towers (INFERENCE), not outlying guard towers of the fortress. This weakens their use for the guard-post reading. No level change.",
+   "level": 1,
+   "basis": "Under the guard-post reading, a Hasmonean fortress with its water system (weir, 500 m channel, nine cisterns) is reported on the summit. Its corners and an eastern corner are not documented, and Amit's Fig. 2 plan does not identify a guard post or drying room. Nothing like a drying place is reported. Amit 1989 (p. 225) says the two small pools by the aqueduct served the nearby buildings and the 'guard soldiers stationed in this sector'. That is his reading of what the pools were for, not a recorded guard post at a corner, so F stays 2. EXPOSED (held Jericho-escarpment material, read for its measurements): the 2002 English version of Amit's chapter labels the Fig. 2 double line 'Siege wall' (The Aqueducts of Israel p. 331), where the 1989 Hebrew legend has 'dike'; its two 'towers' are therefore probably siege-work towers (INFERENCE), not outlying guard towers of the fortress. This weakens their use for the guard-post reading. No level change. 29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B380): the project takes Puech's 'drying place' (המשטח) for VII 11; no drying installation is recorded at Doq, and Amit 2002 Fig. 2 (p. 331, page image checked 29 Nov) draws none. F 2→1.",
    "sources": [
     "tables/phase5_assessments.csv line 13",
     "tables/phase5_reports.csv lines 68, 71, 262",
     "research/sites/dok_achor_feature_tests.md line 54 (Amit 1989 pp. 223-224, Fig. 2)",
     "RUBRIC.md calibration 31",
     "registration/amit1989_doq_extracted.md (p. 225)",
-    "research/sources/books_usc_2026-10-30/aqueducts_other_chapters_sweep_2026-10-30.md §3.6 (Amit 2002 pp. 330-335, Fig. 2; EXPOSED)"
+    "research/sources/books_usc_2026-10-30/aqueducts_other_chapters_sweep_2026-10-30.md §3.6 (Amit 2002 pp. 330-335, Fig. 2; EXPOSED)",
+    "bucket pdf/01-Aqueducts-of-Israel-2002-indexed-0c0e68f6/p0160.pdf (Fig. 2, p. 331; checked 29 Nov 2026)"
    ]
   },
   "D": {
@@ -3279,7 +3290,8 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "F"
   ],
   "decisive_next": "A specialist review of the VII 11 crack on pls. CCCXLV/CCCLXXI: a narrow ר there would restore hmšmrh and raise R. For D 3, a dated phase of a specific summit or corner structure: Meshel 1978 (Jericho, pp. 35-57) or Netzer's 1982 excavation records. Amit 2002 n. 5 (p. 332) names the December 1982 excavation team: E. Netzer with R. Bar Natan, R. Birger and the author; Bar Natan and Birger are the routes to the Netzer records.",
   "flags": [
@@ -3287,7 +3299,8 @@
   ],
   "review": [
    "17 Oct 2026: D 1→2 after Amit 1989 pp. 223-228 was read (Herodian rooms on the NE spur, Netzer 1982; continued use of the Hasmonean system). Calibration example 31 in RUBRIC.md records the 15 October value.",
-   "30 Oct 2026: Fig. 2 'dike' is a siege wall in the 2002 legend (EXPOSED); levels kept"
+   "30 Oct 2026: Fig. 2 'dike' is a siege wall in the 2002 legend (EXPOSED); levels kept",
+   "29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B380): F 2→1 under the adopted drying-place reading; label stays weak"
   ]
  },
  {
@@ -3824,12 +3837,21 @@
   ],
   "decisive_next": "A textual argument for יגר = dam that survives Puech n. 298, and then a dam at a gorge mouth on the Kidron feeding Hyrcania. Patrich 1989 (read) records none at the southern intake (p. 244).",
   "flags": [
-   "Eshel's own system description (p. 95) mentions a dam only for the northern aqueduct while reading VIII 8 as the southern intake dam (phase5_reports.csv line 213); Patrich 1989 p. 244 supplies the southern station 1."
+   "Eshel's own system description (p. 95) mentions a dam only for the northern aqueduct while reading VIII 8 as the southern intake dam (phase5_reports.csv line 213); Patrich 1989 p. 244 supplies the southern station 1.",
+   "ELIMINATED as a rival (owner's word 29 Nov 2026, 17:42 PT, row B382). Row and levels kept for history."
   ],
   "review": [
    "17 Oct 2026: F 1→0 after Patrich 1989 read first-hand (T1): no diversion dam at the southern intake",
-   "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept"
-  ]
+   "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
+   "29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B382): row eliminated as a rival; levels unchanged"
+  ],
+  "eliminated": {
+   "date": "2026-11-29",
+   "row": "B382",
+   "by": "owner's word 29 Nov 2026, 17:42 PT",
+   "basis": "no diversion dam at the proposed southern intake (Patrich 1989 p. 244); יגר = dam does not survive Puech n. 298",
+   "levels_kept": true
+  }
  },
  {
   "entry": "36",
