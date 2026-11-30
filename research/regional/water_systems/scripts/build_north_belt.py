@@ -39,9 +39,10 @@ def to_ll(pt):
     return lat, lon, pt[3], f'map reference printed in the source ({label})'
 
 
-def lit_rows():
-    """Literature rows of literature_data_north.py in the water.csv columns."""
-    import literature_data_north as L
+def lit_rows(module='literature_data_north', tag='north_belt'):
+    """Literature rows of a hand-coded literature module in the water.csv columns."""
+    import importlib
+    L = importlib.import_module(module)
     out = []
     for r in L.ROWS:
         lat, lon, prec, csrc = to_ll(r['pt'])
@@ -52,7 +53,7 @@ def lit_rows():
         row.update(lineage='LIT', source=L.SOURCES[r['src']], record_id=r['id'], locator=r['locator'],
                    lat='' if lat is None else f'{lat:.6f}', lon='' if lon is None else f'{lon:.6f}',
                    crs='EPSG:4326', precision_m='' if prec is None else str(prec), coord_source=csrc,
-                   in_box='north_belt')
+                   in_box=tag)
         if r['dest_pt']:
             dlat, dlon, dprec, _ = to_ll(r['dest_pt'])
             row['dest_lat'], row['dest_lon'], row['dest_prec'] = f'{dlat:.6f}', f'{dlon:.6f}', str(dprec)
@@ -60,7 +61,9 @@ def lit_rows():
     return out
 
 
-def main(xlsx, cache):
+def main(xlsx, cache, belt=BELT, module='literature_data_north', out=OUT, tag='north_belt', fname='water_north.csv'):
+    """Build one belt. build_south_belt.py calls this with its own belt, literature module and output folder."""
+    BELT, OUT = belt, out
     os.makedirs(cache, exist_ok=True); os.makedirs(OUT, exist_ok=True)
     manifest, last = {}, [0.0]
     maps = FA.get(FA.BASE + 'Service_Eng.aspx/GetMaps', os.path.join(cache, 'Service_Eng_GetMaps.json'), manifest, last)['d']
@@ -83,14 +86,15 @@ def main(xlsx, cache):
     for r in rows:
         for k in EXTRA:
             r[k] = ''
-        r['in_box'] = 'north_belt'
-    rows = sorted(rows + lit_rows(), key=lambda r: (r['lineage'], r['id']))
-    with open(os.path.join(OUT, 'water_north.csv'), 'w', newline='', encoding='utf-8') as f:
+        r['in_box'] = tag
+    lit = lit_rows(module, tag)
+    rows = sorted(rows + lit, key=lambda r: (r['lineage'], r['id']))
+    with open(os.path.join(OUT, fname), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=C.COLUMNS + EXTRA, lineterminator='\n'); w.writeheader(); w.writerows(rows)
     with open(os.path.join(OUT, 'asi_manifest.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=['file', 'url', 'http_status', 'bytes', 'sha256', 'fetched_utc'], lineterminator='\n')
         w.writeheader(); w.writerows(manifest[k] for k in sorted(manifest))
-    print('ASI maps', sorted(asi.values()), '| WBADB rows', len(wrows), '| ASI rows', len(arows), '| literature rows', len(lit_rows()))
+    print('ASI maps', sorted(asi.values()), '| WBADB rows', len(wrows), '| ASI rows', len(arows), '| literature rows', len(lit))
 
 
 if __name__ == '__main__':
