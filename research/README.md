@@ -1,5 +1,7 @@
 # Research guide
 
+**Evidence rules (30 November 2026):** [Evidence tiers](EVIDENCE_TIERS.md) and the [amendment to the frozen rules](preregistration/amendment_2026-11-30_evidence_tiers.md).
+
 The project aims to identify and locate real places described in the Copper Scroll. Connect textual readings, ancient geography and archaeology; compare both individual candidates and explanations spanning several entries.
 
 Start with [the current research direction](ACTIVE_TEST.md) and [AGENTS.md](../AGENTS.md). Historical priorities and next-step instructions in this guide and its linked reports do not schedule current work. Select work by its expected effect on a consequential conclusion using accessible evidence. This guide and [OPEN_QUESTIONS](OPEN_QUESTIONS.md) are evidence indexes, with no required full read at session startup.
