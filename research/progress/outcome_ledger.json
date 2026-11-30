@@ -12,7 +12,7 @@
     "independently_discriminated_identifications": 0,
     "whole_candidate_exclusions": 0,
     "confirmed_deposit_locations": 0,
-    "documented_conditional_model_exclusions": 5,
+    "documented_conditional_model_exclusions": 6,
     "documented_nonunique_comparator_results": 2,
     "target_coverage_records_audited": 4,
     "verified_fully_excavated_predicted_targets": 0,
@@ -200,6 +200,32 @@
         "Upper Beth-Horon tombs (no plan published)",
         "another tomb at the lower village",
         "ברוח as another directional relation"
+      ],
+      "site_excluded": false,
+      "scroll_date_assumed": false
+    },
+    {
+      "id": "X-E43-TELL-EL-FUL-GORGE",
+      "entry": 43,
+      "feature": "terrain within 2 km of Tell el-Ful",
+      "scope": "conditional_model",
+      "result": "excluded_under_stated_conditions",
+      "conditions": [
+        "the landform word of IX 14 read as a gorge",
+        "Beth Tamar taken at Tell el-Ful (Milik)",
+        "'near' taken as 1-2 km"
+      ],
+      "reason": "Survey of Palestine 1:20,000 sheet 17-13 prints no cliff or scarp within 1 km; on the Copernicus 30 m model the steepest slope within 1 km is 27 degrees and no cell is above 35 degrees within 2 km (control gorges: 40 and 51 degrees)",
+      "records": [
+        "research/assessments/evidence_components/ratings.json (entry 43, tell_el_ful, F basis)",
+        "research/logs/findings_log.md (entry 43, Tell el-Ful, 12 Nov 2026)",
+        "research/sources/hexagon_registration_2026-11-11/edit_log_location_grades_and_image_statuses.md (row B408)"
+      ],
+      "excluded_scope": "a pit north of a gorge mouth at Tell el-Ful under these conditions",
+      "surviving_alternatives": [
+        "a different meaning of the landform word",
+        "a Beth Tamar located elsewhere",
+        "a gorge smaller than the 30 m model can show"
       ],
       "site_excluded": false,
       "scroll_date_assumed": false
