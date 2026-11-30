@@ -88,3 +88,26 @@ Rated while writing the rubric; raters should match this severity.
 - **57 / Mount Gerizim.** R 3, P 3. F 1. Magen’s fig. 267 places Cistern 2 at the east stairhead. Its identity as the upper pit remains unresolved. D 0. The required phase of use at this installation remains undocumented. U untested. **None — D.** [Reviewed source corrections D35–D36](../../sources/hexagon_registration_2026-11-11/edit_log_location_grades_and_image_statuses.md).
 - **21 / Kh. Qumran.** R 1 ("stone" is restored; the word linking the conduit to Sekakah is lost). P 1 (Sekakah = Qumran rests on entry order and "from Jericho to Sekakah"; no name survives; Milik puts biblical Sekakah at Kh. es-Samra). F 2 (a specific aqueduct with an intake; the stone and the "north" relation unknown; the dam at the head is reconstructed). D 2 (aqueduct in use in the window; which part is the "head" is undecided, and Stacey's phasing makes the dam a later stage). U untested. **Weak — R, P.**
 - **31 / Jebel Qarantal (Doq).** R 1 (the fortress needs "guard post"; Puech's "drying place" and the plate check lean the other way). P 3 (Doq in 1 Macc 16:15; the name survives at ʿAin Duk). F 2 (a Hasmonean fortress with corners, under the guard-post reading). D 1 (not shown rebuilt by Herod; first-century use not shown). U untested. **Weak — R, D.**
+
+## Amendment A1 — 30 November 2026 (owner decision)
+
+Basis: [Evidence tiers](../../EVIDENCE_TIERS.md). The text above is kept as the record of the rubric that the present ratings used. From this date new and revised ratings use the changes below. The present ratings are not changed by this amendment. A reviewed re-rating follows separately and needs the owner's approval.
+
+**Open (u).** Every component can take the value **u**, "not observed". It is not a level. Use it when the record is silent. Level 0 now needs a positive observation.
+
+- **R.** Rate R from the plate and the photographs only. Agreement between editions is not plate evidence and gives no level. Record each edition's reading in the row as metadata.
+  - **3** — the anchor letters are clear on the plate or photographs, and the kind of thing the word names is not in dispute.
+  - **2** — the letters are clear on the plate, but the meaning is disputed in a way that changes the kind of landmark looked for.
+  - **1** — the plate is damaged or ambiguous at an anchor letter, or the reading needs a restoration or a correction of the engraved letters, or the plate check leans against it.
+  - **0** — the anchor words are lost or unread on the plate.
+  - **u (provisional)** — the reading has not been checked against the plate. Give the edition readings and mark the row "R provisional".
+- **P.** Rate P from evidence that ties the name to the place independently of any editor.
+  - Level 3 is unchanged.
+  - Level 2 needs a late name survival at the place. "Most editors accept" no longer counts.
+  - Level 1 is for a placement from entry order or the scroll's own context. The row must name the entry it depends on and say that the dependency is unproven.
+  - An identification proposed by editors, with no surviving name and no independent tie, is **u**, whatever the number of editors. Record the editor and the page as metadata, not as a level.
+  - If the entry names no place, or the name is not located anywhere, P is **u**.
+- **F.** Level 0 only if a recorded feature contradicts the entry's own words. "No feature of the kind is reported" is **u**; add the reason (not surveyed, built over, unexcavated, cliff not searched) where the record gives one.
+- **D.** Level 0 only if stratified evidence puts the feature outside the window. "No evidence of date" and dates from surface survey alone are **u**. An undated early sighting cannot raise D above 1.
+- **Overall.** Weakest link = the minimum of the components that have a level. List the open components after the label, for example "weak — F; open R, P". A row with fewer than two levelled components has the label "open".
+- Disagreement with an editor's placement, with a consensus or with the placement of a neighbouring entry never lowers a level.
