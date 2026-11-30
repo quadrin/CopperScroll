@@ -2,7 +2,7 @@
 """Re-score water.csv under the amendment of 30 November 2026 (evidence tiers). Standard library only.
 
 Run from the repository root:
-  python3 -I research/regional/water_systems/scripts/score_a1.py
+  python3 -I research/regional/water_systems/scripts/score_a1.py [INPUT.csv OUT_DIR]   (paths inside the lane folder)
 
 Differences from score.py (which stays as the frozen record, with its stored tables):
   C. No place clause in any branch. Editors' placements are descriptive model columns
@@ -100,10 +100,13 @@ def models(r, places):
                 fissure_m=r.get('fissure_m', ''), near_bend_m=r.get('near_bend_m', ''))
 
 
-def main():
+def main(src=None, out=None):
+    global OUT
+    src = os.path.join(C.LANE, src) if src else os.path.join(C.LANE, 'water.csv')
+    OUT = os.path.join(C.LANE, out) if out else OUT
     os.makedirs(OUT, exist_ok=True)
     places = C.load_places()
-    with open(os.path.join(C.LANE, 'water.csv'), encoding='utf-8') as f:
+    with open(src, encoding='utf-8') as f:
         rows = [r for r in csv.DictReader(f) if not r['dup_of'] and not r['superseded_by']]
     scores, counts = [], {}
     for r in rows:
@@ -138,4 +141,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(*sys.argv[1:3])
