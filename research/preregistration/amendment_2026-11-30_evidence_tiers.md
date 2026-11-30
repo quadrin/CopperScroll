@@ -45,6 +45,7 @@ Applies to: `deep_analysis/features.py` blocks A–D and `hmm_fine.py` anchors (
 
 - Blocks, regions and anchors are model inputs. A result from the sequence scripts holds only under those inputs.
 - A placement that rests on entry order must name the entry it depends on and say that the dependency is unproven.
+- Entry order gives no level in the evidence rubric (P). It is recorded as model metadata only.
 - `preferred` in the atlas means "the current working model". It is not a reason to rate a rival lower.
 
 ## E. Reading branches
