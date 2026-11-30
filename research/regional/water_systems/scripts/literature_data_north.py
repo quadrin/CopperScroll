@@ -15,7 +15,10 @@ Sources read for these rows:
           partly damaged, so printed pages are given only where they survive; Appendix D is cited by section and figure.
   HIZ16   Hizmi 2016: read through a text reader from the journal's PDF, not on page images. Each coded fact was
           checked against a short quotation. Check the pages before any use beyond this count.
-Not yet read for this belt: the Beth Shean valley reports (the IAA site does not allow automated reading).
+  ZID14, HAR15, BRO16  HA-ESI reports, read from the owner's PDFs in Drive (verified by the owner).
+  LEC     Lecture recording on Phasaelis supplied by the owner (videoplayback_5.mp4, 14 min 23 s). Speaker and date
+          not stated in the file. Read from a machine transcript (Whisper medium, Hebrew) of 8:20-9:45 and from
+          frames; the slides are too small to read. Treat as a lead, not as a published statement.
 """
 
 SOURCES = {
@@ -29,6 +32,10 @@ SOURCES = {
             'el-Beiyudhat, Archelais North-West (pp. 308-309), Appendix D (the Fasael and ʿAujah aqueducts)',
     'HIZ16': 'H. Hizmi 2016, "The Toparchy of Salome ... Archelais, Phasaelis, and Livias", Judea and Samaria '
              'Research Studies 25/2: 137-170',
+    'ZID14': 'O. Zidan 2014, "Bet Sheʽan (Northeast)", HA-ESI 126 (permit A-6838; doi 10.69704/jhaesi.116.2004.13697)',
+    'HAR15': 'Y. Harʾel 2015, "Bet Sheʾan, Hamadya Farmland", HA-ESI 127 (permit A-6757; doi 10.69704/jhaesi.116.2004.24858)',
+    'BRO16': 'H. (E.) Bron 2016, "Bet Sheʾan, Hamadya Farmland", HA-ESI 128 (permit A-6975)',
+    'LEC': 'Lecture on Phasaelis, recording supplied by the owner (videoplayback_5.mp4), 8:20-9:45; machine transcript',
     'GP94S': 'Garbrecht & Peleg 1994, Biblical Archaeologist 57.3: 168-169 (as recorded in the same README)',
 }
 
@@ -167,7 +174,10 @@ R('PHA-N-RES', 'HIZ16', 'pp. 151-152, Fig. 11', 'Phasaelis Area N, large rectang
         '(45 degrees). Feed left open by owner decision: a 1 m wide aqueduct passes along the outer side of the east '
         'wall, but the text describes no inlet, and Fig. 11 is a view from above, not a plan that shows a connection. '
         'An eight-step stairway is in the north-eastern corner. Dated with two other structures to the Second Temple '
-        'period; the evidence for the cistern itself is not given.')
+        'period; the evidence for the cistern itself is not given. A lecture recording (LEC, 8:40-9:20) describes '
+        'the same pool as about 40 m a side, 6-7 m deep and plastered, with an aqueduct running along and around its '
+        'east side and plaster marks on the steps; the speaker calls its capacity very large. The lecture does not '
+        'describe an inlet either, so the conduit stays open. Its dimensions differ from the article (30 x 41 m, 9 m).')
 
 # ----------------------------------------------------------------------------- Archelais (Kh. el-Beiyudat)
 R('ARCH-POOL-C', 'HIZ16', 'p. 144', 'Archelais, plastered sunk pool near the tower ("temple" in the text)', 'archelais',
@@ -188,3 +198,28 @@ R('ARCH-CIS', 'HIZ16', 'p. 146', 'Archelais, two cisterns at the ends of the aqu
   pt=ARCHELAIS, aggregate='yes', count='2', feed='channel', feed_wadi='no', date_code='in_hedged',
   notes='One near the tower of hewn stone, one near the road station north of the site. Fed by spring water from '
         'ʿEin el-ʿAujah, not by a wadi.')
+
+# ----------------------------------------------------------------------------- Beth Shean, north-east of Scythopolis
+# Map references are New Israel Grid short form (ITM / 10): 24873-903/71254-87 = ITM 248730-249030 / 712540-712870.
+R('BSH-PIPE', 'HAR15', 'Area A, Figs 3-7; with ZID14 Area B, Figs 6-9', 'Terra-cotta pipeline north-east of Scythopolis '
+  '(Harʾel Area A and Zidan Area B, probably one installation)', 'bet_shean_ne', 'aqueduct',
+  pt=('itm', 248880, 712700, 200), head='unknown', flow_from='SW', feed='unknown',
+  dims='pipe sections 0.28 m long, 0.23 m outer diameter, in a brick-lined plastered channel 0.5 x 0.35 m',
+  period_as_given='Byzantine (authors); HAR15: installed by the 5th c. CE at the latest', date_code='undated',
+  excavated='yes', label='CLAIM', quote='The source of the water that fed the channel is not known',
+  notes='HAR15 Area A: a horizontal pipe running north-east, its male connectors facing north-east, and at its south-'
+        'west end a vertical pipe that fed a lost inspection compartment; water flowed from there north-east. ZID14 '
+        'Area B, about 100 m to the south-west: the same pipe type (0.28 m sections, 0.23 m diameter, bricks and '
+        'pinkish-orange plaster), on a north-east to south-west line, sloping gently north-east. HAR15 judges the two '
+        'to be one installation (owner concurs). Source unknown: Nahal Harod to the south, or one of the city\'s '
+        'aqueducts (HAR15); a nearby spring or a city aqueduct (ZID14). Date: the 4th-5th c. CE sherds lie above the '
+        'pipe, so they give a latest date, not a construction date; the window is not excluded by stratified '
+        'evidence, so date_code is undated. Flow from the south-west: the opposite of "from the north".')
+R('BSH-INSP', 'ZID14', 'Area A, Figs 2-4', 'Inspection and cleaning compartment L19 over channel L24, north-east of Scythopolis',
+  'bet_shean_ne', 'basin_tank', pt=('itm', 248890, 712750, 100), shape='not_four_sides', plaster='yes',
+  feed='channel', dims='three U-shaped walls 0.6 m wide, 1.5 m high; channel 0.7 m wide, covered with basalt slabs',
+  period_as_given='construction date not determinable; used until the Early Islamic period', date_code='undated',
+  excavated='yes', quote='It is impossible to date its construction',
+  notes='Kept separate from the pipeline (owner decision). Basalt ashlars with grey hydraulic plaster, built west of '
+        'a travertine outcrop; the channel below runs roughly east-west on travertine bedrock. Fill: Intermediate '
+        'Bronze Age and Early Islamic jars and an Umayyad fals (697-750 CE), which date its use, not its building.')
