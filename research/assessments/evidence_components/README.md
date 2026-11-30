@@ -4,6 +4,25 @@ Rated 15 October 2026 (Los Angeles). Every atlas candidate is rated on five part
 
 This is a description of the evidence. It identifies nothing and excludes nothing; the [outcome ledger](../../progress/outcome_ledger.json) is unchanged.
 
+## Re-rating under amendment A1 (30 November 2026)
+
+All 93 candidates were re-rated under [rubric amendment A1](RUBRIC.md#amendment-a1--30-november-2026-owner-decision) (owner decisions of 30 November 2026). A component is now **u** (open) when the record is silent. The counts in "Result" below are the record of the ratings before A1.
+
+| Label | Candidates |
+|---|---|
+| strong | 0 |
+| partial | 0 |
+| weak | 69 |
+| open | 23 |
+| none | 1 |
+
+- **R** comes from the plate only. 23 rows have R 1: the plate check examined an anchor word and found a lacuna, an ambiguity or a lean against the reading. The other 70 are open and provisional. No row has R 2 or R 3.
+- **P** has a level in 6 rows: 35 Mar Saba, 35 Hyrcania and 57 Gerizim (P 3); 18 ʿAṣla, 38 ʿAin en-Naṭuf and 59 Kh. Ibziq (P 2, surviving names, not exclusive). The other 87 are open. Each open P has a `metadata` record: no place name (31), editors only (29), unproven anchor (10: Koḥlit, Sekakah), conditional toponym (7: 31 Doq and ʿAin Duk, 32 Choziba, 40 Beth-Horon, 47 Bir Ayyub, 49 Siloam, 58 Beth Shean), ancient testimony without a surviving name (6), restored name (4).
+- **F** is open in 19 rows where no feature of the kind is reported. One row keeps F 0 and is the only "none": 43 Tell el-Ful, where the entry needs the mouth of a gorge and the land has none (no cliff or scarp within 1 km on the 1:20,000 sheet; steepest slope 27 degrees on the 30 m model).
+- **D** is open in 17 rows where the only date is a survey label, surface pottery or nothing.
+- Each row keeps its old basis text. Each changed component has `previous_level` and a short `a1` reason, and each row has a dated line in `review`.
+- **The atlas is not updated.** `atlas/app/atlas-components.json` still holds the ratings from before A1, because the atlas model does arithmetic on the levels and cannot read an open component yet. `tools/build_evidence_components.py` writes the atlas copy only with `--atlas`.
+
 ## Result
 
 92 candidates, plus entry 41 (no candidate) (counts as of 17 October 2026):
