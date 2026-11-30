@@ -8,6 +8,11 @@
 .ec-pips i.on { background: currentColor; opacity: 1; }
 .ec-label { font-size: 11px; text-transform: capitalize; padding: 3px 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 10%, transparent); }
 .ec-none { color: #8a3b22; }
+/* Open = not observed. Grey and dashed, so it is not read as "none" (a contradiction, red). */
+.ec-open { color: #5f6b73; }
+.ec-chip.open { border-style: dashed; opacity: .8; }
+.ec-pips-open i { width: 9px; height: 9px; border-style: dashed; opacity: .7; }
+.ec-panel dl > div.open dt span { font-style: italic; }
 .ec-weak { color: #8c5a1c; }
 .ec-partial { color: #4d6a3a; }
 .ec-strong { color: #2f5e3e; }
