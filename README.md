@@ -4,6 +4,8 @@ The project aims to identify and locate real places described in the Copper Scro
 
 The central questions connect to each other: what do the directions mean; which ancient landscape and period do they describe; which sites and particular structures fit; and what observation could distinguish a proposed identification? Groups of entries may constrain one another, so synthesis across the scroll matters alongside individual site studies.
 
+**Evidence rules (30 November 2026):** read [Evidence tiers](research/EVIDENCE_TIERS.md) first. Editors' placements are models to test, not constraints.
+
 A useful result gives a defensible location or bounded area, the evidence connecting it to the text, surviving alternatives and a checkable prediction. Establishing a landmark is separate from establishing that a listed deposit existed or survives. Research can also advance by excluding a candidate or showing which broader geographic interpretation the evidence supports.
 
 ## Start here

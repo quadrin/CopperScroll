@@ -43,6 +43,8 @@ Random seeds are fixed in each script. `greek_groups.py` and `route_jer.py` enum
 
 ## Choices fixed in the code
 
+> 30 November 2026: the blocks and anchors below are model inputs taken from editors' placements and entry order. Results hold only under them. See the [amendment](../research/preregistration/amendment_2026-11-30_evidence_tiers.md), section D.
+
 - **Blocks** (`features.py`, from the anchor model R1): A = entries 1–19, B = 20–35 (Jericho and desert), C = 36–56 (Jerusalem and its hinterland), D = 57–60.
 - **Hand-coded lists** in `features.py`: proper place names per entry, aspect directions, dig depths in cubits, and stated talents. Personal names that are not places (Manos 5, Mattiyah 8, the Queen 27, the High Priest 28) are left out.
 - **Concept map** in `vocab.py`: 22 landmark concepts, each a list of ETCBC lemmas. ים counts as a pool in entries 47 and 49, and as the direction "sea" in entry 40.
