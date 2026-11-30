@@ -4400,11 +4400,21 @@
   ],
   "decisive_next": "Any rock-cut burial chamber with a channel near ʿAin en-Naṭuf in a source other than Hirschfeld 1985 (searched 12 Nov 2026: none).",
   "flags": [
-   "phase3_site_index.csv row 40 lists natuf as the only possible place; Beth-Horon was added after Phase 3 (F8.4) and Beit Guvrin is recorded but not mapped. The atlas has no row for the Horite tombs."
+   "phase3_site_index.csv row 40 lists natuf as the only possible place; Beth-Horon was added after Phase 3 (F8.4) and Beit Guvrin is recorded but not mapped. The atlas has no row for the Horite tombs.",
+   "ELIMINATED as a rival for entry 40 (owner's word 29 Nov 2026, 18:46 PT, row B392). Row and levels kept for history."
   ],
   "review": [
-   "P 1→0: Review: the name read (Horon) points to Beth-Horon, not to this spring, so no evidence puts the named place here; P is 0."
-  ]
+   "P 1→0: Review: the name read (Horon) points to Beth-Horon, not to this spring, so no evidence puts the named place here; P is 0.",
+   "29 Nov 2026 (owner's word 29 Nov 2026, 18:46 PT, row B392): row eliminated as a rival for entry 40; levels unchanged"
+  ],
+  "eliminated": {
+   "date": "2026-11-29",
+   "row": "B392",
+   "by": "owner's word 29 Nov 2026, 18:46 PT",
+   "scope": "entry 40 only; the entry 38 row of this place is not changed",
+   "basis": "P 0: kept by entry order only; the name read points to Beth-Horon or to the Ḥorites; no tomb is recorded at the spring",
+   "levels_kept": true
+  }
  },
  {
   "entry": "40",
@@ -5450,11 +5460,12 @@
   },
   "P": {
    "level": 1,
-   "basis": "Here the stoa is taken as a southern portico at the Huldah Gates and Royal Stoa. No proposer is named in the files read, and the Zadok name is unlocated. This is an inference from the scroll's own wording, against Milik's and Puech's Solomon's Portico on the east.",
+   "basis": "Here the stoa is taken as a southern portico at the Huldah Gates and Royal Stoa. No proposer is named in the files read, and the Zadok name is unlocated. This is an inference from the scroll's own wording, against Milik's and Puech's Solomon's Portico on the east. Correction, 29 Nov 2026 (edit-log row D80): the reading has named proposers. Lefkovits 2000 p. 363 nn. 2 and 6 (page image read 29 Nov): 'below the corner of the southern Portico/Stoa' is Pixner (p. 355 and n. 45, 'the Southern Portico (of the Temple)') and Vermes (p. 377). No source read names a tomb at the southern wall. P stays 1.",
    "sources": [
     "tables/phase5_assessments.csv line 28 (Milik and Puech: Solomon's Portico, east side)",
     "tables/phase3_places.csv line 5",
-    "tables/landmark_lexicon_index.csv line 105"
+    "tables/landmark_lexicon_index.csv line 105",
+    "Lefkovits 2000, p. 363 nn. 2, 6 (bucket reading/01 …/Lefkovits 2000 …, PDF p. 384; read 29 Nov 2026)"
    ]
   },
   "F": {
@@ -5488,11 +5499,13 @@
   ],
   "decisive_next": "Any recorded tomb with a pillared vestibule within reach of the southern wall. None is in the tomb lane, and the walled city is outside ASI coverage.",
   "flags": [
-   "The files read name no proposer or basis for the south-wall candidate (phase3_places line 5 lists it only as 51(low) 53(low))."
+   "The files read name no proposer or basis for the south-wall candidate (phase3_places line 5 lists it only as 51(low) 53(low)).",
+   "Corrected 29 Nov 2026 (row D80): the flag above is out of date; Pixner 1983 p. 355 and Vermes p. 377 propose the southern-portico reading (Lefkovits p. 363). Neither is held."
   ],
   "review": [
    "16 Oct 2026: D 1→2 after Perlego read",
-   "16 Oct 2026: Pixner attribution corrected after the direct read (level kept)"
+   "16 Oct 2026: Pixner attribution corrected after the direct read (level kept)",
+   "29 Nov 2026 (owner's word 29 Nov 2026, 18:46 PT, row D80): proposers of the southern-portico reading recorded; row not eliminated; levels kept"
   ]
  },
  {
