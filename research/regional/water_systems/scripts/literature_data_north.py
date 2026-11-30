@@ -2,7 +2,8 @@
 
 Every row codes what the cited pages say; an author's interpretation has label CLAIM and a project inference has
 label INFERENCE, with the reason in `notes`. Attribute values follow PLAN.md §5. No text beyond 12-word quotes.
-Positions: ('itm', easting, northing, precision_m) as printed in the source, or ('ll', lat, lon, precision_m).
+Positions: ('itm', easting, northing, precision_m) or ('oig', easting, northing, precision_m) as printed in the
+source, or ('ll', lat, lon, precision_m).
 
 Sources read for these rows:
   AHOS25  read in full from the owner's PDF (open access).
@@ -10,7 +11,11 @@ Sources read for these rows:
           research/measurements/cycle6/sartaba_amit.md.
   ZB17, GP94S  as recorded in research/assessments/sartaba_hydraulic_control/README.md (page images inspected
           there on 2 October 2026); not re-read here.
-Not yet read for this belt: Faṣayil (Phasaelis) and the Beth Shean valley systems. See the README.
+  ZB19    Zertal & Bar 2019 (Manasseh V): read from the text extraction held in a session folder. The extraction is
+          partly damaged, so printed pages are given only where they survive; Appendix D is cited by section and figure.
+  HIZ16   Hizmi 2016: read through a text reader from the journal's PDF, not on page images. Each coded fact was
+          checked against a short quotation. Check the pages before any use beyond this count.
+Not yet read for this belt: the Beth Shean valley reports (the IAA site does not allow automated reading).
 """
 
 SOURCES = {
@@ -20,6 +25,10 @@ SOURCES = {
               '(Hebrew; repo extract research/assets/plans/aqueducts1989/amit-sartaba-pp215-221.pdf)',
     'ZB17': 'Zertal & Bar 2017, The Manasseh Hill Country Survey IV, pp. 454-456, 470-471 (as recorded in '
             'research/assessments/sartaba_hydraulic_control/README.md)',
+    'ZB19': 'Zertal & Bar 2019, The Manasseh Hill Country Survey V: site 34 Kh. Fusayil (pp. 165-168), site 111 Kh. '
+            'el-Beiyudhat, Archelais North-West (pp. 308-309), Appendix D (the Fasael and ʿAujah aqueducts)',
+    'HIZ16': 'H. Hizmi 2016, "The Toparchy of Salome ... Archelais, Phasaelis, and Livias", Judea and Samaria '
+             'Research Studies 25/2: 137-170',
     'GP94S': 'Garbrecht & Peleg 1994, Biblical Archaeologist 57.3: 168-169 (as recorded in the same README)',
 }
 
@@ -126,3 +135,56 @@ R('SAR-EAST-POOL', 'ZB17', 'p. 471', 'Sartaba small pool and cistern on the east
   date_code='in_hedged', excavated='yes',
   notes='From the summary of the Tsafrir-Magen excavations, which are not published in full. Not tied to the '
         'saddle siphon.')
+
+# ----------------------------------------------------------------------------- Fasael springs, reservoir, Phasaelis
+FAS_SPRINGS = ('oig', 188300, 162000, 100)   # ZB19 site list, site 183 Fasael Springs
+FAS_POOL = ('oig', 190700, 161400, 100)      # ZB19 site list, site 171 Fasael Pool
+PHASAELIS = ('ll', 32.0284, 35.4420, 500)    # WBADB E200 Kh. Faṣayil
+
+R('FAS-AQ', 'ZB19', 'App. D §1.3, Figs 4.1-4.3, 4.9-4.11, 4.17; site 34 §B',
+  'Ancient stone aqueduct from the Fasael Springs to the reservoir and to Phasaelis', 'fasael', 'aqueduct',
+  pt=FAS_SPRINGS, dest_pt=FAS_POOL, head='yes', flow_from='W', feed='spring', named_wadi='Fasael',
+  date_code='undated',
+  notes='Fig. 4.1 plans the springs and the inlet; the ancient aqueduct starts about 60 m east of the join of the '
+        'modern concrete ducts and runs east on the south bank of Nahal Fasael, about 2.5 km and 40 m down to the '
+        'reservoir. At least two stone aqueducts run side by side; their order is not known. It continues to the '
+        'western part of the city centre of Phasaelis. No marker at the head is described. Not dated: survey sherds '
+        'only.')
+R('FAS-RES', 'ZB19', 'App. D §1.6, Figs 4.15-4.16B; site 171', 'Fasael reservoir at the foot of Tell esh-Sheikh Diyab',
+  'fasael', 'reservoir_pool', pt=FAS_POOL, shape='four_sides', great='yes', feed='aqueduct', plaster='yes',
+  dims='N and S sides 43.75 m, W 41.75 m, E 42 m; walls 2.5 m', capacity_m3='6800 (at 5 m depth)',
+  named_wadi='Fasael', date_code='undated',
+  notes='Fed by the aqueduct from the Fasael Springs, which lies on its south side: the order from south to north is '
+        'aqueduct, reservoir, tell, Nahal Fasael. Great: Hizmi 2016 p. 158 calls it a large cistern (45 x 45 m, 7-8 m '
+        'deep, about 15,000 cu m) connected to the Fasael springs. A staircase descends on the west side; one exit '
+        'of about 80 x 80 cm. Date not investigated: the authors say the proposed dates are not founded on fact, and '
+        'suggest an Iron Age origin as a hypothesis. Not called northern.')
+R('PHA-N-RES', 'HIZ16', 'pp. 151-152, Fig. 11', 'Phasaelis Area N, large rectangular cistern', 'phasaelis',
+  'reservoir_pool', pt=PHASAELIS, shape='four_sides', great='yes', north='yes', plaster='yes',
+  dims='30 x 41 m, 9 m deep; walls about 2.8 m', period_as_given='Second Temple period', date_code='in_hedged',
+  excavated='yes', quote='a large rectangular cistern was found',
+  notes='North: Area N is to the north-east of the site; north-east is inside the north class of the amendment '
+        '(45 degrees). Feed left open by owner decision: a 1 m wide aqueduct passes along the outer side of the east '
+        'wall, but the text describes no inlet, and Fig. 11 is a view from above, not a plan that shows a connection. '
+        'An eight-step stairway is in the north-eastern corner. Dated with two other structures to the Second Temple '
+        'period; the evidence for the cistern itself is not given.')
+
+# ----------------------------------------------------------------------------- Archelais (Kh. el-Beiyudat)
+R('ARCH-POOL-C', 'HIZ16', 'p. 144', 'Archelais, plastered sunk pool near the tower ("temple" in the text)', 'archelais',
+  'reservoir_pool', pt=ARCHELAIS, feed='channel', plaster='yes', period_as_given='plaster typical of the Herodian period',
+  date_code='in_hedged', excavated='yes', quote='filled by a conduit on its northwestern side',
+  notes='The conduit enters on the north-west side; the overflow drains east to the fields; two steps by the east '
+        'wall. No dimensions. This is not the storage pool south-west of Archelais (LIT-N-AUJ-ARCH-POOL): that one '
+        'is outside the site.')
+R('ARCH-RIDGE-AQ', 'ZB19', 'p. 309 (Archelais North-West); site 111 §C', 'Principal aqueduct along the et-Tulul ridge, west of Archelais',
+  'archelais', 'aqueduct', pt=ARCHELAIS, feed='aqueduct', named_wadi='ʿAujah', period_as_given='Herodian (Archelaus)',
+  date_code='in_hedged', label='CLAIM',
+  notes='The line lies north-south at the foot of the ridge. That is its orientation, not its flow: the water comes '
+        'from ʿEin el-ʿAujah to the south-west, so flow direction is not coded. Hizmi 2016 p. 146: about 1.5 m wide '
+        'and 0.6 m deep, plastered, visible for 1.2 km, with two branches to the site. It is the end of the system '
+        'of LIT-N-AUJ-MANIL-AQ and LIT-N-AUJ-ARCH-N-AQ. No head here. About 120 m west of and above it is a 40 x 40 m '
+        'courtyard with one especially large boulder; a link to the aqueduct is "probable, but is not certain".')
+R('ARCH-CIS', 'HIZ16', 'p. 146', 'Archelais, two cisterns at the ends of the aqueduct branches', 'archelais', 'cistern',
+  pt=ARCHELAIS, aggregate='yes', count='2', feed='channel', feed_wadi='no', date_code='in_hedged',
+  notes='One near the tower of hewn stone, one near the road station north of the site. Fed by spring water from '
+        'ʿEin el-ʿAujah, not by a wadi.')

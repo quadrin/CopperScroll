@@ -4,8 +4,8 @@ Exploratory. It identifies nothing and changes no registered outcome. The frozen
 
 - **Belt (a project choice):** 31.90–32.55 N, 35.05–35.60 E: the Samaria hills and the Jordan valley up to Beth Shean.
 - **Sources:** `WBADB_data1.xlsx` (hash-pinned) and the 13 ASI online maps whose centre is in the belt (49, 54, 58, 61, 62, 63, 64, 66, 67, 83, 83/1, 83/2, 83/12). The coding rules are those of `scripts/build_survey.py`. Script: `scripts/build_north_belt.py`. Scored with `scripts/score_a1.py` (no place clause, no date FAIL, three direction classes).
-- **Literature rows (added 30 November 2026):** 14 hand-coded rows in `scripts/literature_data_north.py`, for the ʿAujah–Archelais system and for Sartaba. See "Literature rows" below.
-- **Not included yet:** HA-ESI rows, the Manasseh Hill Country Survey volumes, Faṣayil (Phasaelis) and the Beth Shean valley systems. The ASI online maps cover only the north and west edges of the belt; the interior rests on WBADB alone.
+- **Literature rows (added 30 November 2026):** 20 hand-coded rows in `scripts/literature_data_north.py`, for the ʿAujah–Archelais system, Sartaba, the Fasael springs and reservoir, Phasaelis and Archelais. See "Literature rows" below.
+- **Not included yet:** HA-ESI rows and the Beth Shean valley reports. The IAA site for Hadashot Arkheologiyot does not allow automated reading; the reports to read are Zidan 2014 (Bet Sheʽan, Northeast, HA-ESI 126), Harʾel 2015 and Bron 2016 (Bet Sheʾan, Ḥamadya Farmland, HA-ESI 127 and 128). They concern a Byzantine installation, outside the window. The ASI online maps cover only the north and west edges of the belt; the interior rests on WBADB alone.
 
 ## Result
 
@@ -30,8 +30,20 @@ With these rows the belt has its first matches and near matches. They are explor
 - **Entry 21, a stone at the head.** Qanat el-Manil (to Archelais) has a recorded head and a large stone at it: the excavators found a large stone set at the exit from Pool C to regulate the flow (Phase 2, Early Roman by excavated pottery). No other head in either inventory has a stone recorded. The side of the stone is not stated, and the channel runs east, so no branch matches.
 - **Entry 21, main ʿAujah aqueduct.** Head recorded at the spring, which is on the north bank. The only marker is an undated structure of large stones about 10 m west of the springhouse. The aqueduct runs west to east.
 - **Entry 29.** The open rectangular pool at Sartaba has three of the four attributes: fed by a conduit (the author's interpretation), northern (from Amit's Fig. 2) and four-sided. "Great" is not recorded and the pool is not dated by a contact. It is the only reservoir in either inventory with conduit, northern and four sides together.
+- **Entry 29, second reading (Hizmi 2016; Zertal and Bar 2019).** Three reservoirs now have three of the four attributes, each lacking a different one:
+
+  | Reservoir | conduit | great | northern | four sides | date |
+  |---|---|---|---|---|---|
+  | Phasaelis, Area N cistern (30 × 41 m, 9 m deep) | open | yes | yes (north-east of the site) | yes | Second Temple period, evidence not given |
+  | Fasael reservoir at Tell esh-Sheikh Diyab (about 42–44 m a side) | yes | yes | open | yes | not investigated |
+  | Sartaba, open pool by cistern 4 | yes (author) | open | yes (Fig. 2) | yes | not dated |
+
+  - Phasaelis Area N: an aqueduct 1 m wide passes along the outer side of its east wall, but no inlet is described and no plan shows a connection, so the conduit stays open (owner decision).
+  - Fasael reservoir: the aqueduct from the Fasael Springs feeds it from the south side. It lies 2.3 km from the Phasaelis point at a bearing of 328 degrees: north-north-west of the city, but no source calls it northern, and it is beyond 1 km.
+- **Fasael aqueduct.** Head recorded at the springs (Fig. 4.1 plans the inlet); it runs east. No marker at the head is described.
+- **Archelais.** The plastered pool near the tower is filled by a conduit on its north-west side and overflows east (Hizmi p. 144); it is a different pool from the storage pool south-west of the site. The principal aqueduct lies north-south along the ridge west of the city; that is its orientation, not its flow, because the water comes from the south-west. A 40 × 40 m courtyard about 120 m above it has one especially large boulder; the surveyors call a link to the aqueduct probable but not certain.
 - Sartaba's aqueduct collects slope runoff from the west, not a wadi, and its 15 cisterns are fed by it: entry 45's wadi clause fails for them.
 
 ## What this means
 
-Survey data alone cannot test these entries in the north belt: the relations the entries need (the head of a conduit, the side of a marker, "northern" among several reservoirs) are in excavation reports and plans, not in survey lists. Literature rows are now in place for Sartaba and ʿAujah–Archelais. Still to read: Faṣayil (Phasaelis) and the Beth Shean valley systems.
+Survey data alone cannot test these entries in the north belt: the relations the entries need (the head of a conduit, the side of a marker, "northern" among several reservoirs) are in excavation reports and plans, not in survey lists. Literature rows are now in place for Sartaba, ʿAujah–Archelais, the Fasael system and Phasaelis. Still to read: the Beth Shean valley reports. The records that would settle entry 29 here are the excavation plan of Phasaelis Area N (is the east-wall aqueduct connected?) and a dated contact for any of the three reservoirs.
