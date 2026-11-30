@@ -104,7 +104,8 @@ Basis: [Evidence tiers](../../EVIDENCE_TIERS.md). The text above is kept as the 
 - **P.** Rate P from evidence that ties the name to the place independently of any editor.
   - Level 3 is unchanged.
   - Level 2 needs a late name survival at the place. "Most editors accept" no longer counts.
-  - Level 1 is for a placement from entry order or the scroll's own context. The row must name the entry it depends on and say that the dependency is unproven.
+  - Level 1 is only for a tie in the entry's own words: the entry itself links the name to another named place or a stated route. Entry order is not such a tie.
+  - Entry order never gives a P level, with or without a place name. Record a placement from entry order as model metadata: name the entry it depends on and say that the dependency is unproven.
   - An identification proposed by editors, with no surviving name and no independent tie, is **u**, whatever the number of editors. Record the editor and the page as metadata, not as a level.
   - If the entry names no place, or the name is not located anywhere, P is **u**.
 - **F.** Level 0 only if a recorded feature contradicts the entry's own words. "No feature of the kind is reported" is **u**; add the reason (not surveyed, built over, unexcavated, cliff not searched) where the record gives one.
