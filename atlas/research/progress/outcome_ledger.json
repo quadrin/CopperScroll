@@ -12,7 +12,7 @@
     "independently_discriminated_identifications": 0,
     "whole_candidate_exclusions": 0,
     "confirmed_deposit_locations": 0,
-    "documented_conditional_model_exclusions": 2,
+    "documented_conditional_model_exclusions": 5,
     "documented_nonunique_comparator_results": 2,
     "target_coverage_records_audited": 4,
     "verified_fully_excavated_predicted_targets": 0,
@@ -123,6 +123,83 @@
       "surviving_alternatives": [
         "later use",
         "a distinct earlier installation supported by separate fabric"
+      ],
+      "site_excluded": false,
+      "scroll_date_assumed": false
+    },
+    {
+      "id": "X-E09-RECORDED-CISTERN-DISTANCE",
+      "entry": 9,
+      "feature": "recorded cistern mouths near the Golden Gate (Warren Nos. 12-15; the 1869 tank)",
+      "scope": "conditional_model",
+      "result": "excluded_under_stated_conditions",
+      "conditions": [
+        "East Gate taken at the Golden Gate position",
+        "15 or 19 cubits measured from the gate",
+        "only recorded mouths tested"
+      ],
+      "reason": "the nearest recorded mouth (No. 15) is 30.0 m from the gate, Nos. 12-14 are 42-57 m away and the 1869 tank is about 38 m out; 19 cubits is at most about 11 m",
+      "records": [
+        "research/assessments/evidence_components/ratings.json (entry 9, F basis)",
+        "tables/feature_constraints.csv (entry 9)",
+        "research/sources/hexagon_registration_2026-11-11/edit_log_location_grades_and_image_statuses.md (rows B315, B388)"
+      ],
+      "excluded_scope": "the recorded mouths as the cistern of II 7-9 under these conditions",
+      "surviving_alternatives": [
+        "an unrecorded cistern under the debris in front of the gate",
+        "a different ancient gate",
+        "a different measuring point"
+      ],
+      "site_excluded": false,
+      "scroll_date_assumed": false
+    },
+    {
+      "id": "X-E05-SINGLE-GATE-STAIR",
+      "entry": 5,
+      "feature": "passage under the Single Gate (Warren 1867)",
+      "scope": "conditional_model",
+      "result": "excluded_under_stated_conditions",
+      "conditions": [
+        "I 13 read as a stair or winding stair",
+        "the Single Gate passage tested as that stair on Warren 1884 Pl. XXIV"
+      ],
+      "reason": "the section draws a continuous sloped 'floor of drain' on rock and no steps",
+      "records": [
+        "research/sources/hexagon_registration_2026-11-11/edit_log_location_grades_and_image_statuses.md (rows B389, B390)",
+        "archive.org planselevationss00warr, Pl. XX and Pl. XXIV"
+      ],
+      "excluded_scope": "this passage as a stepped or winding descent, as Warren drew it",
+      "surviving_alternatives": [
+        "the foundry or mine reading",
+        "a leftward descent or a recess on the left in another passage",
+        "steps under rubbish that Warren did not record",
+        "the Triple Gate and Double Gate passages (separate)"
+      ],
+      "site_excluded": false,
+      "scroll_date_assumed": false
+    },
+    {
+      "id": "X-E40-LBH-WEST-EXTERIOR",
+      "entry": 40,
+      "feature": "Lower Beth-Horon kokhim tomb (Peleg 2004 Fig. 1)",
+      "scope": "conditional_model",
+      "result": "excluded_under_stated_conditions",
+      "conditions": [
+        "direction read ים (west; Milik, Lefkovits)",
+        "the direction applies to the exterior entrance",
+        "this tomb tested"
+      ],
+      "reason": "the exterior entrance faces south by the north arrow of Fig. 1; niches A and B in the west wall are internal",
+      "records": [
+        "research/logs/findings_log.md (F19.2, F19.3)",
+        "research/assessments/evidence_components/record_conflicts.md (C43)",
+        "research/sources/hexagon_registration_2026-11-11/edit_log_location_grades_and_image_statuses.md (row B391)"
+      ],
+      "excluded_scope": "this tomb's exterior entrance under a west-facing model",
+      "surviving_alternatives": [
+        "Upper Beth-Horon tombs (no plan published)",
+        "another tomb at the lower village",
+        "ברוח as another directional relation"
       ],
       "site_excluded": false,
       "scroll_date_assumed": false
