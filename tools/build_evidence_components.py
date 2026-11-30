@@ -3,7 +3,7 @@
 
 Input:  research/assessments/evidence_components/ratings.json (reviewed ratings, one row per atlas candidate)
 Output: research/assessments/evidence_components/ratings.csv
-        atlas/app/atlas-components.json (compact copy for the atlas; only with --atlas)
+        atlas/app/atlas-components.json (compact copy for the atlas)
 
   python3 tools/build_evidence_components.py            # validate and write outputs
   python3 tools/build_evidence_components.py --check    # validate and fail if outputs are stale
@@ -122,9 +122,12 @@ def render_atlas(rows):
     for r in rows:
         if r["candidate"] is None:
             continue
+        # An open component is null in the atlas copy; "open" lists them. The basis text gets the A1 reason first.
+        basis = {c: ((r[c]["a1"] + " — ") if r[c].get("a1") and r[c]["level"] == OPEN else "") + r[c]["basis"] for c in LEVEL_KEYS}
         out["rows"][key(r)] = {
-            "levels": {c: r[c]["level"] for c in LEVEL_KEYS},
-            "basis": {c: r[c]["basis"] for c in LEVEL_KEYS} | {"U": r["U"]["basis"]},
+            "levels": {c: (None if r[c]["level"] == OPEN else r[c]["level"]) for c in LEVEL_KEYS},
+            "open": r.get("open") or [], "provisional": [c for c in LEVEL_KEYS if r[c].get("provisional")],
+            "basis": basis | {"U": r["U"]["basis"]},
             "u": r["U"]["value"], "weakest": r["weakest"], "label": r["label"], "limitedBy": r["limited_by"],
             "limitingWord": r["R"].get("limiting_word") or "", "next": r.get("decisive_next") or "",
         }
@@ -152,7 +155,6 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--merge", metavar="DIR")
-    ap.add_argument("--atlas", action="store_true", help="also write atlas/app/atlas-components.json")
     a = ap.parse_args()
     atlas = json.loads(ATLAS_DATA.read_text(encoding="utf-8"))
     order = entry_order(atlas)
@@ -167,13 +169,8 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         sys.exit(1)
-    outputs = {CSV_OUT: render_csv(rows),
+    outputs = {CSV_OUT: render_csv(rows), ATLAS_OUT: render_atlas(rows),
                ATLAS_OUT.with_name("atlas-secacah-comparison.json"): render_secacah_comparison()}
-    # The atlas model (atlas-components-model.ts) does arithmetic on the levels. It cannot read an open
-    # component yet, so the atlas copy is written only on request. Until the model changes, the atlas shows
-    # the ratings from before amendment A1.
-    if a.atlas:
-        outputs[ATLAS_OUT] = render_atlas(rows)
     if a.merge:
         outputs[RATINGS] = json.dumps(rows, ensure_ascii=False, indent=1) + "\n"
     if a.check:
