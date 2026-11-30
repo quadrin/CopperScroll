@@ -176,11 +176,14 @@ R('PHA-N-RES', 'HIZ16', 'pp. 151-152, Fig. 11', 'Phasaelis Area N, large rectang
   'reservoir_pool', pt=PHASAELIS, shape='four_sides', great='yes', north='yes', plaster='yes',
   dims='30 x 41 m, 9 m deep; walls about 2.8 m', period_as_given='Second Temple period', date_code='in_hedged',
   excavated='yes', quote='a large rectangular cistern was found',
-  notes='North: Area N is to the north-east of the site; north-east is inside the north class of the amendment '
-        '(45 degrees). Feed left open by owner decision: a 1 m wide aqueduct passes along the outer side of the east '
+  notes='North: qualitative evidence from the excavator. Hizmi 2016 p. 151 puts Area N north-east of the site, '
+        'and his lecture slide "Phasaelis - the site area" points "pool and miqveh" into the north-eastern part of the '
+        'outlined site. Feed left open by owner decision: a 1 m wide aqueduct passes along the outer side of the east '
         'wall, but the text describes no inlet, and Fig. 11 is a view from above, not a plan that shows a connection. '
         'An eight-step stairway is in the north-eastern corner. Dated with two other structures to the Second Temple '
-        'period; the evidence for the cistern itself is not given. A lecture recording (LEC, 8:40-9:20) describes '
+        'period; the evidence for the cistern itself is not given. First-season report: Hizmi 2012, in the Hebrew '
+        'volume In the Highlands\' Depth II (Ariel), a separate report; its abstract gives 30 x 41 m and 7 m deep '
+        '(owner\'s reading; the report itself is not held). The 2016 paper cites it and gives 9 m. A lecture recording (LEC, 8:40-9:20) describes '
         'the same pool as about 40 m a side, 6-7 m deep and plastered, with an aqueduct running along and around its '
         'east side and plaster marks on the steps; the speaker (Hizmi, the excavator) calls its capacity very large. '
         'His slide "Phasaelis - the site area" (north arrow, air photograph) points the label "pool and miqveh" to the '
@@ -212,7 +215,7 @@ R('ARCH-CIS', 'HIZ16', 'p. 146', 'Archelais, two cisterns at the ends of the aqu
 # Map references are New Israel Grid short form (ITM / 10): 24873-903/71254-87 = ITM 248730-249030 / 712540-712870.
 R('BSH-PIPE', 'HAR15', 'Area A, Figs 3-7; with ZID14 Area B, Figs 6-9', 'Terra-cotta pipeline north-east of Scythopolis '
   '(Harʾel Area A and Zidan Area B, probably one installation)', 'bet_shean_ne', 'aqueduct',
-  pt=('itm', 248880, 712700, 200), head='unknown', flow_from='SW', feed='unknown',
+  pt=('itm', 248880, 712700, 200), head='unknown', flow_from='unknown', feed='unknown',
   dims='pipe sections 0.28 m long, 0.23 m outer diameter, in a brick-lined plastered channel 0.5 x 0.35 m',
   period_as_given='Byzantine (authors); HAR15: installed by the 5th c. CE at the latest', date_code='undated',
   excavated='yes', label='CLAIM', quote='The source of the water that fed the channel is not known',
@@ -223,7 +226,9 @@ R('BSH-PIPE', 'HAR15', 'Area A, Figs 3-7; with ZID14 Area B, Figs 6-9', 'Terra-c
         'to be one installation (owner concurs). Source unknown: Nahal Harod to the south, or one of the city\'s '
         'aqueducts (HAR15); a nearby spring or a city aqueduct (ZID14). Date: the 4th-5th c. CE sherds lie above the '
         'pipe, so they give a latest date, not a construction date; the window is not excluded by stratified '
-        'evidence, so date_code is undated. Flow from the south-west: the opposite of "from the north".')
+        'evidence, so date_code is undated. Flow: the excavated section carried water north-east (HAR15: the flow '
+        'through that section). The direction from the system\'s source is open, because the source is not '
+        'identified, so flow_from is not coded.')
 R('BSH-INSP', 'ZID14', 'Area A, Figs 2-4', 'Inspection and cleaning compartment L19 over channel L24, north-east of Scythopolis',
   'bet_shean_ne', 'basin_tank', pt=('itm', 248890, 712750, 100), shape='not_four_sides', plaster='yes',
   feed='channel', dims='three U-shaped walls 0.6 m wide, 1.5 m high; channel 0.7 m wide, covered with basalt slabs',
