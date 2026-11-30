@@ -16,8 +16,8 @@ Not counted here. The 93 candidate ratings are re-rated by hand under A1 in a se
 
 ## Columbaria lane (`research/regional/columbaria/scores.csv`)
 
-- 358 rows. All 358 FAIL the 1 km distance to both Netophah points (N1, N2). These are FAILs of the two placements only.
-- Period: 320 UNKNOWN, 33 MATCH, 5 FAIL. The 5 FAILs become UNKNOWN unless a stratified date supports them.
+- 358 score rows = 179 columbaria in two scopes. All fail the 1 km distance to both Netophah points (N1, N2). These are FAILs of the two placements only.
+- Period: 320 UNKNOWN, 33 MATCH, 5 FAIL score rows. The FAILs become UNKNOWN unless a stratified date supports them.
 
 ## Koḥlit rarity (`research/rarity/kohlit/stage2/addendum_s4/results/unit_results.csv`)
 
