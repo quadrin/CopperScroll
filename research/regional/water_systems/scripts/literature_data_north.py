@@ -16,9 +16,11 @@ Sources read for these rows:
   HIZ16   Hizmi 2016: read through a text reader from the journal's PDF, not on page images. Each coded fact was
           checked against a short quotation. Check the pages before any use beyond this count.
   ZID14, HAR15, BRO16  HA-ESI reports, read from the owner's PDFs in Drive (verified by the owner).
-  LEC     Lecture recording on Phasaelis supplied by the owner (videoplayback_5.mp4, 14 min 23 s). Speaker and date
-          not stated in the file. Read from a machine transcript (Whisper medium, Hebrew) of 8:20-9:45 and from
-          frames; the slides are too small to read. Treat as a lead, not as a published statement.
+  LEC     H. Hizmi, lecture "Phasaelis - Herod's last building project", second Western Benjamin conference
+          (speaker, title and conference from the Daniel Ventura Family Wiki page that hosts the recording and six
+          slide photographs; year not stated there). The excavator reports the first season, directed by him for the
+          Staff Officer of Archaeology. Read from a machine transcript (Whisper medium, Hebrew) of 8:20-9:45 and from
+          the slide photographs on that page. An oral statement by the excavator, not a publication.
 """
 
 SOURCES = {
@@ -35,7 +37,8 @@ SOURCES = {
     'ZID14': 'O. Zidan 2014, "Bet Sheʽan (Northeast)", HA-ESI 126 (permit A-6838; doi 10.69704/jhaesi.116.2004.13697)',
     'HAR15': 'Y. Harʾel 2015, "Bet Sheʾan, Hamadya Farmland", HA-ESI 127 (permit A-6757; doi 10.69704/jhaesi.116.2004.24858)',
     'BRO16': 'H. (E.) Bron 2016, "Bet Sheʾan, Hamadya Farmland", HA-ESI 128 (permit A-6975)',
-    'LEC': 'Lecture on Phasaelis, recording supplied by the owner (videoplayback_5.mp4), 8:20-9:45; machine transcript',
+    'LEC': 'H. Hizmi, lecture on Phasaelis, second Western Benjamin conference (recording and slides on the Daniel '
+           'Ventura Family Wiki); transcript 8:20-9:45 and the slide "Phasaelis - the site area"',
     'GP94S': 'Garbrecht & Peleg 1994, Biblical Archaeologist 57.3: 168-169 (as recorded in the same README)',
 }
 
@@ -165,7 +168,10 @@ R('FAS-RES', 'ZB19', 'App. D §1.6, Figs 4.15-4.16B; site 171', 'Fasael reservoi
         'aqueduct, reservoir, tell, Nahal Fasael. Great: Hizmi 2016 p. 158 calls it a large cistern (45 x 45 m, 7-8 m '
         'deep, about 15,000 cu m) connected to the Fasael springs. A staircase descends on the west side; one exit '
         'of about 80 x 80 cm. Date not investigated: the authors say the proposed dates are not founded on fact, and '
-        'suggest an Iron Age origin as a hypothesis. Not called northern.')
+        'suggest an Iron Age origin as a hypothesis. Not called northern. INFERENCE, not coded: Hizmi\'s lecture slide '
+        '"Phasaelis - the site area" marks a separate "pool" north to north-north-west of the site, beyond a modern '
+        'camp, between the site and the Fasael springs; it is probably this reservoir. It is a separate site about '
+        '2 km away, so "northern" (of its own site complex) stays open.')
 R('PHA-N-RES', 'HIZ16', 'pp. 151-152, Fig. 11', 'Phasaelis Area N, large rectangular cistern', 'phasaelis',
   'reservoir_pool', pt=PHASAELIS, shape='four_sides', great='yes', north='yes', plaster='yes',
   dims='30 x 41 m, 9 m deep; walls about 2.8 m', period_as_given='Second Temple period', date_code='in_hedged',
@@ -176,8 +182,11 @@ R('PHA-N-RES', 'HIZ16', 'pp. 151-152, Fig. 11', 'Phasaelis Area N, large rectang
         'An eight-step stairway is in the north-eastern corner. Dated with two other structures to the Second Temple '
         'period; the evidence for the cistern itself is not given. A lecture recording (LEC, 8:40-9:20) describes '
         'the same pool as about 40 m a side, 6-7 m deep and plastered, with an aqueduct running along and around its '
-        'east side and plaster marks on the steps; the speaker calls its capacity very large. The lecture does not '
-        'describe an inlet either, so the conduit stays open. Its dimensions differ from the article (30 x 41 m, 9 m).')
+        'east side and plaster marks on the steps; the speaker (Hizmi, the excavator) calls its capacity very large. '
+        'His slide "Phasaelis - the site area" (north arrow, air photograph) points the label "pool and miqveh" to the '
+        'north-eastern part of the outlined site, which agrees with "Area N, north-east of the site". The same slide '
+        'marks an "aqueduct or wall" north-west of the site, not joined to the pool. No inlet is described or drawn, '
+        'so the conduit stays open. The lecture dimensions differ from the article (30 x 41 m, 9 m).')
 
 # ----------------------------------------------------------------------------- Archelais (Kh. el-Beiyudat)
 R('ARCH-POOL-C', 'HIZ16', 'p. 144', 'Archelais, plastered sunk pool near the tower ("temple" in the text)', 'archelais',
