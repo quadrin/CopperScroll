@@ -3188,7 +3188,7 @@
   },
   "F": {
    "level": 0,
-   "basis": "SWP describes only 'heaps of stones', not a true tell. No building, bath room or cave is reported. The later catalogue lists only Byzantine plastered basins and cisterns. PADIS 2011 entry 74 (read 17 Oct): Byzantine only (cisterns, plastered basin, tesserae); no building, cave or bath recorded; Augustinović's 1951 plan (Pl. III) marks the site with dots only. No level change (T5).",
+   "basis": "SWP describes only 'heaps of stones', not a true tell. No building, bath room or cave is reported. The later catalogue lists only Byzantine plastered basins and cisterns. PADIS 2011 entry 74 (read 17 Oct): Byzantine only (cisterns, plastered basin, tesserae); no building, cave or bath recorded; Augustinović's 1951 plan (Pl. III) marks the site with dots only. No level change (T5). Correction, 29 Nov 2026 (edit-log row D81): this basis describes the PADIS / EAMENA point. The Mandate Tell el-Qaus (ATQ/722, 13 July 1938) is about 285 m north-west of it, a low mound with undated building remains (SRF 153 image 100269); PADIS gives no coordinate method. The level may describe a different object; it is not changed until Augustinović 1951 pp. 87-92 is read.",
    "sources": [
     "tables/phase5_reports.csv line 64 (SWP III p. 222)",
     "tables/phase5_assessments.csv line 12",
@@ -3198,7 +3198,7 @@
   },
   "D": {
    "level": 0,
-   "basis": "The only dated remains are Byzantine (PADIS / ROSAPAT). SWP gives no date. Nothing places the site in the window.",
+   "basis": "The only dated remains are Byzantine (PADIS / ROSAPAT). SWP gives no date. Nothing places the site in the window. Correction, 29 Nov 2026 (edit-log row D81): this basis describes the PADIS / EAMENA point. The Mandate Tell el-Qaus (ATQ/722, 13 July 1938) is about 285 m north-west of it, a low mound with undated building remains (SRF 153 image 100269); PADIS gives no coordinate method. The level may describe a different object; it is not changed until Augustinović 1951 pp. 87-92 is read.",
    "sources": [
     "research/assessments/entry29_jericho_pools/regional_inventory_2026-10-06.csv J16 (later_only_source_notice)",
     "text/readings.json e30-haqqoz note (PADIS Byzantine remains)"
@@ -3218,9 +3218,12 @@
    "D"
   ],
   "decisive_next": "Any report of pre-Byzantine remains at Tell el-Qos (Augustinović pp. 89-92, cited by Milik but not seen).",
-  "flags": [],
+  "flags": [
+   "F and D rest on the PADIS point, about 285 m from the Mandate tell (row D81, 29 Nov 2026). Row kept, not eliminated: P is 1 with a named proposer."
+  ],
   "review": [
-   "17 Oct 2026: new source read under the frozen tests; no level change"
+   "17 Oct 2026: new source read under the frozen tests; no level change",
+   "29 Nov 2026 (owner's word 29 Nov 2026, 19:22 PT, row D81): object-identity caution added to the F and D basis; row kept; levels unchanged"
   ]
  },
  {
