@@ -111,5 +111,10 @@ Basis: [Evidence tiers](../../EVIDENCE_TIERS.md). The text above is kept as the 
   - If the entry names no place, or the name is not located anywhere, P is **u**.
 - **F.** Level 0 only if a recorded feature contradicts the entry's own words. "No feature of the kind is reported" is **u**; add the reason (not surveyed, built over, unexcavated, cliff not searched) where the record gives one.
 - **D.** Level 0 only if stratified evidence puts the feature outside the window. "No evidence of date" and dates from surface survey alone are **u**. An undated early sighting cannot raise D above 1.
-- **Overall.** Weakest link = the minimum of the components that have a level. List the open components after the label, for example "weak — F; open R, P". A row with fewer than two levelled components has the label "open".
+- **Overall.** Weakest link = the minimum of the components that have a level. List the open components after the label, for example "weak — F; open R, P".
+  - **Level 0 always wins.** Any component at 0 (a positive contradiction) gives the label "none". This overrides every rule below, including the rule for fewer than two levels.
+  - A row with fewer than two levelled components, and no 0, has the label "open".
+  - **"Weak"** does not need R or P. A row with R open and P open can be "weak" on its F and D levels, so that a dated ground feature is not merged with rows that have no evidence.
+  - **"Partial"** needs both sides, the name and the ground: P 2 or higher, F 2 or higher and D 2 or higher, and no levelled component below 2. If P is open or F is open, the row cannot be above "weak".
+  - **"Strong"** needs all four components at 3.
 - Disagreement with an editor's placement, with a consensus or with the placement of a neighbouring entry never lowers a level.
