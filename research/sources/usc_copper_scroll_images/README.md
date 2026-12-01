@@ -1,5 +1,7 @@
 # USC Digital Library: Copper Scroll image index
 
+> **Update, 1 December 2026.** The full-resolution WSRP 1988 masters were obtained after this acquisition and are held: 115 drum-scan TIFFs of segments 2–8 and 10–23 (recto, several lights; `DSS_3Q15_CT<segment>_<light>_T.tif`, 3.4 GB) in the project bucket under `usc/`. They are used in `research/sources/books_usc_2026-10-30/` and in the scroll model. No master of segments 1 and 9 is held. The statements below that full-resolution TIFFs need a USC login describe the public-preview acquisition of 3–4 October 2026 only.
+
 `index.csv` lists every item in the **Copper Scroll** folder of the USC Digital Library (InscriptiFact collection, text 3Q15). There are 942 items. Each row has the catalog data, a link back to the item, and a detailed description of what the image shows.
 
 The repository includes small JPEG thumbnails in `images/medium-res`, added at commit `16df396`. Despite that folder name, these are not medium-resolution previews. Native public item-page previews are now stored separately in `images/previews`. Follow `usc_link` to see the library's item page.
