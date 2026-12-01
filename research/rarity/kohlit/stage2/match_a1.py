@@ -151,7 +151,7 @@ def write(out, units, final):
 def main(xlsx, out_dir, nigro_json=None):
     out = Path(out_dir)
     points = wbadb_points(xlsx)
-    nig = {k: tuple(v) for k, v in json.loads(Path(nigro_json).read_text()).items()} if nigro_json else None
+    nig = {k: tuple(v) for k, v in json.loads(Path(nigro_json).read_text())["points"].items()} if nigro_json else None
     units = M.all_units()
     A0, B0 = M.load_sheets(HERE / "coded" / "A"), M.load_sheets(HERE / "coded" / "B")
     s4a, s4b = M.load_sheets(HERE / "addendum_s4" / "coded_s4" / "A"), M.load_sheets(HERE / "addendum_s4" / "coded_s4" / "B")
