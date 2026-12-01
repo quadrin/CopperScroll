@@ -35,3 +35,11 @@ Protocol: [PREREGISTRATION.md](PREREGISTRATION.md), frozen before any crop was m
 - R open (provisional) → **1**: 18 ʿAṣla; 35 Mar Saba and Hyrcania; 38 ʿAin en-Naṭuf; 57 Gerizim and Jericho–Gerizim; 59 Kh. Ibziq and Kh. Salhab. 31 Doq and ʿAin Duk stay at R 1.
 - P unchanged. Flags recorded: 59 (leans to ו against הבזך), 57 (no ג seen), 31 (blind "leans to ר" and the non-blind "cannot decide").
 - No re-crop round for VIII 8 and XII 4 (owner decision).
+
+## Owner's inspection of the WSRP 1988 masters (1 December 2026)
+
+The owner examined full-resolution crops of the WSRP 1988 TIFF masters (project bucket `usc/`) for these lines. These are direct, non-blind observations on photographs of the original copper. They are logged as metadata and change no verdict above and no rating.
+
+- **XII 4 (entry 57).** On CT21_RB (bottom raking light), בהר and the inverted-V ג at the start of גריזין are clearly visible. This qualifies the blind readers' note ("no ג seen"; first word read ב-ו-ר), which rested on the STDJ 55 copy photograph and radiographs. R stays 1: the middle letters of the name (ר-י-ז) and השיח on segment 22 (CT22) remain corroded and unsettled.
+- **VIII 8 (entry 35).** On CT15_REB and CT15_RET, the last letter of the line has two vertical legs under a flat top: ת or ח, not a single final ן. R stays 1.
+- **XII 8 (entry 59) and VII 11 (entry 31).** No change; both flags stand.
