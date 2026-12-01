@@ -275,3 +275,18 @@ One reader read crops from every lighting of the relevant frames ([first pass](.
 | X 15–16 (49) | Undecidable. |
 
 No rating changes. The notes are in `text/readings.json` (e4, e7, e12, e13, e21, e23, e40, e41) and in the P53 row of the [table](../../tables/plate_check.csv).
+
+## Round 5: anchor and place-name letters of the P ≥ 2 rows (30 November 2026)
+
+Images: STDJ 55 copy A (the single PDF from the project bucket; owner's approval of 30 November 2026). Two fresh blind readers (R9, R10). Protocol, verdicts and reader outputs: [round 5 results](../../registration/plate_check/round5/RESULTS.md); rows R5-P1xx in the [table](../../tables/plate_check.csv).
+
+| Line (entry) | Verdict |
+|---|---|
+| VII 11 (31), place name ד or ר | Blind: leans to ר. Non-blind check: cannot decide. Both kept on record. |
+| VIII 8 (35) | Cannot decide on ביגר (ג; final ר/ד), on ה before the last word, and on its last letter (ן, ת or other). |
+| IX 1 (38) | Cannot decide on the final ך of the first word, or on ט and the final ף of the name. Both readers read ב where the name has נ. |
+| IV 9–10 (18) | The end of IV 9 (העצ): cannot decide. IV 10 opens ל-א: leans. The pit word leans to ב-ש-ו-ח. |
+| XII 4 (57) | Cannot decide on the second letter of the name. Neither reader sees ג. |
+| XII 8 (59) | ב supports; the third letter leans to ו, against ז in הבזך; the final ך leans. |
+
+**Rating changes (owner decision, 30 November 2026).** R open (provisional) → 1 for entries 18, 35 (Mar Saba, Hyrcania), 38, 57 (Gerizim, Jericho–Gerizim) and 59 (Kh. Ibziq, Kh. Salhab); entry 31 stays at R 1. P is unchanged; flags are recorded for 59, 57 and 31 in [ratings.json](../assessments/evidence_components/ratings.json).
