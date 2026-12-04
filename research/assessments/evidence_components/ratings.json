@@ -3112,6 +3112,87 @@
   ]
  },
  {
+  "entry": "25",
+  "lines": "VI 1-6",
+  "candidate": "horvat_geres_miqveh",
+  "candidate_name": "Ḥorvat Geres double-entrance miqveh (rock-cut pier type), Jerusalem hills",
+  "atlas_status": "possible",
+  "atlas_confidence": "low",
+  "anchor_words": [
+   "המערה",
+   "עמודא",
+   "פתחיא",
+   "הצופא מזרח"
+  ],
+  "R": {
+   "level": "u",
+   "limiting_word": "עמודא",
+   "basis": "Cave, two entrances, pillar and north are agreed. The pillar noun has Allegro's platform/terrace alternative (Puech p. 60), which changes the feature sought. Line-initial letters and the direction article are editorial restorations or corrections.",
+   "sources": [
+    "research/measurements/cycle4/puech_entry25.md 'Pillar and alternative cave model', 'Direction, restoration and editorial marks'",
+    "text/readings.json e25-direction",
+    "tables/landmark_lexicon_index.csv lines 41, 56, 57, 118"
+   ],
+   "previous_level": 2,
+   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
+   "provisional": true
+  },
+  "P": {
+   "level": "u",
+   "basis": "The entry names no place. Ḥorvat Geres was chosen on feature grounds: a rock-cut chamber with two openings and a pier between them. It lies in the Jerusalem hills on the Elah road, about 35.5 km W of Kh. Qumran and 18 km W of el-Masiya. The neighbouring entries (E24 on the Jericho–Sekakah route; E26, E27 placed at Qumran and Jericho by entry order) point to the Jericho–Qumran corridor, so entry order weighs against it. No pier-type double-entrance installation is reported in that corridor.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry25_horvat_geres_2026-12-04.md 'The owner's two tests' (1)"
+   ],
+   "a1": "The entry names no place.",
+   "metadata": {
+    "kind": "no_place_name",
+    "detail": "The entry names no place. Any placement from entry order or from an editor is in the basis."
+   }
+  },
+  "F": {
+   "level": 2,
+   "basis": "Zissu and Klein 2026 (pp. 46–48, Fig. 18 on the page image) record an immersion chamber (Space A, 3.6 × 2.7 m, visible height 1.6 m) with two entrances in the east wall separated by a rock-cut pier, both plastered. The northern entrance (1, 0.6 m wide) is the open one; the central one (2) was blocked with hydraulic plaster later. With Fig. 18's north arrow (about NNW) the east wall faces about ENE, 65° ± 15°. Kind, number, pier and northern member are reported. The floor, pool and any deposit point are under sediment and no vestibule exists, so whether a deposit three cubits deep (1.35–1.87 m) fits at the foot of Entrance 1 is undetermined. Note: 'cave' read as a rock-cut chamber is admissible but not discussed by the editors.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry25_horvat_geres_2026-12-04.md 'Ḥorvat Geres', 'The owner's two tests' (2) (Zissu and Klein 2026 pp. 46–48, Figs. 16–19)"
+   ]
+  },
+  "D": {
+   "level": 2,
+   "basis": "The bath is dated by type and by its plaster to the late Second Temple period; the sherds in it are mostly late Second Temple with a few Late Roman–Early Byzantine. The site was occupied in the 1st c. CE (Safrai's Gerasa, destroyed 66–70 CE). Nothing is stratified, and the blocking of Entrance 2 is only 'possibly' late Second Temple.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry25_horvat_geres_2026-12-04.md 'Ḥorvat Geres' (Zissu and Klein 2026 pp. 46–48)"
+   ],
+   "date_class": "B"
+  },
+  "U": {
+   "value": "not unique",
+   "basis": "Named rival features meet the same subset (two openings, a pillar between them, a northern member): IV/17, Twin Cave, XII/53 and el-Masiya; the other pier-type double-entrance miqvaʾot (ʿIsawiya, City of David Installation 11, Tombs of the Kings; Reich, IAA Reports 3 p. 123) are also of the kind. Named-rival rule (RUBRIC.md, U).",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry25_horvat_geres_2026-12-04.md",
+    "research/regional/caves_entry25/README.md"
+   ]
+  },
+  "decisive_next": "Clear Space A, or obtain a measured section with floor and pool levels, to test the three-cubit depth at the foot of Entrance 1. Then look for a pier-type double-entrance installation in the Jericho–Qumran corridor (Netzer 1978; Galor 2002, 2003), which would answer the entry-order objection.",
+  "flags": [
+   "Added 4 Dec 2026 by owner decision as the first test of the double-entrance miqveh branch. Entry order weighs against a Jerusalem-hills site; burial depth undetermined (floor under sediment).",
+   "Coordinate 31.71480 N, 35.08462 E (owner approval, 4 Dec 2026): conversion of the published grid reference 158098/124698 (Zissu and Klein 2026 p. 46; Palestine grid in metres, EPSG:28191 to WGS84), a site reference, not a surveyed entrance."
+  ],
+  "review": [
+   "4 Dec 2026: candidate added (owner decision); rated from Zissu and Klein 2026 pp. 46–48, Figs. 16–19",
+   "4 Dec 2026: map position added from the published grid (owner approval); levels unchanged"
+  ],
+  "open": [
+   "R",
+   "P"
+  ],
+  "weakest": 2,
+  "label": "weak",
+  "limited_by": [
+   "F",
+   "D"
+  ]
+ },
+ {
   "entry": "26",
   "lines": "VI 7-10",
   "candidate": "kh_qumran",
@@ -8075,6 +8156,80 @@
    "P",
    "F",
    "D"
+  ]
+ },
+ {
+  "entry": "59",
+  "lines": "XII 8-9",
+  "candidate": "jer_wall_drain_cisterns",
+  "candidate_name": "Cisterns cut by the Western Wall great drain, under Robinson's Arch, Jerusalem",
+  "atlas_status": "possible",
+  "atlas_confidence": "low",
+  "anchor_words": [
+   "ביבא הגדולא",
+   "הבור",
+   "בתוך הבור"
+  ],
+  "R": {
+   "level": 1,
+   "limiting_word": "הבור (the cistern)",
+   "basis": "This row reads the common noun הבור 'the cistern', the sequence in the project text (Wilmot, Wise); Puech, Lefkovits and Allegro read הבזך (Bezek), Milik הברך. ביבא 'conduit, drain' is agreed apart from a reading Puech rejects. Round 5 plate check (P121, 30 Nov 2026): second letter ב, third leans to ו, last leans to final ך. That is against Bezek and does not confirm the ר of הבור. R 1: a minority reading, not confirmed on the plate.",
+   "sources": [
+    "text/readings.json e59-great-conduit, e59-bezek, e59-house",
+    "registration/plate_check/round5/RESULTS.md (code P121); research/text/plate_check.md §Round 5",
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md"
+   ],
+   "a1": "Graded from the plate (round 5): anchor letters ambiguous or leaning against the reading."
+  },
+  "P": {
+   "level": "u",
+   "basis": "Under the common-noun reading the entry names no place. Jerusalem is chosen on feature grounds (a recorded great drain running through cisterns).",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md"
+   ],
+   "a1": "The entry names no place.",
+   "metadata": {
+    "kind": "no_place_name",
+    "detail": "Under the common-noun reading the entry names no place. Any placement from entry order or from an editor is in the basis."
+   }
+  },
+  "F": {
+   "level": 2,
+   "basis": "Warren (Recovery 1871 pp. 80–83) records the rock-cut canal under Robinson's Arch running through a circular rock-cut cistern 16 ft across and 14 ft 4 in high, with a masonry manhole from the pavement and its bottom 3 ft below the passages, and a second pool 12 ft 9 in across with a manhole and its bottom 3 ft below the canal; a third is cut by the Haram wall. Shukron and Reich 2011 (pp. 160–162) give 4.9 m and 3.87 m and read them as older cisterns breached by the drain, holding water only below the channel floor. A specific great drain through specific cisterns, with sumps, is recorded. The deposit point is unknown, and 'the drain of the cistern' is not the same as 'a drain through the cistern'.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'The feature'"
+   ]
+  },
+  "D": {
+   "level": 2,
+   "basis": "The drain was cut after the first course of the Herodian SW corner; the street over it was paved after 26–36 CE (Pilate coins under the paving), and both were used until 70 CE (Shukron and Reich 2011 pp. 179–181). The cisterns were breached as cisterns before about 30 CE, but the manholes kept the sumps reachable from the street; no fill earlier than 70 is reported (Warren's 8 ft 6 in of mud in 1868 is undated). The chambers' use as sumps in the window is inferred, not dated.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'Date of the drain', 'The owner's test'"
+   ],
+   "date_class": "A-"
+  },
+  "U": {
+   "value": "untested",
+   "basis": "No comparison against other drain-cut cisterns has been run.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md"
+   ]
+  },
+  "decisive_next": "Warren's field notes, or the Robinson's Arch sheets of the PEF portfolio (Warren 1884, Plans, Elevations, Sections; Internet Archive planselevationss00warr, the same PDF the repo uses for Plate VII; not in the bucket, and archive.org is blocked from this session): what lay in the sumps below the 1868 mud, and whether each manhole is bonded to the Herodian pavement course. A dated fill in the sumps earlier than 66 CE, or manholes later than the pavement, defeats the row.",
+  "flags": [
+   "Added 4 Dec 2026 by owner decision under the minority reading הבור ('cistern'). The drain was a refuge and a Roman search target in 70 CE (Josephus, War 6.429ff).",
+   "No coordinate assigned. The southern chamber is under the Robinson's Arch pavement, about 12–20 ft from the Western Wall."
+  ],
+  "review": [
+   "4 Dec 2026: candidate added (owner decision); rated from Warren 1871 pp. 80–83 and Shukron and Reich 2011 pp. 158–185"
+  ],
+  "open": [
+   "P"
+  ],
+  "weakest": 1,
+  "label": "weak",
+  "limited_by": [
+   "R"
   ]
  },
  {
