@@ -3274,6 +3274,86 @@
   ]
  },
  {
+  "entry": "26",
+  "lines": "VI 7-10",
+  "candidate": "x35_cave13",
+  "candidate_name": "Cave X/35 = Patrich and Arubas Cave 13 (balsam juglet cave), 2.8 km N of Kh. Qumran",
+  "atlas_status": "possible",
+  "atlas_confidence": "low",
+  "anchor_words": [
+   "מערה",
+   "פנת?/בסיס",
+   "הרגב/הרגם",
+   "צופא מזרח",
+   "פתח"
+  ],
+  "R": {
+   "level": "u",
+   "limiting_word": "הרגב / הרגם",
+   "basis": "The editions differ in letters and kind. Puech: a cave at the base of a boulder (הרגב), rejecting 'corner'. Lefkovits: a cave of the builder of a sepulcher. Allegro: an inner chamber of a watchtower. The text shown has a heap and a corner (הרגם). The lexicon rates regev low.",
+   "sources": [
+    "text/readings.json e26-regev (Puech 2006 p. 190; 2015 pp. 60–61; Lefkovits pp. 209–212)",
+    "research/feature_workbench/edition_predicates_2026-10-13/entries2_26/README.md 'What changed'",
+    "tables/landmark_lexicon_index.csv line 24"
+   ],
+   "previous_level": 1,
+   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
+   "provisional": true
+  },
+  "P": {
+   "level": "u",
+   "basis": "The entry names no place. X/35 lies in the Qumran cliffs, the district the entry order (the Sokokah group 20–27) points to; entry order gives no P level.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry26_x35_cave13_2026-12-04.md"
+   ],
+   "a1": "The entry names no place.",
+   "metadata": {
+    "kind": "no_place_name",
+    "detail": "The entry names no place. Any placement from entry order or from an editor is in the basis."
+   }
+  },
+  "F": {
+   "level": 2,
+   "basis": "Under Puech's reading (a cave at the base of the boulder, facing east; dig at the entrance), a specific recorded cave matches kind, facing and the boulder relation: a conglomerate cave facing east (opening 5.5 × 1.8 m) with a large boulder and ceiling fall in its north part (Patrich and Arubas, IEJ 39, p. 43); rocks 1–4 lie just inside the mouth, rock 2 at the drip line (ʿAtiqot 41 Region X, Plan 1 p. 180, caption misprinted 'X/57'). Not shown: that the large boulder stood before 70 CE, or the scroll's 'base' relation. Under the heap (הרגם) reading a natural rockfall fits only loosely; under Lefkovits's sepulchre-builder reading nothing fits.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry26_x35_cave13_2026-12-04.md 'The cave', 'Ratings given'",
+    "research/regional/caves_entry25/caves.csv row A41:X/35"
+   ]
+  },
+  "D": {
+   "level": 3,
+   "basis": "Two deliberate deposits in the cave are dated in the window: a Herodian oil juglet buried about 1 m deep in Pit B beside the boulder (Patrich and Arubas p. 49; 1988), and, under fallen rocks 1–4, two Darom lamps, a knife-pared lamp and a year-2 revolt prutah of 67 CE (basket 40, IAA 16538; ʿAtiqot 41 p. 180, permit L-640, 1993). The page prints the lamps '2nd c. CE' but cites pre-73 Masada parallels; Eshel (p. 390) calls them late Second Temple. The finds under the rocks put the rockfall horizon at or after the 67 CE deposit. Limits: the 1993 layer reached only about 0.4 m (cracks to 2.5 m), far above the entry's nine cubits; the finds date use of the cave and the last placement of the rocks, not the boulder's arrival.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry26_x35_cave13_2026-12-04.md 'The cave', 'What would defeat it'"
+   ],
+   "date_class": "A-"
+  },
+  "U": {
+   "value": "untested",
+   "basis": "No comparison has been run. Boulders at cave mouths are common in the Qumran conglomerate cliffs (Allegro photographs aq.3q.1, aq.3q.4, uncaptioned); the Kidron (South) boulder niches with First Revolt coins (ʿAtiqot 41 Region XIV, XIV/2) are a rival outside the Sokokah group.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry26_x35_cave13_2026-12-04.md 'Ratings given'"
+   ]
+  },
+  "weakest": 2,
+  "label": "weak",
+  "limited_by": [
+   "F"
+  ],
+  "decisive_next": "The L-640 basket and locus sheets (IAA archive): depth and context of basket 40 and the lamps, and whether the large boulder of Patrich and Arubas p. 43 is one of rocks 1–4. Then a plate reading of VI 8 (הרגב vs הרגם).",
+  "flags": [
+   "Rated on Puech's reading of VI 8 only; R carries the reading risk.",
+   "Excavation reached about 0.4 m (cracks to 2.5 m); the nine-cubit depth was not tested."
+  ],
+  "review": [
+   "4 Dec 2026: added by owner decision (\"Add X/35 (Patrich & Arubas Cave 13) at ~F 2 / D 3, noting the 0.4 m excavation limit and the 67 CE revolt-coin horizon\"). Edit-log row B471."
+  ],
+  "open": [
+   "R",
+   "P"
+  ]
+ },
+ {
   "entry": "27",
   "lines": "VI 11-13",
   "candidate": "jericho_area",
