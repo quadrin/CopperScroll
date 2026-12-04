@@ -685,6 +685,11 @@
           "placeId": "kh_qumran",
           "status": "possible",
           "confidence": "low"
+        },
+        {
+          "placeId": "el_masiya",
+          "status": "possible",
+          "confidence": "low"
         }
       ],
       "evidence": "The existing IV/17 assessment documents two openings and a rock-cut dividing pillar at Jebel Abu Saraj. The northern member lies on the right of Sion’s Plan 5 after orienting its north arrow. Qumran remains a separate site-level proposal.",
@@ -1486,13 +1491,18 @@
           "placeId": "jer_gethsemane",
           "status": "possible",
           "confidence": "low"
+        },
+        {
+          "placeId": "jericho_tomb_h",
+          "status": "possible",
+          "confidence": "low"
         }
       ],
-      "evidence": "Both Jerusalem candidates rest on entry order; no name places the tomb in Jerusalem. Only generic tombs are recorded near either (ASI 102/420; 102/407, 102/424). If the tomb was reserved for priests, Puech names the tomb of the Benê Ḥezîr in the Kidron valley as one possibility (2015 p. 101). That tomb stands at the Kidron monuments, which are not a candidate for this entry.",
+      "evidence": "Both Jerusalem candidates rest on entry order; no name places the tomb in Jerusalem. Only generic tombs are recorded near either (ASI 102/420; 102/407, 102/424). If the tomb was reserved for priests, Puech names the tomb of the Benê Ḥezîr in the Kidron valley as one possibility (2015 p. 101). That tomb stands at the Kidron monuments, which are not a candidate for this entry. Under the Jericho reading, Jericho Tomb H (the Goliath family tomb) is a candidate: a sealed 1st-century CE ossuary tomb with the most inscriptions of any tomb in Jerusalem or Jericho, its own miqveh, and a benched courtyard sized for the community (Hachlili & Killebrew 1999 pp. 37–50, 155, 164). It names the Goliath family; no inscription is yet matched to the owner word. Its 14 pottery vessels are treated as a coincidence, not as a match to the entry's fourteen vessels.",
       "caution": "The title follows Puech’s reading ירחו, Jericho; the Text tab shows טהור, translated “ritually pure”; Wolters, reading from the metal, also found “pure” there. Under the Jericho reading, the regional tomb lane scored Puech’s branch in the Jericho region, not in Jerusalem. No tomb at either candidate fits the owner phrase (54-L, 54-M: 0 matches). No repository source proposes Gethsemane; Allegro put this tomb among the common graves on the Kidron’s east bank (1960 p. 93).",
       "landmark": "",
       "period": "Not established in the public archaeology index",
-      "sources": "Phase 3 site index; Phase 2 landmark lexicon; Puech 2015 p. 101",
+      "sources": "Phase 3 site index; Phase 2 landmark lexicon; Puech 2015 p. 101; Hachlili & Killebrew 1999 (IAA Reports 7)",
       "featured": false,
       "regionBasis": "editorial model"
     },
@@ -2153,6 +2163,18 @@
       "source": "Sion 2002, ʿAtiqot 41 pp. 61–64, Plan 5 p. 63; entry25_iv17 assessment (2 October 2026)"
     },
     {
+      "id": "el_masiya",
+      "name": "el-Masiya cave (Maʿarat el-Masiya), upper Naḥal Darga, NE of Herodium",
+      "shortName": "el-Masiya cave · Naḥal Darga",
+      "lat": 31.67292,
+      "lon": 35.27082,
+      "precision": "~300 m; approximate conversion of the published grid, not a surveyed mouth",
+      "kind": "point",
+      "region": "region",
+      "note": "A 234 m cave with a 4 × 4 m main mouth described as facing east and a second, lower mouth to its north, separated by a pillar. The plan draws the main mouth opening about ESE; the MALHAM survey form is needed to settle E or ESE. Patrich’s 1984 excavation found three Alexander Jannaeus prutot, uninscribed parchment and pottery of the 1st–early 2nd c. CE; the cave had been robbed.",
+      "source": "Frumkin and Patrich, Nikrot Tzurim 13 (1986) pp. 71–87, Fig. 1a p. 74; position from Frumkin p. 71, Palestine grid 175.75/120.05, converted EPSG:28191 to WGS84 with pyproj (Patrich p. 76 UTM 71545.50665 lies 287 m NE)"
+    },
+    {
       "id": "jer_givati",
       "name": "Givati parking lot: late Second Temple monumental building",
       "shortName": "Givati building · City of David",
@@ -2163,6 +2185,18 @@
       "region": "jerusalem",
       "note": "A monumental building of the 1st century BCE–70 CE (pottery and coins) with a vaulted basement, frescoes and a miqveh wing, destroyed in 70 CE. The excavators link it “not without basis”, with caution, to the Adiabene royal buildings that Josephus places in the Lower City. No find names an owner. Candidate only under the reading משכן = dwelling.",
       "source": "Ben-Ami and Tchekhanovets in Galor and Avni 2011 pp. 231–239; coordinate of the excavation from Wikipedia, Givati Parking Lot dig"
+    },
+    {
+      "id": "jericho_tomb_h",
+      "name": "Jericho cemetery, Tomb H (Goliath family tomb) with its courtyard and miqveh",
+      "shortName": "Jericho Tomb H · Goliath tomb",
+      "lat": null,
+      "lon": null,
+      "precision": "source map only; Hill H at the south end of the Jericho cemetery, about 1 km from the Hasmonean palaces",
+      "kind": "point",
+      "region": "jericho",
+      "note": "A sealed two-chamber kokhim tomb with 22 inscribed ossuaries, an adjoining benched courtyard and a two-pool miqveh. Grave goods of the second half of the 1st c. CE; reopened and resealed after 70 CE. No WGS84 coordinate is assigned until Fig. I.1 is registered.",
+      "source": "Hachlili & Killebrew 1999 (IAA Reports 7) pp. 2–3, 37–50, Fig. I.1"
     }
   ]
 }

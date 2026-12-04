@@ -118,3 +118,17 @@ Basis: [Evidence tiers](../../EVIDENCE_TIERS.md). The text above is kept as the 
   - **"Partial"** needs both sides, the name and the ground: P 2 or higher, F 2 or higher and D 2 or higher, and no levelled component below 2. If P is open or F is open, the row cannot be above "weak".
   - **"Strong"** needs all four components at 3.
 - Disagreement with an editor's placement, with a consensus or with the placement of a neighbouring entry never lowers a level.
+
+## D date class — 2 December 2026 (owner decision)
+
+D says how strong the date evidence is. `D_class` (stored as `D.date_class`) says what that evidence dates. It is descriptive and does not change D or the label. It keeps rows where the feature itself is dated apart from rows that rest only on a site or district being occupied.
+
+- **A**: the feature (or the candidate building itself) is dated by stratified finds or a dated construction phase.
+- **A-**: stratified dating exists, but for the last use or collapse of the feature, or for the complex or the area next to it, not for the feature's construction.
+- **B**: the feature is dated by style, typology, plaster type or an author's phasing, with no stratified evidence.
+- **C**: only the site or complex is shown occupied (excavation, survey sherds or a period label); the feature is undated.
+- **E**: only the district or nearby features are dated.
+- **N**: D is 0, or D is open with nothing dated in the window, or the row is unplaced.
+
+A, A- and B are feature-level dates. C and E are occupation dates. A class is given for open (u) D too, to say what the record holds. At first assignment the 41 D2 rows split A 5, A- 4, B 8, C 23, E 1; the D1 rows B 1, C 3, E 32; the open D rows C 10, E 4, N 3. The audit behind it is in the session note `tell-mugheifir-bar-adon-42-aspect-d-grade-audit-and-zertal-vol5-screen-2026-12-02.md` (project knowledge folder); classes for rows changed by amendment A1 were rechecked against the current D basis.
+
