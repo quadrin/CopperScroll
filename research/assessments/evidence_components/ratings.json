@@ -4083,7 +4083,7 @@
    "a1": "Level kept: the name Doq is attested (1 Macc 16:15) and survives at ʿAin Duk. All editions read דוק; only the landmark word is disputed, and that dispute is rated under R. The project has no plate check of the toponym itself."
   },
   "F": {
-   "level": 1,
+   "level": "u",
    "basis": "Under the guard-post reading, a Hasmonean fortress with its water system (weir, 500 m channel, nine cisterns) is reported on the summit. Its corners and an eastern corner are not documented, and Amit's Fig. 2 plan does not identify a guard post or drying room. Nothing like a drying place is reported. Amit 1989 (p. 225) says the two small pools by the aqueduct served the nearby buildings and the 'guard soldiers stationed in this sector'. That is his reading of what the pools were for, not a recorded guard post at a corner, so F stays 2. EXPOSED (held Jericho-escarpment material, read for its measurements): the 2002 English version of Amit's chapter labels the Fig. 2 double line 'Siege wall' (The Aqueducts of Israel p. 331), where the 1989 Hebrew legend has 'dike'; its two 'towers' are therefore probably siege-work towers (INFERENCE), not outlying guard towers of the fortress. This weakens their use for the guard-post reading. No level change. 29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B380): the project takes Puech's 'drying place' (המשטח) for VII 11; no drying installation is recorded at Doq, and Amit 2002 Fig. 2 (p. 331, page image checked 29 Nov) draws none. F 2→1.",
    "sources": [
     "tables/phase5_assessments.csv line 13",
@@ -4093,7 +4093,9 @@
     "registration/amit1989_doq_extracted.md (p. 225)",
     "research/sources/books_usc_2026-10-30/aqueducts_other_chapters_sweep_2026-10-30.md §3.6 (Amit 2002 pp. 330-335, Fig. 2; EXPOSED)",
     "bucket pdf/01-Aqueducts-of-Israel-2002-indexed-0c0e68f6/p0160.pdf (Fig. 2, p. 331; checked 29 Nov 2026)"
-   ]
+   ],
+   "previous_level": 1,
+   "a1": "4 Dec 2026 (owner's word, 4 Dec 2026): under the adopted drying-place reading (B380) no drying installation of any kind is recorded at Doq. Under A1 'no feature of the kind is reported' is u, not 1; F 1 was a holdover from the guard-post reading. Same treatment as 35 Hyrcania (F u, no dam recorded at the Kidron intake under the dam reading)."
   },
   "D": {
    "level": 2,
@@ -4116,8 +4118,7 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R",
-   "F"
+   "R"
   ],
   "decisive_next": "A specialist review of the VII 11 crack on pls. CCCXLV/CCCLXXI: a narrow ר there would restore hmšmrh and raise R. For D 3, a dated phase of a specific summit or corner structure: Meshel 1978 (Jericho, pp. 35-57) or Netzer's 1982 excavation records. Amit 2002 n. 5 (p. 332) names the December 1982 excavation team: E. Netzer with R. Bar Natan, R. Birger and the author; Bar Natan and Birger are the routes to the Netzer records.",
   "flags": [
@@ -4129,9 +4130,12 @@
    "30 Oct 2026: Fig. 2 'dike' is a siege wall in the 2002 legend (EXPOSED); levels kept",
    "29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B380): F 2→1 under the adopted drying-place reading; label stays weak",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D2, weak. P 3 kept by owner decision: the dispute is in the landmark word, not in the name.",
-   "30 Nov 2026: plate check round 5 (P127); owner's word 30 Nov 2026, 22:21 PT: R stays 1; P 3 unchanged; both verdicts recorded in flags."
+   "30 Nov 2026: plate check round 5 (P127); owner's word 30 Nov 2026, 22:21 PT: R stays 1; P 3 unchanged; both verdicts recorded in flags.",
+   "4 Dec 2026 (owner's word, 4 Dec 2026; edit-log row B464): F 1→u under A1; no drying installation is recorded. Label stays weak, limited by R."
   ],
-  "open": []
+  "open": [
+   "F"
+  ]
  },
  {
   "entry": "31",
