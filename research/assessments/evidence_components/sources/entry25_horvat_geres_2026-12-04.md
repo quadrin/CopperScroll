@@ -18,7 +18,7 @@ Zissu, B. and Klein, E. 2026. "Ritual Baths with Double Entrances in the Jerusal
 
 ## Ḥorvat Geres (pp. 46–48, Figs. 16–19)
 
-- **Position.** Grid ref. 158098/124698 is the Old Israel Grid in metres. The paper's Valley of the Cross reference, 169640/131027, converts to central Jerusalem in the same way. The pyproj conversion EPSG:28191 → WGS84 gives about 31.7148 N, 35.0846 E. **No coordinate is assigned in the atlas.** The site is a 40-dunam ruin at 751 m, at the head of the Roman road from the Elah Valley. Safrai identifies it with the "Gerasa" that was destroyed in 66–70 CE.
+- **Position.** Grid ref. 158098/124698 is the Old Israel Grid in metres. The paper's Valley of the Cross reference, 169640/131027, converts to central Jerusalem in the same way. The pyproj conversion EPSG:28191 → WGS84 gives about 31.7148 N, 35.0846 E. **Map position (owner approval, 4 Dec 2026): 31.71480 N, 35.08462 E**, about 100 m precision; a site reference, not a surveyed entrance. The site is a 40-dunam ruin at 751 m, at the head of the Roman road from the Elah Valley. Safrai identifies it with the "Gerasa" that was destroyed in 66–70 CE.
 - **Feature.**
   - The bath lies on the upper eastern slope, next to the settlement's eastern boundary wall.
   - The immersion chamber is Space A, 3.6 × 2.7 m, with a visible height of 1.6 m.

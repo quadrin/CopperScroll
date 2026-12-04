@@ -2188,13 +2188,13 @@
       "id": "horvat_geres_miqveh",
       "name": "Ḥorvat Geres double-entrance miqveh (rock-cut pier type), Jerusalem hills",
       "shortName": "Ḥorvat Geres · double-entrance miqveh",
-      "lat": null,
-      "lon": null,
-      "precision": "source plan only; the published Old Israel Grid 158098/124698 is not entered without owner approval",
+      "lat": 31.7148,
+      "lon": 35.08462,
+      "precision": "~100 m; conversion of the published site grid reference, not a surveyed entrance",
       "kind": "point",
       "region": "region",
       "note": "A plastered rock-cut immersion chamber (3.6 × 2.7 m) with two entrances in its east wall separated by a rock-cut pier; the northern entrance is the open one and faces about ENE. The floor is under sediment, so the three-cubit depth is untested. The site lies about 35 km W of Qumran, off the Jericho–Qumran line of the neighbouring entries.",
-      "source": "Zissu and Klein, Cercetări Arheologice 33.1 (2026) pp. 46–48, Figs. 16–19"
+      "source": "Zissu and Klein, Cercetări Arheologice 33.1 (2026) pp. 46–48, Figs. 16–19; position from the published grid reference 158098/124698 (p. 46), Palestine grid in metres, converted EPSG:28191 to WGS84 with pyproj (the paper’s Valley of the Cross reference 169640/131027 converts to 31.7719 N, 35.2064 E, as a check)"
     },
     {
       "id": "jer_wall_drain_cisterns",
