@@ -685,6 +685,11 @@
           "placeId": "kh_qumran",
           "status": "possible",
           "confidence": "low"
+        },
+        {
+          "placeId": "el_masiya",
+          "status": "possible",
+          "confidence": "low"
         }
       ],
       "evidence": "The existing IV/17 assessment documents two openings and a rock-cut dividing pillar at Jebel Abu Saraj. The northern member lies on the right of Sion’s Plan 5 after orienting its north arrow. Qumran remains a separate site-level proposal.",
@@ -2156,6 +2161,18 @@
       "region": "jericho",
       "note": "Two-opening pillar cave retained provisionally in the existing entry-25 assessment. Sion’s shared cave-group grid does not locate its individual mouths; no exact WGS84 coordinate is assigned.",
       "source": "Sion 2002, ʿAtiqot 41 pp. 61–64, Plan 5 p. 63; entry25_iv17 assessment (2 October 2026)"
+    },
+    {
+      "id": "el_masiya",
+      "name": "el-Masiya cave (Maʿarat el-Masiya), upper Naḥal Darga, NE of Herodium",
+      "shortName": "el-Masiya cave · Naḥal Darga",
+      "lat": 31.67292,
+      "lon": 35.27082,
+      "precision": "~300 m; approximate conversion of the published grid, not a surveyed mouth",
+      "kind": "point",
+      "region": "region",
+      "note": "A 234 m cave with a 4 × 4 m main mouth described as facing east and a second, lower mouth to its north, separated by a pillar. The plan draws the main mouth opening about ESE; the MALHAM survey form is needed to settle E or ESE. Patrich’s 1984 excavation found three Alexander Jannaeus prutot, uninscribed parchment and pottery of the 1st–early 2nd c. CE; the cave had been robbed.",
+      "source": "Frumkin and Patrich, Nikrot Tzurim 13 (1986) pp. 71–87, Fig. 1a p. 74; position from Frumkin p. 71, Palestine grid 175.75/120.05, converted EPSG:28191 to WGS84 with pyproj (Patrich p. 76 UTM 71545.50665 lies 287 m NE)"
     },
     {
       "id": "jer_givati",
