@@ -3093,10 +3093,11 @@
   "decisive_next": "The MALHAM survey form for el-Masiya: measured azimuth of mouth A and of the northern mouth, and a description of the pillar (rock or built). Then Nikrot Tzurim 8 (Kreisfeld 1983) and 9 (Amit 1984), held in the bucket.",
   "flags": [
    "Added 4 Dec 2026 by owner decision. Needs the MALHAM survey form to confirm whether mouth A faces E or ESE (text says east; plan reads about 100–140°).",
-   "No WGS84 coordinate assigned: the source gives Palestine grid 175.75/120.05 and UTM 71545.50665; conversion left for owner approval."
+   "Coordinate 31.67292 N, 35.27082 E (owner approval, 4 Dec 2026): approximate conversion of the published Palestine grid 175.75/120.05 (EPSG:28191 to WGS84), not a surveyed mouth. Patrich's UTM 71545.50665 lies 287 m NE. To be replaced from the MALHAM survey form."
   ],
   "review": [
-   "4 Dec 2026: candidate added (owner decision); rated from Nikrot Tzurim 13 (Frumkin p. 71, Fig. 1a; Patrich pp. 76–87)"
+   "4 Dec 2026: candidate added (owner decision); rated from Nikrot Tzurim 13 (Frumkin p. 71, Fig. 1a; Patrich pp. 76–87)",
+   "4 Dec 2026: map position added from the published grid (owner approval); levels unchanged"
   ],
   "open": [
    "R",

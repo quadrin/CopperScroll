@@ -13,6 +13,10 @@ Nikrot Tzurim 13 (1986), "Northern Judean Mountains". Held: `gs://copper-scroll-
 - Verbatim: "למערה פתח גדול (ממדיו 4X4 מ') הפונה מזרחה (A). הגישה אליו מאפיק הנחל נוחה. מצפון לפתח הראשי יש פתח משני, נמוך יותר, המופרד באמצעות עמוד מן הפתח הראשי."
   - The cave has a large mouth (4 × 4 m) facing east (A), easy to reach from the wadi bed. North of the main mouth is a second, lower mouth, separated from the main mouth by a pillar (*ʿammud*).
 
+## Map position
+
+Owner approval, 4 December 2026: the published Palestine grid 175.75/120.05 (Frumkin p. 71) converted from EPSG:28191 to WGS84 with pyproj gives **31.67292 N, 35.27082 E**. This is an approximate published-grid conversion, not a surveyed mouth (~300 m). Patrich's UTM 71545.50665 (read as zone 36N 715450/3506650) gives 31.67493 N, 35.27272 E, 287 m to the north-east (azimuth 39°) of the grid point; the two published references agree within that distance. Replace both with the MALHAM survey form position.
+
 ## The plan (Fig. 1a, p. 74, PDF 75)
 
 Mapped by Zeidner and Frumkin, October 1984 (BCRA 5B); north arrow and 10 m bar on the sheet. Mouth A is drawn at the south-east end of the entrance passage and opens between about azimuth 100° and 140° on my reading, so east-south-east rather than due east. The secondary mouth and the pillar are not labelled; a dotted gap north-east of A may be the secondary mouth. The text and the plan agree on "east" only roughly, and the plan does not show the pillar clearly.
