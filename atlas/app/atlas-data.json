@@ -690,6 +690,11 @@
           "placeId": "el_masiya",
           "status": "possible",
           "confidence": "low"
+        },
+        {
+          "placeId": "horvat_geres_miqveh",
+          "status": "possible",
+          "confidence": "low"
         }
       ],
       "evidence": "The existing IV/17 assessment documents two openings and a rock-cut dividing pillar at Jebel Abu Saraj. The northern member lies on the right of Sion’s Plan 5 after orienting its north arrow. Qumran remains a separate site-level proposal.",
@@ -1634,6 +1639,11 @@
           "placeId": "kh_salhab",
           "status": "possible",
           "confidence": "low"
+        },
+        {
+          "placeId": "jer_wall_drain_cisterns",
+          "status": "possible",
+          "confidence": "low"
         }
       ],
       "evidence": "Zertal identifies Eusebius’s two villages called Bezek, 17 miles from Neapolis, with the two Ibziq sites. A kokhim tomb excavated at Kh. Ibziq in 1971 held pottery of the 1st–2nd centuries CE, which fits Puech’s alternative “burial chamber” reading in type. Zertal places the older Bezeq at nearby Kh. Salhab.",
@@ -2173,6 +2183,30 @@
       "region": "region",
       "note": "A 234 m cave with a 4 × 4 m main mouth described as facing east and a second, lower mouth to its north, separated by a pillar. The plan draws the main mouth opening about ESE; the MALHAM survey form is needed to settle E or ESE. Patrich’s 1984 excavation found three Alexander Jannaeus prutot, uninscribed parchment and pottery of the 1st–early 2nd c. CE; the cave had been robbed.",
       "source": "Frumkin and Patrich, Nikrot Tzurim 13 (1986) pp. 71–87, Fig. 1a p. 74; position from Frumkin p. 71, Palestine grid 175.75/120.05, converted EPSG:28191 to WGS84 with pyproj (Patrich p. 76 UTM 71545.50665 lies 287 m NE)"
+    },
+    {
+      "id": "horvat_geres_miqveh",
+      "name": "Ḥorvat Geres double-entrance miqveh (rock-cut pier type), Jerusalem hills",
+      "shortName": "Ḥorvat Geres · double-entrance miqveh",
+      "lat": null,
+      "lon": null,
+      "precision": "source plan only; the published Old Israel Grid 158098/124698 is not entered without owner approval",
+      "kind": "point",
+      "region": "region",
+      "note": "A plastered rock-cut immersion chamber (3.6 × 2.7 m) with two entrances in its east wall separated by a rock-cut pier; the northern entrance is the open one and faces about ENE. The floor is under sediment, so the three-cubit depth is untested. The site lies about 35 km W of Qumran, off the Jericho–Qumran line of the neighbouring entries.",
+      "source": "Zissu and Klein, Cercetări Arheologice 33.1 (2026) pp. 46–48, Figs. 16–19"
+    },
+    {
+      "id": "jer_wall_drain_cisterns",
+      "name": "Cisterns cut by the Western Wall great drain, under Robinson’s Arch, Jerusalem",
+      "shortName": "Great drain cisterns · Robinson’s Arch",
+      "lat": null,
+      "lon": null,
+      "precision": "source plan only; under the Robinson’s Arch pavement about 4–6 m from the Western Wall",
+      "kind": "point",
+      "region": "jerusalem",
+      "note": "Two circular rock-cut cisterns (about 4.9 m and 3.9 m across) breached by the Herodian drain, each with a masonry manhole from the street and a sump about 1 m below the channel floor. The drain and street were in use until 70 CE. Tested under the minority reading הבור “the cistern”.",
+      "source": "Wilson and Warren, The Recovery of Jerusalem (1871) pp. 80–83; Shukron and Reich, New Studies in the City of David 6 (2011) pp. 158–185"
     },
     {
       "id": "jer_givati",
