@@ -3083,8 +3083,8 @@
    "date_class": "C"
   },
   "U": {
-   "value": "untested",
-   "basis": "Not in the caves_entry25 inventory or the ledger. IV/17, Twin Cave and XII/53 are documented caves with two openings and a pillar, so the feature is not unique; no comparison has been run.",
+   "value": "not unique",
+   "basis": "Named rival features in the record meet the same subset (two openings, a pillar between them, a northern member): IV/17 (Sion 2002 Plan 5), Twin Cave and XII/53 (caves lane, both-mouths all-match). The rubric counts a named rival feature as 'not unique' without a ledger run (RUBRIC.md, U; e.g. the Strouthion pools for Bethesda). No registered comparison has been run.",
    "sources": [
     "research/assessments/evidence_components/sources/entry25_el_masiya_2026-12-04.md",
     "research/regional/caves_entry25/README.md"
@@ -3097,7 +3097,8 @@
   ],
   "review": [
    "4 Dec 2026: candidate added (owner decision); rated from Nikrot Tzurim 13 (Frumkin p. 71, Fig. 1a; Patrich pp. 76–87)",
-   "4 Dec 2026: map position added from the published grid (owner approval); levels unchanged"
+   "4 Dec 2026: map position added from the published grid (owner approval); levels unchanged",
+   "4 Dec 2026: U untested→not unique, on the rubric's named-rival rule (as for 55 Bethesda and 25 IV/17)."
   ],
   "open": [
    "R",
@@ -3313,14 +3314,16 @@
    ]
   },
   "D": {
-   "level": "u",
-   "basis": "The ASI period list is Herodian, Roman, Late Roman, Byzantine. That is a survey label, not a stratified date.",
+   "level": 2,
+   "basis": "Kloner and Zissu 2003 (pp. 133–136) date the construction and use of the complex to the middle of the 1st c. CE, with use until 70 CE, from architectural comparison and finds; they set later bone-filled coffins apart from the original use (p. 136). This is an author's dating of the monument, not a stratified one: class B, the same basis as 48 Absalom's Monument (D 2, B, Kloner–Zissu pp. 142–143). Josephus places Helena's burial in the three-pyramid tomb north of the city (as cited by Ben-Ami and Tchekhanovets 2011 p. 238), consistent with the date but dependent on the Helena attribution. The ASI 102/320 period list (Herodian, Roman, Late Roman, Byzantine) is a survey label and is not used for the level.",
    "sources": [
+    "research/sources/kloner_zissu2003_targeted_2026-10-12/README.md lines 27, 29 (KZ pp. 133–136)",
+    "registration/galor_avni2011_unearthing_extracted.md (ch. 13, p. 238)",
     "research/regional/asi_jerusalem/README.md 'jer_tombs_kings (entry 27)'"
    ],
    "previous_level": 2,
-   "a1": "The date is a survey period list, not a stratified date.",
-   "date_class": "C"
+   "a1": "4 Dec 2026: the earlier A1 basis cited only the ASI survey label; the held Kloner–Zissu dating of the monument gives D 2 (B), as for entry 48.",
+   "date_class": "B"
   },
   "U": {
    "value": "not unique",
@@ -3330,9 +3333,10 @@
    ]
   },
   "weakest": 2,
-  "label": "open",
+  "label": "weak",
   "limited_by": [
-   "F"
+   "F",
+   "D"
   ],
   "decisive_next": "An independent reading decision on משכן (tomb vs dwelling) and on whether the queen can be Helena; the archaeology of 102/320 is not the limit.",
   "flags": [
@@ -3341,12 +3345,12 @@
   "review": [
    "P 1→0: Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence).",
    "16 Oct 2026: F basis updated after Unearthing Jerusalem ch. 13 was read (level kept)",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P0 F2 D2, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P0 F2 D2, none.",
+   "4 Dec 2026: D u→2 (class B). The D basis now cites Kloner–Zissu 2003 pp. 133–136 (mid-1st c. CE by architecture and finds) instead of the ASI survey period list, on the same standard as entry 48."
   ],
   "open": [
    "R",
-   "P",
-   "D"
+   "P"
   ]
  },
  {
@@ -3521,18 +3525,18 @@
    "[ירחו] (restored)"
   ],
   "R": {
-   "level": "u",
+   "level": 1,
    "limiting_word": "קי◦ … / [ירחו]",
-   "basis": "The place word after 'conduit of' is damaged. Puech restores 'collection [of the waters]', Milik qy[ṣyṣ], Eshel Qi[dron]. Puech judges Kidron too long for the gap. Jericho is not preserved; it exists only in Puech's restoration of VII 4. The lexicon rates qibbuts low.",
+   "basis": "The place word after 'conduit of' is damaged. Puech restores 'collection [of the waters]', Milik qy[ṣyṣ], Eshel Qi[dron]. Puech judges Kidron too long for the gap. Jericho is not preserved; it exists only in Puech's restoration of VII 4. The lexicon rates qibbuts low. Plate check of 4 Dec 2026 (non-blind; STDJ 55 pl. CCCLXXI copy, pl. CCCXLVI radiographs): באמא and ש are clear, then the fragment edge; no letters of the place word are visible, and Puech's own facsimile (pl. CCCLXXII) draws them in dashed outline. Jericho (VII 4) is in the lacuna with no traces. R 1, as for 16 Hyrcania and 21 Qumran.",
    "sources": [
     "text/readings.json e29-qi (Puech 2015 pp. 62-64 n. 252; Eshel CSS pp. 103-105 and p. 105 n. 31)",
     "text/readings.json e29-reservoir (Puech 2006 restoration; Lefkovits leaves the space unrestored)",
     "tables/landmark_lexicon_index.csv qibbuts (low), jericho (VII 4 restored), ashiah (medium-high)",
-    "research/assessments/entry29_jericho_pools/README.md 'Hypothesis and source scope' (Puech pp. 62-65: Jericho entirely restored)"
+    "research/assessments/entry29_jericho_pools/README.md 'Hypothesis and source scope' (Puech pp. 62-65: Jericho entirely restored)",
+    "research/text/plate_check_vii3_2026-12-04.md"
    ],
    "previous_level": 1,
-   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
-   "provisional": true
+   "a1": "The place word in VII 3 is restored: a lacuna with no letters visible on the copy or the radiographs (plate check 4 Dec 2026)."
   },
   "P": {
    "level": "u",
@@ -3578,11 +3582,10 @@
     "research/progress/outcome_ledger.json nonunique_comparator_results N-JERICHO-27-CUBIT; candidate_assessments A-E29-JERICHO"
    ]
   },
-  "weakest": 2,
+  "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "F",
-   "D"
+   "R"
   ],
   "decisive_next": "A section at the end of the northern supply channel or an enlarged photo of the Plan 14 pool walls: a preserved, phase-dated inlet or aperture on the northern early pool. Netzer 2001 Plan 14 (photographed 21 Oct) has no phase key and no legible inlet; Netzer 1978 p. 13 gives inflow W / outflow E for the pool without positions or levels. Earlier wording began 'Plan 14 of Netzer 2001 (pocket sheet, not in the scan)'. The reading limit (restored Jericho) cannot be raised from the archaeology.",
   "flags": [
@@ -3593,10 +3596,10 @@
    "P 1→3: Review: under the restored reading the name is located independently; the restoration itself is rated under R, as for Beth-Horon in entry 40. P is 3 for this district.",
    "16 Oct 2026: decisive_next updated after Netzer 2001 pp. 74-84 was read (levels kept)",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F2 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F2 D2, weak.",
+   "4 Dec 2026: R u→1 after the VII 3 plate check (non-blind, lowering only); research/text/plate_check_vii3_2026-12-04.md."
   ],
   "open": [
-   "R",
    "P"
   ]
  },
@@ -3613,18 +3616,18 @@
    "[ירחו] (restored)"
   ],
   "R": {
-   "level": "u",
+   "level": 1,
    "limiting_word": "קי◦ … / [ירחו]",
-   "basis": "The place word after 'conduit of' is damaged. Puech restores 'collection [of the waters]', Milik qy[ṣyṣ], Eshel Qi[dron]. Puech judges Kidron too long for the gap. Jericho is not preserved; it exists only in Puech's restoration of VII 4. The lexicon rates qibbuts low.",
+   "basis": "The place word after 'conduit of' is damaged. Puech restores 'collection [of the waters]', Milik qy[ṣyṣ], Eshel Qi[dron]. Puech judges Kidron too long for the gap. Jericho is not preserved; it exists only in Puech's restoration of VII 4. The lexicon rates qibbuts low. Plate check of 4 Dec 2026 (non-blind; STDJ 55 pl. CCCLXXI copy, pl. CCCXLVI radiographs): באמא and ש are clear, then the fragment edge; no letters of the place word are visible, and Puech's own facsimile (pl. CCCLXXII) draws them in dashed outline. Jericho (VII 4) is in the lacuna with no traces. R 1, as for 16 Hyrcania and 21 Qumran.",
    "sources": [
     "text/readings.json e29-qi (Puech 2015 pp. 62-64 n. 252; Eshel CSS pp. 103-105 and p. 105 n. 31)",
     "text/readings.json e29-reservoir (Puech 2006 restoration; Lefkovits leaves the space unrestored)",
     "tables/landmark_lexicon_index.csv qibbuts (low), jericho (VII 4 restored), ashiah (medium-high)",
-    "research/assessments/entry29_jericho_pools/README.md 'Hypothesis and source scope' (Puech pp. 62-65: Jericho entirely restored)"
+    "research/assessments/entry29_jericho_pools/README.md 'Hypothesis and source scope' (Puech pp. 62-65: Jericho entirely restored)",
+    "research/text/plate_check_vii3_2026-12-04.md"
    ],
    "previous_level": 1,
-   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
-   "provisional": true
+   "a1": "The place word in VII 3 is restored: a lacuna with no letters visible on the copy or the radiographs (plate check 4 Dec 2026)."
   },
   "P": {
    "level": "u",
@@ -3671,6 +3674,7 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
+   "R",
    "F",
    "D"
   ],
@@ -3681,10 +3685,10 @@
   "review": [
    "P 1→3: Review: under the restored reading the name is located independently; the restoration itself is rated under R, as for Beth-Horon in entry 40. P is 3 for this district.",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D1, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D1, weak.",
+   "4 Dec 2026: R u→1 after the VII 3 plate check (non-blind, lowering only); research/text/plate_check_vii3_2026-12-04.md."
   ],
   "open": [
-   "R",
    "P"
   ]
  },
@@ -3701,18 +3705,18 @@
    "[ירחו] (restored)"
   ],
   "R": {
-   "level": "u",
+   "level": 1,
    "limiting_word": "קי◦ … / [ירחו]",
-   "basis": "The place word after 'conduit of' is damaged. Puech restores 'collection [of the waters]', Milik qy[ṣyṣ], Eshel Qi[dron]. Puech judges Kidron too long for the gap. Jericho is not preserved; it exists only in Puech's restoration of VII 4. The lexicon rates qibbuts low.",
+   "basis": "The place word after 'conduit of' is damaged. Puech restores 'collection [of the waters]', Milik qy[ṣyṣ], Eshel Qi[dron]. Puech judges Kidron too long for the gap. Jericho is not preserved; it exists only in Puech's restoration of VII 4. The lexicon rates qibbuts low. Plate check of 4 Dec 2026 (non-blind; STDJ 55 pl. CCCLXXI copy, pl. CCCXLVI radiographs): באמא and ש are clear, then the fragment edge; no letters of the place word are visible, and Puech's own facsimile (pl. CCCLXXII) draws them in dashed outline. Jericho (VII 4) is in the lacuna with no traces. R 1, as for 16 Hyrcania and 21 Qumran.",
    "sources": [
     "text/readings.json e29-qi (Puech 2015 pp. 62-64 n. 252; Eshel CSS pp. 103-105 and p. 105 n. 31)",
     "text/readings.json e29-reservoir (Puech 2006 restoration; Lefkovits leaves the space unrestored)",
     "tables/landmark_lexicon_index.csv qibbuts (low), jericho (VII 4 restored), ashiah (medium-high)",
-    "research/assessments/entry29_jericho_pools/README.md 'Hypothesis and source scope' (Puech pp. 62-65: Jericho entirely restored)"
+    "research/assessments/entry29_jericho_pools/README.md 'Hypothesis and source scope' (Puech pp. 62-65: Jericho entirely restored)",
+    "research/text/plate_check_vii3_2026-12-04.md"
    ],
    "previous_level": 1,
-   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
-   "provisional": true
+   "a1": "The place word in VII 3 is restored: a lacuna with no letters visible on the copy or the radiographs (plate check 4 Dec 2026)."
   },
   "P": {
    "level": "u",
@@ -3756,6 +3760,7 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
+   "R",
    "F",
    "D"
   ],
@@ -3765,10 +3770,10 @@
   ],
   "review": [
    "P 1→3: Review: under the restored reading the name is located independently; the restoration itself is rated under R, as for Beth-Horon in entry 40. P is 3 for this district.",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D1, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D1, weak.",
+   "4 Dec 2026: R u→1 after the VII 3 plate check (non-blind, lowering only); research/text/plate_check_vii3_2026-12-04.md."
   ],
   "open": [
-   "R",
    "P"
   ]
  },
@@ -3784,18 +3789,18 @@
    "האשיח הצפוני הגדול"
   ],
   "R": {
-   "level": "u",
+   "level": 1,
    "limiting_word": "קי◦ … / [ירחו]",
-   "basis": "The place word after 'conduit of' is damaged. Puech restores 'collection [of the waters]', Milik qy[ṣyṣ], Eshel Qi[dron]. Puech judges Kidron too long for the gap. Jericho is not preserved; it exists only in Puech's restoration of VII 4. The lexicon rates qibbuts low.",
+   "basis": "The place word after 'conduit of' is damaged. Puech restores 'collection [of the waters]', Milik qy[ṣyṣ], Eshel Qi[dron]. Puech judges Kidron too long for the gap. Jericho is not preserved; it exists only in Puech's restoration of VII 4. The lexicon rates qibbuts low. Plate check of 4 Dec 2026 (non-blind; STDJ 55 pl. CCCLXXI copy, pl. CCCXLVI radiographs): באמא and ש are clear, then the fragment edge; no letters of the place word are visible, and Puech's own facsimile (pl. CCCLXXII) draws them in dashed outline. Jericho (VII 4) is in the lacuna with no traces. R 1, as for 16 Hyrcania and 21 Qumran.",
    "sources": [
     "text/readings.json e29-qi (Puech 2015 pp. 62-64 n. 252; Eshel CSS pp. 103-105 and p. 105 n. 31)",
     "text/readings.json e29-reservoir (Puech 2006 restoration; Lefkovits leaves the space unrestored)",
     "tables/landmark_lexicon_index.csv qibbuts (low), jericho (VII 4 restored), ashiah (medium-high)",
-    "research/assessments/entry29_jericho_pools/README.md 'Hypothesis and source scope' (Puech pp. 62-65: Jericho entirely restored)"
+    "research/assessments/entry29_jericho_pools/README.md 'Hypothesis and source scope' (Puech pp. 62-65: Jericho entirely restored)",
+    "research/text/plate_check_vii3_2026-12-04.md"
    ],
    "previous_level": 1,
-   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
-   "provisional": true
+   "a1": "The place word in VII 3 is restored: a lacuna with no letters visible on the copy or the radiographs (plate check 4 Dec 2026)."
   },
   "P": {
    "level": "u",
@@ -3845,11 +3850,10 @@
     "research/assessments/sartaba_hydraulic_control/README.md"
    ]
   },
-  "weakest": 2,
+  "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "F",
-   "D"
+   "R"
   ],
   "decisive_next": "An independent reading of the VII 3 gap that makes Qi[dron] fit (or excludes it). On the ground: the inlet of the northern basin and a dated pool-edge surface. Earlier wording ended '(Patrich 2002 JRA Suppl. 46 pp. 336-352, unread)'; read 21 Oct, it describes no inlet.",
   "flags": [
@@ -3859,10 +3863,10 @@
    "P kept at 1: the restored name is Kidron, tied to Hyrcania only by Eshel.",
    "17 Oct 2026: Patrich 1989 read first-hand; no level change (T2)",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F2 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F2 D2, weak.",
+   "4 Dec 2026: R u→1 after the VII 3 plate check (non-blind, lowering only); research/text/plate_check_vii3_2026-12-04.md."
   ],
   "open": [
-   "R",
    "P"
   ]
  },
@@ -7407,14 +7411,15 @@
   },
   "D": {
    "level": 2,
-   "basis": "The complex's 1st-c. use rests on John 5:2, and now on a first-hand report: Duprez 1970 dates both pools to the 2nd c. BCE (p. 37, page image) and has them made useless when Agrippa I's wall stopped their winter filling (he died in 44 CE; p. 36). No stratified date for the smaller basin is recorded. Gibson dates both pools Herodian (31-22 BCE; 2005 p. 286, 2011 pp. 24-25, 41) from masonry and building order, with no stratified finds, against Duprez's 2nd c. BCE; both views have the pools standing in the window. No level change (U8). Pierre and Rousée 1981 pp. 24-25, 33, 42: two stages, not one double pool: the dam and north basin in the Judahite monarchy ('époque royale'), the south basin and the vault over the canal Hellenistic, about Simon son of Onias (220-195). Dated by technique and texts, no sealed finds. So the twin state is post-c. 200 BCE, standing in the window. No level change.",
+   "basis": "The complex's 1st-c. use rests on John 5:2, and now on a first-hand report: Duprez 1970 dates both pools to the 2nd c. BCE (p. 37, page image) and has them made useless when Agrippa I's wall stopped their winter filling (he died in 44 CE; p. 36). No stratified date for the smaller basin is recorded. Gibson dates both pools Herodian (31-22 BCE; 2005 p. 286, 2011 pp. 24-25, 41) from masonry and building order, with no stratified finds, against Duprez's 2nd c. BCE; both views have the pools standing in the window. No level change (U8). Pierre and Rousée 1981 pp. 24-25, 33, 42: two stages, not one double pool: the dam and north basin in the Judahite monarchy ('époque royale'), the south basin and the vault over the canal Hellenistic, about Simon son of Onias (220-195). Dated by technique and texts, no sealed finds. So the twin state is post-c. 200 BCE, standing in the window. No level change. Devillers 1999 (RB 106, pp. 179–181) says the large basins were out of service in the time of Jesus, with healing baths in the grottoes to the east; Reich (Sefer Yerushalayim ch. 16, pp. 472–483, pages not re-checked) gives the pools an Early Roman attribution. Open conflict, not a ruling-out: even the earliest disuse proposed (Duprez: when Agrippa I's wall cut the filling, by 44 CE) leaves the pools standing in the window, and a disused basin is still a place one can enter. The test is the excavators' section of the south-basin steps (Pierre and Rousée 1981). No level change.",
    "sources": [
     "tables/phase5_assessments.csv line 30",
     "tables/phase5_reports.csv lines 197-198",
     "registration/bethesda_jstor_2026-10-16_extracted.md (von Wahlde 2009 pp. 120-123: northern pool fed until 41-44 CE; Gibson: both pools c. 25 BCE)",
     "registration/duprez1970_extracted.md (pp. 35-37)",
     "registration/gibson2005_2011_bethesda_extracted.md",
-    "research/sources/nli_photos_2026-10-21/probatique_poc31_1981.md"
+    "research/sources/nli_photos_2026-10-21/probatique_poc31_1981.md",
+    "Devillers 1999, 'Une piscine peut en cacher une autre', RB 106 pp. 175–205 (Drive R4; session note session-2026-12-04-backlog-jerusalem-sites.md §5, §11)"
    ],
    "date_class": "B"
   },
@@ -7440,7 +7445,8 @@
   "review": [
    "17 Oct 2026: D basis and flag updated from Duprez 1970; levels unchanged",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P2 F2 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P2 F2 D2, weak.",
+   "4 Dec 2026: Devillers 1999 vs Reich logged in the D basis as an open conflict; D 2 kept."
   ],
   "open": [
    "P"
