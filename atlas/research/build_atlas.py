@@ -128,6 +128,9 @@ revised_candidates['27']=[{'placeId':'jer_givati','status':'possible','confidenc
 # No coordinate is assigned: the report gives no grid; Hill H is the southern end of the cemetery (Hachlili & Killebrew 1999 Fig. I.1).
 places['jericho_tomb_h']={'id':'jericho_tomb_h','name':'Jericho cemetery, Tomb H (Goliath family tomb) with its courtyard and miqveh','shortName':'Jericho Tomb H · Goliath tomb','lat':None,'lon':None,'precision':'source map only; Hill H at the south end of the Jericho cemetery, about 1 km from the Hasmonean palaces','kind':'point','region':'jericho','note':'A sealed two-chamber kokhim tomb with 22 inscribed ossuaries, an adjoining benched courtyard and a two-pool miqveh. Grave goods of the second half of the 1st c. CE; reopened and resealed after 70 CE. No WGS84 coordinate is assigned until Fig. I.1 is registered.','source':'Hachlili & Killebrew 1999 (IAA Reports 7) pp. 2–3, 37–50, Fig. I.1'}
 revised_candidates['54']=[{'placeId':'jericho_tomb_h','status':'possible','confidence':'low'}]
+# 4 December 2026, owner decision: cave X/35 (Patrich and Arubas Cave 13) added for entry 26 under Puech's boulder reading. No coordinate assigned; the cave inventory's printed-grid point (OIG 19380/13015) awaits a separate owner decision.
+places['x35_cave13']={'id':'x35_cave13','name':'Cave X/35 = Patrich and Arubas Cave 13 (balsam juglet cave)','shortName':'Cave X/35 · Qumran cliffs','lat':None,'lon':None,'precision':'none assigned; inventory printed grid OIG 19380/13015 not yet adopted','kind':'point','region':'jericho','note':'A conglomerate cave 2.8 km north of Kh. Qumran, facing east, with a large boulder and ceiling fall in its north part. A Herodian oil juglet was buried beside the boulder; under fallen rocks just inside the mouth the 1993 excavation found two Darom lamps, a knife-pared lamp and a year-2 revolt prutah (67 CE). The excavated layer was only about 0.4 m deep.','source':'Patrich and Arubas, IEJ 39 (1989) pp. 43–59; Yattah, Kam and Ben-Haim, ʿAtiqot 41 (2002) pp. 173–186, p. 180 and Plan 1'}
+revised_candidates['26']=[{'placeId':'x35_cave13','status':'possible','confidence':'low'}]
 places['jer_siloam']['note']='The inherited coordinate anchors the wider Siloam complex (~300 m). It does not select a particular pool or trough.'
 places['mar_saba']['note']='Mar Saba is one proposed stretch of the Kidron gorge. The escarpment exit remains another possibility.'
 specific={
@@ -273,7 +276,7 @@ editorial_model={'note':"Region, 'preferred' status, entry status and the low/me
                  'fields':['entries[].region','entries[].status','entries[].confidence','entries[].candidates[].status','entries[].candidates[].confidence'],
                  'rules':'https://github.com/quadrin/CopperScroll/blob/main/research/EVIDENCE_TIERS.md'}
 out={'snapshot':'e3b51ce6523e947fe217a630d64fa16486fc3c7c','reviewDate':'12 October 2026','editorialModel':editorial_model,'entries':entries,'places':list(places.values())}
-assert len(entries)==61 and len(places)==46
+assert len(entries)==61 and len(places)==47
 assert all(c['placeId'] in places for e in entries for c in e['candidates'])
 (root.parent/'app/atlas-data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
 print(f'Built {len(entries)} entries and {len(places)} places; {sum(p["lat"] is not None for p in places.values())} mapped anchors.')

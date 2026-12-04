@@ -719,6 +719,11 @@
           "placeId": "kh_qumran",
           "status": "possible",
           "confidence": "low"
+        },
+        {
+          "placeId": "x35_cave13",
+          "status": "possible",
+          "confidence": "low"
         }
       ],
       "evidence": "The public site index retains these candidates for comparison. It supplies no uniquely identified landmark for this entry.",
@@ -2231,6 +2236,18 @@
       "region": "jericho",
       "note": "A sealed two-chamber kokhim tomb with 22 inscribed ossuaries, an adjoining benched courtyard and a two-pool miqveh. Grave goods of the second half of the 1st c. CE; reopened and resealed after 70 CE. No WGS84 coordinate is assigned until Fig. I.1 is registered.",
       "source": "Hachlili & Killebrew 1999 (IAA Reports 7) pp. 2–3, 37–50, Fig. I.1"
+    },
+    {
+      "id": "x35_cave13",
+      "name": "Cave X/35 = Patrich and Arubas Cave 13 (balsam juglet cave)",
+      "shortName": "Cave X/35 · Qumran cliffs",
+      "lat": null,
+      "lon": null,
+      "precision": "none assigned; inventory printed grid OIG 19380/13015 not yet adopted",
+      "kind": "point",
+      "region": "jericho",
+      "note": "A conglomerate cave 2.8 km north of Kh. Qumran, facing east, with a large boulder and ceiling fall in its north part. A Herodian oil juglet was buried beside the boulder; under fallen rocks just inside the mouth the 1993 excavation found two Darom lamps, a knife-pared lamp and a year-2 revolt prutah (67 CE). The excavated layer was only about 0.4 m deep.",
+      "source": "Patrich and Arubas, IEJ 39 (1989) pp. 43–59; Yattah, Kam and Ben-Haim, ʿAtiqot 41 (2002) pp. 173–186, p. 180 and Plan 1"
     }
   ]
 }
