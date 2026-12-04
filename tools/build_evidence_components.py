@@ -24,6 +24,8 @@ LABELS = {3: "strong", 2: "partial", 1: "weak", 0: "none"}
 U_VALUES = {"discriminates", "not unique", "conditionally excluded", "untested"}
 LEVEL_KEYS = ("R", "P", "F", "D")
 OPEN = "u"  # rubric amendment A1: open, not observed
+# What the D evidence dates (RUBRIC.md, "D date class"). Descriptive only; it does not change D.
+DATE_CLASSES = {"A", "A-", "B", "C", "E", "N"}
 
 
 def key(row):
@@ -77,6 +79,8 @@ def validate(rows, atlas):
                     errors.append(f"{k}: {c} level {lv!r}")
                 if not r.get(c, {}).get("sources"):
                     errors.append(f"{k}: {c} has no source")
+            if r["D"].get("date_class") not in DATE_CLASSES:
+                errors.append(f"{k}: D date_class {r['D'].get('date_class')!r}")
             if r.get("U", {}).get("value") not in U_VALUES:
                 errors.append(f"{k}: U value {r.get('U', {}).get('value')!r}")
         elif r.get("R", {}).get("level") not in (0, 1, 2, 3):
@@ -102,14 +106,14 @@ def entry_order(atlas):
 def render_csv(rows):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["entry", "lines", "candidate", "candidate_name", "R", "P", "F", "D", "U", "weakest", "label",
+    w.writerow(["entry", "lines", "candidate", "candidate_name", "R", "P", "F", "D", "D_class", "U", "weakest", "label",
                 "limited_by", "open", "R_basis", "P_basis", "F_basis", "D_basis", "U_basis", "decisive_next",
                 "atlas_status", "atlas_confidence"])
     for r in rows:
         g = lambda c: r[c]["level"] if r.get(c) and r[c].get("level") is not None else ""
         b = lambda c: r[c]["basis"] if r.get(c) else ""
         w.writerow([r["entry"], r["lines"], r["candidate"] or "", r.get("candidate_name") or "", g("R"), g("P"), g("F"),
-                    g("D"), r["U"]["value"] if r.get("U") else "", "" if r["weakest"] is None else r["weakest"],
+                    g("D"), (r.get("D") or {}).get("date_class", ""), r["U"]["value"] if r.get("U") else "", "" if r["weakest"] is None else r["weakest"],
                     r["label"], " ".join(r["limited_by"]), " ".join(r.get("open") or []), b("R"), b("P"), b("F"), b("D"), b("U"),
                     r.get("decisive_next") or "", r.get("atlas_status") or "", r.get("atlas_confidence") or ""])
     return buf.getvalue()
@@ -128,6 +132,7 @@ def render_atlas(rows):
             "levels": {c: (None if r[c]["level"] == OPEN else r[c]["level"]) for c in LEVEL_KEYS},
             "open": r.get("open") or [], "provisional": [c for c in LEVEL_KEYS if r[c].get("provisional")],
             "basis": basis | {"U": r["U"]["basis"]},
+            "dateClass": r["D"].get("date_class", ""),
             "u": r["U"]["value"], "weakest": r["weakest"], "label": r["label"], "limitedBy": r["limited_by"],
             "limitingWord": r["R"].get("limiting_word") or "", "next": r.get("decisive_next") or "",
         }

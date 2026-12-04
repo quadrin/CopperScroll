@@ -112,9 +112,17 @@ places['kh_salhab']={'id':'kh_salhab','name':'Kh. Salhab (Kh. es-Selhab)','lat':
 # 12 October 2026: existing IV/17 assessment carried into the atlas, without inventing a mouth coordinate.
 places['abu_saraj_iv17']={'id':'abu_saraj_iv17','name':'Jebel Abu Saraj cave IV/17','shortName':'Abu Saraj · IV/17','lat':None,'lon':None,'precision':'source-plan only; cave-group grid is not a mouth coordinate','kind':'point','region':'jericho','note':'Two-opening pillar cave retained provisionally in the existing entry-25 assessment. Sion’s shared cave-group grid does not locate its individual mouths; no exact WGS84 coordinate is assigned.','source':'Sion 2002, ʿAtiqot 41 pp. 61–64, Plan 5 p. 63; entry25_iv17 assessment (2 October 2026)'}
 revised_candidates['25']=[{'placeId':'abu_saraj_iv17','status':'possible','confidence':'low'}]
+# 4 December 2026, owner decision: el-Masiya cave (upper Nahal Darga) added for entry 25. Needs the MALHAM survey form to confirm whether mouth A faces E or ESE.
+# Coordinate (owner approval, 4 Dec 2026): published Palestine grid 175.75/120.05 converted from EPSG:28191 to WGS84 with pyproj. Approximate published-grid conversion, not a surveyed mouth. Patrich's UTM 71545.50665 (zone 36N) falls 287 m NE of it.
+places['el_masiya']={'id':'el_masiya','name':'el-Masiya cave (Maʿarat el-Masiya), upper Naḥal Darga, NE of Herodium','shortName':'el-Masiya cave · Naḥal Darga','lat':31.67292,'lon':35.27082,'precision':'~300 m; approximate conversion of the published grid, not a surveyed mouth','kind':'point','region':'region','note':'A 234 m cave with a 4 × 4 m main mouth described as facing east and a second, lower mouth to its north, separated by a pillar. The plan draws the main mouth opening about ESE; the MALHAM survey form is needed to settle E or ESE. Patrich’s 1984 excavation found three Alexander Jannaeus prutot, uninscribed parchment and pottery of the 1st–early 2nd c. CE; the cave had been robbed.','source':'Frumkin and Patrich, Nikrot Tzurim 13 (1986) pp. 71–87, Fig. 1a p. 74; position from Frumkin p. 71, Palestine grid 175.75/120.05, converted EPSG:28191 to WGS84 with pyproj (Patrich p. 76 UTM 71545.50665 lies 287 m NE)'}
+revised_candidates['25'].append({'placeId':'el_masiya','status':'possible','confidence':'low'})
 # 16 October 2026: Unearthing Jerusalem ch. 13 (Ben-Ami and Tchekhanovets 2011) adds the Givati building as the owner-approved dwelling-reading candidate for entry 27.
 places['jer_givati']={'id':'jer_givati','name':'Givati parking lot: late Second Temple monumental building','shortName':'Givati building · City of David','lat':31.773056,'lon':35.236389,'precision':'~100 m (excavation area, not the building)','kind':'point','region':'jerusalem','note':'A monumental building of the 1st century BCE–70 CE (pottery and coins) with a vaulted basement, frescoes and a miqveh wing, destroyed in 70 CE. The excavators link it “not without basis”, with caution, to the Adiabene royal buildings that Josephus places in the Lower City. No find names an owner. Candidate only under the reading משכן = dwelling.','source':'Ben-Ami and Tchekhanovets in Galor and Avni 2011 pp. 231–239; coordinate of the excavation from Wikipedia, Givati Parking Lot dig'}
 revised_candidates['27']=[{'placeId':'jer_givati','status':'possible','confidence':'low'}]
+# 2 December 2026, owner decision: Jericho Tomb H (the Goliath family tomb) added for entry 54 under the Jericho (ירחו) reading.
+# No coordinate is assigned: the report gives no grid; Hill H is the southern end of the cemetery (Hachlili & Killebrew 1999 Fig. I.1).
+places['jericho_tomb_h']={'id':'jericho_tomb_h','name':'Jericho cemetery, Tomb H (Goliath family tomb) with its courtyard and miqveh','shortName':'Jericho Tomb H · Goliath tomb','lat':None,'lon':None,'precision':'source map only; Hill H at the south end of the Jericho cemetery, about 1 km from the Hasmonean palaces','kind':'point','region':'jericho','note':'A sealed two-chamber kokhim tomb with 22 inscribed ossuaries, an adjoining benched courtyard and a two-pool miqveh. Grave goods of the second half of the 1st c. CE; reopened and resealed after 70 CE. No WGS84 coordinate is assigned until Fig. I.1 is registered.','source':'Hachlili & Killebrew 1999 (IAA Reports 7) pp. 2–3, 37–50, Fig. I.1'}
+revised_candidates['54']=[{'placeId':'jericho_tomb_h','status':'possible','confidence':'low'}]
 places['jer_siloam']['note']='The inherited coordinate anchors the wider Siloam complex (~300 m). It does not select a particular pool or trough.'
 places['mar_saba']['note']='Mar Saba is one proposed stretch of the Kidron gorge. The escarpment exit remains another possibility.'
 specific={
@@ -229,7 +237,7 @@ for r in rows('phase3_site_index.csv'):
     if eid in specific: evidence,caution=specific[eid]
     if eid=='41': evidence='The public index leaves this entry unmapped.';caution='The reading and geographical setting remain unresolved.'
     if eid in reading_notes: caution=reading_notes[eid]+' '+caution
-    if eid=='54': evidence+=' If the tomb was reserved for priests, Puech names the tomb of the Benê Ḥezîr in the Kidron valley as one possibility (2015 p. 101). That tomb stands at the Kidron monuments, which are not a candidate for this entry.'
+    if eid=='54': evidence+=' If the tomb was reserved for priests, Puech names the tomb of the Benê Ḥezîr in the Kidron valley as one possibility (2015 p. 101). That tomb stands at the Kidron monuments, which are not a candidate for this entry. Under the Jericho reading, Jericho Tomb H (the Goliath family tomb) is a candidate: a sealed 1st-century CE ossuary tomb with the most inscriptions of any tomb in Jerusalem or Jericho, its own miqveh, and a benched courtyard sized for the community (Hachlili & Killebrew 1999 pp. 37–50, 155, 164). It names the Goliath family; no inscription is yet matched to the owner word. Its 14 pottery vessels are treated as a coincidence, not as a match to the entry\'s fourteen vessels.'
     candidates+=revised_candidates.get(eid,[])
     entries.append({'id':eid,'title':title,'hebrew':hebrew,'description':description,'lines':r['col_line'],'status':'possible only' if eid in no_preferred else r['status'],'confidence':confidence,'region':places[ids[0]]['region'] if ids else 'unplaced','candidates':candidates,'evidence':evidence,'caution':caution,'landmark':primary['landmark_types_required'] if primary else '', 'period':primary['period'] if primary else 'Not established in the public archaeology index','sources':primary['main_sources'] if primary else 'Phase 3 site index; Phase 2 landmark lexicon','featured':eid in ['21','31','32','49']})
 for entry in entries:
@@ -248,7 +256,7 @@ for entry in entries:
     if entry['id']=='39':
         entry['landmark'] = 'an underground chamber facing east, in a terrace'
     if entry['id']=='54':
-        entry['sources'] += '; Puech 2015 p. 101'
+        entry['sources'] += '; Puech 2015 p. 101; Hachlili & Killebrew 1999 (IAA Reports 7)'
     if entry['id']=='29':
         entry['period'] = 'Tested pools Hasmonean (Jericho 103–67 BCE, joined under Herod; Hyrcania, abandoned after Herod)'
         entry['sources'] += '; Trümper 2018 pp. 280–286; Netzer 1983 pp. 101, 105–106; Patrich 1989 pp. 255–256, Fig. 22; Patrich 2002 p. 336; entry-29 assessments (2 October 2026)'
@@ -260,7 +268,7 @@ editorial_model={'note':"Region, 'preferred' status, entry status and the low/me
                  'fields':['entries[].region','entries[].status','entries[].confidence','entries[].candidates[].status','entries[].candidates[].confidence'],
                  'rules':'https://github.com/quadrin/CopperScroll/blob/main/research/EVIDENCE_TIERS.md'}
 out={'snapshot':'e3b51ce6523e947fe217a630d64fa16486fc3c7c','reviewDate':'12 October 2026','editorialModel':editorial_model,'entries':entries,'places':list(places.values())}
-assert len(entries)==61 and len(places)==42
+assert len(entries)==61 and len(places)==44
 assert all(c['placeId'] in places for e in entries for c in e['candidates'])
 (root.parent/'app/atlas-data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
 print(f'Built {len(entries)} entries and {len(places)} places; {sum(p["lat"] is not None for p in places.values())} mapped anchors.')
