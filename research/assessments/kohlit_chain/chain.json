@@ -787,6 +787,26 @@
    "pending_request": null,
    "repo_path": "research/first_tests_2026-10-30/janoah/janoah_blind_score_result_2026-10-30.md",
    "note": "Read for the Janoaḥ place-first test (30 Oct 2026). The excavation area lies about 650 m from Yanun village and 1,150 m from Kh. Yanun on rounded grids, outside the frozen 500 m zone."
+  },
+  {
+   "id": "REC-RAVIV-2016-LEOPARD",
+   "title": "Raviv, Tavger, Har-Even, Aharonovich, Langford & Frumkin, Leopard Cave (Me'arat ha-Nemerim), Judea and Samaria Research Studies 25/2 (2016)",
+   "citation": "pp. 141–159; fig. 1 p. 142 (location map, 200 m bar), fig. 2 p. 143 (plan), table 1 p. 146, pl. 3 p. 148, p. 151 (Kh. Samiya)",
+   "inspection": "already_inspected",
+   "access": "inspected",
+   "pending_request": null,
+   "repo_path": "research/assessments/evidence_components/sources/batch6_desert_refuge_caves_2026-12-04.md",
+   "note": "Read in full on the page images 4 Dec 2026 (Drive 15Z6XOy84bYmdzEmPUSkg8Kx5s51oxt9g)."
+  },
+  {
+   "id": "REC-ZISSU-2001-HEB",
+   "title": "Zissu, 'Koḥlit' of the Copper Scroll – in the ʿEin Samiya valley in the Samaria desert? (Hebrew), Mehkarei Yehuda ve-Shomron 10 (2001)",
+   "citation": "pp. 119–136",
+   "inspection": "not_inspected",
+   "access": "library",
+   "pending_request": null,
+   "repo_path": "research/assessments/evidence_components/sources/batch6_desert_refuge_caves_2026-12-04.md",
+   "note": "Unheld (missing list B502). The project holds only the English PEQ 133 (2001) pp. 145–158 version. Cited by Raviv et al. 2016 p. 151 for Kh. Samiya: a 30-dunam Jewish settlement and about 30 burial caves S, SE and W of it, 14 of them kokh tombs. Wanted for the positions of those tombs relative to Kh. Marjama."
   }
  ],
  "models": [
@@ -1318,7 +1338,8 @@
      "expect": "A non-funerary cistern or pit within 1 km north of the tell with tombs within 10 m, for example a reused shaft in the Dhahr Mirzbaneh field.",
      "where": "315°–45° from the tell, within 1 km.",
      "record_ids": [
-      "REC-KALLAI-1972"
+      "REC-KALLAI-1972",
+      "REC-ZISSU-2001-HEB"
      ],
      "success": "A described cistern or pit in the north sector with tombs at its mouth.",
      "contradiction": "Only an explicit statement that the north sector has no cistern or pit (silence is not absence).",
@@ -1327,12 +1348,14 @@
      "reading_dependencies": [
       "D-E60-SECOND-WORD",
       "D-E60-BURIED"
-     ]
+     ],
+     "notes": "4 Dec 2026 (B501): the Leopard Cave (Raviv et al. 2016) is a natural karst cave on the north bank of Wadi Samiya with 1st c. CE survey sherds (table 1 p. 146; pl. 3 p. 148; p. 150), about 250–330 m from the tell at 285°–301° (fig. 1 p. 142; article grid 181321/155568 against the anchor). It fails this link: it is not a cut pit or cistern, it lies 14–30° outside the 315°–45° sector, no tombs are reported at its mouth, and its two openings face south to the wadi (fig. 2 p. 143). It is the first window-period human presence in the valley, which the JSP 9 report lacked. The Kh. Samiya kokh tombs lie S, SE and W of Kh. Samiya (p. 151). Zissu 2001 (Hebrew) is added as an unseen record for the tomb positions."
     }
    ],
    "excluded_links": [],
    "notes": [
-    "30 Oct 2026: the JSP 9 Kh. ʿEin Samieh report (pp. 170–179, 39*) was read in full and is EXPOSED for this model; it reports no pool, pit or window-period remains, and the springs lie NW of Kh. Samiya (research/sources/books_usc_2026-10-30/jsp9_sweep_2026-10-30.md §2.4). The Benjamin survey site 231 Kh. Marjama is a different site, about 15 km SSW."
+    "30 Oct 2026: the JSP 9 Kh. ʿEin Samieh report (pp. 170–179, 39*) was read in full and is EXPOSED for this model; it reports no pool, pit or window-period remains, and the springs lie NW of Kh. Samiya (research/sources/books_usc_2026-10-30/jsp9_sweep_2026-10-30.md §2.4). The Benjamin survey site 231 Kh. Marjama is a different site, about 15 km SSW.",
+    "4 Dec 2026 (B501): Leopard Cave, a refuge cave with Hasmonean and 1st c. CE survey sherds about 300 m WNW of the tell, logged on MARJAMA-3-pit-north as a failed candidate (natural cave, outside the north sector, no tombs at its mouth). Survey sherds only; nothing was excavated. It dates human use in the valley, not any feature for an entry."
    ]
   },
   {
