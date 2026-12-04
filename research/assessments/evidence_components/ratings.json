@@ -3030,6 +3030,86 @@
   ]
  },
  {
+  "entry": "25",
+  "lines": "VI 1-6",
+  "candidate": "el_masiya",
+  "candidate_name": "el-Masiya cave (Maʿarat el-Masiya), upper Naḥal Darga, NE of Herodium",
+  "atlas_status": "possible",
+  "atlas_confidence": "low",
+  "anchor_words": [
+   "המערה",
+   "עמודא",
+   "פתחיא",
+   "הצופא מזרח"
+  ],
+  "R": {
+   "level": "u",
+   "limiting_word": "עמודא",
+   "basis": "Cave, two entrances, pillar and north are agreed. The pillar noun has Allegro's platform/terrace alternative (Puech p. 60), which changes the feature sought. Line-initial letters and the direction article are editorial restorations or corrections.",
+   "sources": [
+    "research/measurements/cycle4/puech_entry25.md 'Pillar and alternative cave model', 'Direction, restoration and editorial marks'",
+    "text/readings.json e25-direction",
+    "tables/landmark_lexicon_index.csv lines 41, 56, 57, 118"
+   ],
+   "previous_level": 2,
+   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
+   "provisional": true
+  },
+  "P": {
+   "level": "u",
+   "basis": "The entry names no place. el-Masiya was chosen on feature grounds (two mouths with a pillar between them). It lies in upper Naḥal Darga, far from the Qumran/Sokokah area where Puech places the cave; no route or name ties the entry to it.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry25_el_masiya_2026-12-04.md"
+   ],
+   "a1": "The entry names no place.",
+   "metadata": {
+    "kind": "no_place_name",
+    "detail": "The entry names no place. Any placement from entry order or from an editor is in the basis."
+   }
+  },
+  "F": {
+   "level": 2,
+   "basis": "Frumkin (Nikrot Tzurim 13 p. 71) records a large mouth, 4 × 4 m, 'facing east' (A), and north of it a second, lower mouth separated from the main mouth by a pillar (ʿammud). The plan (Fig. 1a, p. 74; north arrow and 10 m bar) draws mouth A opening about 100–140°, so ESE; the pillar and second mouth are not labelled on it. Kind, number, pillar and northern member are reported; facing is unresolved but not contradicted; the deposit point is unknown. Flag: confirm E vs ESE from the MALHAM survey form.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry25_el_masiya_2026-12-04.md 'The cave', 'The plan' (Frumkin pp. 71, 74)"
+   ]
+  },
+  "D": {
+   "level": 2,
+   "basis": "Patrich's 1984 trial excavation (Nikrot Tzurim 13 pp. 76–87) found three prutot of Alexander Jannaeus, a round Roman lamp fragment, uninscribed parchment and pottery mainly of the 1st–early 2nd c. CE; he concludes the cave was used before the First Revolt and in the Bar Kokhba revolt. The cave was robbed before excavation, so the finds are not sealed, and the mouths and pillar are undated.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry25_el_masiya_2026-12-04.md 'Excavation and finds' (Patrich pp. 76–87)"
+   ],
+   "date_class": "C"
+  },
+  "U": {
+   "value": "untested",
+   "basis": "Not in the caves_entry25 inventory or the ledger. IV/17, Twin Cave and XII/53 are documented caves with two openings and a pillar, so the feature is not unique; no comparison has been run.",
+   "sources": [
+    "research/assessments/evidence_components/sources/entry25_el_masiya_2026-12-04.md",
+    "research/regional/caves_entry25/README.md"
+   ]
+  },
+  "decisive_next": "The MALHAM survey form for el-Masiya: measured azimuth of mouth A and of the northern mouth, and a description of the pillar (rock or built). Then Nikrot Tzurim 8 (Kreisfeld 1983) and 9 (Amit 1984), held in the bucket.",
+  "flags": [
+   "Added 4 Dec 2026 by owner decision. Needs the MALHAM survey form to confirm whether mouth A faces E or ESE (text says east; plan reads about 100–140°).",
+   "No WGS84 coordinate assigned: the source gives Palestine grid 175.75/120.05 and UTM 71545.50665; conversion left for owner approval."
+  ],
+  "review": [
+   "4 Dec 2026: candidate added (owner decision); rated from Nikrot Tzurim 13 (Frumkin p. 71, Fig. 1a; Patrich pp. 76–87)"
+  ],
+  "open": [
+   "R",
+   "P"
+  ],
+  "weakest": 2,
+  "label": "weak",
+  "limited_by": [
+   "F",
+   "D"
+  ]
+ },
+ {
   "entry": "26",
   "lines": "VI 7-10",
   "candidate": "kh_qumran",
