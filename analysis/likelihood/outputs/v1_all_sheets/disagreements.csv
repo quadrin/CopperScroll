@@ -1,0 +1,20 @@
+entry,candidate,rule,grade,number,note
+E11,tell_es_sultan,6.1 F>=2 & LR_upper<3,F2,LR_upper=1.81 (q*=0.5536),
+E11,tell_es_sultan,6.2 F>=2 & p_LE>0.5,F2,p_LE=0.5536 (N=1),
+E12,jer_temple,—,F2 U=untested,not ASI-codable,LR not computable from ASI; the entry landmark has no codable atom
+E12a,jer_se_corner,—,F2 U=untested,not ASI-codable,LR not computable from ASI; the entry landmark has no codable atom
+E12a,jer_temple,—,F2 U=untested,not ASI-codable,LR not computable from ASI; the entry landmark has no codable atom
+E16,hyrcania,6.1 F>=2 & LR_upper<3,F2,LR_upper=1.68 (q*=0.5962),
+E16,hyrcania,6.2 F>=2 & p_LE>0.5,F2,p_LE=0.8369 (N=2),
+E21,kh_qumran,—,F2 U=untested,not ASI-codable,LR not computable from ASI; the entry landmark has no codable atom
+E26,x35_cave13,6.1 F>=2 & LR_upper<3,F2,LR_upper=1.72 (q*=0.5804),
+E26,x35_cave13,6.2 F>=2 & p_LE>0.5,F2,p_LE=0.824 (N=2),
+E26,x35_cave13,6.3 U untested & q*>0.5,U untested,q*=0.5804,
+E29,jericho_palaces,6.2 F>=2 & p_LE>0.5,F2,p_LE=0.7979 (N=4),
+E29,hyrcania,6.1 F>=2 & LR_upper<3,F2,LR_upper=1.68 (q*=0.5962),
+E29,hyrcania,6.2 F>=2 & p_LE>0.5,F2,p_LE=0.9734 (N=4),
+E49,jer_siloam,—,F2 U=conditionally excluded,not ASI-codable,LR not computable from ASI; the entry landmark has no codable atom
+E59,jer_wall_drain_cisterns,—,F2 U=untested,not ASI-codable,LR not computable from ASI; the entry landmark has no codable atom
+E07,jer_temple,6.4 silence on low-p_d feature,F1 D2,p_d(cave) upper 95% = 0.455,No cave with ledges tied to a named house is reported
+E30,tell_el_qos,6.4 silence on low-p_d feature,Fu Du,p_d(cave) upper 95% = 0.455,"No building, bath room or cave is reported"
+E30,tell_el_qos,6.4 silence on low-p_d feature,Fu Du,p_d(cave) upper 95% = 0.455,"no building, cave or bath recorded"
