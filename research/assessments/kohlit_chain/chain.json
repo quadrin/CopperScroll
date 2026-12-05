@@ -511,7 +511,8 @@
    "inspection": "already_inspected",
    "access": "inspected",
    "pending_request": null,
-   "repo_path": "research/agent_review_2026-10-07/followup/B_kh_el_marjama.md"
+   "repo_path": "research/agent_review_2026-10-07/followup/B_kh_el_marjama.md",
+   "note": "5 Dec 2026: pp. 731–745 re-read for MARJAMA-3-pit-north (text layer; pp. 734, 735, 740 on the page image)."
   },
   {
    "id": "REC-HIGHLANDS-700",
@@ -815,7 +816,26 @@
    "inspection": "not_inspected",
    "access": "archive_order",
    "pending_request": null,
-   "note": "Added 5 Dec 2026. Zissu 2001 PEQ 133 p. 155, Fig. 4 (held English version) summarises it: Tomb 1 at Kh. Samiya is a trapezoid chamber with 9 kokhim, entrance in the east wall, a Roman lamp and ossuary fragments, Early Roman. Tomb 2 has arcosolia, possibly Early Roman, and is not located in the PEQ. Wanted for the position of Tombs 1–2 relative to the Kh. Samiya pool and Kh. Marjama (a sketch plan or grid reference in the file would place them). Archive order, not requested."
+   "note": "Added 5 Dec 2026. Zissu 2001 PEQ 133 p. 155, Fig. 4 (held English version) summarises it: Tomb 1 at Kh. Samiya is a trapezoid chamber with 9 kokhim, entrance in the east wall, a Roman lamp and ossuary fragments, Early Roman. Tomb 2 has arcosolia, possibly Early Roman, and is not located in the PEQ. Wanted for the position of Tombs 1–2 relative to the Kh. Samiya pool and Kh. Marjama (a sketch plan or grid reference in the file would place them). Archive order, not requested. 5 Dec 2026: Finkelstein et al. 1997 (Highlands) p. 735, checked on the page image, gives the Mandate file as \"three Roman-Byzantine burial caves, with fragments of ossuaries, cleaned in 1942\". Bar & Zertal 2022 (MHCS Vol. 7) p. 236 repeats this as \"sarcophagi\"; that is a mis-transcription and is corrected here. The caves are still unplaced and the file is still not inspected."
+  },
+  {
+   "id": "REC-MHCS7-2022",
+   "title": "Bar & Zertal 2022, The Manasseh Hill Country Survey, Volume VII: The South-Eastern Samaria Shoulder, from Wadi Rashash to Wadi ʿAujah (CHANE 21.7, Brill)",
+   "citation": "pp. 230–251 (Sites 107–113), 240 (Fig. 170, IBA cemetery clusters), 272–278 (Sites 126–127), 316–337 (Indices 1–3), 69 (Zissu's Kahelet proposal)",
+   "inspection": "already_inspected",
+   "access": "inspected",
+   "pending_request": null,
+   "repo_path": "research/assessments/evidence_components/sources/mhcs7_highlands_samiya_2026-12-05.md",
+   "note": "Read 5 Dec 2026 from gs://copper-scroll-cog-1030/The Manasseh Hill Country Survey, Volume 7.pdf (text layer; Fig. 170 on the page image). Gives Kh. el-Marjame at OIG 181530/155400, 70 m W of this model's anchor (inside ±100 m); no anchor change."
+  },
+  {
+   "id": "REC-HA36-1970",
+   "title": "\"ʿAin Samiya\", Hadashot Arkheologiyot 36 (1970): 11–12 (Hebrew)",
+   "citation": "pp. 11–12, as cited by Bar & Zertal 2022 p. 242 for Roman-Byzantine niche and arcosolium tombs cut into or between the IBA shafts",
+   "inspection": "not_inspected",
+   "access": "library",
+   "pending_request": null,
+   "note": "Added 5 Dec 2026. Wanted for the positions of the Roman-period tombs cut into the Dhahr Mirzbaneh shafts, which neither MHCS Vol. 7 nor Highlands locates. On the base-rate ACQUISITION_LIST (5 Dec 2026)."
   }
  ],
  "models": [
@@ -1349,7 +1369,10 @@
      "record_ids": [
       "REC-KALLAI-1972",
       "REC-ZISSU-2001-HEB",
-      "REC-BARAMKI-1942-ATQ895"
+      "REC-BARAMKI-1942-ATQ895",
+      "REC-MHCS7-2022",
+      "REC-HIGHLANDS",
+      "REC-HA36-1970"
      ],
      "success": "A described cistern or pit in the north sector with tombs at its mouth.",
      "contradiction": "Only an explicit statement that the north sector has no cistern or pit (silence is not absence).",
@@ -1359,14 +1382,15 @@
       "D-E60-SECOND-WORD",
       "D-E60-BURIED"
      ],
-     "notes": "4 Dec 2026 (B501): the Leopard Cave (Raviv et al. 2016) is a natural karst cave on the north bank of Wadi Samiya with 1st c. CE survey sherds (table 1 p. 146; pl. 3 p. 148; p. 150), about 250–330 m from the tell at 285°–301° (fig. 1 p. 142; article grid 181321/155568 against the anchor). It fails this link: it is not a cut pit or cistern, it lies 14–30° outside the 315°–45° sector, no tombs are reported at its mouth, and its two openings face south to the wadi (fig. 2 p. 143). It is the first window-period human presence in the valley, which the JSP 9 report lacked. The Kh. Samiya kokh tombs lie S, SE and W of Kh. Samiya (p. 151). Zissu 2001 (Hebrew) is added as an unseen record for the tomb positions. 5 Dec 2026: Baramki's 1942 file ATQ/895 (Kh. Samiya Tomb 1, Early Roman kokh tomb with 9 kokhim and an east-facing entrance; Tomb 2 with arcosolia, unlocated) is added as an archive record for the tomb positions (REC-BARAMKI-1942-ATQ895). The held English Zissu 2001 PEQ 133 Fig. 2 marks undated graveyards NE and N of Kh. Samiya; that is a survey symbol, not a dated tomb at a pit mouth, so it does not meet this link's success clause."
+     "notes": "4 Dec 2026 (B501): the Leopard Cave (Raviv et al. 2016) is a natural karst cave on the north bank of Wadi Samiya with 1st c. CE survey sherds (table 1 p. 146; pl. 3 p. 148; p. 150), about 250–330 m from the tell at 285°–301° (fig. 1 p. 142; article grid 181321/155568 against the anchor). It fails this link: it is not a cut pit or cistern, it lies 14–30° outside the 315°–45° sector, no tombs are reported at its mouth, and its two openings face south to the wadi (fig. 2 p. 143). It is the first window-period human presence in the valley, which the JSP 9 report lacked. The Kh. Samiya kokh tombs lie S, SE and W of Kh. Samiya (p. 151). Zissu 2001 (Hebrew) is added as an unseen record for the tomb positions. 5 Dec 2026: Baramki's 1942 file ATQ/895 (Kh. Samiya Tomb 1, Early Roman kokh tomb with 9 kokhim and an east-facing entrance; Tomb 2 with arcosolia, unlocated) is added as an archive record for the tomb positions (REC-BARAMKI-1942-ATQ895). The held English Zissu 2001 PEQ 133 Fig. 2 marks undated graveyards NE and N of Kh. Samiya; that is a survey symbol, not a dated tomb at a pit mouth, so it does not meet this link's success clause. 5 Dec 2026 (north-sector survey silence): MHCS Vol. 7 Fig. 170 (p. 240) puts IBA shaft-tomb clusters 4, 2 and 1 at about 460 m/22°, 760 m/30° and 980 m/19° from the tell, and Highlands cemetery unit 18-15/15/04 (p. 741, OIG 18190/15585) is at 541 m/34°: hundreds of shaft tombs dated IB and MB only. Neither source records a cistern, pit or Roman-period material in the 315°–45° sector (Vol. 7 Site 110 \"Cisterns: none\"; Index 3 has no feature there; Highlands plan Fig. 8.298 p. 740 draws none). This is survey silence (m), not the absence statement this link needs to fail; the link stays open. Vol. 7 p. 242 (citing HA 36: 11–12) says Roman-Byzantine niche and arcosolium tombs were cut into or between the shafts \"in several areas\", unlocated; REC-HA36-1970 is added for their positions. 5 Dec 2026 (separate item, Kh. Samiya 1942 tombs): Highlands p. 735 records the Mandate file as three Roman-Byzantine burial caves with fragments of ossuaries, not sarcophagi as MHCS Vol. 7 p. 236 has it. The caves are unplaced and ATQ/895 is still pending; nothing here meets the success clause."
     }
    ],
    "excluded_links": [],
    "notes": [
     "30 Oct 2026: the JSP 9 Kh. ʿEin Samieh report (pp. 170–179, 39*) was read in full and is EXPOSED for this model; it reports no pool, pit or window-period remains, and the springs lie NW of Kh. Samiya (research/sources/books_usc_2026-10-30/jsp9_sweep_2026-10-30.md §2.4). The Benjamin survey site 231 Kh. Marjama is a different site, about 15 km SSW.",
     "4 Dec 2026 (B501): Leopard Cave, a refuge cave with Hasmonean and 1st c. CE survey sherds about 300 m WNW of the tell, logged on MARJAMA-3-pit-north as a failed candidate (natural cave, outside the north sector, no tombs at its mouth). Survey sherds only; nothing was excavated. It dates human use in the valley, not any feature for an entry.",
-    "5 Dec 2026: archive record REC-BARAMKI-1942-ATQ895 (Baramki 1942, Department of Antiquities file ATQ/895: Kh. Samiya Tomb 1, Early Roman kokh tomb, east-facing entrance; Tomb 2 arcosolia, unlocated) added to MARJAMA-3-pit-north. Archive order, not requested. Source of the summary: Zissu 2001 PEQ 133 p. 155, Fig. 4."
+    "5 Dec 2026: archive record REC-BARAMKI-1942-ATQ895 (Baramki 1942, Department of Antiquities file ATQ/895: Kh. Samiya Tomb 1, Early Roman kokh tomb, east-facing entrance; Tomb 2 arcosolia, unlocated) added to MARJAMA-3-pit-north. Archive order, not requested. Source of the summary: Zissu 2001 PEQ 133 p. 155, Fig. 4.",
+    "5 Dec 2026: MHCS Vol. 7 and Highlands pp. 731–745 read (research/assessments/evidence_components/sources/mhcs7_highlands_samiya_2026-12-05.md). MARJAMA-3-pit-north: Bronze Age shaft tombs in the north sector, no cistern or Roman material recorded (m, not no); link open. Separately, the 1942 Kh. Samiya caves held ossuary fragments (Highlands p. 735), correcting Vol. 7's \"sarcophagi\"; caves unplaced, ATQ/895 pending. No grade, status or anchor change."
    ]
   },
   {
