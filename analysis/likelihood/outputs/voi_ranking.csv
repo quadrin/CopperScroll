@@ -1,0 +1,13 @@
+rank,item,rows_touched,expected_shift_bans,p_settle,score,score_unf025,score_unf075,score_cap2,access
+1,Zissu 2001 MYS 10 pp. 119–136 (Kh. Samiya),Koḥlit chain E11/E60 (Kh. Samiya branch),0.95,0.5,0.475,0.238,0.713,0.913,NLI/HUJI; check Daat
+2,Hamilton 1935 PEFQSt 67:141–143,E10 (Gobat branch),0.942,0.5,0.471,0.236,0.707,0.841,T&F PEQ back-file (paywall); IAA Mandatory Archive
+3,Avni & Zissu 1999/2016 (Tombs of the Prophets),E53 (proposed row only; no adopted row),0.809,0.5,0.405,0.202,0.607,0.685,Library
+4,Reich 2013 Miqwaot,E25 horvat_geres_miqveh (facing clause),0.349,0.833,0.291,0.311,0.271,0.291,Purchase (Yad Ben-Zvi/IES) or NLI/HUJI
+5,Reich 1990 PhD,E25 horvat_geres_miqveh,0.349,0.833,0.291,0.311,0.271,0.291,Library (HUJI/NLI)
+6,Conder 1875 PEFQSt 7:81–89,E05 Pixner branch (36-step bath); E03 hollowed stone,0.402,0.5,0.201,0.101,0.302,0.349,PEF QS (archive.org blocked here; PEQ back-file)
+7,Amit 1994 MYS 3 pp. 157–189,E25 horvat_geres_miqveh (DE clause background),0.18,0.5,0.09,0.025,0.194,0.09,Daat/JSRS archive online first; else NLI/HUJI
+8,Schultz 2004 PEQ 136:57–74,E10/E13/E14 (coverage),0.15,0.5,0.075,0.019,0.169,0.075,PEQ (paywall); DAI Zenon 000662674
+9,Corbo 1989 Herodion I pp. 29–30,Herodium sector entries E38–E44 (coverage),0.15,0.5,0.075,0.019,0.169,0.075,SBF/EBAF library or ILL
+10,Dagan 1992 Map of Lakhish (98) print,E25 (4 rows; out-of-corridor control),0.086,0.056,0.005,0.005,0.005,0.005,Print (IAA; libraries)
+11,Gibson & Lewis 2019 NSAJR 13:18*–56*,No entry row (hiding-complex base rate only),0.0,0.5,0.0,0.0,0.0,0.0,Print or Academia
+# Kendall tau vs primary: {'unf0.25': 0.774, 'unf0.75': 0.925, 'cap2': 0.925}
