@@ -5167,6 +5167,40 @@
     ]
   },
   {
+    "id": "e45-sum",
+    "entry": "45",
+    "line": "X 4",
+    "words": [
+      3
+    ],
+    "label": "11: the sum",
+    "readings": [
+      {
+        "who": "Milik 1962",
+        "reading": "10-sign + 1 stroke",
+        "meaning": "11",
+        "ref": "DJD III pl. LXVI (facsimile drawing of col. X), line 4"
+      },
+      {
+        "who": "Puech 2006",
+        "reading": "10-sign + 2 strokes",
+        "meaning": "12 k(arsh)",
+        "ref": "PDF p. 238, as recorded in the project's three-way edition table (Drive knowledge note of 13 Nov 2026)"
+      },
+      {
+        "who": "SQE",
+        "reading": "21 (digit order reversed in the SQE table)",
+        "meaning": "12, with Puech",
+        "ref": "tables_2026-11-14/sqe_3q15_lines.csv, X 4"
+      }
+    ],
+    "note": "A real edition difference, not a copying error: Milik's drawing shows one unit stroke after the 10-sign, Puech reads two. The 1950s photographs in the DJD III plates volume are too coarse in the held scan to count strokes, and Puech's own plates were not re-read for this note. The translation keeps Milik's 11.",
+    "sources": [
+      "research/assets/plans/djdIII1962/plates-volume.pdf",
+      "analysis/likelihood/RESULTS_SPRINT2.md"
+    ]
+  },
+  {
     "id": "e46-bet-hakerem",
     "entry": "46",
     "line": "X 5",
