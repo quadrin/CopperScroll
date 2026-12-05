@@ -66,6 +66,7 @@ Session note: "2026-12-04 Pixner 2010 Paths of the Messiah – … (v4)", Drive 
   - No cistern was found. Two squares in the school courtyard gave terrace walls of the mid-19th-century school. Square 2 had a small domed installation, probably a cesspit with an Ottoman pipe, and no datable finds.
   - Debris Layer 104 is mixed: late Iron Age, Early Roman and modern.
   - **Nothing dates a cistern to the window.** Kagan's map ref. is the courtyard, not the rock tower, so the Gobat distance check above has about ±30 m of error.
-- **Next reads:**
-  - Hamilton 1935, "Note on Excavations at Bishop Gobat's School, 1933", *PEQ* 67:141–143;
+- **Update 5 Dec 2026 (B509, owner approval):** Hamilton 1935 is held and read in full (*PEFQSt* 67: 141–143, Pls I–VI; `gs://copper-scroll-cog-1030/reading/04 Articles and chapters/Hamilton 1935 – Note on Excavations at Bishop Gobat School, 1933 (PEFQSt 67, pp. 141–143; Pls I–VI).pdf`). Hamilton reports no cistern. Re'em 2022's "installation W" is Hamilton's basin **v** (p. 142; Pl. I): rock-cut, plastered with lime, ash and crushed sherds, about 1 m deep, at least about 7 × 3.5 m as drawn, floor sloping north, at the north end of the trench. **Undated:** no finds or deposit are tied to it. The Gobat branch is **parked** until Hamilton's 1933 file in the IAA Mandatory Archive (Re'em 2022 n. 4) is seen. Wording from now on: "basin v (Re'em's W), undated".
+- **Next reads (earlier list):**
+  - Hamilton 1935, "Note on Excavations at Bishop Gobat's School, 1933", *PEQ* 67:141–143 (read 5 Dec; see above);
   - Shultz 2004, "The Archaeological Heritage of the Jerusalem Protestant Cemetery on Mount Zion", *PEQ* 136:57–74.
