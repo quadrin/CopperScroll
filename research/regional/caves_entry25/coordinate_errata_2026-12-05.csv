@@ -1,0 +1,13 @@
+cave_id,field,value_in_caves_csv,corrected_value,basis,approved
+A41:XII/53,coord_printed,19125/12725,243182/627162 (ITM; also printed as NIG),"Freikman, Gutfeld & Ovadia 2020, JIPS 50: 93 (text, 'Cave 53/XII (243182/627162, NIG)') and Fig. 3 (ICRC mapping 2017, '243182/627162 (ITM), 293 m BSL')","Alex, 5 Dec 2026"
+A41:XII/53,crs_printed,OIG,ITM,as above,"Alex, 5 Dec 2026"
+A41:XII/53,itm_x,241249.6,243182,as above,"Alex, 5 Dec 2026"
+A41:XII/53,itm_y,627251.8,627162,as above,"Alex, 5 Dec 2026"
+A41:XII/53,x_oig,191250.0,193182.3,pyproj EPSG:2039 -> EPSG:28193 (false northing 1000000 removed),"Alex, 5 Dec 2026"
+A41:XII/53,y_oig,127250.0,127160.0,as above,"Alex, 5 Dec 2026"
+A41:XII/53,lat,31.737664,31.736813,pyproj EPSG:2039 -> EPSG:4326,"Alex, 5 Dec 2026"
+A41:XII/53,lon,35.434432,35.454808,as above,"Alex, 5 Dec 2026"
+A41:XII/53,precision_m,5.0,5.0,ICRC survey point; nominal,"Alex, 5 Dec 2026"
+A41:XII/53,coord_basis,printed grid of the middle step; the leading '191' is probably a misprint for '193' ...,"ICRC survey point of Cave 53 (Davidovich & Ullman 2017), published 2020. It is about 110 m from Cohen & Israel's grid read as 19325/12725, which confirms the '191' misprint and the identity Cave 53 = XII/53",as above,"Alex, 5 Dec 2026"
+A41:XII/53,coord_ok,no,yes,as above,"Alex, 5 Dec 2026"
+A41:XII/53,region_basis,by description (printed grid flagged as a misprint),by published survey coordinate,as above,"Alex, 5 Dec 2026"
