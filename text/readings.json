@@ -6945,7 +6945,7 @@
         "who": "Puech 2006",
         "reading": "שכנה",
         "meaning": "situated; rejects Janoah on the engraving",
-        "ref": "p. 175 n. 49"
+        "ref": "Puech 2006 pp. 206–207; Puech 2015 pp. 111–113 (stroke after the box letter taken as a double strike, not yod)"
       },
       {
         "who": "Puech 2002",
@@ -6957,7 +6957,7 @@
         "who": "Milik",
         "reading": "שבצח",
         "meaning": "of the Smooth Rock",
-        "ref": ""
+        "ref": "DJD III p. 298, n. L. 10 (צח despite the very small ṣade head, preferred to ינח)"
       },
       {
         "who": "Milik 1960",
@@ -6978,13 +6978,19 @@
         "ref": ""
       },
       {
-        "who": "Wolters, Allegro",
+        "who": "Allegro (facsimile and reading)",
         "reading": "שכינה",
-        "meaning": "(no gloss given in the files)",
-        "ref": ""
+        "meaning": "(reads the short upright as yod + nun)",
+        "ref": "via Lefkovits 2000 p. 451 (drawing comparison)"
+      },
+      {
+        "who": "Wolters",
+        "reading": "שכנה",
+        "meaning": "follows Puech; saw the original in Amman (1991)",
+        "ref": "Copper Scroll Studies (2002) pp. 319–320"
       }
     ],
-    "note": "Only the Janoah reading would add a second place name beside Koḥlit; Puech rejects it and the research leaves it open (Q12). The text shown shows Milik's צח as cancelled letters, leaving שבצפון. The plate check found a box letter and a nun-like letter after ש, then a letter at a fold and a clear בצפון, with no צ and no yod between the box letter and the nun; that fits Puech's 'situated' better than Janoah or Milik's Smooth Rock, without deciding between bet and kaf (Q12).",
+    "note": "All facsimiles agree on the traces of this word: ש, a box letter (bet or kaf), a short upright against a nun body, and a he/ḥet at the cut between strips 21 and 22. The dispute is only about the short upright: a ṣade arm (Milik שבצח), yod + nun (Allegro שכינה; Lefkovits and Beyer שבינח, Janoah), or a double strike or scratch (Puech שכנה/שבנה; Wolters שכנה). He and ḥet are drawn the same way in both col. XII facsimiles (Milik DJD III pl. LXX; Puech 2006 pl. CCCLXXXII), so the final letter cannot decide between the readings. Only the Janoah reading adds a second place name beside Koḥlit. The 2026 plate check found no clear צ or yod, which fits Puech's 'situated' best but does not decide it (Q12). Open test: compare the upright with Milik's XII 9 yod + nun ligature (מנין) on the same photo.",
     "sources": [
       "research/phases/phase1_summary.md",
       "research/phases/phase2_summary.md",
@@ -6992,7 +6998,8 @@
       "research/logs/open_questions.md",
       "tables/phase5_assessments.csv",
       "tables/landmark_lexicon_index.csv",
-      "research/text/plate_check.md"
+      "research/text/plate_check.md",
+      "session note 2026-12-05 XII 10–13 (E60) held readings compiled"
     ]
   },
   {
@@ -7004,6 +7011,18 @@
     ],
     "label": "כחלת: Koḥlit",
     "readings": [
+      {
+        "who": "Allegro 1964; Milik preliminary (1956–57)",
+        "reading": "בחלה",
+        "meaning": "'in a hole' (no place name)",
+        "ref": "Allegro 1964 p. 27; Milik's early reading as reported by Lefkovits 2000 ('Milik (org.)')"
+      },
+      {
+        "who": "Milik 1962; Puech 2006/2015; Lefkovits 2000; Wolters",
+        "reading": "כחלת",
+        "meaning": "Koḥlit (place name); Puech calls the taw certain",
+        "ref": "DJD III p. 298; Puech 2006 p. 206; Copper Scroll Studies p. 78"
+      },
       {
         "who": "Puech 2006",
         "reading": "כחלת",
@@ -7041,7 +7060,7 @@
         "ref": ""
       }
     ],
-    "note": "Koḥlit remains geographically unidentified. Rabbinic name witnesses recorded in the research are unlocated; no decisive outside location witness is established. Tell es-Sultan stays possible/low. Carmel, Transjordan and Samarian proposals cannot be rejected solely by entry order. See the source-specific cycle7 screen.",
+    "note": "The reading כחלת is not unanimous: Allegro and Milik's preliminary reading had בחלה, 'in a hole', with no place name. Milik 1962, Puech, Lefkovits and Wolters read כחלת, and Puech calls the final taw certain (2006 p. 206). Koḥlit remains geographically unidentified. Rabbinic name witnesses recorded in the research are unlocated; no decisive outside location witness is established. Tell es-Sultan stays possible/low. Carmel, Transjordan and Samarian proposals cannot be rejected solely by entry order. See the source-specific cycle7 screen.",
     "sources": [
       "research/phases/phase1_summary.md",
       "research/phases/phase2_summary.md",
@@ -7049,7 +7068,8 @@
       "research/logs/findings_log.md",
       "tables/phase5_assessments.csv",
       "tables/phase5_reports.csv",
-      "tables/phase3_site_index.csv"
+      "tables/phase3_site_index.csv",
+      "session note 2026-12-05 XII 10–13 (E60) held readings compiled"
     ],
     "source_dependency_audit": "research/measurements/cycle7/kohlit_pool.md"
   },
