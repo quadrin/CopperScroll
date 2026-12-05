@@ -807,6 +807,15 @@
    "pending_request": null,
    "repo_path": "research/assessments/evidence_components/sources/batch6_desert_refuge_caves_2026-12-04.md",
    "note": "Unheld (missing list B502). The project holds only the English PEQ 133 (2001) pp. 145–158 version. Cited by Raviv et al. 2016 p. 151 for Kh. Samiya: a 30-dunam Jewish settlement and about 30 burial caves S, SE and W of it, 14 of them kokh tombs. Wanted for the positions of those tombs relative to Kh. Marjama."
+  },
+  {
+   "id": "REC-BARAMKI-1942-ATQ895",
+   "title": "Baramki 1942, Department of Antiquities file ATQ/895 (Kh. Samiya tombs), IAA / British Mandate Department of Antiquities archive",
+   "citation": "File ATQ/895 (1942), as cited by Zissu 2001, PEQ 133 p. 155 and Fig. 4",
+   "inspection": "not_inspected",
+   "access": "archive_order",
+   "pending_request": null,
+   "note": "Added 5 Dec 2026. Zissu 2001 PEQ 133 p. 155, Fig. 4 (held English version) summarises it: Tomb 1 at Kh. Samiya is a trapezoid chamber with 9 kokhim, entrance in the east wall, a Roman lamp and ossuary fragments, Early Roman. Tomb 2 has arcosolia, possibly Early Roman, and is not located in the PEQ. Wanted for the position of Tombs 1–2 relative to the Kh. Samiya pool and Kh. Marjama (a sketch plan or grid reference in the file would place them). Archive order, not requested."
   }
  ],
  "models": [
@@ -1339,7 +1348,8 @@
      "where": "315°–45° from the tell, within 1 km.",
      "record_ids": [
       "REC-KALLAI-1972",
-      "REC-ZISSU-2001-HEB"
+      "REC-ZISSU-2001-HEB",
+      "REC-BARAMKI-1942-ATQ895"
      ],
      "success": "A described cistern or pit in the north sector with tombs at its mouth.",
      "contradiction": "Only an explicit statement that the north sector has no cistern or pit (silence is not absence).",
@@ -1349,13 +1359,14 @@
       "D-E60-SECOND-WORD",
       "D-E60-BURIED"
      ],
-     "notes": "4 Dec 2026 (B501): the Leopard Cave (Raviv et al. 2016) is a natural karst cave on the north bank of Wadi Samiya with 1st c. CE survey sherds (table 1 p. 146; pl. 3 p. 148; p. 150), about 250–330 m from the tell at 285°–301° (fig. 1 p. 142; article grid 181321/155568 against the anchor). It fails this link: it is not a cut pit or cistern, it lies 14–30° outside the 315°–45° sector, no tombs are reported at its mouth, and its two openings face south to the wadi (fig. 2 p. 143). It is the first window-period human presence in the valley, which the JSP 9 report lacked. The Kh. Samiya kokh tombs lie S, SE and W of Kh. Samiya (p. 151). Zissu 2001 (Hebrew) is added as an unseen record for the tomb positions."
+     "notes": "4 Dec 2026 (B501): the Leopard Cave (Raviv et al. 2016) is a natural karst cave on the north bank of Wadi Samiya with 1st c. CE survey sherds (table 1 p. 146; pl. 3 p. 148; p. 150), about 250–330 m from the tell at 285°–301° (fig. 1 p. 142; article grid 181321/155568 against the anchor). It fails this link: it is not a cut pit or cistern, it lies 14–30° outside the 315°–45° sector, no tombs are reported at its mouth, and its two openings face south to the wadi (fig. 2 p. 143). It is the first window-period human presence in the valley, which the JSP 9 report lacked. The Kh. Samiya kokh tombs lie S, SE and W of Kh. Samiya (p. 151). Zissu 2001 (Hebrew) is added as an unseen record for the tomb positions. 5 Dec 2026: Baramki's 1942 file ATQ/895 (Kh. Samiya Tomb 1, Early Roman kokh tomb with 9 kokhim and an east-facing entrance; Tomb 2 with arcosolia, unlocated) is added as an archive record for the tomb positions (REC-BARAMKI-1942-ATQ895). The held English Zissu 2001 PEQ 133 Fig. 2 marks undated graveyards NE and N of Kh. Samiya; that is a survey symbol, not a dated tomb at a pit mouth, so it does not meet this link's success clause."
     }
    ],
    "excluded_links": [],
    "notes": [
     "30 Oct 2026: the JSP 9 Kh. ʿEin Samieh report (pp. 170–179, 39*) was read in full and is EXPOSED for this model; it reports no pool, pit or window-period remains, and the springs lie NW of Kh. Samiya (research/sources/books_usc_2026-10-30/jsp9_sweep_2026-10-30.md §2.4). The Benjamin survey site 231 Kh. Marjama is a different site, about 15 km SSW.",
-    "4 Dec 2026 (B501): Leopard Cave, a refuge cave with Hasmonean and 1st c. CE survey sherds about 300 m WNW of the tell, logged on MARJAMA-3-pit-north as a failed candidate (natural cave, outside the north sector, no tombs at its mouth). Survey sherds only; nothing was excavated. It dates human use in the valley, not any feature for an entry."
+    "4 Dec 2026 (B501): Leopard Cave, a refuge cave with Hasmonean and 1st c. CE survey sherds about 300 m WNW of the tell, logged on MARJAMA-3-pit-north as a failed candidate (natural cave, outside the north sector, no tombs at its mouth). Survey sherds only; nothing was excavated. It dates human use in the valley, not any feature for an entry.",
+    "5 Dec 2026: archive record REC-BARAMKI-1942-ATQ895 (Baramki 1942, Department of Antiquities file ATQ/895: Kh. Samiya Tomb 1, Early Roman kokh tomb, east-facing entrance; Tomb 2 arcosolia, unlocated) added to MARJAMA-3-pit-north. Archive order, not requested. Source of the summary: Zissu 2001 PEQ 133 p. 155, Fig. 4."
    ]
   },
   {
