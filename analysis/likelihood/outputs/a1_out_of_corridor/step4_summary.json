@@ -1,0 +1,18 @@
+{
+ "n_codable": 35,
+ "n_not_codable": 26,
+ "real_mean_q25": 0.5210757142857143,
+ "real_entries_q_ge_0_5": 23,
+ "synthetic_entries_q_ge_0_5_mean": 30.53,
+ "synthetic_q_ge_0_5_p025": 28.475,
+ "synthetic_q_ge_0_5_p975": 32.0,
+ "points_per_class": 20000,
+ "seed": 20261205,
+ "area_km2": {
+  "full": 670.28,
+  "systematic": 4238.0,
+  "partial": 1540.18,
+  "unknown": 6824.34,
+  "full+systematic": 4908.28
+ }
+}

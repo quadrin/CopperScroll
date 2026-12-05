@@ -1,0 +1,72 @@
+scope,feature,ref_source,intensity,n_pairs,site_detected,p_site,p_site_lo,p_site_hi,feature_described,p_d,p_d_lo,p_d_hi,p_desc_given_site,silence_factor,silence_lo,silence_hi,status,pairs_needed_hw010
+by_source_class,cave,Atiqot41,full,69,19,0.275,0.181,0.388,19,0.275,0.181,0.388,1.0,0.725,0.612,0.819,estimate,77
+by_source_class,cave,Atiqot41,systematic,1,0,0.0,0.0,0.853,0,0.0,0.0,0.853,,1.0,0.147,1.0,too few to estimate,97
+by_source_class,cave,Atiqot41,unknown,47,26,0.553,0.411,0.689,24,0.511,0.371,0.649,0.923,0.489,0.351,0.629,estimate,96
+by_source_class,cave,HA-ESI,full,1,1,1.0,0.147,1.0,0,0.0,0.0,0.853,0.0,1.0,0.147,1.0,too few to estimate,97
+by_source_class,cave,HA-ESI,systematic,1,1,1.0,0.147,1.0,1,1.0,0.147,1.0,1.0,0.0,0.0,0.853,too few to estimate,97
+by_source_class,cave,Shivtiel2019-name,unknown,1,1,1.0,0.147,1.0,0,0.0,0.0,0.853,0.0,1.0,0.147,1.0,too few to estimate,97
+by_source_class,cistern,HA-ESI,full,5,5,1.0,0.621,1.0,3,0.6,0.209,0.906,0.6,0.4,0.094,0.791,too few to estimate,93
+by_source_class,cistern,HA-ESI,systematic,3,2,0.667,0.177,0.961,1,0.333,0.039,0.823,0.5,0.667,0.177,0.961,too few to estimate,86
+by_source_class,kokhim,Hachlili2005+KZ2003,full,7,7,1.0,0.708,1.0,6,0.857,0.499,0.984,0.857,0.143,0.016,0.501,too few to estimate,48
+by_source_class,miqveh,Adler2011,full,53,48,0.906,0.806,0.963,9,0.17,0.087,0.287,0.188,0.83,0.713,0.913,estimate,55
+by_source_class,miqveh,Adler2011,partial,13,12,0.923,0.693,0.992,1,0.077,0.008,0.307,0.083,0.923,0.693,0.992,estimate,28
+by_source_class,miqveh,Adler2011,systematic,80,60,0.75,0.647,0.835,11,0.138,0.075,0.225,0.183,0.863,0.775,0.925,estimate,46
+by_source_class,miqveh,Adler2011,unknown,9,8,0.889,0.586,0.988,0,0.0,0.0,0.238,0.0,1.0,0.762,1.0,too few to estimate,97
+by_source_class,pillar,Atiqot41,full,2,0,0.0,0.0,0.667,0,0.0,0.0,0.667,,1.0,0.333,1.0,too few to estimate,97
+by_source_class,porch,Hachlili2005+KZ2003,full,8,8,1.0,0.738,1.0,6,0.75,0.408,0.944,0.75,0.25,0.056,0.592,too few to estimate,73
+by_source_class,tomb,HA-ESI,full,4,4,1.0,0.555,1.0,4,1.0,0.555,1.0,1.0,0.0,0.0,0.445,too few to estimate,97
+by_source_class,tomb,HA-ESI,systematic,4,3,0.75,0.284,0.972,3,0.75,0.284,0.972,1.0,0.25,0.028,0.716,too few to estimate,73
+by_source_class,two_openings,Atiqot41,full,4,1,0.25,0.028,0.716,0,0.0,0.0,0.445,0.0,1.0,0.555,1.0,too few to estimate,97
+by_source_class,two_openings,Atiqot41,unknown,1,1,1.0,0.147,1.0,0,0.0,0.0,0.853,0.0,1.0,0.147,1.0,too few to estimate,97
+by_class,cave,all,full,70,20,0.286,0.19,0.399,19,0.271,0.178,0.383,0.95,0.729,0.617,0.822,estimate,76
+by_class,cave,all,systematic,2,1,0.5,0.061,0.939,1,0.5,0.061,0.939,1.0,0.5,0.061,0.939,too few to estimate,97
+by_class,cave,all,unknown,48,27,0.562,0.422,0.696,24,0.5,0.362,0.638,0.889,0.5,0.362,0.638,estimate,97
+by_class,cistern,all,full,5,5,1.0,0.621,1.0,3,0.6,0.209,0.906,0.6,0.4,0.094,0.791,too few to estimate,93
+by_class,cistern,all,systematic,3,2,0.667,0.177,0.961,1,0.333,0.039,0.823,0.5,0.667,0.177,0.961,too few to estimate,86
+by_class,kokhim,all,full,7,7,1.0,0.708,1.0,6,0.857,0.499,0.984,0.857,0.143,0.016,0.501,too few to estimate,48
+by_class,miqveh,all,full,53,48,0.906,0.806,0.963,9,0.17,0.087,0.287,0.188,0.83,0.713,0.913,estimate,55
+by_class,miqveh,all,partial,13,12,0.923,0.693,0.992,1,0.077,0.008,0.307,0.083,0.923,0.693,0.992,estimate,28
+by_class,miqveh,all,systematic,80,60,0.75,0.647,0.835,11,0.138,0.075,0.225,0.183,0.863,0.775,0.925,estimate,46
+by_class,miqveh,all,unknown,9,8,0.889,0.586,0.988,0,0.0,0.0,0.238,0.0,1.0,0.762,1.0,too few to estimate,97
+by_class,pillar,all,full,2,0,0.0,0.0,0.667,0,0.0,0.0,0.667,,1.0,0.333,1.0,too few to estimate,97
+by_class,porch,all,full,8,8,1.0,0.738,1.0,6,0.75,0.408,0.944,0.75,0.25,0.056,0.592,too few to estimate,73
+by_class,tomb,all,full,4,4,1.0,0.555,1.0,4,1.0,0.555,1.0,1.0,0.0,0.0,0.445,too few to estimate,97
+by_class,tomb,all,systematic,4,3,0.75,0.284,0.972,3,0.75,0.284,0.972,1.0,0.25,0.028,0.716,too few to estimate,73
+by_class,two_openings,all,full,4,1,0.25,0.028,0.716,0,0.0,0.0,0.445,0.0,1.0,0.555,1.0,too few to estimate,97
+by_class,two_openings,all,unknown,1,1,1.0,0.147,1.0,0,0.0,0.0,0.853,0.0,1.0,0.147,1.0,too few to estimate,97
+pooled,cave,all,pooled,120,48,0.4,0.316,0.489,44,0.367,0.284,0.455,0.917,0.633,0.545,0.716,estimate,90
+pooled,cistern,all,pooled,8,7,0.875,0.546,0.986,4,0.5,0.199,0.801,0.571,0.5,0.199,0.801,too few to estimate,97
+pooled,kokhim,all,pooled,7,7,1.0,0.708,1.0,6,0.857,0.499,0.984,0.857,0.143,0.016,0.501,too few to estimate,48
+pooled,miqveh,all,pooled,155,128,0.826,0.76,0.879,21,0.135,0.088,0.196,0.164,0.865,0.804,0.912,estimate,45
+pooled,pillar,all,pooled,2,0,0.0,0.0,0.667,0,0.0,0.0,0.667,,1.0,0.333,1.0,too few to estimate,97
+pooled,porch,all,pooled,8,8,1.0,0.738,1.0,6,0.75,0.408,0.944,0.75,0.25,0.056,0.592,too few to estimate,73
+pooled,tomb,all,pooled,8,7,0.875,0.546,0.986,7,0.875,0.546,0.986,1.0,0.125,0.014,0.454,too few to estimate,43
+pooled,two_openings,all,pooled,5,2,0.4,0.094,0.791,0,0.0,0.0,0.379,0.0,1.0,0.621,1.0,too few to estimate,97
+by_source_pooled,cave,Atiqot41,pooled,117,45,0.385,0.3,0.475,43,0.368,0.284,0.457,0.956,0.632,0.543,0.716,estimate,90
+by_source_pooled,cave,HA-ESI,pooled,2,2,1.0,0.333,1.0,1,0.5,0.061,0.939,0.5,0.5,0.061,0.939,too few to estimate,97
+by_source_pooled,cave,Shivtiel2019-name,pooled,1,1,1.0,0.147,1.0,0,0.0,0.0,0.853,0.0,1.0,0.147,1.0,too few to estimate,97
+by_source_pooled,cistern,HA-ESI,pooled,8,7,0.875,0.546,0.986,4,0.5,0.199,0.801,0.571,0.5,0.199,0.801,too few to estimate,97
+by_source_pooled,kokhim,Hachlili2005+KZ2003,pooled,7,7,1.0,0.708,1.0,6,0.857,0.499,0.984,0.857,0.143,0.016,0.501,too few to estimate,48
+by_source_pooled,miqveh,Adler2011,pooled,155,128,0.826,0.76,0.879,21,0.135,0.088,0.196,0.164,0.865,0.804,0.912,estimate,45
+by_source_pooled,pillar,Atiqot41,pooled,2,0,0.0,0.0,0.667,0,0.0,0.0,0.667,,1.0,0.333,1.0,too few to estimate,97
+by_source_pooled,porch,Hachlili2005+KZ2003,pooled,8,8,1.0,0.738,1.0,6,0.75,0.408,0.944,0.75,0.25,0.056,0.592,too few to estimate,73
+by_source_pooled,tomb,HA-ESI,pooled,8,7,0.875,0.546,0.986,7,0.875,0.546,0.986,1.0,0.125,0.014,0.454,too few to estimate,43
+by_source_pooled,two_openings,Atiqot41,pooled,5,2,0.4,0.094,0.791,0,0.0,0.0,0.379,0.0,1.0,0.621,1.0,too few to estimate,97
+radius_0.15,cave,radius-matched only,pooled,119,11,,,,9,0.076,0.038,0.133,,0.924,0.867,0.962,estimate,27
+radius_0.15,cistern,radius-matched only,pooled,8,5,,,,2,0.25,0.056,0.592,,0.75,0.408,0.944,too few to estimate,73
+radius_0.15,miqveh,radius-matched only,pooled,155,109,,,,20,0.129,0.083,0.189,,0.871,0.811,0.917,estimate,44
+radius_0.15,pillar,radius-matched only,pooled,2,0,,,,0,0.0,0.0,0.667,,1.0,0.333,1.0,too few to estimate,97
+radius_0.15,tomb,radius-matched only,pooled,8,7,,,,7,0.875,0.546,0.986,,0.125,0.014,0.454,too few to estimate,43
+radius_0.15,two_openings,radius-matched only,pooled,5,2,,,,0,0.0,0.0,0.379,,1.0,0.621,1.0,too few to estimate,97
+radius_0.3,cave,radius-matched only,pooled,119,47,,,,44,0.37,0.287,0.459,,0.63,0.541,0.713,estimate,90
+radius_0.3,cistern,radius-matched only,pooled,8,7,,,,4,0.5,0.199,0.801,,0.5,0.199,0.801,too few to estimate,97
+radius_0.3,miqveh,radius-matched only,pooled,155,128,,,,21,0.135,0.088,0.196,,0.865,0.804,0.912,estimate,45
+radius_0.3,pillar,radius-matched only,pooled,2,0,,,,0,0.0,0.0,0.667,,1.0,0.333,1.0,too few to estimate,97
+radius_0.3,tomb,radius-matched only,pooled,8,7,,,,7,0.875,0.546,0.986,,0.125,0.014,0.454,too few to estimate,43
+radius_0.3,two_openings,radius-matched only,pooled,5,2,,,,0,0.0,0.0,0.379,,1.0,0.621,1.0,too few to estimate,97
+radius_0.6,cave,radius-matched only,pooled,119,83,,,,75,0.63,0.541,0.713,,0.37,0.287,0.459,estimate,90
+radius_0.6,cistern,radius-matched only,pooled,8,8,,,,8,1.0,0.738,1.0,,0.0,0.0,0.262,too few to estimate,97
+radius_0.6,miqveh,radius-matched only,pooled,155,142,,,,28,0.181,0.126,0.247,,0.819,0.753,0.874,estimate,57
+radius_0.6,pillar,radius-matched only,pooled,2,1,,,,0,0.0,0.0,0.667,,1.0,0.333,1.0,too few to estimate,97
+radius_0.6,tomb,radius-matched only,pooled,8,8,,,,7,0.875,0.546,0.986,,0.125,0.014,0.454,too few to estimate,43
+radius_0.6,two_openings,radius-matched only,pooled,5,4,,,,0,0.0,0.0,0.379,,1.0,0.621,1.0,too few to estimate,97

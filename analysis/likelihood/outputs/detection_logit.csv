@@ -1,0 +1,8 @@
+term,coef,se,lo95_wald,hi95_wald,odds_ratio
+"intercept(cave,full)",-0.987,0.269,-1.514,-0.461,0.373
+feature=miqveh,-0.6,0.454,-1.489,0.29,0.549
+intensity=partial,-0.898,1.103,-3.06,1.264,0.407
+intensity=systematic,-0.249,0.489,-1.208,0.709,0.779
+intensity=unknown,0.987,0.394,0.214,1.76,2.684
+LR test intensity,7.256,df=3,p=0.0642,,
+n,264,,,,
