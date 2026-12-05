@@ -17,7 +17,7 @@ Here each Koḥlit model becomes a chain of reference points:
 
 | File | What it holds |
 |---|---|
-| [chain.json](chain.json) | 18 relations, 12 reading dependencies, 49 records, 28 models and 56 next links |
+| [chain.json](chain.json) | 18 relations, 12 reading dependencies, 57 records, 28 models and 56 next links |
 | [next_links.md](next_links.md) | The most findable next link of each model, ranked, with its record and whether it is already requested (generated) |
 | [registration_protocol.md](registration_protocol.md) | How to register the incoming pre-camp photographs and plans north of Tell es-Sultan, with the reference-point table |
 | [reference_points.json](reference_points.json) | The same 17 reference-point candidates, machine-readable |
