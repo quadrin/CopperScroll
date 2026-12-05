@@ -1,0 +1,26 @@
+chain,branch,anchor_region,n_anchor_regions,placed,n_placed,matched_codable,LR_single_each,LR_naive_product,LR_shared,q_star_joint,p_LE,max_single_LR,shared_beats_independent,strong_members,note
+Achor,primary,ain_duk | nuweimeh,2,E01:partial(F1 Pu) E17:partial(F1 Pu),2,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Achor,primary,buqeia,2,E01:partial(F1 Pu) E17:partial(F1 Pu),2,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Kohlit,primary,tell_es_sultan,1,E04:partial(F1 Pu) E11:matched(F2 Pu) E15:unknown(Fu Pu) E19:partial(F1 Pu) E60:partial(F1 Pu),5,E11,E11=1.91,1.91,1.91,0.524,0.524,1.91,False,,
+Kohlit,without E15,tell_es_sultan,1,E04:partial(F1 Pu) E11:matched(F2 Pu) E19:partial(F1 Pu) E60:partial(F1 Pu),4,E11,E11=1.91,1.91,1.91,0.524,0.524,1.91,False,,
+Secacah,primary,kh_qumran | wadi_qumran,2,E20:partial(F1 Pu) E21:matched(F2 Pu) E22:partial(F1 Pu),3,,,1.0,1.0,,,1.0,False,"E21[F>=2, strength not measurable (not ASI-codable)]",no matched codable member: rests on name repetition only
+Secacah,primary,kuteif,2,E24:partial(F1 Pu),1,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Solomon,primary,kh_qumran,1,E22:partial(F1 Pu) E23:partial(F1 Pu),2,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Solomon,without E23,kh_qumran,1,E22:partial(F1 Pu),1,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Jericho,primary,kuteif,5,E24:partial(F1 Pu),1,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Jericho,primary,jericho_palaces | tell_es_sultan,5,E29:matched(F2 Pu),1,E29,E29=1.67,1.67,1.67,0.6003,0.9898,1.67,False,,
+Jericho,primary,ain_duk,5,E29:partial(F1 Pu),1,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Jericho,primary,hyrcania,5,E29:matched(F2 Pu),1,E29,E29=1.67,1.67,1.67,0.6003,0.9898,1.67,False,,
+Jericho,primary,jer_gethsemane | jer_kidron_east,5,E54:partial(F1 Pu),1,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Jericho,without E29,kuteif,2,E24:partial(F1 Pu),1,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Jericho,without E29,jer_gethsemane | jer_kidron_east,2,E54:partial(F1 Pu),1,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Shaveh,primary,jer_baqa,2,E36:partial(F1 Pu) E37:unknown(Fu Pu),2,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Shaveh,primary,jer_kidron_mon,2,E36:partial(F1 Pu),1,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Zadok,primary,jer_kidron_east | jer_kidron_mon | jer_se_corner | jer_south_wall,1,E50:unknown(Fu Pu) E51:partial(F1 Pu) E52:partial(F1 Pu),3,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Zadok,without E50,jer_kidron_east | jer_kidron_mon | jer_se_corner | jer_south_wall,1,E51:partial(F1 Pu) E52:partial(F1 Pu),2,,,1.0,1.0,,,1.0,False,,no matched codable member: rests on name repetition only
+Kidron cluster (scholar-defined),primary,mar_saba,3,E35:partial(F1 P3),1,,,1.0,1.0,,,1.0,False,E35[P3],no matched codable member: rests on name repetition only
+Kidron cluster (scholar-defined),primary,hyrcania,3,E35:unknown(Fu P3),1,,,1.0,1.0,,,1.0,False,E35[P3],no matched codable member: rests on name repetition only
+Kidron cluster (scholar-defined),primary,jer_kidron_east | jer_kidron_mon | jer_se_corner | jer_siloam | jer_south_wall,3,E48:matched(F2 Pu) E49:matched(F2 Pu) E50:unknown(Fu Pu) E51:partial(F1 Pu) E52:partial(F1 Pu),5,E48,E48=9.02,9.02,9.02,0.1109,0.2972,9.02,False,"E48[feature LR 9.0] E49[F>=2, strength not measurable (not ASI-codable)]",
+Kidron cluster (scholar-defined),without E50,mar_saba,3,E35:partial(F1 P3),1,,,1.0,1.0,,,1.0,False,E35[P3],no matched codable member: rests on name repetition only
+Kidron cluster (scholar-defined),without E50,hyrcania,3,E35:unknown(Fu P3),1,,,1.0,1.0,,,1.0,False,E35[P3],no matched codable member: rests on name repetition only
+Kidron cluster (scholar-defined),without E50,jer_kidron_east | jer_kidron_mon | jer_se_corner | jer_siloam | jer_south_wall,3,E48:matched(F2 Pu) E49:matched(F2 Pu) E51:partial(F1 Pu) E52:partial(F1 Pu),4,E48,E48=9.02,9.02,9.02,0.1109,0.2972,9.02,False,"E48[feature LR 9.0] E49[F>=2, strength not measurable (not ASI-codable)]",

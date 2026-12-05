@@ -1,0 +1,36 @@
+{
+ "best_LR_upper": 11.5,
+ "median_LR_upper": 7.99,
+ "n_F2_codable_rows": 12,
+ "expected_chance_matches_among_F2_codable_rows": 3.29,
+ "primary": {
+  "log10BF_ab": 7.441,
+  "log10BF_ac": 0.922,
+  "log10BF_cb": 6.519,
+  "w_hat": 0.138,
+  "n_star_ab_at_best": 7.02,
+  "n_star_ab_at_median": 8.24,
+  "n_star_ac_at_best": 0.87,
+  "expected_literary_entries": 8.4
+ },
+ "POSTHOC_primary_B_concentration_capped": {
+  "log10BF_ab": 2.374,
+  "log10BF_ac": 0.913,
+  "log10BF_cb": 1.462,
+  "w_hat": 0.159,
+  "n_star_ab_at_best": 2.24,
+  "n_star_ab_at_median": 2.63,
+  "n_star_ac_at_best": 0.86,
+  "expected_literary_entries": 9.7
+ },
+ "primary_B_with_kanz": {
+  "log10BF_ab": 6.323,
+  "log10BF_ac": 0.796,
+  "log10BF_cb": 5.527,
+  "w_hat": 0.161,
+  "n_star_ab_at_best": 5.96,
+  "n_star_ab_at_median": 7.01,
+  "n_star_ac_at_best": 0.75,
+  "expected_literary_entries": 9.8
+ }
+}
