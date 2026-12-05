@@ -12,7 +12,7 @@ Plan: [LIKELIHOOD_PLAN_v1.md](LIKELIHOOD_PLAN_v1.md) (sha256 3e8187e7…, frozen
 6. **Only a few multi-clause sets are rare:** E51 (tomb + porch + pillar) 0.015, E03 (cistern + porch) 0.026, E25 (cave + pillar + two openings) 0.034, E58 (spring + mouth) 0.048, E55 (twin pools) 0.069, E02/E27/E48 (tomb + monument) 0.11.
 7. **Of the 18 F2 rows, 6 sit at chance on their codable clauses.** E11 Tell es-Sultan, E16 Hyrcania, E26 cave X/35 (Cave 13), E29 Hyrcania and E29 Jericho palaces have LR_upper below 3, or a look-elsewhere p above 0.5, or both. Their F2 must then rest on relations the ASI cannot code. The highest LR_upper values are for E25 (11.2–11.5), E55 Bethesda (10.4) and E27/E48 (8.0). The E25 value is not trustworthy, because the qualifier detection it assumes is not supported (point 3).
 8. **A double-entrance miqveh separates the corridor from elsewhere, but not one corridor district from another.** At 2.5 km, a random out-of-corridor district has a listed double or divided-entrance bath 1.1% of the time. A corridor district has one 23% of the time. So for the E25 Ḥorvat Geres branch, the clause carries LR ≈ 90 against an out-of-corridor background but at most ≈ 4.4 against a corridor background.
-9. **Value of information.** The top items are Zissu 2001 *MYS* 10 (Kh. Samiya tomb positions), Hamilton 1935 (Gobat installation W date) and Avni & Zissu (Tombs of the Prophets date), then Reich 2013. **Dagan 1992 ranks last but one:** only 5.6% of ASI cave records cite a figure, and the printed text is the online text, so the print is unlikely to give 98/157's facing. The IAA archive file or a site visit would settle it.
+9. **Value of information.** The top items are Zissu 2001 *MYS* 10 (Kh. Samiya tomb positions), Hamilton 1935 (date of Gobat basin v, Re'em's W) and Avni & Zissu (Tombs of the Prophets date), then Reich 2013. **Dagan 1992 ranks last but one:** only 5.6% of ASI cave records cite a figure, and the printed text is the online text, so the print is unlikely to give 98/157's facing. The IAA archive file or a site visit would settle it.
 
 ## 1. Step 2: detection probability for `m`
 
@@ -96,7 +96,7 @@ Primary (Amendment 1): out-of-corridor records and land only, in [`outputs/a1_ou
 | Rank | Item | Expected shift (bans) | P(settle) | Score | Score if uninformed p = 0.25 / 0.75 |
 |---|---|---|---|---|---|
 | 1 | Zissu 2001 *MYS* 10 (Kh. Samiya; E11/E60) | 0.95 | 0.5* | 0.48 | 0.24 / 0.71 |
-| 2 | Hamilton 1935 (E10 installation W date) | 0.94 | 0.5* | 0.47 | 0.24 / 0.71 |
+| 2 | Hamilton 1935 (E10: date of basin v, Re'em's W) | 0.94 | 0.5* | 0.47 | 0.24 / 0.71 |
 | 3 | Avni & Zissu 1999/2016 (E53 gallery tomb date; proposed row only) | 0.81 | 0.5* | 0.41 | 0.20 / 0.61 |
 | 4 | Reich 2013 (E25 miqveh branch, facing) | 0.35 | 0.83 | 0.29 | 0.31 / 0.27 |
 | 5 | Reich 1990 (redundant with Reich 2013) | 0.35 | 0.83 | 0.29 | 0.31 / 0.27 |
