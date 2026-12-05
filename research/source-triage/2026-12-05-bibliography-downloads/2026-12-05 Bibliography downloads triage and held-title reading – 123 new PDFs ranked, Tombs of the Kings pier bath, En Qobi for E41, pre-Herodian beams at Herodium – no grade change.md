@@ -134,7 +134,7 @@ On the page, citing Kon 1947 and Reich 2013 for the measurements:
 
 New lead: a second large double-entrance bath (c. 4.5 × 6 m) "next to an ancient road and in the vicinity of tombs" on Shemuel Hanavi St, Jerusalem (Zissu 1994, *ESI* 14: 144). It is not in Adler 2011 Table 1 as coded in `base-rate/miqwaot/adler2011_table1.csv` (no Shemuel Hanavi row).
 
-Base-rate coding point, a proposal only: Adler row 376 (Tombs of the Kings) is coded `DE;Div`, `entrance_divider = staircase_partition`. Abadi & Zissu describe a rock-cut pillar that both supports the ceiling and divides the bath. That is the pier/pillar form that the E25 "Ḥorvat Geres (rock-cut pier type)" candidate depends on. If the plan (Kloner & Zissu 2007 fig., or Kon 1947) confirms it, the corridor count of pillar-divided double-entrance baths goes up by one. That makes the feature less singular for E25, not more. I did not edit the coded CSV.
+Base-rate coding point (approved by Alex 5 Dec and applied as erratum `base-rate/miqwaot/ERRATA 2026-12-05b – Tombs of the Kings Bath B divider (Adler row 376).md`): Adler row 376 (Tombs of the Kings) is coded `DE;Div`, `entrance_divider = staircase_partition`. Abadi & Zissu describe a rock-cut pillar that both supports the ceiling and divides the bath. That is the pier/pillar form that the E25 "Ḥorvat Geres (rock-cut pier type)" candidate depends on. If the plan (Kloner & Zissu 2007 fig., or Kon 1947) confirms it, the corridor count of pillar-divided double-entrance baths goes up by one. That makes the feature less singular for E25, not more. The coded CSV itself is not edited. The erratum records the correction. The Shemuel Hanavi bath is added as `base-rate/miqwaot/additions_2026-12-05_shemuel-hanavi.csv`, outside the Adler tally.
 
 Predicate for E27 at the Tombs of the Kings: a large stepped bath or cistern beside a monumental tomb, cut and in use between 50 BCE and 70 CE. What would defeat it: a construction date after 70 CE for the baths, or evidence that the bath area and the tomb are not one complex. The single linking gate is the weak point. The source that settles the plan is Kon 1947, *The Tombs of the Kings* (Hebrew); held status not checked.
 
@@ -158,7 +158,7 @@ This is the first absolute date for a structure at Herodium before Herod. That m
 
 ## Grades
 
-No R, P, F, D or U value changed. Nothing above moves a documentation grade. The E25 recoding point and the Shemuel Hanavi bath are base-rate proposals only and were not applied to the CSVs. Unread rows stay `m` (not checked); none is a "no".
+No R, P, F, D or U value changed. Nothing above moves a documentation grade. The E25 recoding point and the Shemuel Hanavi bath were approved on 5 Dec and are logged as a versioned erratum and an additions file in `base-rate/miqwaot/` (project files). The frozen `CODING_PLAN_v1.md` hash is untouched. Unread rows stay `m` (not checked); none is a "no".
 
 ## Next tests
 
