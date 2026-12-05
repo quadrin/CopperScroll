@@ -1,0 +1,60 @@
+entry,line,t08_value,status,notation,found_in_sqe_line,kept_in_primary,sqe_digit_strings,edition_variants,sqe_line
+1,I 4,17,ok,word,word,True,,{},משקל ככרין שבעשרה ΚΕΝ
+2,I 6,100,ok,sign,digits,True,001,{},זהב 001 בבור הגדול שבחצר
+3,I 8,900,ok,word,word,True,,{},נגד הפתח העליון ככרין תשע מאת
+5,I 15,40,ok,sign,other line of entry,True,,{},[כ]כר
+6,II 2,41,uncertain,sign,not found,True,24,"{""Puech 2006"": 42, ""Lefkovits 2000"": 42, ""Milik 1962"": 42}",ככרין 24  ΕΝ
+7,II 4,65,ok,word,word,True,,{},הש^ל^יש{ל}<י> עשתות זהב ששין וחמש ΘΕ
+8,II 6,70,ok,word,word,True,,{},בור בו כלין וכסף ככרין שבעין
+9,II 9,10,ok,word,word,True,,{},ובמזקא שבו ככרין עסר ΔΙ
+10,II 11,6,uncertain,word,word,True,1,"{""Milik 1956-57 (prelim.)"": 600}",בשן הסלע {1} בדין של כסף שש
+11,II 15,22,ok,sign,digits,True,22,{},ככרי 22
+12,III 4,609,ok,word,word,True,,{},קסאות <ה><?>כל שש מאות ותשעה
+12a,III 7,40,ok,sign,digits,True,04,{},ככ 04  ΤΡ
+14,III 13,13,uncertain,sign,not found,True,14,"{""Puech 2006"": 14, ""Milik 1962"": 13, ""Lefkovits 2000"": 13}",דף שלוש ככ 14
+15,IV 2,14,uncertain,sign,digits,True,41,"{""Puech 2006"": ""[20+20+?]+14 (>=54)"", ""Lefkovits 2000"": ""different (value not in files)""}",בצפונו ככ 41 ΣΚ{Ι}
+16,IV 5,55,ok,sign,digits,True,55,{},ככ 55
+17,IV 8,2,ok,word,word,True,,{},שמ שני דודין מלאין כסף
+18,IV 10,200,ok,word,word,True,,{},לאלא כספ ככ מאתין
+19,IV 12,70,ok,word,word,True,,{},לת כספ ככ שבעינ
+20,IV 14,12,ok,sign,digits,True,21,{},אמת כספ ככ 21
+21,V 4,7,ok,sign,digits,True,7,{},שכספ ככ 7
+23,V 11,23,ok,sign,digits,True,32,{},שלוש כספ ככ 32
+24,V 14,32,ok,sign,digits,True,23,{},חפור אמות שבע ככ 23
+25,VI 6,42,ok,sign,digits,True,24,{},ככ 24
+26,VI 10,21,ok,sign,digits,True,12,{},אמות תשע ככ 12
+27,VI 13,27,ok,sign,digits,True,72,{},שתימ עסרה ככ 72
+28,VII 2,22,uncertain,sign,digits,True,20 20 20 22,"{""Puech 2006"": ""22+[40 or 60]"", ""Milik 1962"": 22, ""Lefkovits 2000"": ""none read""}",תשע ככ [20] [+] [20] [+20?]22
+29,VII 7,400,ok,word,word,True,,{},ככרין ארבע מאות
+30,VII 10,6,ok,word,word,True,,{},בדין של כסף שש
+31,VII 13,22,ok,sign,digits,True,22,{},ככ 22
+32,VII 16,80,uncertain,sign,digits,True,08,"{""Puech 2006"": 80, ""Milik 1962"": 60, ""Lefkovits 2000"": 60}",ככ 08 זהב ככרינ שתימ
+32,VII 16,2,ok,word,word,True,08,{},ככ 08 זהב ככרינ שתימ
+33,VIII 3,10,doubtful,sign,not found,False,,"{""Puech 2006"": ""no numeral (וספרין אל תב/רקע)"", ""Milik 1962"": ""no numeral"", ""Wolters 1994"": ""no numeral""}",כלי דמע וספרין אל תבקע[מ]
+34,VIII 7,17,ok,sign,digits,True,71,{},וזהב ככ 71
+35,VIII 9,7,uncertain,sign,digits,True,7,"{""Puech 2006"": 7, ""Lefkovits 2000"": 7, ""Milik 1962"": 4}",חפור אמות שלוש ככ 7
+36,VIII 13,65,uncertain,sign,not found,True,66,"{""Puech 2006"": 66, ""Milik 1960"": 66, ""Lefkovits 2000"": 67}",עשרין וארבע ככ 66
+37,VIII 16,70,ok,sign,digits,True,07,{},כסף ככ 07
+38,IX 3,4,doubtful,word,word,True,,{},בדין אסתרין ארבע
+39,IX 6,23.5,uncertain,sign,digits,True,32,"{""Puech 2006"": 23.5, ""Milik 1960"": 23.5, ""Allegro"": 24, ""Lefkovits 2000"": ""23 + 1/2-sign (maybe 1 or 2)""}",רומחצא ככ 32 ף
+40,IX 9,22,ok,sign,digits,True,22,{},ככ 22
+41,IX 10,1,doubtful,word,not found,False,,"{""Puech 2006"": ""much silver (no figure)"", ""Lefkovits 2000"": ""silver of consecrated matter""}",בקומעה כסף מנחה רב
+42,IX 13,9,ok,sign,digits,True,9,{},שבע ככ 9
+44,X 2,9,ok,sign,digits,True,9,{},מלמעלא ככ 9
+45,X 4,11,ok,sign,not found,False,21,{},הגדול בקרקעו ככ 21
+46,X 7,62,ok,word,word,True,,{},' ' כרכרין ששין ושנין
+47,X 10,300,ok,word,word,True,,{},הי הפתח ככרין שלש מאות
+47,X 11,20,uncertain,word,word,True,,"{""Puech 2006"": 20, ""Lefkovits 2000"": 10}",' ' זהב ' ' וכלין כופרין עסרין
+48,X 14,80,ok,sign,digits,True,08,{},ככ 08
+49,X 16,17,ok,sign,digits,True,71,{},' ' השקת ' ' ככ 71
+51,XI 4,10,doubtful,word,not found,False,,{},כלרי דמע סוח דמע סנה בתכן אצלמ
+53,XI 8,41,ok,sign,not found,False,04,{},בקבר שתחת הסבין ככ 04
+54,XI 10,14,ok,word,not found,False,,{},בו כלי דמע א<ר>ז דמע סוח
+55,XI 14,11,doubtful,word,not found,False,,{},שלו כלי דמ^ע^? <א>^?לאה דמ^ע סירא
+56,XI 17,900,ok,word,word,True,,{},טיף על מ[ערה] כס[ף] [ככרין] תשע מאות
+56,XII 1,5,ok,sign,digits,True,5,{},זהב ככ 5 ככרין ששין ביאתו מן המ<ע>רב
+56,XII 1,60,ok,word,word,True,5,{},זהב ככ 5 ככרין ששין ביאתו מן המ<ע>רב
+56,XII 3,42,ok,sign,digits,True,24,{},' ' הכוך ככרין 24
+57,XII 5,61,ok,sign,not found,False,06,{},שדא אחת וכל כליה וכסף ככ 06
+58,XII 7,600,ok,word,word,True,,{},של דמע וכסף הכל ככרין שש מאות
+59,XII 9,71.33333333333333,ok,sign,digits,True,17,{},הכל משקל ככרין 17 מנין עסרין

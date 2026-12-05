@@ -1,0 +1,596 @@
+{
+ "primary": {
+  "branch": "primary",
+  "b_classes": "L_kelim+B_admin+L_bibchr",
+  "weight_only": true,
+  "n_amounts": 42,
+  "round_k": 14,
+  "round_n": 35,
+  "myriad_k": 0,
+  "subunit_k": 2,
+  "typo_k": 8,
+  "typo_n": 41,
+  "beta_A_round": [
+   2.33,
+   2.517
+  ],
+  "beta_A_round_method": "document-level MoM",
+  "beta_B_round": [
+   106.887,
+   16.228
+  ],
+  "beta_B_round_method": "document-level MoM",
+  "beta_A_myriad": [
+   0.5,
+   861.5
+  ],
+  "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+  "beta_B_myriad": [
+   0.957,
+   1.876
+  ],
+  "beta_B_myriad_method": "document-level MoM",
+  "log10BF_ab_round_only": 6.077,
+  "log10BF_ac_round_only": 0.365,
+  "log10BF_ab_myriad_only": 1.306,
+  "log10BF_ac_myriad_only": 0.793,
+  "log10BF_ab": 7.441,
+  "log10BF_ac": 0.922,
+  "log10BF_cb": 6.519,
+  "w_hat_posterior_mean": 0.138,
+  "typo_rate_A": 0.0263,
+  "typo_ci_A": [
+   0.017,
+   0.0389
+  ],
+  "typo_rate_B": 0.1579,
+  "typo_ci_B": [
+   0.0953,
+   0.241
+  ],
+  "typo_rate_scroll": 0.1951,
+  "subunit_rate_A": 0.3856,
+  "subunit_rate_B": 0.0316,
+  "subunit_rate_scroll": 0.0476,
+  "doc_rates_A_round": {
+   "IG I3 302 = AIUK 4.4 no. 3": "7/28",
+   "IG I3 329": "7/17",
+   "Aleshire": "19/26",
+   "IG II3 1 1010": "19/53",
+   "IG II3 1 898": "10/24",
+   "Meyer": "15/15",
+   "IG I3 369": "27/83",
+   "IG I3 375": "3/10",
+   "OR 170": "6/12",
+   "IG I3 259": "9/19",
+   "IG I3 278": "7/15",
+   "OR 119B": "30/56",
+   "G_eleph": "0/3"
+  },
+  "doc_rates_B_round": {
+   "L_kelim": "30/34",
+   "B_admin": "30/36",
+   "L_bibchr": "16/18"
+  }
+ },
+ "B1": {
+  "branch": "B1",
+  "b_classes": "L_kelim+B_admin+L_bibchr",
+  "weight_only": true,
+  "n_amounts": 42,
+  "round_k": 14,
+  "round_n": 35,
+  "myriad_k": 0,
+  "subunit_k": 2,
+  "typo_k": 8,
+  "typo_n": 41,
+  "beta_A_round": [
+   2.33,
+   2.517
+  ],
+  "beta_A_round_method": "document-level MoM",
+  "beta_B_round": [
+   106.887,
+   16.228
+  ],
+  "beta_B_round_method": "document-level MoM",
+  "beta_A_myriad": [
+   0.5,
+   861.5
+  ],
+  "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+  "beta_B_myriad": [
+   0.957,
+   1.876
+  ],
+  "beta_B_myriad_method": "document-level MoM",
+  "log10BF_ab_round_only": 6.027,
+  "log10BF_ac_round_only": 0.364,
+  "log10BF_ab_myriad_only": 1.307,
+  "log10BF_ac_myriad_only": 0.797,
+  "log10BF_ab": 7.334,
+  "log10BF_ac": 0.913,
+  "log10BF_cb": 6.421,
+  "w_hat_posterior_mean": 0.138,
+  "typo_rate_A": 0.0263,
+  "typo_ci_A": [
+   0.017,
+   0.0389
+  ],
+  "typo_rate_B": 0.1579,
+  "typo_ci_B": [
+   0.0953,
+   0.241
+  ],
+  "typo_rate_scroll": 0.1951,
+  "subunit_rate_A": 0.3856,
+  "subunit_rate_B": 0.0316,
+  "subunit_rate_scroll": 0.0476,
+  "doc_rates_A_round": {
+   "IG I3 302 = AIUK 4.4 no. 3": "7/28",
+   "IG I3 329": "7/17",
+   "Aleshire": "19/26",
+   "IG II3 1 1010": "19/53",
+   "IG II3 1 898": "10/24",
+   "Meyer": "15/15",
+   "IG I3 369": "27/83",
+   "IG I3 375": "3/10",
+   "OR 170": "6/12",
+   "IG I3 259": "9/19",
+   "IG I3 278": "7/15",
+   "OR 119B": "30/56",
+   "G_eleph": "0/3"
+  },
+  "doc_rates_B_round": {
+   "L_kelim": "30/34",
+   "B_admin": "30/36",
+   "L_bibchr": "16/18"
+  }
+ },
+ "B2": {
+  "branch": "B2",
+  "b_classes": "L_kelim+B_admin+L_bibchr",
+  "weight_only": true,
+  "n_amounts": 42,
+  "round_k": 14,
+  "round_n": 35,
+  "myriad_k": 0,
+  "subunit_k": 2,
+  "typo_k": 8,
+  "typo_n": 41,
+  "beta_A_round": [
+   2.33,
+   2.517
+  ],
+  "beta_A_round_method": "document-level MoM",
+  "beta_B_round": [
+   106.887,
+   16.228
+  ],
+  "beta_B_round_method": "document-level MoM",
+  "beta_A_myriad": [
+   0.5,
+   861.5
+  ],
+  "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+  "beta_B_myriad": [
+   0.957,
+   1.876
+  ],
+  "beta_B_myriad_method": "document-level MoM",
+  "log10BF_ab_round_only": 6.083,
+  "log10BF_ac_round_only": 0.363,
+  "log10BF_ab_myriad_only": 1.308,
+  "log10BF_ac_myriad_only": 0.794,
+  "log10BF_ab": 7.353,
+  "log10BF_ac": 0.923,
+  "log10BF_cb": 6.43,
+  "w_hat_posterior_mean": 0.138,
+  "typo_rate_A": 0.0263,
+  "typo_ci_A": [
+   0.017,
+   0.0389
+  ],
+  "typo_rate_B": 0.1579,
+  "typo_ci_B": [
+   0.0953,
+   0.241
+  ],
+  "typo_rate_scroll": 0.1951,
+  "subunit_rate_A": 0.3856,
+  "subunit_rate_B": 0.0316,
+  "subunit_rate_scroll": 0.0476,
+  "doc_rates_A_round": {
+   "IG I3 302 = AIUK 4.4 no. 3": "7/28",
+   "IG I3 329": "7/17",
+   "Aleshire": "19/26",
+   "IG II3 1 1010": "19/53",
+   "IG II3 1 898": "10/24",
+   "Meyer": "15/15",
+   "IG I3 369": "27/83",
+   "IG I3 375": "3/10",
+   "OR 170": "6/12",
+   "IG I3 259": "9/19",
+   "IG I3 278": "7/15",
+   "OR 119B": "30/56",
+   "G_eleph": "0/3"
+  },
+  "doc_rates_B_round": {
+   "L_kelim": "30/34",
+   "B_admin": "30/36",
+   "L_bibchr": "16/18"
+  }
+ },
+ "T08all": {
+  "branch": "T08all",
+  "b_classes": "L_kelim+B_admin+L_bibchr",
+  "weight_only": true,
+  "n_amounts": 45,
+  "round_k": 14,
+  "round_n": 38,
+  "myriad_k": 0,
+  "subunit_k": 2,
+  "typo_k": 8,
+  "typo_n": 44,
+  "beta_A_round": [
+   2.33,
+   2.517
+  ],
+  "beta_A_round_method": "document-level MoM",
+  "beta_B_round": [
+   106.887,
+   16.228
+  ],
+  "beta_B_round_method": "document-level MoM",
+  "beta_A_myriad": [
+   0.5,
+   861.5
+  ],
+  "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+  "beta_B_myriad": [
+   0.957,
+   1.876
+  ],
+  "beta_B_myriad_method": "document-level MoM",
+  "log10BF_ab_round_only": 7.3,
+  "log10BF_ac_round_only": 0.429,
+  "log10BF_ab_myriad_only": 1.33,
+  "log10BF_ac_myriad_only": 0.814,
+  "log10BF_ab": 8.523,
+  "log10BF_ac": 0.967,
+  "log10BF_cb": 7.556,
+  "w_hat_posterior_mean": 0.124,
+  "typo_rate_A": 0.0263,
+  "typo_ci_A": [
+   0.017,
+   0.0389
+  ],
+  "typo_rate_B": 0.1579,
+  "typo_ci_B": [
+   0.0953,
+   0.241
+  ],
+  "typo_rate_scroll": 0.1818,
+  "subunit_rate_A": 0.3856,
+  "subunit_rate_B": 0.0316,
+  "subunit_rate_scroll": 0.0444,
+  "doc_rates_A_round": {
+   "IG I3 302 = AIUK 4.4 no. 3": "7/28",
+   "IG I3 329": "7/17",
+   "Aleshire": "19/26",
+   "IG II3 1 1010": "19/53",
+   "IG II3 1 898": "10/24",
+   "Meyer": "15/15",
+   "IG I3 369": "27/83",
+   "IG I3 375": "3/10",
+   "OR 170": "6/12",
+   "IG I3 259": "9/19",
+   "IG I3 278": "7/15",
+   "OR 119B": "30/56",
+   "G_eleph": "0/3"
+  },
+  "doc_rates_B_round": {
+   "L_kelim": "30/34",
+   "B_admin": "30/36",
+   "L_bibchr": "16/18"
+  }
+ },
+ "primary_B_with_kanz": {
+  "branch": "primary",
+  "b_classes": "L_kelim+B_admin+L_bibchr+L_kanz",
+  "weight_only": true,
+  "n_amounts": 42,
+  "round_k": 14,
+  "round_n": 35,
+  "myriad_k": 0,
+  "subunit_k": 2,
+  "typo_k": 8,
+  "typo_n": 41,
+  "beta_A_round": [
+   2.33,
+   2.517
+  ],
+  "beta_A_round_method": "document-level MoM",
+  "beta_B_round": [
+   61.052,
+   8.101
+  ],
+  "beta_B_round_method": "document-level MoM",
+  "beta_A_myriad": [
+   0.5,
+   861.5
+  ],
+  "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+  "beta_B_myriad": [
+   0.634,
+   1.73
+  ],
+  "beta_B_myriad_method": "document-level MoM",
+  "log10BF_ab_round_only": 5.359,
+  "log10BF_ac_round_only": 0.368,
+  "log10BF_ab_myriad_only": 0.906,
+  "log10BF_ac_myriad_only": 0.597,
+  "log10BF_ab": 6.323,
+  "log10BF_ac": 0.796,
+  "log10BF_cb": 5.527,
+  "w_hat_posterior_mean": 0.161,
+  "typo_rate_A": 0.0263,
+  "typo_ci_A": [
+   0.017,
+   0.0389
+  ],
+  "typo_rate_B": 0.1242,
+  "typo_ci_B": [
+   0.0904,
+   0.1652
+  ],
+  "typo_rate_scroll": 0.1951,
+  "subunit_rate_A": 0.3856,
+  "subunit_rate_B": 0.0101,
+  "subunit_rate_scroll": 0.0476,
+  "doc_rates_A_round": {
+   "IG I3 302 = AIUK 4.4 no. 3": "7/28",
+   "IG I3 329": "7/17",
+   "Aleshire": "19/26",
+   "IG II3 1 1010": "19/53",
+   "IG II3 1 898": "10/24",
+   "Meyer": "15/15",
+   "IG I3 369": "27/83",
+   "IG I3 375": "3/10",
+   "OR 170": "6/12",
+   "IG I3 259": "9/19",
+   "IG I3 278": "7/15",
+   "OR 119B": "30/56",
+   "G_eleph": "0/3"
+  },
+  "doc_rates_B_round": {
+   "L_kelim": "30/34",
+   "B_admin": "30/36",
+   "L_bibchr": "16/18",
+   "L_kanz": "76/82"
+  }
+ },
+ "primary_all_amounts": {
+  "branch": "primary",
+  "b_classes": "L_kelim+B_admin+L_bibchr",
+  "weight_only": false,
+  "n_amounts": 50,
+  "round_k": 17,
+  "round_n": 40,
+  "myriad_k": 0,
+  "subunit_k": 2,
+  "typo_k": 8,
+  "typo_n": 49,
+  "beta_A_round": [
+   2.33,
+   2.517
+  ],
+  "beta_A_round_method": "document-level MoM",
+  "beta_B_round": [
+   106.887,
+   16.228
+  ],
+  "beta_B_round_method": "document-level MoM",
+  "beta_A_myriad": [
+   0.5,
+   861.5
+  ],
+  "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+  "beta_B_myriad": [
+   0.957,
+   1.876
+  ],
+  "beta_B_myriad_method": "document-level MoM",
+  "log10BF_ab_round_only": 6.072,
+  "log10BF_ac_round_only": 0.321,
+  "log10BF_ab_myriad_only": 1.371,
+  "log10BF_ac_myriad_only": 0.846,
+  "log10BF_ab": 7.465,
+  "log10BF_ac": 0.943,
+  "log10BF_cb": 6.522,
+  "w_hat_posterior_mean": 0.142,
+  "typo_rate_A": 0.0263,
+  "typo_ci_A": [
+   0.017,
+   0.0389
+  ],
+  "typo_rate_B": 0.1579,
+  "typo_ci_B": [
+   0.0953,
+   0.241
+  ],
+  "typo_rate_scroll": 0.1633,
+  "subunit_rate_A": 0.3856,
+  "subunit_rate_B": 0.0316,
+  "subunit_rate_scroll": 0.04,
+  "doc_rates_A_round": {
+   "IG I3 302 = AIUK 4.4 no. 3": "7/28",
+   "IG I3 329": "7/17",
+   "Aleshire": "19/26",
+   "IG II3 1 1010": "19/53",
+   "IG II3 1 898": "10/24",
+   "Meyer": "15/15",
+   "IG I3 369": "27/83",
+   "IG I3 375": "3/10",
+   "OR 170": "6/12",
+   "IG I3 259": "9/19",
+   "IG I3 278": "7/15",
+   "OR 119B": "30/56",
+   "G_eleph": "0/3"
+  },
+  "doc_rates_B_round": {
+   "L_kelim": "30/34",
+   "B_admin": "30/36",
+   "L_bibchr": "16/18"
+  }
+ },
+ "POSTHOC_primary_B_concentration_capped": {
+  "branch": "primary",
+  "b_classes": "L_kelim+B_admin+L_bibchr",
+  "weight_only": true,
+  "n_amounts": 42,
+  "round_k": 14,
+  "round_n": 35,
+  "myriad_k": 0,
+  "subunit_k": 2,
+  "typo_k": 8,
+  "typo_n": 41,
+  "beta_A_round": [
+   2.33,
+   2.517
+  ],
+  "beta_A_round_method": "document-level MoM",
+  "beta_B_round": [
+   4.208,
+   0.639
+  ],
+  "beta_B_round_method": "document-level MoM capped to class A concentration",
+  "beta_A_myriad": [
+   0.5,
+   861.5
+  ],
+  "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+  "beta_B_myriad": [
+   0.957,
+   1.876
+  ],
+  "beta_B_myriad_method": "document-level MoM",
+  "log10BF_ab_round_only": 1.06,
+  "log10BF_ac_round_only": 0.308,
+  "log10BF_ab_myriad_only": 1.301,
+  "log10BF_ac_myriad_only": 0.795,
+  "log10BF_ab": 2.374,
+  "log10BF_ac": 0.913,
+  "log10BF_cb": 1.462,
+  "w_hat_posterior_mean": 0.159,
+  "typo_rate_A": 0.0263,
+  "typo_ci_A": [
+   0.017,
+   0.0389
+  ],
+  "typo_rate_B": 0.1579,
+  "typo_ci_B": [
+   0.0953,
+   0.241
+  ],
+  "typo_rate_scroll": 0.1951,
+  "subunit_rate_A": 0.3856,
+  "subunit_rate_B": 0.0316,
+  "subunit_rate_scroll": 0.0476,
+  "doc_rates_A_round": {
+   "IG I3 302 = AIUK 4.4 no. 3": "7/28",
+   "IG I3 329": "7/17",
+   "Aleshire": "19/26",
+   "IG II3 1 1010": "19/53",
+   "IG II3 1 898": "10/24",
+   "Meyer": "15/15",
+   "IG I3 369": "27/83",
+   "IG I3 375": "3/10",
+   "OR 170": "6/12",
+   "IG I3 259": "9/19",
+   "IG I3 278": "7/15",
+   "OR 119B": "30/56",
+   "G_eleph": "0/3"
+  },
+  "doc_rates_B_round": {
+   "L_kelim": "30/34",
+   "B_admin": "30/36",
+   "L_bibchr": "16/18"
+  }
+ },
+ "POSTHOC_primary_B_with_kanz_capped": {
+  "branch": "primary",
+  "b_classes": "L_kelim+B_admin+L_bibchr+L_kanz",
+  "weight_only": true,
+  "n_amounts": 42,
+  "round_k": 14,
+  "round_n": 35,
+  "myriad_k": 0,
+  "subunit_k": 2,
+  "typo_k": 8,
+  "typo_n": 41,
+  "beta_A_round": [
+   2.33,
+   2.517
+  ],
+  "beta_A_round_method": "document-level MoM",
+  "beta_B_round": [
+   4.279,
+   0.568
+  ],
+  "beta_B_round_method": "document-level MoM capped to class A concentration",
+  "beta_A_myriad": [
+   0.5,
+   861.5
+  ],
+  "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+  "beta_B_myriad": [
+   0.634,
+   1.73
+  ],
+  "beta_B_myriad_method": "document-level MoM",
+  "log10BF_ab_round_only": 1.159,
+  "log10BF_ac_round_only": 0.326,
+  "log10BF_ab_myriad_only": 0.902,
+  "log10BF_ac_myriad_only": 0.598,
+  "log10BF_ab": 2.046,
+  "log10BF_ac": 0.769,
+  "log10BF_cb": 1.277,
+  "w_hat_posterior_mean": 0.184,
+  "typo_rate_A": 0.0263,
+  "typo_ci_A": [
+   0.017,
+   0.0389
+  ],
+  "typo_rate_B": 0.1242,
+  "typo_ci_B": [
+   0.0904,
+   0.1652
+  ],
+  "typo_rate_scroll": 0.1951,
+  "subunit_rate_A": 0.3856,
+  "subunit_rate_B": 0.0101,
+  "subunit_rate_scroll": 0.0476,
+  "doc_rates_A_round": {
+   "IG I3 302 = AIUK 4.4 no. 3": "7/28",
+   "IG I3 329": "7/17",
+   "Aleshire": "19/26",
+   "IG II3 1 1010": "19/53",
+   "IG II3 1 898": "10/24",
+   "Meyer": "15/15",
+   "IG I3 369": "27/83",
+   "IG I3 375": "3/10",
+   "OR 170": "6/12",
+   "IG I3 259": "9/19",
+   "IG I3 278": "7/15",
+   "OR 119B": "30/56",
+   "G_eleph": "0/3"
+  },
+  "doc_rates_B_round": {
+   "L_kelim": "30/34",
+   "B_admin": "30/36",
+   "L_bibchr": "16/18",
+   "L_kanz": "76/82"
+  }
+ }
+}
