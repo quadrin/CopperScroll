@@ -1,0 +1,1080 @@
+{
+ "runs": [
+  {
+   "run": "R0'",
+   "scroll_list": "L-S2",
+   "a_classes": "G_inventory+G_accounts+G_tribute+G_eleph",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 42,
+   "round_k": 14,
+   "round_n": 35,
+   "myriad_k": 0,
+   "typo_k": 8,
+   "typo_n": 41,
+   "beta_A_round": [
+    2.33,
+    2.517
+   ],
+   "beta_A_round_method": "document-level MoM",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    861.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 6.077,
+   "log10BF_ab_myriad_only": 1.305,
+   "log10BF_ab": 7.441,
+   "log10BF_ac": 0.922,
+   "log10BF_cb": 6.519,
+   "w_hat_posterior_mean": 0.138,
+   "typo_rate_scroll": 0.1951,
+   "typo_A": "22/836",
+   "typo_ci_A": [
+    0.017,
+    0.0389
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": "as Sprint 2",
+   "regression_ok": true
+  },
+  {
+   "run": "R3 (v3a)",
+   "scroll_list": "L-plate",
+   "a_classes": "AJ_idum+AJ_mur+AJ_herod+AJ_qum",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    7.5,
+    2.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    36.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 5.261,
+   "log10BF_ab_myriad_only": 1.162,
+   "log10BF_ab": 6.494,
+   "log10BF_ac": 1.138,
+   "log10BF_cb": 5.356,
+   "w_hat_posterior_mean": 0.089,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "1/36",
+   "typo_ci_A": [
+    0.003,
+    0.1226
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": {
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/4",
+    "DJD2:contracts-Aramaic": "1/1"
+   },
+   "regression_ok": true
+  },
+  {
+   "run": "R3s",
+   "scroll_list": "L-plate",
+   "a_classes": "BH",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    10.5,
+    3.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    20.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 5.064,
+   "log10BF_ab_myriad_only": 1.087,
+   "log10BF_ab": 6.044,
+   "log10BF_ac": 1.185,
+   "log10BF_cb": 4.859,
+   "w_hat_posterior_mean": 0.079,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "2/20",
+   "typo_ci_A": [
+    0.0214,
+    0.2839
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "a and b",
+   "doc_rates_A_round": {
+    "BH:Babatha": "8/8",
+    "BH:Hever-other": "2/5"
+   },
+   "doc_n_ge10": 13,
+   "thin": true,
+   "typo_ge10_scroll": "8/38",
+   "typo_ge10_doc": "2/13",
+   "typo_ge10_ci_doc": [
+    0.0334,
+    0.409
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  },
+  {
+   "run": "R3p",
+   "scroll_list": "L-plate",
+   "a_classes": "AJ_idum+AJ_mur+AJ_herod+AJ_qum+BH",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    17.5,
+    5.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    56.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 4.626,
+   "log10BF_ab_myriad_only": 1.213,
+   "log10BF_ab": 5.902,
+   "log10BF_ac": 1.234,
+   "log10BF_cb": 4.668,
+   "w_hat_posterior_mean": 0.07,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "3/56",
+   "typo_ci_A": [
+    0.0153,
+    0.1361
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": {
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/4",
+    "DJD2:contracts-Aramaic": "1/1",
+    "BH:Babatha": "8/8",
+    "BH:Hever-other": "2/5"
+   },
+   "doc_n_ge10": 22,
+   "thin": true,
+   "typo_ge10_scroll": "8/38",
+   "typo_ge10_doc": "3/22",
+   "typo_ge10_ci_doc": [
+    0.04,
+    0.3209
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  },
+  {
+   "run": "R3sem",
+   "scroll_list": "L-plate",
+   "a_classes": "AJ_idum+AJ_mur+AJ_herod+AJ_qum+BH_sem",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    12.5,
+    5.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    47.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 5.269,
+   "log10BF_ab_myriad_only": 1.194,
+   "log10BF_ab": 6.563,
+   "log10BF_ac": 1.161,
+   "log10BF_cb": 5.402,
+   "w_hat_posterior_mean": 0.077,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "3/47",
+   "typo_ci_A": [
+    0.0183,
+    0.1606
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": {
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/4",
+    "DJD2:contracts-Aramaic": "1/1",
+    "BH:Babatha": "4/4",
+    "BH:Hever-other": "1/4"
+   },
+   "doc_n_ge10": 17,
+   "thin": true,
+   "typo_ge10_scroll": "8/38",
+   "typo_ge10_doc": "3/17",
+   "typo_ge10_ci_doc": [
+    0.0523,
+    0.4001
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  },
+  {
+   "run": "R4'",
+   "scroll_list": "L-plate",
+   "a_classes": "G_inventory+G_accounts+G_tribute+G_eleph+AJ_idum+AJ_mur+AJ_herod+AJ_qum+BH",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    1.76,
+    1.677
+   ],
+   "beta_A_round_method": "document-level MoM",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    917.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 5.86,
+   "log10BF_ab_myriad_only": 1.335,
+   "log10BF_ab": 7.182,
+   "log10BF_ac": 0.9,
+   "log10BF_cb": 6.282,
+   "w_hat_posterior_mean": 0.15,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "25/892",
+   "typo_ci_A": [
+    0.0187,
+    0.0404
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": {
+    "Aleshire": "19/26",
+    "Meyer": "15/15",
+    "OR 170": "6/12",
+    "OR 119B": "30/56",
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/4",
+    "DJD2:contracts-Aramaic": "1/1",
+    "BH:Babatha": "8/8",
+    "BH:Hever-other": "2/5"
+   },
+   "doc_n_ge10": 383,
+   "thin": false,
+   "typo_ge10_scroll": "8/38",
+   "typo_ge10_doc": "17/383",
+   "typo_ge10_ci_doc": [
+    0.0271,
+    0.0685
+   ],
+   "typo_ge10_scroll_in_doc_ci": false
+  },
+  {
+   "run": "R4e'",
+   "scroll_list": "L-plate",
+   "a_classes": "AJ_idum+AJ_mur+AJ_herod+AJ_qum+BH+G_eleph",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    17.5,
+    8.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    60.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 5.331,
+   "log10BF_ab_myriad_only": 1.218,
+   "log10BF_ab": 6.617,
+   "log10BF_ac": 1.198,
+   "log10BF_cb": 5.419,
+   "w_hat_posterior_mean": 0.072,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "6/60",
+   "typo_ci_A": [
+    0.0428,
+    0.1945
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": {
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/4",
+    "DJD2:contracts-Aramaic": "1/1",
+    "BH:Babatha": "8/8",
+    "BH:Hever-other": "2/5"
+   },
+   "doc_n_ge10": 25,
+   "thin": true,
+   "typo_ge10_scroll": "8/38",
+   "typo_ge10_doc": "5/25",
+   "typo_ge10_ci_doc": [
+    0.0807,
+    0.3842
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  },
+  {
+   "run": "R5'",
+   "scroll_list": "L-plate",
+   "a_classes": "AJ_idum+AJ_mur+AJ_herod+AJ_qum+BH",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    17.5,
+    5.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    19.968,
+    3.032
+   ],
+   "beta_B_round_method": "document-level MoM capped to documentary-class concentration",
+   "beta_A_myriad": [
+    0.5,
+    56.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 1.407,
+   "log10BF_ab_myriad_only": 1.217,
+   "log10BF_ab": 2.574,
+   "log10BF_ac": 1.208,
+   "log10BF_cb": 1.366,
+   "w_hat_posterior_mean": 0.078,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "3/56",
+   "typo_ci_A": [
+    0.0153,
+    0.1361
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": {
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/4",
+    "DJD2:contracts-Aramaic": "1/1",
+    "BH:Babatha": "8/8",
+    "BH:Hever-other": "2/5"
+   },
+   "doc_n_ge10": 22,
+   "thin": true,
+   "typo_ge10_scroll": "8/38",
+   "typo_ge10_doc": "3/22",
+   "typo_ge10_ci_doc": [
+    0.04,
+    0.3209
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  },
+  {
+   "run": "R6'",
+   "scroll_list": "L-plate-Milik",
+   "a_classes": "AJ_idum+AJ_mur+AJ_herod+AJ_qum+BH",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 9,
+   "typo_n": 44,
+   "beta_A_round": [
+    17.5,
+    5.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    56.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 4.576,
+   "log10BF_ab_myriad_only": 1.211,
+   "log10BF_ab": 5.742,
+   "log10BF_ac": 1.224,
+   "log10BF_cb": 4.519,
+   "w_hat_posterior_mean": 0.068,
+   "typo_rate_scroll": 0.2045,
+   "typo_A": "3/56",
+   "typo_ci_A": [
+    0.0153,
+    0.1361
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": {
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/4",
+    "DJD2:contracts-Aramaic": "1/1",
+    "BH:Babatha": "8/8",
+    "BH:Hever-other": "2/5"
+   },
+   "doc_n_ge10": 22,
+   "thin": true,
+   "typo_ge10_scroll": "7/38",
+   "typo_ge10_doc": "3/22",
+   "typo_ge10_ci_doc": [
+    0.04,
+    0.3209
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  },
+  {
+   "run": "R8'",
+   "scroll_list": "L-plate (sign only)",
+   "a_classes": "AJ_idum_sign+AJ_mur_sign+BH_sign",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 31,
+   "round_k": 6,
+   "round_n": 26,
+   "myriad_k": 0,
+   "typo_k": 8,
+   "typo_n": 30,
+   "beta_A_round": [
+    6.5,
+    1.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    32.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 6.786,
+   "log10BF_ab_myriad_only": 1.046,
+   "log10BF_ab": 7.871,
+   "log10BF_ac": 1.187,
+   "log10BF_cb": 6.684,
+   "w_hat_posterior_mean": 0.065,
+   "typo_rate_scroll": 0.2667,
+   "typo_A": "1/32",
+   "typo_ci_A": [
+    0.0034,
+    0.1369
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "none",
+   "doc_rates_A_round": {
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/3"
+   },
+   "doc_n_ge10": 7,
+   "thin": true,
+   "typo_ge10_scroll": "6/26",
+   "typo_ge10_doc": "1/7",
+   "typo_ge10_ci_doc": [
+    0.0159,
+    0.5008
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  },
+  {
+   "run": "R-PI R3s",
+   "scroll_list": "L-plate",
+   "a_classes": "BH_PI",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    2.5,
+    3.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    8.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 5.958,
+   "log10BF_ab_myriad_only": 0.933,
+   "log10BF_ab": 6.975,
+   "log10BF_ac": 0.866,
+   "log10BF_cb": 6.109,
+   "w_hat_posterior_mean": 0.161,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "2/8",
+   "typo_ci_A": [
+    0.056,
+    0.5916
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "a and b",
+   "doc_rates_A_round": {
+    "BH:Hever-other": "2/5"
+   },
+   "doc_n_ge10": 5,
+   "thin": true,
+   "typo_ge10_scroll": "8/38",
+   "typo_ge10_doc": "2/5",
+   "typo_ge10_ci_doc": [
+    0.0944,
+    0.7906
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  },
+  {
+   "run": "R-PI R3p",
+   "scroll_list": "L-plate",
+   "a_classes": "AJ_idum+AJ_mur+AJ_herod+AJ_qum+BH_PI",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    9.5,
+    5.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    44.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 5.697,
+   "log10BF_ab_myriad_only": 1.192,
+   "log10BF_ab": 6.937,
+   "log10BF_ac": 1.114,
+   "log10BF_cb": 5.822,
+   "w_hat_posterior_mean": 0.087,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "3/44",
+   "typo_ci_A": [
+    0.0196,
+    0.1709
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": {
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/4",
+    "DJD2:contracts-Aramaic": "1/1",
+    "BH:Hever-other": "2/5"
+   },
+   "doc_n_ge10": 14,
+   "thin": true,
+   "typo_ge10_scroll": "8/38",
+   "typo_ge10_doc": "3/14",
+   "typo_ge10_ci_doc": [
+    0.0643,
+    0.469
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  },
+  {
+   "run": "R-PI R3sem",
+   "scroll_list": "L-plate",
+   "a_classes": "AJ_idum+AJ_mur+AJ_herod+AJ_qum+BH_sem_PI",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    8.5,
+    5.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    43.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 5.816,
+   "log10BF_ab_myriad_only": 1.185,
+   "log10BF_ab": 7.0,
+   "log10BF_ac": 1.101,
+   "log10BF_cb": 5.899,
+   "w_hat_posterior_mean": 0.09,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "3/43",
+   "typo_ci_A": [
+    0.02,
+    0.1746
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": {
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/4",
+    "DJD2:contracts-Aramaic": "1/1",
+    "BH:Hever-other": "1/4"
+   },
+   "doc_n_ge10": 13,
+   "thin": true,
+   "typo_ge10_scroll": "8/38",
+   "typo_ge10_doc": "3/13",
+   "typo_ge10_ci_doc": [
+    0.0697,
+    0.4974
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  },
+  {
+   "run": "S-unit (R3p)",
+   "scroll_list": "L-plate",
+   "a_classes": "AJ_idum+AJ_mur+AJ_herod+AJ_qum+BH_first",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    18.5,
+    5.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    56.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 4.507,
+   "log10BF_ab_myriad_only": 1.211,
+   "log10BF_ab": 5.541,
+   "log10BF_ac": 1.23,
+   "log10BF_cb": 4.312,
+   "w_hat_posterior_mean": 0.07,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "3/56",
+   "typo_ci_A": [
+    0.0153,
+    0.1361
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": {
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/4",
+    "DJD2:contracts-Aramaic": "1/1",
+    "BH:Babatha": "8/8",
+    "BH:Hever-other": "3/6"
+   },
+   "doc_n_ge10": 23,
+   "thin": true,
+   "typo_ge10_scroll": "8/38",
+   "typo_ge10_doc": "3/23",
+   "typo_ge10_ci_doc": [
+    0.0381,
+    0.3087
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  },
+  {
+   "run": "POSTHOC no-flag (R3p)",
+   "scroll_list": "L-plate",
+   "a_classes": "AJ_idum+AJ_mur+AJ_herod+AJ_qum+BH_noflag",
+   "b_classes": "L_kelim+B_admin+L_bibchr",
+   "n_amounts": 45,
+   "round_k": 16,
+   "round_n": 38,
+   "myriad_k": 0,
+   "typo_k": 10,
+   "typo_n": 44,
+   "beta_A_round": [
+    15.5,
+    5.5
+   ],
+   "beta_A_round_method": "pooled Jeffreys (MoM not estimable)",
+   "beta_B_round": [
+    106.887,
+    16.228
+   ],
+   "beta_B_round_method": "document-level MoM",
+   "beta_A_myriad": [
+    0.5,
+    54.5
+   ],
+   "beta_A_myriad_method": "pooled Jeffreys (MoM not estimable)",
+   "log10BF_ab_round_only": 4.908,
+   "log10BF_ab_myriad_only": 1.21,
+   "log10BF_ab": 6.115,
+   "log10BF_ac": 1.193,
+   "log10BF_cb": 4.922,
+   "w_hat_posterior_mean": 0.072,
+   "typo_rate_scroll": 0.2273,
+   "typo_A": "3/54",
+   "typo_ci_A": [
+    0.0159,
+    0.1409
+   ],
+   "typo_B": "15/95",
+   "typo_ci_B": [
+    0.0953,
+    0.241
+   ],
+   "G1d_vote": "b",
+   "doc_rates_A_round": {
+    "TAO2:A50": "0/1",
+    "TAO4:C8": "3/3",
+    "DJD2:contracts-Hebrew": "3/4",
+    "DJD2:contracts-Aramaic": "1/1",
+    "BH:Babatha": "7/7",
+    "BH:Hever-other": "1/4"
+   },
+   "doc_n_ge10": 20,
+   "thin": true,
+   "typo_ge10_scroll": "8/38",
+   "typo_ge10_doc": "3/20",
+   "typo_ge10_ci_doc": [
+    0.0441,
+    0.3486
+   ],
+   "typo_ge10_scroll_in_doc_ci": true
+  }
+ ],
+ "strata": {
+  "BH": {
+   "round": "10/13",
+   "myriad": "0/20",
+   "typo": "2/20",
+   "typo_ge10": "2/13",
+   "typo_ge10_ci": [
+    0.0334,
+    0.409
+   ],
+   "n_amounts": 20,
+   "n_ge10": 13,
+   "docs_or_dossiers": [
+    "BH:Babatha",
+    "BH:Hever-other"
+   ]
+  },
+  "BH_sem": {
+   "round": "5/8",
+   "myriad": "0/11",
+   "typo": "2/11",
+   "typo_ge10": "2/8",
+   "typo_ge10_ci": [
+    0.056,
+    0.5916
+   ],
+   "n_amounts": 11,
+   "n_ge10": 8,
+   "docs_or_dossiers": [
+    "BH:Babatha",
+    "BH:Hever-other"
+   ]
+  },
+  "BH_grk": {
+   "round": "5/5",
+   "myriad": "0/9",
+   "typo": "0/9",
+   "typo_ge10": "0/5",
+   "typo_ge10_ci": [
+    0.0001,
+    0.3794
+   ],
+   "n_amounts": 9,
+   "n_ge10": 5,
+   "docs_or_dossiers": [
+    "BH:Babatha",
+    "BH:Hever-other"
+   ]
+  },
+  "BH_PI": {
+   "round": "2/5",
+   "myriad": "0/8",
+   "typo": "2/8",
+   "typo_ge10": "2/5",
+   "typo_ge10_ci": [
+    0.0944,
+    0.7906
+   ],
+   "n_amounts": 8,
+   "n_ge10": 5,
+   "docs_or_dossiers": [
+    "BH:Hever-other"
+   ]
+  },
+  "AJ": {
+   "round": "7/9",
+   "myriad": "0/36",
+   "typo": "1/36",
+   "typo_ge10": "1/9",
+   "typo_ge10_ci": [
+    0.0123,
+    0.4145
+   ],
+   "n_amounts": 36,
+   "n_ge10": 9,
+   "docs_or_dossiers": [
+    "C8.4",
+    "DJD2:contracts-Aramaic",
+    "DJD2:contracts-Hebrew",
+    "TAO1:A10",
+    "TAO1:A7",
+    "TAO2:A16",
+    "TAO2:A17",
+    "TAO2:A20",
+    "TAO2:A49",
+    "TAO2:A50",
+    "TAO3:A151",
+    "TAO3:A290",
+    "TAO3:A300",
+    "TAO4:C5",
+    "TAO4:C8",
+    "TAO4:D9",
+    "TAO4:G2",
+    "TAO4:G4"
+   ]
+  },
+  "AJ+BH": {
+   "round": "17/22",
+   "myriad": "0/56",
+   "typo": "3/56",
+   "typo_ge10": "3/22",
+   "typo_ge10_ci": [
+    0.04,
+    0.3209
+   ],
+   "n_amounts": 56,
+   "n_ge10": 22,
+   "docs_or_dossiers": [
+    "BH:Babatha",
+    "BH:Hever-other",
+    "C8.4",
+    "DJD2:contracts-Aramaic",
+    "DJD2:contracts-Hebrew",
+    "TAO1:A10",
+    "TAO1:A7",
+    "TAO2:A16",
+    "TAO2:A17",
+    "TAO2:A20",
+    "TAO2:A49",
+    "TAO2:A50",
+    "TAO3:A151",
+    "TAO3:A290",
+    "TAO3:A300",
+    "TAO4:C5",
+    "TAO4:C8",
+    "TAO4:D9",
+    "TAO4:G2",
+    "TAO4:G4"
+   ]
+  },
+  "AJ+BH_sem": {
+   "round": "12/17",
+   "myriad": "0/47",
+   "typo": "3/47",
+   "typo_ge10": "3/17",
+   "typo_ge10_ci": [
+    0.0523,
+    0.4001
+   ],
+   "n_amounts": 47,
+   "n_ge10": 17,
+   "docs_or_dossiers": [
+    "BH:Babatha",
+    "BH:Hever-other",
+    "C8.4",
+    "DJD2:contracts-Aramaic",
+    "DJD2:contracts-Hebrew",
+    "TAO1:A10",
+    "TAO1:A7",
+    "TAO2:A16",
+    "TAO2:A17",
+    "TAO2:A20",
+    "TAO2:A49",
+    "TAO2:A50",
+    "TAO3:A151",
+    "TAO3:A290",
+    "TAO3:A300",
+    "TAO4:C5",
+    "TAO4:C8",
+    "TAO4:D9",
+    "TAO4:G2",
+    "TAO4:G4"
+   ]
+  },
+  "E": {
+   "round": "0/3",
+   "myriad": "0/4",
+   "typo": "3/4",
+   "typo_ge10": "2/3",
+   "typo_ge10_ci": [
+    0.1767,
+    0.9613
+   ],
+   "n_amounts": 4,
+   "n_ge10": 3,
+   "docs_or_dossiers": [
+    "G_eleph"
+   ]
+  }
+ },
+ "R7": "not run: commodity amounts were not extracted"
+}
