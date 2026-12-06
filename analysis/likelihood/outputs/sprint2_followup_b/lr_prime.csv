@@ -1,0 +1,13 @@
+entry,candidate,atoms,q_star,LR_upper_sprint1,p_d,p_d_flag,pi_null,pi_reduced,pi_n_tokens,LR_prime_upper,one_over_pi,pi_feature_carriers,flag_explainable_by_real_place,ratio_pi_to_qstar
+E11,tell_es_sultan,pool+tomb,0.524,1.91,1.0,no estimable p_d: 1 used,1.0,reduced to feature atom only,62,1.0,1.0,1.0,True,1.908
+E16,hyrcania,pool,0.5866,1.7,1.0,no estimable p_d: 1 used,1.0,,45,1.0,1.0,1.0,True,1.705
+E25,abu_saraj_iv17,cave+pillar+two_openings,0.0893,11.2,0.367,,0.0,reduced to feature + rarest qualifier; reduced to feature atom only,111,inf (no match in null),inf,0.0,False,0.0
+E25,kh_qumran,cave+pillar+two_openings,0.0893,11.2,0.367,,0.0,reduced to feature + rarest qualifier; reduced to feature atom only,111,inf (no match in null),inf,0.0,False,0.0
+E25,el_masiya,cave+pillar+two_openings,0.087,11.5,0.367,,0.0,reduced to feature + rarest qualifier; reduced to feature atom only,111,inf (no match in null),inf,0.0,False,0.0
+E25,horvat_geres_miqveh,cave+pillar+two_openings,0.087,11.5,0.367,,0.0,reduced to feature + rarest qualifier; reduced to feature atom only,111,inf (no match in null),inf,0.0,False,0.0
+E26,x35_cave13,cave,0.5703,1.75,0.5,,1.0,,111,0.5,1.0,1.0,True,1.753
+E27,jer_tombs_kings,tomb+monumental,0.1252,7.99,1.0,no estimable p_d: 1 used,1.0,,47,1.0,1.0,0.6336,True,7.987
+E29,jericho_palaces,pool,0.324,3.09,1.0,no estimable p_d: 1 used,1.0,,45,1.0,1.0,1.0,True,3.086
+E29,hyrcania,pool,0.5866,1.7,1.0,no estimable p_d: 1 used,1.0,,45,1.0,1.0,1.0,True,1.705
+E48,jer_kidron_mon,tomb+monumental,0.1252,7.99,1.0,no estimable p_d: 1 used,1.0,,47,1.0,1.0,0.6336,True,7.987
+E55,jer_bethesda,pool+twin_pool,0.0958,10.44,1.0,no estimable p_d: 1 used,1.0,reduced to feature atom only,45,1.0,1.0,1.0,True,10.438

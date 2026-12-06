@@ -1,0 +1,17 @@
+entry,scope,S,carriers_S,reduced,n_tokens,n_distinct_places,matched,pi_null
+E11,all,"[[('pool',), ('cistern',)], [('tomb',)]]","[[('pool',), ('cistern',)]]",reduced to feature atom only,62,1,62,1.0
+E11,out,"[[('pool',), ('cistern',)], [('tomb',)]]","[[('pool',), ('cistern',)]]",reduced to feature atom only,0,0,0,
+E16,all,"[[('pool',)]]","[[('pool',)]]",,45,1,45,1.0
+E16,out,"[[('pool',)]]","[[('pool',)]]",,0,0,0,
+E25,all,"[[('cave',)], [('pillar',)], [('two_openings',)]]","[[('cave',)]]",reduced to feature + rarest qualifier; reduced to feature atom only,111,4,0,0.0
+E25,out,"[[('cave',)], [('pillar',)], [('two_openings',)]]","[[('cave',)]]",reduced to feature + rarest qualifier; reduced to feature atom only,94,3,0,0.0
+E26,all,"[[('cave',)]]","[[('cave',)]]",,111,4,111,1.0
+E26,out,"[[('cave',)]]","[[('cave',)]]",,94,3,94,1.0
+E27,all,"[[('tomb',)], [('monumental',)]]","[[('tomb',)], [('monumental',)]]",,47,2,47,1.0
+E27,out,"[[('tomb',)], [('monumental',)]]","[[('tomb',)]]",reduced to feature atom only,163,4,123,0.7546
+E29,all,"[[('pool',)]]","[[('pool',)]]",,45,1,45,1.0
+E29,out,"[[('pool',)]]","[[('pool',)]]",,0,0,0,
+E48,all,"[[('tomb',)], [('monumental',)]]","[[('tomb',)], [('monumental',)]]",,47,2,47,1.0
+E48,out,"[[('tomb',)], [('monumental',)]]","[[('tomb',)]]",reduced to feature atom only,163,4,123,0.7546
+E55,all,"[[('pool',)], [('twin_pool',)]]","[[('pool',)]]",reduced to feature atom only,45,1,45,1.0
+E55,out,"[[('pool',)], [('twin_pool',)]]","[[('pool',)]]",reduced to feature atom only,0,0,0,
