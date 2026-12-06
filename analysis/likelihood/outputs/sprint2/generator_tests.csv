@@ -1,52 +1,52 @@
 branch,test,statistic,value,a_holds,b_holds,c_holds,note
-primary,G1a+b,log10 BF a:b / a:c / c:b (roundness + myriads),7.441 / 0.922 / 6.519,,,,"round 14/35, myriads 0/42, w_hat 0.138"
-primary,G1c,sub-unit share (not scored),"0.0476 (A 0.3856, B 0.0316)",n/s,n/s,n/s,genre-confounded
-primary,G1d,typological-number share,"0.1951 (8/41); A 0.0263 [0.017, 0.0389]; B 0.1579 [0.0953, 0.241]",False,True,False,
-primary,G2a,Spearman log10(weight total) vs capacity class; one-sided p,"rho=0.284, p=0.0713, n=28",True,False,,c judged through G5a
+primary,G1a+b,log10 BF a:b / a:c / c:b (roundness + myriads),7.33 / 0.923 / 6.407,,,,"round 16/38, myriads 0/45, w_hat 0.144"
+primary,G1c,sub-unit share (not scored),"0.0444 (A 0.3856, B 0.0316)",n/s,n/s,n/s,genre-confounded
+primary,G1d,typological-number share,"0.2273 (10/44); A 0.0263 [0.017, 0.0389]; B 0.1579 [0.0953, 0.241]",False,True,False,
+primary,G2a,Spearman log10(weight total) vs capacity class; one-sided p,"rho=0.243, p=0.0929, n=31",True,False,,c judged through G5a
 primary,G3a,place-name repeat share,"0.280 (50 tokens, 36 names)",False,True,,
 primary,G3b,biblical share of distinct place names,0.500 (18/36),False,True,,"weak threshold, no reference corpus"
 primary,G4a,cardinal-direction shares (entries),"east 14, north 12, south 3, west 7; largest 0.389, east 0.389",True,False,,
-primary,G4b,Spearman S_j vs log10(weight total); one-sided p,"rho=-0.359, p=0.9862, n=39",False,True,,
+primary,G4b,Spearman S_j vs log10(weight total); one-sided p,"rho=-0.326, p=0.9850, n=42",False,True,,
 primary,G4c,depth modal share,"0.278 (mode 3, n=18, distinct 10)",True,False,,
-primary,G5a,Spearman L_j vs S_j (61 entries); one-sided p for rho<0,"rho=-0.044, p=0.3643",True,True,False,
-primary,G5b,Kruskal-Wallis L_j across blocks A-D; permutation p,"H=8.371, p=0.0300",False,False,True,
-primary,G5c,region runs (all / blocks A-B / blocks C-D); one-sided p,10 vs 6.597 p=0.0441 / 7 vs 7.0 p=1.0000 / 3 vs 2.666 p=0.5319,True,False,False,E1:JDS E17:JDS E20:JDS E21:JDS E22:JDS E24:JDS E29:JDS E32:JDS E36:JER E37:JER E44:JDS E48:JER E49:JER E54:JDS E55:JER E57:N E58:N
-B1,G1a+b,log10 BF a:b / a:c / c:b (roundness + myriads),7.334 / 0.913 / 6.421,,,,"round 14/35, myriads 0/42, w_hat 0.138"
-B1,G1c,sub-unit share (not scored),"0.0476 (A 0.3856, B 0.0316)",n/s,n/s,n/s,genre-confounded
-B1,G1d,typological-number share,"0.1951 (8/41); A 0.0263 [0.017, 0.0389]; B 0.1579 [0.0953, 0.241]",False,True,False,
-B1,G2a,Spearman log10(weight total) vs capacity class; one-sided p,"rho=0.285, p=0.0714, n=28",True,False,,c judged through G5a
+primary,G5a,Spearman L_j vs S_j (61 entries); one-sided p for rho<0,"rho=-0.044, p=0.3619",True,True,False,
+primary,G5b,Kruskal-Wallis L_j across blocks A-D; permutation p,"H=8.371, p=0.0297",False,False,True,
+primary,G5c,region runs (all / blocks A-B / blocks C-D); one-sided p,10 vs 6.6 p=0.0434 / 7 vs 7.0 p=1.0000 / 3 vs 2.675 p=0.5389,True,False,False,E1:JDS E17:JDS E20:JDS E21:JDS E22:JDS E24:JDS E29:JDS E32:JDS E36:JER E37:JER E44:JDS E48:JER E49:JER E54:JDS E55:JER E57:N E58:N
+B1,G1a+b,log10 BF a:b / a:c / c:b (roundness + myriads),7.228 / 0.917 / 6.311,,,,"round 16/38, myriads 0/45, w_hat 0.144"
+B1,G1c,sub-unit share (not scored),"0.0444 (A 0.3856, B 0.0316)",n/s,n/s,n/s,genre-confounded
+B1,G1d,typological-number share,"0.2045 (9/44); A 0.0263 [0.017, 0.0389]; B 0.1579 [0.0953, 0.241]",False,True,False,
+B1,G2a,Spearman log10(weight total) vs capacity class; one-sided p,"rho=0.243, p=0.0951, n=31",True,False,,c judged through G5a
 B1,G3a,place-name repeat share,"0.280 (50 tokens, 36 names)",False,True,,
 B1,G3b,biblical share of distinct place names,0.500 (18/36),False,True,,"weak threshold, no reference corpus"
 B1,G4a,cardinal-direction shares (entries),"east 14, north 12, south 3, west 7; largest 0.389, east 0.389",True,False,,
-B1,G4b,Spearman S_j vs log10(weight total); one-sided p,"rho=-0.363, p=0.9890, n=39",False,True,,
+B1,G4b,Spearman S_j vs log10(weight total); one-sided p,"rho=-0.328, p=0.9839, n=42",False,True,,
 B1,G4c,depth modal share,"0.278 (mode 3, n=18, distinct 10)",True,False,,
-B1,G5a,Spearman L_j vs S_j (61 entries); one-sided p for rho<0,"rho=-0.050, p=0.3483",True,True,False,
+B1,G5a,Spearman L_j vs S_j (61 entries); one-sided p for rho<0,"rho=-0.050, p=0.3524",True,True,False,
 B1,G5b,Kruskal-Wallis L_j across blocks A-D; permutation p,"H=7.269, p=0.0577",False,False,True,
-B1,G5c,region runs (all / blocks A-B / blocks C-D); one-sided p,10 vs 6.575 p=0.0401 / 7 vs 7.0 p=1.0000 / 3 vs 2.651 p=0.5286,True,False,False,E1:JDS E17:JDS E20:JDS E21:JDS E22:JDS E24:JDS E29:JDS E32:JDS E36:JER E37:JER E44:JDS E48:JER E49:JER E54:JDS E55:JER E57:N E58:N
-B2,G1a+b,log10 BF a:b / a:c / c:b (roundness + myriads),7.353 / 0.923 / 6.43,,,,"round 14/35, myriads 0/42, w_hat 0.138"
-B2,G1c,sub-unit share (not scored),"0.0476 (A 0.3856, B 0.0316)",n/s,n/s,n/s,genre-confounded
-B2,G1d,typological-number share,"0.1951 (8/41); A 0.0263 [0.017, 0.0389]; B 0.1579 [0.0953, 0.241]",False,True,False,
-B2,G2a,Spearman log10(weight total) vs capacity class; one-sided p,"rho=0.284, p=0.0719, n=28",True,False,,c judged through G5a
+B1,G5c,region runs (all / blocks A-B / blocks C-D); one-sided p,10 vs 6.597 p=0.0429 / 7 vs 7.0 p=1.0000 / 3 vs 2.687 p=0.5363,True,False,False,E1:JDS E17:JDS E20:JDS E21:JDS E22:JDS E24:JDS E29:JDS E32:JDS E36:JER E37:JER E44:JDS E48:JER E49:JER E54:JDS E55:JER E57:N E58:N
+B2,G1a+b,log10 BF a:b / a:c / c:b (roundness + myriads),7.247 / 0.925 / 6.322,,,,"round 16/38, myriads 0/45, w_hat 0.144"
+B2,G1c,sub-unit share (not scored),"0.0444 (A 0.3856, B 0.0316)",n/s,n/s,n/s,genre-confounded
+B2,G1d,typological-number share,"0.2273 (10/44); A 0.0263 [0.017, 0.0389]; B 0.1579 [0.0953, 0.241]",False,True,False,
+B2,G2a,Spearman log10(weight total) vs capacity class; one-sided p,"rho=0.243, p=0.0979, n=31",True,False,,c judged through G5a
 B2,G3a,place-name repeat share,"0.280 (50 tokens, 36 names)",False,True,,
 B2,G3b,biblical share of distinct place names,0.500 (18/36),False,True,,"weak threshold, no reference corpus"
 B2,G4a,cardinal-direction shares (entries),"east 14, north 12, south 3, west 7; largest 0.389, east 0.389",True,False,,
-B2,G4b,Spearman S_j vs log10(weight total); one-sided p,"rho=-0.359, p=0.9864, n=39",False,True,,
+B2,G4b,Spearman S_j vs log10(weight total); one-sided p,"rho=-0.326, p=0.9788, n=42",False,True,,
 B2,G4c,depth modal share,"0.278 (mode 3, n=18, distinct 10)",True,False,,
-B2,G5a,Spearman L_j vs S_j (61 entries); one-sided p for rho<0,"rho=-0.044, p=0.3693",True,True,False,
-B2,G5b,Kruskal-Wallis L_j across blocks A-D; permutation p,"H=8.371, p=0.0306",False,False,True,
-B2,G5c,region runs (all / blocks A-B / blocks C-D); one-sided p,10 vs 6.589 p=0.0419 / 7 vs 7.0 p=1.0000 / 3 vs 2.656 p=0.5316,True,False,False,E1:JDS E17:JDS E20:JDS E21:JDS E22:JDS E24:JDS E29:JDS E32:JDS E36:JER E37:JER E44:JDS E48:JER E49:JER E54:JDS E55:JER E57:N E58:N
-T08all,G1a+b,log10 BF a:b / a:c / c:b (roundness + myriads),8.523 / 0.967 / 7.556,,,,"round 14/38, myriads 0/45, w_hat 0.124"
+B2,G5a,Spearman L_j vs S_j (61 entries); one-sided p for rho<0,"rho=-0.044, p=0.3739",True,True,False,
+B2,G5b,Kruskal-Wallis L_j across blocks A-D; permutation p,"H=8.371, p=0.0310",False,False,True,
+B2,G5c,region runs (all / blocks A-B / blocks C-D); one-sided p,10 vs 6.578 p=0.0403 / 7 vs 7.0 p=1.0000 / 3 vs 2.688 p=0.5392,True,False,False,E1:JDS E17:JDS E20:JDS E21:JDS E22:JDS E24:JDS E29:JDS E32:JDS E36:JER E37:JER E44:JDS E48:JER E49:JER E54:JDS E55:JER E57:N E58:N
+T08all,G1a+b,log10 BF a:b / a:c / c:b (roundness + myriads),7.334 / 0.914 / 6.42,,,,"round 16/38, myriads 0/45, w_hat 0.142"
 T08all,G1c,sub-unit share (not scored),"0.0444 (A 0.3856, B 0.0316)",n/s,n/s,n/s,genre-confounded
-T08all,G1d,typological-number share,"0.1818 (8/44); A 0.0263 [0.017, 0.0389]; B 0.1579 [0.0953, 0.241]",False,True,False,
-T08all,G2a,Spearman log10(weight total) vs capacity class; one-sided p,"rho=0.246, p=0.0960, n=31",True,False,,c judged through G5a
+T08all,G1d,typological-number share,"0.2273 (10/44); A 0.0263 [0.017, 0.0389]; B 0.1579 [0.0953, 0.241]",False,True,False,
+T08all,G2a,Spearman log10(weight total) vs capacity class; one-sided p,"rho=0.243, p=0.0970, n=31",True,False,,c judged through G5a
 T08all,G3a,place-name repeat share,"0.280 (50 tokens, 36 names)",False,True,,
 T08all,G3b,biblical share of distinct place names,0.500 (18/36),False,True,,"weak threshold, no reference corpus"
 T08all,G4a,cardinal-direction shares (entries),"east 14, north 12, south 3, west 7; largest 0.389, east 0.389",True,False,,
-T08all,G4b,Spearman S_j vs log10(weight total); one-sided p,"rho=-0.328, p=0.9818, n=42",False,True,,
+T08all,G4b,Spearman S_j vs log10(weight total); one-sided p,"rho=-0.326, p=0.9808, n=42",False,True,,
 T08all,G4c,depth modal share,"0.278 (mode 3, n=18, distinct 10)",True,False,,
-T08all,G5a,Spearman L_j vs S_j (61 entries); one-sided p for rho<0,"rho=-0.044, p=0.3761",True,True,False,
-T08all,G5b,Kruskal-Wallis L_j across blocks A-D; permutation p,"H=8.371, p=0.0323",False,False,True,
-T08all,G5c,region runs (all / blocks A-B / blocks C-D); one-sided p,10 vs 6.611 p=0.0439 / 7 vs 7.0 p=1.0000 / 3 vs 2.664 p=0.5304,True,False,False,E1:JDS E17:JDS E20:JDS E21:JDS E22:JDS E24:JDS E29:JDS E32:JDS E36:JER E37:JER E44:JDS E48:JER E49:JER E54:JDS E55:JER E57:N E58:N
+T08all,G5a,Spearman L_j vs S_j (61 entries); one-sided p for rho<0,"rho=-0.044, p=0.3719",True,True,False,
+T08all,G5b,Kruskal-Wallis L_j across blocks A-D; permutation p,"H=8.371, p=0.0326",False,False,True,
+T08all,G5c,region runs (all / blocks A-B / blocks C-D); one-sided p,10 vs 6.566 p=0.0433 / 7 vs 7.0 p=1.0000 / 3 vs 2.66 p=0.5315,True,False,False,E1:JDS E17:JDS E20:JDS E21:JDS E22:JDS E24:JDS E29:JDS E32:JDS E36:JER E37:JER E44:JDS E48:JER E49:JER E54:JDS E55:JER E57:N E58:N
 early_restored_Kohlit15,G3c,"shared-name adjacent pairs (ordering audit, exact)","1 observed, p_ge=0.676",,,,read from deep_analysis/ordering_audit_results.json
 early_no_identifiable_name15,G3c,"shared-name adjacent pairs (ordering audit, exact)","1 observed, p_ge=0.534",,,,read from deep_analysis/ordering_audit_results.json
 later_Solomon23,G3c,"shared-name adjacent pairs (ordering audit, exact)","5 observed, p_ge=3.56e-06",,,,read from deep_analysis/ordering_audit_results.json
