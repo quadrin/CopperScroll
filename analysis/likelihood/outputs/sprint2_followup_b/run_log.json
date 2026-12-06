@@ -1,0 +1,102 @@
+{
+ "asi_records_all_sheets": 20593,
+ "asi_sheets": 153,
+ "search_allowance_N": 1,
+ "ratings_rows": 99,
+ "ratings_entries": 61,
+ "ONO_mentions": 601,
+ "ONO_with_feature": 22,
+ "ONO_feature_mix": {
+  "spring": 4,
+  "cistern": 3,
+  "tomb": 14,
+  "pool": 1
+ },
+ "ONO_region_mix": {
+  "O": 274,
+  "JER": 56,
+  "N": 223,
+  "JDS": 48
+ },
+ "ONO_biblical_mention_share": 0.686,
+ "ONO_gaz_source": {
+  "pleiades": 600,
+  "atlas": 1
+ },
+ "JOS_mentions": 1640,
+ "JOS_with_feature": 60,
+ "JOS_feature_mix": {
+  "tomb": 15,
+  "cave": 20,
+  "spring": 23,
+  "pool": 1,
+  "cistern": 1
+ },
+ "JOS_region_mix": {
+  "JER": 405,
+  "O": 281,
+  "N": 710,
+  "JDS": 244
+ },
+ "JOS_biblical_mention_share": 0.675,
+ "JOS_gaz_source": {
+  "pleiades": 1637,
+  "atlas": 3
+ },
+ "asi_atom_counts_all_sheets": {
+  "cave": 2870,
+  "tomb": 3628,
+  "kokhim": 803,
+  "cistern": 3867,
+  "pool": 1049,
+  "miqveh": 44,
+  "spring": 1155,
+  "spring_tunnel": 21,
+  "pillar": 1630,
+  "two_openings": 152,
+  "facing": 796,
+  "porch": 40,
+  "monumental": 126,
+  "twin_pool": 51,
+  "spring_mouth": 18
+ },
+ "M_observed": 0,
+ "n_codable_entries": 35,
+ "M_null": {
+  "mean": 0.695,
+  "p5": 0.0,
+  "p50": 1.0,
+  "p95": 2.0,
+  "share_zero": 0.493
+ },
+ "T5_C3_tokens_codable_on_sheet": 892,
+ "T5_C3_match_rate": 0.7791,
+ "T5_C3_match_rate_out_of_corridor": 0.7993,
+ "M_all_sheets_sensitivity": {
+  "entries_with_candidate_on_sheet": 7,
+  "M": 6,
+  "null_mean": 5.465,
+  "null_p5": 4.0,
+  "null_p95": 7.0,
+  "p_ge": 0.5266,
+  "p_le": 0.8237
+ },
+ "M_a1_literal": {
+  "entries_with_candidate_row": 7,
+  "M": 0,
+  "null_mean": 5.584,
+  "null_p5": 4.0,
+  "null_p95": 7.0,
+  "note": "a1 counts only out-of-corridor ASI records. The all-sheets file finds a matching record near 6 of these 7 entries' candidates, so every a1 'no' here comes from excluding corridor records, not from an absent feature"
+ },
+ "carrier_distinct_places": {
+  "E11": 1,
+  "E16": 1,
+  "E25": 4,
+  "E26": 4,
+  "E27": 2,
+  "E29": 1,
+  "E48": 2,
+  "E55": 1
+ }
+}
