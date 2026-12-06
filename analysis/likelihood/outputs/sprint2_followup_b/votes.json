@@ -1,0 +1,75 @@
+{
+ "scroll": {
+  "T1": 0.28,
+  "T2_openbible": 0.5,
+  "T2_lexicon_v2": 0.5,
+  "T3_v2_runs": 10,
+  "T3_v2_expected": 6.601,
+  "T3_v2_excess": 3.399,
+  "T3_coord_runs": 3,
+  "T3_coord_expected": 1.546,
+  "T3_coord_excess": 1.454
+ },
+ "T1": {
+  "scroll": 0.28,
+  "C3O1_p5": 0.28,
+  "C3O1_p95": 0.48,
+  "rank": {
+   "lt": 0.024,
+   "le": 0.058
+  },
+  "C1_median": 0.36,
+  "a_holds": false,
+  "b_holds": true
+ },
+ "T2": {
+  "scroll": 0.5,
+  "C2_p95": 0.65,
+  "C1_p5": 0.5997,
+  "C3O1_p5": 0.5,
+  "C3O1_p50": 0.6154,
+  "rank_C1": {
+   "lt": 0.001,
+   "le": 0.002
+  },
+  "rank_C2": {
+   "lt": 0.309,
+   "le": 0.437
+  },
+  "a_holds": true,
+  "b_holds": false
+ },
+ "T3": {
+  "scroll_excess_v2": 3.399,
+  "C3O1_p5": -2.47,
+  "C3O1_p95": 2.73,
+  "rank": {
+   "lt": 0.979,
+   "le": 0.979
+  },
+  "C3O2_p5": 2.94,
+  "C3O2_p95": 7.8105,
+  "rank_O2": {
+   "lt": 0.078,
+   "le": 0.078
+  },
+  "a_holds": true,
+  "b_holds": false,
+  "inside_O2_range": true
+ },
+ "T3_coordinate_regions_k9": {
+  "scroll_excess": 1.454,
+  "C3O1_p5": -1.65,
+  "C3O1_p95": 1.785,
+  "rank": {
+   "lt": 0.905,
+   "le": 0.905
+  },
+  "C3O2_p5": 0.005,
+  "C3O2_p95": 3.567,
+  "rank_O2": {
+   "lt": 0.357,
+   "le": 0.357
+  }
+ }
+}
