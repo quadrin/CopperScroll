@@ -52,6 +52,16 @@ The amount list is in `outputs/sprint2/amount_text_check.csv`.
 > - T08 `data/scroll_amounts.csv` now holds 12, 40 and 60 (approved by Alex, 2026-12-06 02:45Z). The files in `outputs/sprint2/` were made from the earlier file and are not regenerated. Re-running `s2_generator.py` on the corrected file would keep the three amounts in the primary list, and the outputs would differ.
 > - By hand, the corrected amounts change roundness from 14/35 to 16/38 and the typological share from 8/41 to 10/44. The G1d votes do not change. The BF is recomputed under frozen plan v3a (run R1), not here.
 > - Session note: Drive Session Notes, "2026-12-06 Generator follow-ups – E45, E53, E57 amounts read on Puech 2006 plates …".
+>
+> **Regenerated, 2026-12-06 (flag-pass PR; no frozen plan or hash changed).** `s2_generator.py` and `s2_bound.py` were re-run unchanged (same seed) on the corrected `scroll_amounts.csv`. The tables above keep the original run's figures; the files in `outputs/sprint2/` now hold the corrected run. Changes:
+> - The three amounts now enter the primary list (`amount_text_check.csv`: E45 12, E53 40, E57 60, all `kept_in_primary = True`). Milik's 11 at X 4 is recorded as a variant.
+> - G1a+b, primary: roundness 16/38, myriads 0/45, log10 BF a:b 7.33 (was 7.44), a:c 0.92, c:b 6.41; ŵ 0.144. B1 7.23, B2 7.25.
+> - G1d typological share, primary 10/44 = 0.227 (was 8/41); B1 9/44.
+> - G2a ρ = 0.24, p = 0.093, n = 31 (was 0.28, p = 0.071, n = 28). G4b ρ = −0.33, n = 42.
+> - No vote in any branch changes, so the tally above stands.
+> - `T08all` now gives the same amounts as the primary list. It stays in the files only because the frozen script still writes it; it is retired, as noted above.
+> - `location_bound_summary.json`: primary n* (a:b) 6.91 at best and 8.12 at median (was 7.02 and 8.24); expected literary entries 8.8 (was 8.4). `location_bound.csv` is unchanged.
+> - The chain files (`chain_*.csv`) and `kidron_local_background.json` do not read the amounts and were not re-run.
 
 ### Results (primary; branches B1, B2 and T08all agree unless noted)
 
