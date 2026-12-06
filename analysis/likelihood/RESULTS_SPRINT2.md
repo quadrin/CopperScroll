@@ -47,6 +47,12 @@ The amount list is in `outputs/sprint2/amount_text_check.csv`.
 - **These three figures should be read on the plate before anyone relies on them.**
 - Branch `T08all` keeps them. It moves log10 BF(a:b) from 7.4 to 8.5, and no vote changes.
 
+> **Plate check, 2026-12-06 (added after the run; no Sprint 2 figure above is changed).** The three amounts were read on the Puech 2006 plates: **E45 = 12, E53 = 40, E57 = 60**. Puech's index (p. 219) and translations (pp. 198, 200, 204), Lefkovits 2000 (Appendix A, pp. 487–488) and the SQE digits read in reverse all agree. Puech's galvanoplastic cast of col. X (pl. CCCLXXVII) shows two strokes after the 10-sign at X 4. Milik's DJD III drawing gives 11 at X 4, and 40 and 60 at the other two lines. No held source gives 41 or 61.
+> - **Branch `T08all` is retired.** It kept T08's 11, 41 and 61, which are misreadings. Its figure of 8.5 should not be cited.
+> - T08 `data/scroll_amounts.csv` now holds 12, 40 and 60 (approved by Alex, 2026-12-06 02:45Z). The files in `outputs/sprint2/` were made from the earlier file and are not regenerated. Re-running `s2_generator.py` on the corrected file would keep the three amounts in the primary list, and the outputs would differ.
+> - By hand, the corrected amounts change roundness from 14/35 to 16/38 and the typological share from 8/41 to 10/44. The G1d votes do not change. The BF is recomputed under frozen plan v3a (run R1), not here.
+> - Session note: Drive Session Notes, "2026-12-06 Generator follow-ups – E45, E53, E57 amounts read on Puech 2006 plates …".
+
 ### Results (primary; branches B1, B2 and T08all agree unless noted)
 
 | Test | Result | (a) | (b) | (c) |

@@ -5173,7 +5173,7 @@
     "words": [
       3
     ],
-    "label": "11: the sum",
+    "label": "12: the sum",
     "readings": [
       {
         "who": "Milik 1962",
@@ -5185,16 +5185,22 @@
         "who": "Puech 2006",
         "reading": "10-sign + 2 strokes",
         "meaning": "12 k(arsh)",
-        "ref": "PDF p. 238, as recorded in the project's three-way edition table (Drive knowledge note of 13 Nov 2026)"
+        "ref": "index p. 219 (PDF p. 243); translation p. 198 (PDF p. 222); galvanoplasty pl. CCCLXXVII, facsimile pl. CCCLXXVIII (PDF pp. 698–699)"
       },
       {
         "who": "SQE",
         "reading": "21 (digit order reversed in the SQE table)",
         "meaning": "12, with Puech",
         "ref": "tables_2026-11-14/sqe_3q15_lines.csv, X 4"
+      },
+      {
+        "who": "Lefkovits 2000",
+        "reading": "",
+        "meaning": "12",
+        "ref": "Appendix A, p. 487"
       }
     ],
-    "note": "A real edition difference, not a copying error: Milik's drawing shows one unit stroke after the 10-sign, Puech reads two. The 1950s photographs in the DJD III plates volume are too coarse in the held scan to count strokes, and Puech's own plates were not re-read for this note. The translation keeps Milik's 11.",
+    "note": "A real edition difference, not a copying error: Milik's drawing shows one unit stroke after the 10-sign; Puech and Lefkovits read two. Checked on Puech's plates on 2026-12-06: the galvanoplastic cast of col. X (pl. CCCLXXVII, p. 418) shows two separate strokes after the 10-sign, and Puech's index (p. 219) and translation (p. 198) give 12. The radiographs (pl. CCCLI–CCCLII) were not checked. The translation follows 12.",
     "sources": [
       "research/assets/plans/djdIII1962/plates-volume.pdf",
       "analysis/likelihood/RESULTS_SPRINT2.md"
