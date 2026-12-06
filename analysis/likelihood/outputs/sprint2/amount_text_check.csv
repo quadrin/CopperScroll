@@ -41,20 +41,20 @@ entry,line,t08_value,status,notation,found_in_sqe_line,kept_in_primary,sqe_digit
 41,IX 10,1,doubtful,word,not found,False,,"{""Puech 2006"": ""much silver (no figure)"", ""Lefkovits 2000"": ""silver of consecrated matter""}",בקומעה כסף מנחה רב
 42,IX 13,9,ok,sign,digits,True,9,{},שבע ככ 9
 44,X 2,9,ok,sign,digits,True,9,{},מלמעלא ככ 9
-45,X 4,11,ok,sign,not found,False,21,{},הגדול בקרקעו ככ 21
+45,X 4,12,ok,sign,digits,True,21,"{""Milik 1962"": 11}",הגדול בקרקעו ככ 21
 46,X 7,62,ok,word,word,True,,{},' ' כרכרין ששין ושנין
 47,X 10,300,ok,word,word,True,,{},הי הפתח ככרין שלש מאות
 47,X 11,20,uncertain,word,word,True,,"{""Puech 2006"": 20, ""Lefkovits 2000"": 10}",' ' זהב ' ' וכלין כופרין עסרין
 48,X 14,80,ok,sign,digits,True,08,{},ככ 08
 49,X 16,17,ok,sign,digits,True,71,{},' ' השקת ' ' ככ 71
 51,XI 4,10,doubtful,word,not found,False,,{},כלרי דמע סוח דמע סנה בתכן אצלמ
-53,XI 8,41,ok,sign,not found,False,04,{},בקבר שתחת הסבין ככ 04
+53,XI 8,40,ok,sign,digits,True,04,{},בקבר שתחת הסבין ככ 04
 54,XI 10,14,ok,word,not found,False,,{},בו כלי דמע א<ר>ז דמע סוח
 55,XI 14,11,doubtful,word,not found,False,,{},שלו כלי דמ^ע^? <א>^?לאה דמ^ע סירא
 56,XI 17,900,ok,word,word,True,,{},טיף על מ[ערה] כס[ף] [ככרין] תשע מאות
 56,XII 1,5,ok,sign,digits,True,5,{},זהב ככ 5 ככרין ששין ביאתו מן המ<ע>רב
 56,XII 1,60,ok,word,word,True,5,{},זהב ככ 5 ככרין ששין ביאתו מן המ<ע>רב
 56,XII 3,42,ok,sign,digits,True,24,{},' ' הכוך ככרין 24
-57,XII 5,61,ok,sign,not found,False,06,{},שדא אחת וכל כליה וכסף ככ 06
+57,XII 5,60,ok,sign,digits,True,06,{},שדא אחת וכל כליה וכסף ככ 06
 58,XII 7,600,ok,word,word,True,,{},של דמע וכסף הכל ככרין שש מאות
 59,XII 9,71.33333333333333,ok,sign,digits,True,17,{},הכל משקל ככרין 17 מנין עסרין
