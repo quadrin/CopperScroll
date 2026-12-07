@@ -1356,8 +1356,8 @@
    }
   },
   "F": {
-   "level": 2,
-   "basis": "If the court is the outer enclosure, its south corners (SW, SE) are specific recorded features with the kind (corner) and attribute (south). The court's size and the nine-cubit depth datum are unknown; none is contradicted.",
+   "level": 1,
+   "basis": "If the court is the outer enclosure, its south corners (SW, SE) are specific recorded features with the kind (corner) and attribute (south). The court's size and the nine-cubit depth datum are unknown; none is contradicted. Owner decision 7 Dec 2026 (register v53, edit-log B518): F 2 → 1. Once Warren's 0.91 m datum offset is corrected (Reich & Baruch 2016), every modern SW foundation level misses both the 9- and the 16-cubit band; the SE corner has no window-period surface within 30 m, and the project overlays there sit 4–7 m off the 1936 frame (station 1149). The south corners remain recorded corners, but no corner is recorded at a depth the entry can use.",
    "sources": [
     "tables/phase5_assessments.csv line 31",
     "tables/phase5_reports.csv lines 201-202"
@@ -1382,7 +1382,8 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "F"
   ],
   "decisive_next": "No reproduction can supply the court's name: round 2 found no traces in the gap (III 1). Only an independent source naming the court could change R. Round 3 on the DJD III photographs (17 Oct 2026) could not decide; the WSRP 1988 masters are the remaining independent source.",
   "flags": [],
@@ -1391,7 +1392,8 @@
    "R 0→1: Review: the court name is lost but restored by each edition; the rubric puts a restoration-dependent word at 1, and 0 only for words lost with no reading.",
    "16 Oct 2026: plate check round 2 (levels kept)",
    "17 Oct 2026: plate check round 3 (levels kept)",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none.",
+   "7 Dec 2026: F 2 → 1 (owner's word 21:08 UTC; register v53; edit-log B518)."
   ],
   "open": [
    "P"
@@ -1437,8 +1439,8 @@
    }
   },
   "F": {
-   "level": 2,
-   "basis": "Warren describes the enclosure's south-east angle, its masonry and the rock beneath: a specific corner with the 'eastern' attribute. Depth datum unknown.",
+   "level": 1,
+   "basis": "Warren describes the enclosure's south-east angle, its masonry and the rock beneath: a specific corner with the 'eastern' attribute. Depth datum unknown. Owner decision 7 Dec 2026 (register v53, edit-log B519): F 2 → 1. The SE corner has no window-period surface within 30 m, the project overlays at the corner sit 4–7 m off the 1936 frame (station 1149), and the corrected SW levels (Warren's 0.91 m offset, Reich & Baruch 2016) miss both depth bands.",
    "sources": [
     "tables/phase5_reports.csv line 202 (Warren 1871 pp. 135-159)",
     "tables/phase5_assessments.csv line 22 (Recovery pp. 135-141)"
@@ -1463,14 +1465,16 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "F"
   ],
   "decisive_next": "An independent source naming the court. The plate check of III 1 was made (rounds 2 and 3, and the WSRP 1988 scans on 30 Oct 2026): the gap is lost metal and no reproduction can supply the name.",
   "flags": [],
   "review": [
    "P 1→0: Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence).",
    "R 0→1: Review: the court name is lost but restored by each edition; the rubric puts a restoration-dependent word at 1, and 0 only for words lost with no reading.",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none.",
+   "7 Dec 2026: F 2 → 1 (owner's word 21:08 UTC; register v53; edit-log B519)."
   ],
   "open": [
    "P"
@@ -1515,8 +1519,8 @@
    }
   },
   "F": {
-   "level": 2,
-   "basis": "The enclosure's eastern corners (SE and NE angles) are recorded by Warren: specific corners with the 'eastern' attribute; which one and the depth datum are unknown.",
+   "level": 1,
+   "basis": "The enclosure's eastern corners (SE and NE angles) are recorded by Warren: specific corners with the 'eastern' attribute; which one and the depth datum are unknown. Owner decision 7 Dec 2026 (register v53, edit-log B520): F 2 → 1, on the same grounds as the SE-corner row: no window-period surface within 30 m of the SE corner, a 4–7 m frame offset there, and the corrected SW levels miss both depth bands.",
    "sources": [
     "tables/phase5_reports.csv line 202 (Warren 1871 pp. 135-159)"
    ]
@@ -1539,14 +1543,16 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "F"
   ],
   "decisive_next": "An independent source naming the court. The plate check of III 1 was made (rounds 2 and 3, and the WSRP 1988 scans on 30 Oct 2026): the gap is lost metal and no reproduction can supply the name.",
   "flags": [],
   "review": [
    "P 1→0: Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence).",
    "R 0→1: Review: the court name is lost but restored by each edition; the rubric puts a restoration-dependent word at 1, and 0 only for words lost with no reading.",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none.",
+   "7 Dec 2026: F 2 → 1 (owner's word 21:08 UTC; register v53; edit-log B520)."
   ],
   "open": [
    "P"
@@ -2575,8 +2581,8 @@
    }
   },
   "F": {
-   "level": 2,
-   "basis": "A specific aqueduct with an intake: Ilan–Amit point 3, the visible channel start. The stone and the 'north' relation are unknown, and the dam at the head is reconstructed. Ilan and Amit 2002 pp. 381-385 (read 21 Oct): the 2002 text describes the points as in 1989; dam no. 4 is reconstructed only ('It seems that a dam was built', pp. 381-382; 'No remains of an installation survive'); the p. 385 run-off wall ('a kind of low dam') is at the last turn, no. 19, by the settlement, not at no. 16 (corrected 22 Oct; Stacey's 'no. 16 eastward' is his own phasing). No level change. Re-read 30 Oct from the loan copy (pp. 380–386): the p. 385 wording is confirmed; 'at no. 19' comes from the preceding sentence and Fig. 1, not the wall sentence itself (strong inference). The 2002 Fig. 1 is the 1989 drawing with English labels, points 1–19 identical, so point 16 is the same bend (direct comparison; was inferred). Sections D-D (no. 14) and E-E (no. 17) show the change in technique at no. 16, which the authors put down to terrain and Stacey to two stages.",
+   "level": 1,
+   "basis": "A specific aqueduct with an intake: Ilan–Amit point 3, the visible channel start. The stone and the 'north' relation are unknown, and the dam at the head is reconstructed. Ilan and Amit 2002 pp. 381-385 (read 21 Oct): the 2002 text describes the points as in 1989; dam no. 4 is reconstructed only ('It seems that a dam was built', pp. 381-382; 'No remains of an installation survive'); the p. 385 run-off wall ('a kind of low dam') is at the last turn, no. 19, by the settlement, not at no. 16 (corrected 22 Oct; Stacey's 'no. 16 eastward' is his own phasing). No level change. Re-read 30 Oct from the loan copy (pp. 380–386): the p. 385 wording is confirmed; 'at no. 19' comes from the preceding sentence and Fig. 1, not the wall sentence itself (strong inference). The 2002 Fig. 1 is the 1989 drawing with English labels, points 1–19 identical, so point 16 is the same bend (direct comparison; was inferred). Sections D-D (no. 14) and E-E (no. 17) show the change in technique at no. 16, which the authors put down to terrain and Stacey to two stages. Owner decision 7 Dec 2026 (register v53, edit-log B517): F 2 → 1. The pool is on the south side and the flow comes from the west, so the 'north' relation codes n (Sprint 3 relation scoring, Amendment 4), which conflicts with F 2; de Vaux 1959 p. 233 confirms no aqueduct fed ʿAin Feshkha, so no second conduit carries the relation. This resolves the 6 Dec review flag.",
    "sources": [
     "tables/feature_constraints.csv lines 2–7",
     "research/sites/entry21_feature_comparison.md 'Ranking and tests'",
@@ -2606,7 +2612,8 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "F"
   ],
   "decisive_next": "Recovery of the lost link word and the restored noun at V 1–2; the plate check found smooth filled lacunae, so only a new imaging source (e.g. the copy/radiograph originals at higher resolution) could change R.",
   "flags": [
@@ -2615,7 +2622,8 @@
   ],
   "review": [
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F2 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F2 D2, weak.",
+   "7 Dec 2026: F 2 → 1 (owner's word 21:08 UTC; register v53; edit-log B517)."
   ],
   "open": [
    "P"
