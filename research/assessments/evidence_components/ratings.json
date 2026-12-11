@@ -1918,7 +1918,8 @@
    "a1": "The name is a restoration; it is not on the plate.",
    "metadata": {
     "kind": "restored_name",
-    "detail": "\"Hyrcania\" is Eshel's restoration of a lost word; the plate has a lacuna with no traces."
+    "detail": "\"Hyrcania\" is Eshel's restoration of a lost word; the plate has a lacuna with no traces.",
+    "level_if_reading_holds": 3
    }
   },
   "F": {
@@ -1958,13 +1959,14 @@
   "decisive_next": "An original measured approach plan or field survey that separates the trail traces across station 45 and junction 43 (Patrich 1989 Fig. 1 / Ilan–Amit 2002), so Eshel's northern-only crossing can be located; the IV 3 lacuna reading remains the limit on R.",
   "flags": [
    "Puech 2015 n. 193 rejects the Hyrcania restoration on length; the atlas caution for entry 16 mentions only Puech's pool.",
-   "P conditional on R (owner's word 26 Nov 2026, 22:45 PT; edit-log row B263): the place level assumes the doubtful reading rated under R (a restored or emended name). Do not read P as independent support. Display marker only; no level changed."
+   "B263 superseded by amendment A1 (30 Nov 2026; edit-log row B521, owner's word 11 Dec 2026, 06:19 UTC): P is open. The level that would apply if the reading holds is in P.metadata.level_if_reading_holds."
   ],
   "review": [
    "P 1→3: Review: under the restored reading the name is located independently; the restoration itself is rated under R, as for Beth-Horon in entry 40. P is 3 for this district.",
    "17 Oct 2026: Patrich 1989 read first-hand; no level change (T3)",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F2 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F2 D2, weak.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed"
   ],
   "open": [
    "P"
@@ -3194,6 +3196,90 @@
   ]
  },
  {
+  "entry": "25",
+  "lines": "VI 1-6",
+  "candidate": "xii53",
+  "candidate_name": "Cave XII/53 (Cave 53A), south bank of Naḥal Qumran",
+  "atlas_status": "possible",
+  "atlas_confidence": "low",
+  "anchor_words": [
+   "המערה",
+   "עמודא",
+   "פתחיא",
+   "הצופא מזרח"
+  ],
+  "R": {
+   "level": "u",
+   "limiting_word": "עמודא",
+   "basis": "Cave, two entrances, pillar and north are agreed. The pillar noun has Allegro's platform/terrace alternative (Puech p. 60), which changes the feature sought. Line-initial letters and the direction article are editorial restorations or corrections.",
+   "sources": [
+    "research/measurements/cycle4/puech_entry25.md 'Pillar and alternative cave model', 'Direction, restoration and editorial marks'",
+    "text/readings.json e25-direction",
+    "tables/landmark_lexicon_index.csv lines 41, 56, 57, 118"
+   ],
+   "previous_level": 2,
+   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
+   "provisional": true
+  },
+  "P": {
+   "level": "u",
+   "basis": "The entry names no place. XII/53 was chosen on feature grounds: it is the only in-region cave in the E25 inventory that matches every clause at cave level. Puech places the cave in the Qumran/Sokokah area south of Cave 11, which covers XII/53 (about 1 km south of the Qumran park), but an editor's placement gives no level under A1.",
+   "sources": [
+    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §5",
+    "research/regional/caves_entry25/README.md 'Main result'"
+   ],
+   "a1": "The entry names no place.",
+   "metadata": {
+    "kind": "no_place_name",
+    "detail": "The entry names no place. Any placement from entry order or from an editor is in the basis."
+   }
+  },
+  "F": {
+   "level": 2,
+   "basis": "Cohen and Israel 2002 (ʿAtiqot 41 pp. 207–210, Plan 3): a cave in conglomerate; the central hall's 4.5 m opening 'faces east' (Plan 3 facade chord 61° ± 11°) and is divided into a northern and a southern part by pillar W2, 'probably built to stabilise' it and built of conglomerate stones; the southern part is blocked by a boulder. Gutfeld 2020 (pp. 71, 73, Fig. 2; ICRC 2017 survey) describes the opening as facing north-east and split by a built wall. Kind, two openings, a divider and a northern member are reported; the facing passes the 45°–135° sector only. Not 3: W2 is built and undated, whether it is masonry or rock is open (B512), and the deposit point is unknown.",
+   "sources": [
+    "research/regional/caves_entry25/README.md line 92 (Cohen and Israel pp. 207–210, Plan 3)",
+    "research/feature_workbench/available_evidence_2026-10-13/cave_native_check.md 'XII/53' and Gutfeld Fig. 2 lines",
+    "research/regional/caves_entry25/coded/plan_measurements.json (Plan 3)"
+   ]
+  },
+  "D": {
+   "level": 2,
+   "date_class": "C",
+   "basis": "Cohen and Israel list Early Roman among the excavated layers (with Early Islamic, Pottery Neolithic and PPNB). The 2017 excavation (Gutfeld 2020 pp. 75–76) found scroll-jar and lid fragments of the 2nd–1st c. BCE, a jar behind a placed rock with a blank rolled leather piece, linen and two iron pickaxes; XII/53B has Late Hellenistic–Early Roman sherds. The cave was in use around the window; W2 and the mouth are undated. Caveat: if Cohen and Israel's 'Early Roman' material proves to be only 2nd–1st c. BCE jar types, take D 1.",
+   "sources": [
+    "research/history/gutfeld2020_xii53_finds_and_timothy_2026-10-24.md 'How things were hidden in XII/53a'",
+    "research/regional/caves_entry25/README.md line 92"
+   ]
+  },
+  "U": {
+   "value": "not unique",
+   "basis": "Named rival features meet the same subset (two openings, a divider, a northern member): Twin Cave (both-mouths all-match), IV/17 (Sion 2002 Plan 5), el-Masiya and Ḥorvat Geres; out of region, Brandenburg 1926 Fig. 22. Maresha IV (CODING_PLAN_v1 Amendment 8, 'not unique (base rate)') applies only to the hewn-chamber reading; XII/53 is a natural cave, so it is not the basis here.",
+   "sources": [
+    "research/regional/caves_entry25/README.md",
+    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §5"
+   ]
+  },
+  "decisive_next": "A dated contact for W2: Cohen and Israel's section through W2 and the threshold, or the 2017 excavation records for the entrance (Gutfeld 2020 gives no foundation contact, pp. 71, 73–80). W2 founded on or above the Early Islamic layer defeats the two-opening configuration for the window.",
+  "flags": [
+   "Added 11 Dec 2026 by owner decision (edit-log row B527, owner's word 11 Dec 2026, 06:19 UTC). Its features are exposed, so it stays a named control in any future E25 test.",
+   "No atlas point: the ICRC 2017 position ITM 243182/627162, −293 m (caves erratum B513) is in the place note only; mapping it is a separate owner decision."
+  ],
+  "review": [
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): candidate added as a graded row (edit-log row B527); rated from Cohen and Israel 2002, Gutfeld 2020 and the caves lane."
+  ],
+  "open": [
+   "R",
+   "P"
+  ],
+  "weakest": 2,
+  "label": "weak",
+  "limited_by": [
+   "F",
+   "D"
+  ]
+ },
+ {
   "entry": "26",
   "lines": "VI 7-10",
   "candidate": "kh_qumran",
@@ -3714,7 +3800,8 @@
    "a1": "The name is a restoration; it is not on the plate.",
    "metadata": {
     "kind": "restored_name",
-    "detail": "\"Jericho\" is Puech's restoration and follows entry order; no place name survives in the entry."
+    "detail": "\"Jericho\" is Puech's restoration and follows entry order; no place name survives in the entry.",
+    "level_if_reading_holds": 3
    }
   },
   "F": {
@@ -3754,14 +3841,15 @@
   "decisive_next": "A section at the end of the northern supply channel or an enlarged photo of the Plan 14 pool walls: a preserved, phase-dated inlet or aperture on the northern early pool. Netzer 2001 Plan 14 (photographed 21 Oct) has no phase key and no legible inlet; Netzer 1978 p. 13 gives inflow W / outflow E for the pool without positions or levels. Earlier wording began 'Plan 14 of Netzer 2001 (pocket sheet, not in the scan)'. The reading limit (restored Jericho) cannot be raised from the archaeology.",
   "flags": [
    "Atlas evidence/period for entry 29 say 'no uniquely identified landmark' and 'Not established in the public archaeology index'; the repo holds two completed conditional assessments (A-E29-JERICHO, A-E29-HYRCANIA, both inconclusive) that the atlas text does not mention.",
-   "P conditional on R (owner's word 26 Nov 2026, 22:45 PT; edit-log row B263): the place level assumes the doubtful reading rated under R (a restored or emended name). Do not read P as independent support. Display marker only; no level changed."
+   "B263 superseded by amendment A1 (30 Nov 2026; edit-log row B521, owner's word 11 Dec 2026, 06:19 UTC): P is open. The level that would apply if the reading holds is in P.metadata.level_if_reading_holds."
   ],
   "review": [
    "P 1→3: Review: under the restored reading the name is located independently; the restoration itself is rated under R, as for Beth-Horon in entry 40. P is 3 for this district.",
    "16 Oct 2026: decisive_next updated after Netzer 2001 pp. 74-84 was read (levels kept)",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F2 D2, weak.",
-   "4 Dec 2026: R u→1 after the VII 3 plate check (non-blind, lowering only); research/text/plate_check_vii3_2026-12-04.md."
+   "4 Dec 2026: R u→1 after the VII 3 plate check (non-blind, lowering only); research/text/plate_check_vii3_2026-12-04.md.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed"
   ],
   "open": [
    "P"
@@ -3805,7 +3893,8 @@
    "a1": "The name is a restoration; it is not on the plate.",
    "metadata": {
     "kind": "restored_name",
-    "detail": "\"Jericho\" is Puech's restoration and follows entry order; no place name survives in the entry."
+    "detail": "\"Jericho\" is Puech's restoration and follows entry order; no place name survives in the entry.",
+    "level_if_reading_holds": 3
    }
   },
   "F": {
@@ -3844,13 +3933,14 @@
   ],
   "decisive_next": "A dated reservoir record at ʿAin Duk/Naʿaran (Dinur-Feig bath notices or the J21 crosswalk of ROSAPAT2011 pp. 141-142) that shows a large northern basin fed by a conduit.",
   "flags": [
-   "P conditional on R (owner's word 26 Nov 2026, 22:45 PT; edit-log row B263): the place level assumes the doubtful reading rated under R (a restored or emended name). Do not read P as independent support. Display marker only; no level changed."
+   "B263 superseded by amendment A1 (30 Nov 2026; edit-log row B521, owner's word 11 Dec 2026, 06:19 UTC): P is open. The level that would apply if the reading holds is in P.metadata.level_if_reading_holds."
   ],
   "review": [
    "P 1→3: Review: under the restored reading the name is located independently; the restoration itself is rated under R, as for Beth-Horon in entry 40. P is 3 for this district.",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D1, weak.",
-   "4 Dec 2026: R u→1 after the VII 3 plate check (non-blind, lowering only); research/text/plate_check_vii3_2026-12-04.md."
+   "4 Dec 2026: R u→1 after the VII 3 plate check (non-blind, lowering only); research/text/plate_check_vii3_2026-12-04.md.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed"
   ],
   "open": [
    "P"
@@ -3894,7 +3984,8 @@
    "a1": "The name is a restoration; it is not on the plate.",
    "metadata": {
     "kind": "restored_name",
-    "detail": "\"Jericho\" is Puech's restoration and follows entry order; no place name survives in the entry."
+    "detail": "\"Jericho\" is Puech's restoration and follows entry order; no place name survives in the entry.",
+    "level_if_reading_holds": 3
    }
   },
   "F": {
@@ -3930,12 +4021,13 @@
   ],
   "decisive_next": "The crosswalk the J08 row asks for: SWP reservoir versus the Roman nymphaeum (ROSAPAT2011 pp. 110-112), with a construction date.",
   "flags": [
-   "P conditional on R (owner's word 26 Nov 2026, 22:45 PT; edit-log row B263): the place level assumes the doubtful reading rated under R (a restored or emended name). Do not read P as independent support. Display marker only; no level changed."
+   "B263 superseded by amendment A1 (30 Nov 2026; edit-log row B521, owner's word 11 Dec 2026, 06:19 UTC): P is open. The level that would apply if the reading holds is in P.metadata.level_if_reading_holds."
   ],
   "review": [
    "P 1→3: Review: under the restored reading the name is located independently; the restoration itself is rated under R, as for Beth-Horon in entry 40. P is 3 for this district.",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D1, weak.",
-   "4 Dec 2026: R u→1 after the VII 3 plate check (non-blind, lowering only); research/text/plate_check_vii3_2026-12-04.md."
+   "4 Dec 2026: R u→1 after the VII 3 plate check (non-blind, lowering only); research/text/plate_check_vii3_2026-12-04.md.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed"
   ],
   "open": [
    "P"
@@ -4262,14 +4354,17 @@
    "a1": "4 Dec 2026 (owner's word, 4 Dec 2026): under the adopted drying-place reading (B380) no drying installation of any kind is recorded at Doq. Under A1 'no feature of the kind is reported' is u, not 1; F 1 was a holdover from the guard-post reading. Same treatment as 35 Hyrcania (F u, no dam recorded at the Kidron intake under the dam reading)."
   },
   "D": {
-   "level": 2,
-   "basis": "Amit 1989 reports Herodian-period remains on the fortress's own north-east spur: a complex of rooms and a corridor found in Netzer's test excavation of December 1982 (pp. 225, 227, nn. 5, 8). He also judges that the Hasmonean water system stayed in use, with no separate Herodian phase (p. 227). So the complex was occupied in the window. The Herodian attribution is second-hand and gives no basis (no pottery or coins), and the summit buildings themselves are not dated, so D stays below 3.",
+   "level": 1,
+   "basis": "Amit 1989 reports Herodian-period remains on the fortress's own north-east spur: a complex of rooms and a corridor found in Netzer's test excavation of December 1982 (pp. 225, 227, nn. 5, 8). He also judges that the Hasmonean water system stayed in use, with no separate Herodian phase (p. 227). So the complex was occupied in the window. The Herodian attribution is second-hand and gives no basis (no pottery or coins), and the summit buildings themselves are not dated, so D stays below 3. 11 Dec 2026 (edit-log row B525, owner's word 11 Dec 2026, 06:19 UTC): D 2→1. Nikrot Tzurim 2–3 (1979–80) give a second field description of the aqueduct and the nine cisterns with no date; 'Hasmonean' is a label only, and Netzer's round columbarium at the foot of the ascent (Davar, 14 May 1982; NT 6) is undated. Amit's continued-use judgement therefore has no dated observation behind it. The only dated phase of the fortress is Hasmonean (1 Macc 16:15), before the window. What remains for the window is one second-hand 'Herodian' attribution of an unpublished test trench with no finds cited: thin, so D 1 (RUBRIC D 1; take the lower level). Netzer's 1982 test-excavation records with Early Roman finds would restore D 2.",
    "sources": [
     "registration/amit1989_doq_extracted.md (pp. 225, 227, nn. 5, 8)",
     "tables/phase5_reports.csv lines 262, 74 (Eisenberg p. 120)",
-    "research/measurements/cycle3/doq_anchor.md 'Phase and plan limits'"
+    "research/measurements/cycle3/doq_anchor.md 'Phase and plan limits'",
+    "Drive note 2026-12-11 Nikrot Tzurim 2–7 and 20–22 (https://drive.google.com/file/d/1LmTGqmBaxDpMnHhU7yyQMoCswfqN27Yd/view) §§1a–1b, 1e, 5",
+    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §3"
    ],
-   "date_class": "C"
+   "date_class": "C",
+   "previous_level": 2
   },
   "U": {
    "value": "untested",
@@ -4282,7 +4377,8 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "D"
   ],
   "decisive_next": "A specialist review of the VII 11 crack on pls. CCCXLV/CCCLXXI: a narrow ר there would restore hmšmrh and raise R. For D 3, a dated phase of a specific summit or corner structure: Meshel 1978 (Jericho, pp. 35-57) or Netzer's 1982 excavation records. Amit 2002 n. 5 (p. 332) names the December 1982 excavation team: E. Netzer with R. Bar Natan, R. Birger and the author; Bar Natan and Birger are the routes to the Netzer records.",
   "flags": [
@@ -4295,7 +4391,8 @@
    "29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B380): F 2→1 under the adopted drying-place reading; label stays weak",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D2, weak. P 3 kept by owner decision: the dispute is in the landmark word, not in the name.",
    "30 Nov 2026: plate check round 5 (P127); owner's word 30 Nov 2026, 22:21 PT: R stays 1; P 3 unchanged; both verdicts recorded in flags.",
-   "4 Dec 2026 (owner's word, 4 Dec 2026; edit-log row B464): F 1→u under A1; no drying installation is recorded. Label stays weak, limited by R."
+   "4 Dec 2026 (owner's word, 4 Dec 2026; edit-log row B464): F 1→u under A1; no drying installation is recorded. Label stays weak, limited by R.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): D 2→1 (edit-log row B525): the window rests only on Amit's second-hand Herodian attribution; the water system is undated (Nikrot Tzurim 2–3)"
   ],
   "open": [
    "F"
@@ -4830,14 +4927,20 @@
    "a1": "Graded from the plate (round 5): anchor letters ambiguous or leaning against the reading."
   },
   "P": {
-   "level": 3,
+   "level": "u",
    "basis": "The Kidron is attested in the Bible, Josephus and Eusebius and is a named valley with a fixed course. Which stretch is the 'mouth of the gorge' is a pin question, rated under F.",
    "sources": [
     "tables/landmark_lexicon_index.csv kidron (2 Sam 15:23; BJ 5.70; Onomasticon n. 616)",
-    "tables/phase5_assessments.csv line 32"
+    "tables/phase5_assessments.csv line 32",
+    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §1b"
    ],
    "previous_level": 3,
-   "a1": "Level kept: an attested name with an independent location."
+   "a1": "The toponym match depends on a reading the plate leans against or an edition rejects (edit-log row B523; as 40 Beth-Horon and 49 Siloam).",
+   "metadata": {
+    "kind": "conditional_toponym",
+    "detail": "Kidron: Bible, Josephus, Eusebius; a named valley with a fixed course. The owner's inspection of the WSRP 1988 masters (1 Dec 2026) reads the last letter of VIII 8 as ת or ח, not final ן, which leans against הקדרון (Wolters and Pixner read הקדרות).",
+    "level_if_reading_holds": 3
+   }
   },
   "F": {
    "level": 1,
@@ -4883,9 +4986,12 @@
   "review": [
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P3 F1 D1, weak.",
    "30 Nov 2026: plate check round 5 (P133); owner's word 30 Nov 2026, 22:21 PT: R open (provisional) → 1 under the frozen round-5 rule; P unchanged.",
-   "1 Dec 2026: owner's inspection of the WSRP 1988 masters logged (owner's word, 1 Dec 2026, 07:36 PT); R and P unchanged."
+   "1 Dec 2026: owner's inspection of the WSRP 1988 masters logged (owner's word, 1 Dec 2026, 07:36 PT); R and P unchanged.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): P 3→u under the conditional-toponym rule (edit-log row B523): the last letter of VIII 8 is ת or ח, not final ן (owner's WSRP inspection, 1 Dec 2026)"
   ],
-  "open": []
+  "open": [
+   "P"
+  ]
  },
  {
   "entry": "35",
@@ -4914,14 +5020,20 @@
    "a1": "Graded from the plate (round 5): anchor letters ambiguous or leaning against the reading."
   },
   "P": {
-   "level": 3,
+   "level": "u",
    "basis": "The Kidron is an ancient, fixed valley. The candidate is Hyrcania with its aqueducts, whose southern line takes off from a dam in Wadi Qidron (Patrich 1989 p. 244). The fortress pin itself lies off the gorge.",
    "sources": [
     "tables/landmark_lexicon_index.csv kidron",
-    "research/sites/christmas_hyrcania_primary_followup_2026-09-30.md line 38"
+    "research/sites/christmas_hyrcania_primary_followup_2026-09-30.md line 38",
+    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §1b"
    ],
    "previous_level": 3,
-   "a1": "Level kept: an attested name with an independent location."
+   "a1": "The toponym match depends on a reading the plate leans against or an edition rejects (edit-log row B523; as 40 Beth-Horon and 49 Siloam).",
+   "metadata": {
+    "kind": "conditional_toponym",
+    "detail": "Kidron: as for 35 Mar Saba. The last letter of VIII 8 is ת or ח, not final ן (owner's WSRP inspection, 1 Dec 2026). Row eliminated (B382); levels kept for history.",
+    "level_if_reading_holds": 3
+   }
   },
   "F": {
    "level": "u",
@@ -4970,7 +5082,8 @@
    "29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B382): row eliminated as a rival; levels unchanged",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F0 D2, none.",
    "30 Nov 2026: plate check round 5 (P133); owner's word 30 Nov 2026, 22:21 PT: R open (provisional) → 1 under the frozen round-5 rule; P unchanged.",
-   "1 Dec 2026: owner's inspection of the WSRP 1988 masters logged (owner's word, 1 Dec 2026, 07:36 PT); R and P unchanged."
+   "1 Dec 2026: owner's inspection of the WSRP 1988 masters logged (owner's word, 1 Dec 2026, 07:36 PT); R and P unchanged.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): P 3→u under the conditional-toponym rule (edit-log row B523): as 35 Mar Saba; row stays eliminated (B382)"
   ],
   "eliminated": {
    "date": "2026-11-29",
@@ -4980,6 +5093,7 @@
    "levels_kept": true
   },
   "open": [
+   "P",
    "F"
   ]
  },
@@ -5424,7 +5538,7 @@
    "a1": "Graded from the plate (round 5): anchor letters ambiguous or leaning against the reading."
   },
   "P": {
-   "level": 2,
+   "level": "u",
    "basis": "Netophah is biblical (Ezra 2:22; Neh 7:26), but that attestation does not fix it at this spring. The placement rests on the Arabic name ʿAin en-Naṭuf (Milik 1960 p. 150). Named alternatives: Netophah at Kh. Badd Faluh (Lefkovits p. 275) and a Galilee option. Kochavi (ed.) 1972 (ASI 1, Judah survey) independently places Netophah at Kh. Bad Faluḥ (identification list p. 28; site 49, p. 44; read 30 Oct), about 3 km NNW of the ʿAin en-Naṭuf point; the site has rock-cut burial caves, a mosaic-lined pool, Hellenistic sherds and a Jannaeus coin, and no recorded dovecote or rock opening. So the named alternative now has a published survey identification beside Lefkovits. Recorded as an alternative only; P stays at 2 (decided 30 Oct 2026: the owner had no preference, and Kh. Bad Faluḥ was already the named alternative when P was set, so Kochavi adds a source for a weighed alternative, not new evidence against the spring; see OPEN_QUESTIONS change history).",
    "sources": [
     "text/readings.json e38-netophah",
@@ -5432,10 +5546,16 @@
     "research/phases/phase3_summary.md §3 table row 38 (name test partial / yes)",
     "research/regional/columbaria/README.md line 22 (N1/N2 branches)",
     "tables/landmark_lexicon_index.csv netofah",
-    "research/sources/books_usc_2026-10-30/asi1_judah_golan_sweep_2026-10-30.md (Kochavi 1972 pp. 28, 42, 44)"
+    "research/sources/books_usc_2026-10-30/asi1_judah_golan_sweep_2026-10-30.md (Kochavi 1972 pp. 28, 42, 44)",
+    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §1b"
    ],
    "previous_level": 2,
-   "a1": "Level kept: an attested name with an independent location or a surviving name. Not exclusive: a rival with a surviving name has the same level."
+   "a1": "The toponym match depends on a reading the plate leans against or an edition rejects (edit-log row B524; as 40 Beth-Horon and 49 Siloam).",
+   "metadata": {
+    "kind": "conditional_toponym",
+    "detail": "Netophah: Ezra 2:22; Neh 7:26; the Arabic name ʿAin en-Naṭuf. Round 5: ט and final ף cannot be decided, and both blind readers read ב where the name has נ; Allegro and Luria read הנטף as a tank, not a place.",
+    "level_if_reading_holds": 2
+   }
   },
   "F": {
    "level": 1,
@@ -5484,9 +5604,12 @@
    "17 Oct 2026: new source read under the frozen tests; no level change",
    "30 Oct 2026: Kochavi 1972 Netophah = Kh. Bad Faluḥ recorded as the named alternative; level kept (the more conservative of the two proposals)",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P2 F1 D1, weak.",
-   "30 Nov 2026: plate check round 5 (P108); owner's word 30 Nov 2026, 22:21 PT: R open (provisional) → 1 under the frozen round-5 rule; P unchanged."
+   "30 Nov 2026: plate check round 5 (P108); owner's word 30 Nov 2026, 22:21 PT: R open (provisional) → 1 under the frozen round-5 rule; P unchanged.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): P 2→u under the conditional-toponym rule (edit-log row B524): both blind readers read ב where the name has נ; Allegro and Luria read a tank, not a place"
   ],
-  "open": []
+  "open": [
+   "P"
+  ]
  },
  {
   "entry": "39",
@@ -5754,11 +5877,12 @@
   "flags": [
    "The Lower Beth-Horon tomb fails a west-facing exterior-entrance model (F19.3); this conditional result is not in the outcome ledger's conditional_model_exclusions.",
    "R stays 1 even if the IX 7 specialist reading confirms ים, because the article-for-'Beth' rule and Milik's waw remain.",
-   "P conditional on R (owner's word 26 Nov 2026, 22:45 PT; edit-log row B263): the place level assumes the doubtful reading rated under R (a restored or emended name). Do not read P as independent support. Display marker only; no level changed."
+   "B263 superseded by amendment A1 (30 Nov 2026; edit-log row B521, owner's word 11 Dec 2026, 06:19 UTC): P is open. The level that would apply if the reading holds is in P.metadata.level_if_reading_holds."
   ],
   "review": [
    "30 Oct 2026: HA locators explained (Benjamin survey site 22; Eitam 1984 notice); wording only, levels kept",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D1, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D1, weak.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed"
   ],
   "open": [
    "R",
@@ -6544,11 +6668,12 @@
    "date_class": "B"
   },
   "U": {
-   "value": "untested",
-   "basis": "No ledger comparison. In the exploratory tombs lane only ASI 102/410 itself matches 48-Y/48-L, and only through its traditional name.",
+   "value": "not unique",
+   "basis": "Not unique (edit-log row B528, owner's word 11 Dec 2026, 06:19 UTC). Named rival on the rubric's named-rival rule: Barkay (Sefer Yerushalayim: The Biblical Period, 2000, pp. 251–255) takes the biblical monument to be of the type of the Silwan monoliths, which stood in the window: 'Pharaoh's Daughter' (5.80 × 5.00 m, c. 4 m high, traces of a removed pyramid), the Royal Steward tomb and no. 34. Each is a free-standing Kidron monument with a west side, so the tested subset (a free-standing monument with a west side) does not single out the Absalom monument. No ledger comparison has been run.",
    "sources": [
-    "research/regional/tombs/README.md lines 4, 108-109, 130-131",
-    "research/progress/outcome_ledger.json"
+    "Register v61 E48 line (Barkay, Sefer Yerushalayim: The Biblical Period pp. 233–234, 251–255; gs://copper-scroll-cog-1030/open-sources/iaa/pdf/sefer_yerushalayim_biblical.pdf)",
+    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §6",
+    "research/progress/outcome_ledger.json (no E48 record)"
    ]
   },
   "weakest": 2,
@@ -6563,7 +6688,8 @@
    "The atlas does not mention that the monument's original entrance faces south and the west access is a later breach (Kloner–Zissu p. 142, FP17)."
   ],
   "review": [
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P1 F2 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P1 F2 D2, weak.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): U untested→not unique on the named-rival rule (Barkay's Silwan monoliths; edit-log row B528); levels unchanged"
   ],
   "open": [
    "R",
@@ -6650,12 +6776,13 @@
   "flags": [
    "Atlas caution and period ('in use 1st c. BCE-70 CE') omit the two ledger conditional exclusions for entry 49 (X-L103-*) and the 69/70 CE terminus for the small-pool floor (cycle 10).",
    "Atlas confidence 'medium' is the entry label inherited by the preferred candidate; the repo itself rates the reading 'conditional' and the trough unestablished (feature_constraints line 19).",
-   "P conditional on R (owner's word 26 Nov 2026, 22:45 PT; edit-log row B263): the place level assumes the doubtful reading rated under R (a restored or emended name). Do not read P as independent support. Display marker only; no level changed."
+   "B263 superseded by amendment A1 (30 Nov 2026; edit-log row B521, owner's word 11 Dec 2026, 06:19 UTC): P is open. The level that would apply if the reading holds is in P.metadata.level_if_reading_holds."
   ],
   "review": [
    "16 Oct 2026: decisive_next updated after the JSTOR Siloam reads (levels kept)",
    "17 Oct 2026: F 1→2 under frozen test T10, conditional on Milik's 'pipe' sense (Channel IV, the Second Temple feed channel)",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F2 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F2 D2, weak.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed"
   ],
   "open": [
    "P"
@@ -7594,11 +7721,12 @@
   },
   "U": {
    "value": "not unique",
-   "basis": "A second rock-cut twin pool stood in the same quarter at the Sisters of Sion (Warren 1871 pp. 196-197; BK Strouthion). 'House of the two reservoirs' alone does not single out St Anne's.",
+   "basis": "Re-pointed 11 Dec 2026 (edit-log row B529, owner's word 11 Dec 2026, 06:19 UTC). The Strouthion pools, the earlier named rival, were eliminated on 29 Nov (B381: one open pool before 70 CE). Birkat Israʾil is one basin and undated (Gurevich 2012), so it is no rival. The rival now is Givati Area 60 (Shalom et al. 2021, Phase 60/V): a rock-hewn cistern of two square plastered pools divided by a built wall, with 1st-c. CE pottery to the bottom of the south pool (Hebrew text). It meets the tested subset 'two reservoirs in use in the window'; its sizes, entry and 'smaller basin' are unpublished. A weaker second rival: the Siloam pool with Adan's Kidron pool, joined by Canal IV/IVa (Adan 1979).",
    "sources": [
-    "research/logs/findings_log.md line 100 (F5.7)",
-    "research/phases/phase5_summary.md Bethesda bullet in §4",
-    "tables/phase5_reports.csv line 200"
+    "Register v76 E55 lines of 7 Dec 2026 (late evening and late night: Givati Area 60, Shalom et al. 2021) and 7 Dec late night (Adan 1979)",
+    "Register v76 E55 v76 line (Gurevich 2012, Ḥidushim 18 pp. 175–202)",
+    "research/logs/findings_log.md line 100 (F5.7; Strouthion, superseded by B381)",
+    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §7"
    ]
   },
   "weakest": 1,
@@ -7609,13 +7737,15 @@
   "decisive_next": "A legible original-photograph reading of the fifth letter of XI 12 (copy plate CCCLXXIX; radiographs CCCLIII-CCCLIV). A ת would restore Milik's name; a clear ח leaves Bethesda an emendation.",
   "flags": [
    "F rests on editors' summaries; Duprez 1970 (read 17 Oct 2026) reports the dam, the southern pool and its settling basin first-hand, but 'le bassin nord n'a pas fait l'objet de recherches nouvelles' (p. 35). Vincent and Abel 1926 and Jeremias 1949/1966 are not read.",
-   "P conditional on R (owner's word 26 Nov 2026, 22:45 PT; edit-log row B263): the place level assumes the doubtful reading rated under R (a restored or emended name). Do not read P as independent support. Display marker only; no level changed."
+   "B263 superseded by amendment A1 (30 Nov 2026; edit-log row B521, owner's word 11 Dec 2026, 06:19 UTC): P is open. It stays open even if the Bethesda reading holds, because no name survives at St Anne's (editors only)."
   ],
   "review": [
    "17 Oct 2026: D basis and flag updated from Duprez 1970; levels unchanged",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P2 F2 D2, weak.",
-   "4 Dec 2026: Devillers 1999 vs Reich logged in the D basis as an open conflict; D 2 kept."
+   "4 Dec 2026: Devillers 1999 vs Reich logged in the D basis as an open conflict; D 2 kept.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): U basis re-pointed from the eliminated Strouthion to Givati Area 60 (edit-log row B529); value and levels unchanged"
   ],
   "open": [
    "P"
@@ -7849,19 +7979,21 @@
    ]
   },
   "D": {
-   "level": "u",
-   "basis": "Magen assigns the precinct cisterns to the Hellenistic period. The later rebuild of the eastern stair dates to the fourth century CE (JSP 8, p. 125). The large pool west of the church belongs to Justinian’s fortress (JSP 8, pp. 267–268). The summit coin study treats the period-window coins as chance finds (Magen, Bijovsky and Tzionit 2021, pp. 59, 106, 129). A stratified context linking the stair and pit to use in the assessment window is still missing.",
+   "level": 1,
+   "basis": "Magen assigns the precinct cisterns to the Hellenistic period. The later rebuild of the eastern stair dates to the fourth century CE (JSP 8, p. 125). The large pool west of the church belongs to Justinian’s fortress (JSP 8, pp. 267–268). The summit coin study treats the period-window coins as chance finds (Magen, Bijovsky and Tzionit 2021, pp. 59, 106, 129). A stratified context linking the stair and pit to use in the assessment window is still missing. 11 Dec 2026 (edit-log row B526, owner's word 11 Dec 2026, 06:19 UTC): D u→1, class E. Josephus BJ 3.307–315: in summer 67 CE the Samaritans gathered on Mount Gerizim and were besieged there by Cerealis; they lacked water (3.312) and 11,600 were killed. That is a dated presence on the mountain in the window, with no archaeology at the summit and no tie to the stair or Cistern 2: thin, so D 1. Ant. 18.85–89 (c. 36 CE) is not occupation: Pilate blocked the ascent. The lack of water in 67 CE fits summit cisterns not in working use. Defeater: a reading of BJ 3.307–315 that puts the gathering off the summit plateau.",
    "sources": [
     "registration/magen2021_gerizim_coins_extracted.md (pp. 59, 106, 129, 159)",
     "registration/new_sources_2026-10-17_tests.md (T6)",
     "research/logs/findings_log.md lines 605, 610, 640 (F10.1, F10.2, F11.1)",
     "registration/gibson_jacobson1994_arie2023_extracted.md",
     "research/sources/books_usc_2026-10-30/gerizim_jsp8_entry57_2026-10-29.md (JSP 8 pp. 12, 125, 149, 169-171, 245, 254, 269)",
-    "research/sources/hexagon_registration_2026-11-11/edit_log_location_grades_and_image_statuses.md D36; Magen 2008, JSP 8 pp. 267–268"
+    "research/sources/hexagon_registration_2026-11-11/edit_log_location_grades_and_image_statuses.md D36; Magen 2008, JSP 8 pp. 267–268",
+    "Josephus, BJ 3.307–315 (tables/landmark_lexicon_index.csv line 108 cites BJ 3.307 for the name)",
+    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §4"
    ],
-   "previous_level": 0,
+   "previous_level": "u",
    "a1": "The phase of use of the installation in the window is not documented; no stratified date puts it outside the window.",
-   "date_class": "N"
+   "date_class": "E"
   },
   "U": {
    "value": "untested",
@@ -7874,7 +8006,8 @@
   "label": "weak",
   "limited_by": [
    "R",
-   "F"
+   "F",
+   "D"
   ],
   "decisive_next": "Any stratified 1st-c. BCE-1st-c. CE deposit at a summit step or pit. The coin volume (read) treats every coin of the window as a chance loss. For the Tell er-Ras branch: Magen places a Hasmonean fortress on the ascent from Shechem, where the Roman temple later stood, that 'continued in use in the Roman period' (2021 p. 45), with no coin or deposit cited; a dated section of Bull's fosse is still the record needed. P5178 is not among the Fig. 98 Mansion P-I loci and JSP 8 has no Area P locus list, so JSP 20 is still needed. For the Tell er-Ras branch, the record is Magen 2005 (Flavia Neapolis, Hebrew) pp. 241-242 on the northern Hasmonean citadel under the Roman-temple staircase (JSP 8 p. 245, n. 5): plan, finds and latest coins; it would have to show use after about 57 BCE before that branch's D could rise.",
   "flags": [
@@ -7890,11 +8023,10 @@
    "24 Nov 2026: incorporated D35–D36 for Cistern 2 at the eastern staircase and the Justinianic pool. F 1 and D 0 retained.",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R3 P3 F1 D0, none.",
    "30 Nov 2026: plate check round 5 (P146); owner's word 30 Nov 2026, 22:21 PT: R open (provisional) → 1 under the frozen round-5 rule; P unchanged.",
-   "1 Dec 2026: owner's inspection of the WSRP 1988 masters logged (owner's word, 1 Dec 2026, 07:36 PT); R and P unchanged."
+   "1 Dec 2026: owner's inspection of the WSRP 1988 masters logged (owner's word, 1 Dec 2026, 07:36 PT); R and P unchanged.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): D u→1, class E (edit-log row B526): Josephus BJ 3.307–315 puts the Samaritans on the mountain in 67 CE"
   ],
-  "open": [
-   "D"
-  ]
+  "open": []
  },
  {
   "entry": "57",
@@ -7924,7 +8056,7 @@
   },
   "P": {
    "level": "u",
-   "basis": "A Gerizim (and Ebal) near Jericho is attested in tradition: y. Sotah 7:3 and b. Sotah 33b, Sifre on Deut 11:30 ('near the Jordan'), Eusebius' Onomasticon and the Madaba map (Eshel 2015 n. 59; Sefer HaShomronim pp. 201, 498). The tradition does not fix a mound: Allegro chose Cypros (Tell el-ʿAqaba) with Taurus as Ebal; Eshel names Tell el-ʿAqaba and Nuseib ʿUweishira. Placing the scroll's Gerizim here is an editorial identification (Allegro 1960; Eshel 2002, 2015) against the Samaritan mountain, which the editions take as the plain sense (Milik, Puech, Lefkovits). A live alternative of more weight, and no fixed mound, so 1.",
+   "basis": "A Gerizim (and Ebal) near Jericho is attested in tradition: y. Sotah 7:3 and b. Sotah 33b, Sifre on Deut 11:30 ('near the Jordan'), Eusebius' Onomasticon and the Madaba map (Eshel 2015 n. 59; Sefer HaShomronim pp. 201, 498). The tradition does not fix a mound: Allegro chose Cypros (Tell el-ʿAqaba) with Taurus as Ebal; Eshel names Tell el-ʿAqaba and Nuseib ʿUweishira. Placing the scroll's Gerizim here is an editorial identification (Allegro 1960; Eshel 2002, 2015) against the Samaritan mountain, which the editions take as the plain sense (Milik, Puech, Lefkovits). A live alternative of more weight, and no fixed mound. Under amendment A1 ancient testimony without a surviving name gives no level, so P is open (the pre-A1 level was 1). Text corrected 11 Dec 2026 (edit-log row B526).",
    "sources": [
     "research/history/allegro1960_treasure_extracted.md (item 58; pp. 75–76)",
     "research/assessments/evidence_components/sources/entry57_jericho_gerizim_2026-11-14.md (Eshel 2002 p. 201; Eshel 2015 p. 127 nn. 59–60; Dexinger p. 498)"
@@ -7976,7 +8108,8 @@
    "15 Nov 2026: F and D basis text rewritten from the full Nuseib record (HA 1976 read in full; Netzer 1978, 1990, 2001, Meshel 1978); no level changed (edit log D27)",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R3 P1 F1 D2, weak.",
    "30 Nov 2026: plate check round 5 (P146); owner's word 30 Nov 2026, 22:21 PT: R open (provisional) → 1 under the frozen round-5 rule; P unchanged.",
-   "1 Dec 2026: owner's inspection of the WSRP 1988 masters logged (owner's word, 1 Dec 2026, 07:36 PT); R and P unchanged."
+   "1 Dec 2026: owner's inspection of the WSRP 1988 masters logged (owner's word, 1 Dec 2026, 07:36 PT); R and P unchanged.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): P basis text brought into line with A1 (edit-log row B526); level unchanged (u)"
   ],
   "weakest": 1,
   "label": "weak",
@@ -8097,15 +8230,21 @@
    "a1": "Graded from the plate (round 5): anchor letters ambiguous or leaning against the reading."
   },
   "P": {
-   "level": 2,
+   "level": "u",
    "basis": "Bezek is biblical (Judg 1:4-5; 1 Sam 11:8). Eusebius places two Bezek villages 17 miles from Neapolis, which Zertal takes to be the two Ibziq sites, and the name survives at Ibziq. Zertal places biblical Bezek at Kh. Salhab and has the name move to Ibziq at the end of the Iron Age. Nothing dates the name at either site in the 1st century; between 2 and 3 the lower is taken.",
    "sources": [
     "research/sites/entry59_bezek_review.md lines 13, 40-45, 68",
     "tables/landmark_lexicon_index.csv line 110",
-    "tables/phase5_reports.csv lines 239-240"
+    "tables/phase5_reports.csv lines 239-240",
+    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §1b"
    ],
    "previous_level": 2,
-   "a1": "Level kept: an attested name with an independent location or a surviving name. Not exclusive: a rival with a surviving name has the same level."
+   "a1": "The toponym match depends on a reading the plate leans against or an edition rejects (edit-log row B522; as 40 Beth-Horon and 49 Siloam).",
+   "metadata": {
+    "kind": "conditional_toponym",
+    "detail": "Bezek: Judg 1:4-5; 1 Sam 11:8; Eusebius; the name survives at Ibziq. Round 5 plate check (P121): the third letter leans to ו, not ז, so the plate leans against הבזך.",
+    "level_if_reading_holds": 2
+   }
   },
   "F": {
    "level": "u",
@@ -8148,9 +8287,11 @@
   ],
   "review": [
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P2 F0 D1, none.",
-   "30 Nov 2026: plate check round 5 (P121); owner's word 30 Nov 2026, 22:21 PT: R open (provisional) → 1 under the frozen round-5 rule; P unchanged."
+   "30 Nov 2026: plate check round 5 (P121); owner's word 30 Nov 2026, 22:21 PT: R open (provisional) → 1 under the frozen round-5 rule; P unchanged.",
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): P 2→u under the conditional-toponym rule (edit-log row B522): the round-5 plate check leans against הבזך (third letter ו, not ז)"
   ],
   "open": [
+   "P",
    "F"
   ]
  },
