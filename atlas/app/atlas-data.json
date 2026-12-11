@@ -695,6 +695,11 @@
           "placeId": "horvat_geres_miqveh",
           "status": "possible",
           "confidence": "low"
+        },
+        {
+          "placeId": "xii53",
+          "status": "possible",
+          "confidence": "low"
         }
       ],
       "evidence": "The existing IV/17 assessment documents two openings and a rock-cut dividing pillar at Jebel Abu Saraj. The northern member lies on the right of Sion’s Plan 5 after orienting its north arrow. Qumran remains a separate site-level proposal.",
@@ -2200,6 +2205,18 @@
       "region": "region",
       "note": "A plastered rock-cut immersion chamber (3.6 × 2.7 m) with two entrances in its east wall separated by a rock-cut pier; the northern entrance is the open one and faces about ENE. The floor is under sediment, so the three-cubit depth is untested. The site lies about 35 km W of Qumran, off the Jericho–Qumran line of the neighbouring entries.",
       "source": "Zissu and Klein, Cercetări Arheologice 33.1 (2026) pp. 46–48, Figs. 16–19; position from the published grid reference 158098/124698 (p. 46), Palestine grid in metres, converted EPSG:28191 to WGS84 with pyproj (the paper’s Valley of the Cross reference 169640/131027 converts to 31.7719 N, 35.2064 E, as a check)"
+    },
+    {
+      "id": "xii53",
+      "name": "Cave XII/53 (Cave 53A), south bank of Naḥal Qumran",
+      "shortName": "Cave XII/53 · Naḥal Qumran",
+      "lat": null,
+      "lon": null,
+      "precision": "not mapped; ICRC 2017 survey point ITM 243182/627162, −293 m (caves erratum B513), not yet an atlas point",
+      "kind": "point",
+      "region": "qumran",
+      "note": "A cave in conglomerate about 1 km south of the Qumran park. Its 4.5 m opening (facing east in Cohen and Israel 2002; north-east in the 2017 ICRC plan) is divided into a northern and a southern part by pillar W2, described as built and undated; the southern part is blocked by a boulder. The 2017 excavation found scroll-jar and lid fragments of the 2nd–1st c. BCE, linen and two iron pickaxes; Cohen and Israel list an Early Roman layer. The only in-region cave in the E25 inventory that matches every clause at cave level; its features are exposed, so it is a named control, not a holdout.",
+      "source": "Cohen and Israel, ʿAtiqot 41 (2002) pp. 207–210, Plan 3; Gutfeld 2020 (Desert Archaeology 16) pp. 71–80, Fig. 2; Freikman, Gutfeld and Ovadia 2020, JIPS 50 pp. 93–94"
     },
     {
       "id": "jer_wall_drain_cisterns",
