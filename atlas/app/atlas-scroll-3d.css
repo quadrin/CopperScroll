@@ -1,33 +1,59 @@
-.scroll-3d{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;background:radial-gradient(ellipse at 50% 38%,#f6ecd8 0%,#e7d6b6 62%,#d4bf98 100%);color:#3f3627;container-type:inline-size}
-.scroll-3d-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px 10px;flex-wrap:wrap}
-.scroll-3d-head h2{font-size:23px;margin:2px 0 0}
-.scroll-3d-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.scroll-3d-actions [role=group]{display:inline-flex;border:1px solid #b5a17f;border-radius:3px;overflow:hidden;background:#fbf4e6}
-.scroll-3d-actions [role=group] button{font:12px var(--sans);padding:6px 11px;border:0;background:transparent;color:#5d523d;cursor:pointer}
-.scroll-3d-actions [role=group] button+button{border-left:1px solid #d3c19d}
-.scroll-3d-actions [role=group] button[aria-pressed=true]{background:#344c43;color:#f5efe2}
-.scroll-3d-actions [role=group] button:focus-visible,.scroll-3d-icon:focus-visible{outline:2px solid #ae652f;outline-offset:2px}
-.scroll-3d-icon{display:grid;place-items:center;width:30px;height:30px;border:1px solid #b5a17f;border-radius:3px;background:#fbf4e6;color:#5d523d;cursor:pointer}
-.scroll-3d-light{display:inline-flex;align-items:center;gap:6px;font:12px var(--sans);color:#5d523d}
-.scroll-3d-light select{font:12px var(--sans);padding:4px 6px;border:1px solid #b5a17f;border-radius:3px;background:#fbf4e6;color:#3f3627}
-.scroll-3d-stage{position:relative;flex:1 1 auto;min-height:260px;outline:none;cursor:grab;touch-action:none}
-.scroll-3d-stage:active{cursor:grabbing}
-.scroll-3d-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-.scroll-3d-stage:focus-visible{box-shadow:inset 0 0 0 2px #ae652f}
-.scroll-3d-status{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:italic 15px var(--serif);color:#8c7a59;text-align:center;padding:16px}
-.scroll-3d-help{position:absolute;left:16px;bottom:10px;margin:0;font:11px var(--sans);color:#7b6c52;pointer-events:none}
-.scroll-3d-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 22px 16px;align-items:start}
-.scroll-3d-card{display:flex;flex-direction:column;gap:4px;padding:11px 13px;background:linear-gradient(115deg,#fbf3e2,#f1e4c8);border:1px solid #c3a979;border-radius:3px;box-shadow:inset 3px 0 0 #ae652f;font:13px/1.5 var(--sans);color:#5d523d;min-height:44px}
-.scroll-3d-card strong{font:600 14px var(--sans);color:#3f3627}
-.scroll-3d-card a{color:#536943;text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;gap:3px}
-.scroll-3d-card .reader-text-button{align-self:flex-start;margin-top:3px}
-.scroll-3d-notes{font:12px/1.55 var(--sans);color:#6e5e43}
-.scroll-3d-notes summary{cursor:pointer;font-weight:600;color:#5d523d}
-.scroll-3d-notes p{margin:6px 0}
-.scroll-3d-notes a{color:#536943;text-decoration:underline}
-@container (max-width:640px){.scroll-3d-head{padding:12px 14px 8px}.scroll-3d-head h2{font-size:19px}.scroll-3d-actions{justify-content:flex-start}.scroll-3d-foot{grid-template-columns:1fr;padding:8px 14px 12px}.scroll-3d-help{display:none}}
-.scroll-3d{overflow-y:auto}
-.scroll-3d-stage{flex:0 0 auto;height:min(58vh,560px)}
+.scroll-3d {
+  --sans:var(--atlas-sans);
+  --serif:var(--atlas-serif);
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-height:0;
+  overflow-y:auto;
+  background:var(--atlas-paper);
+  color:var(--atlas-ink);
+  container-type:inline-size;
+}
+.scroll-3d-head, .scroll-3d-actions, .scroll-3d-light { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.scroll-3d-head { justify-content:space-between; padding:18px 3%; background:#fffdf8; border-bottom:1px solid var(--atlas-rule); }
+.scroll-3d-head h2 { font:480 28px/1 var(--serif); letter-spacing:-.03em; margin:6px 0 0; }
+.scroll-3d-head .small-caps { font:620 11px var(--sans); color:var(--atlas-copper); text-transform:uppercase; letter-spacing:.11em; }
+.scroll-3d-actions [role=group],.scroll-3d-camera { display:inline-flex; background:#fffefa; border:1px solid var(--atlas-rule); border-radius:7px; overflow:hidden; }
+.scroll-3d-actions [role=group] button, .scroll-3d-camera button, .scroll-3d .reader-text-button, .scroll-3d-light select {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:6px 14px; min-height:42px; font:530 14px var(--sans);
+  background:none; border:0; color:inherit; cursor:pointer;
+}
+.scroll-3d .reader-text-button,.scroll-3d-light select { background:#fffefa; border:1px solid var(--atlas-rule); border-radius:7px; }
+.scroll-3d-light { font:13px var(--sans); }
+.scroll-3d-actions [role=group] button+button, .scroll-3d-camera button+button { border-left:1px solid var(--atlas-rule); }
+.scroll-3d-actions [role=group] button[aria-pressed=true] { background:#304941; color:white; }
+.scroll-3d :is(button:not([aria-pressed=true]),.reader-text-button):hover { background:#efe7dc; color:var(--atlas-copper); }
+.scroll-3d :focus-visible { outline:2px solid var(--atlas-copper); outline-offset:-3px; }
+.scroll-3d-frame { position:relative; flex:1 0 clamp(310px,48dvh,540px); background:radial-gradient(ellipse farthest-side at 50% 40%,#fffdf7,#f0eade); }
+.scroll-3d-stage { position:absolute; inset:0 0 44px; touch-action:none; cursor:grab; }
+.scroll-3d-stage:active { cursor:grabbing; }
+.scroll-3d-stage canvas { position:absolute; inset:0; width:100%!important; height:100%!important; display:block; }
+.scroll-3d-status { position:absolute; inset:0; display:grid; place-items:center; margin:0; font:17px/1.45 var(--serif); color:#584c38; text-align:center; padding:16px; }
+.scroll-3d-camera { position:absolute; right:3%; bottom:16px; box-shadow:0 2px 8px #3022180d; }
+.scroll-3d-camera button { width:44px; padding:0; }
+.scroll-3d-help { position:absolute; left:3%; bottom:29px; margin:0; font:13px/1.5 var(--sans); color:#655c50; pointer-events:none; }
+.scroll-3d-foot { display:grid; grid-template-columns:1fr minmax(260px,38%); gap:18px; padding:18px 3%; border-top:1px solid var(--atlas-rule); }
+.scroll-3d-card { display:flex; flex-direction:column; gap:6px; padding:10px 16px; border-left:2px solid var(--atlas-copper); font:14px/1.6 var(--sans); }
+.scroll-3d-card strong { font:520 23px var(--serif); }
+.scroll-3d-card a,.scroll-3d-notes a { color:var(--atlas-copper); text-decoration:underline; text-underline-offset:2px; }
+.scroll-3d-card .reader-text-button { align-self:flex-start; margin-top:6px; }
+.scroll-3d-notes { font:13px/1.55 var(--sans); color:#645744; }
+.scroll-3d-notes summary { padding-block:12px; font-weight:600; cursor:pointer; }
+.scroll-3d-notes p { margin:6px 0; }
+@container (max-width:700px) {
+  .scroll-3d-head { padding:12px 14px; }
+  .scroll-3d-head h2 { display:inline; font-size:19px; margin-left:14px; }
+  .scroll-3d-actions { gap:6px; flex:1 0 100%; }
+  .scroll-3d-actions [role=group] { width:100%; }
+  .scroll-3d-actions [role=group] button { flex:1; }
+  .scroll-3d .reader-text-button { font-size:13px; flex:auto; padding-inline:8px; min-height:44px; }
+  .scroll-3d-foot { grid-template-columns:1fr; padding:14px; gap:4px; }
+  .scroll-3d-card { padding:4px 12px; }
+  .scroll-3d-camera { bottom:10px; }
+  .scroll-3d-help { bottom:13px; max-width:40%; font-size:12px; }
+  .scroll-3d-stage { inset:0 0 58px; }
+}
 .scroll-3d-gallery{padding:4px 22px 22px;border-top:1px solid #d3c19d}
 .scroll-3d-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0 8px}
 .scroll-3d-gallery-head strong{font:600 15px var(--sans);color:#3f3627}
@@ -56,7 +82,7 @@
 .scroll-3d-viewer-close{top:12px;right:12px}
 .scroll-3d-viewer-prev{left:10px;top:50%}
 .scroll-3d-viewer-next{right:10px;top:50%}
-@container (max-width:640px){.scroll-3d-gallery{padding:4px 14px 16px}.scroll-3d-thumbs img{height:100px}.scroll-3d-stage{height:50vh}}
+@container (max-width:640px){.scroll-3d-gallery{padding:4px 14px 16px}.scroll-3d-thumbs img{height:100px}}
 @media (max-width:640px){.scroll-3d-viewer{padding:52px 8px 12px}}
 .scroll-3d-photos{display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
 .scroll-3d-actions .reader-text-button{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
