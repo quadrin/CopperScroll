@@ -1,8 +1,16 @@
-# Research outcome counters
+# Research progress · 12 December 2026
 
-Updated 8 October 2026 UTC / 8 October Los Angeles. Counts come only from the source-linked [outcome ledger](progress/outcome_ledger.json), which names every counted record. Activity is no longer counted; the earlier activity record is [archived](https://github.com/quadrin/CopperScroll/blob/main/research/logs/activity_history_2026-10-07.md). Cap: 40 lines.
+Report **distinct research questions resolved** in the stated review period first. The project status register indexes each question by entry and stable key. Link its dated session note with the source page or figure, alternatives tested, bounded answer, remaining uncertainty and evidence that would reopen it.
 
-## Current registered outcomes
+Assign one category per answer. Count an elimination only for the specified hypothesis, a mechanism test only if it settles a prediction, an epigraphic settlement only for the reading it decides, and a rival comparison only if it distinguishes the alternatives or establishes why the proposed discriminator fails. A comparison can resolve a specific question while the site remains open.
+
+Count a question once across sources, entries and sessions. Report reopenings separately and remove them from the current total of resolved questions. Retain the previous answer and reason. Exclude source intake, clerical reconciliation, repeated checks and open leads. Treat blind predictions on the few independent anchors as qualitative checks.
+
+Report identifications and changes to adopted grades separately. Keep the [evidence rules](https://github.com/quadrin/CopperScroll/blob/main/research/EVIDENCE_TIERS.md) and R/P/F/D thresholds fixed. An unnamed or contested place receives no extra credit for progress on another question.
+
+## Formal outcomes recorded on 8 October 2026
+
+These counts come only from the [outcome ledger](progress/outcome_ledger.json). They describe its audited scope. Keep them separate from ongoing question counts. The [earlier activity record](https://github.com/quadrin/CopperScroll/blob/main/research/logs/activity_history_2026-10-07.md) is archived.
 
 - Independently discriminated identifications: **0**. Confirmed deposit locations: **0**.
 - Whole-candidate exclusions: **0**.
@@ -28,4 +36,4 @@ Scope: the three formal packets and named recent controls, not every atlas marke
 
 ## Updating
 
-Change a count only by adding or revising a source-linked ledger row that states its branch, phase, datum and control conditions; then restate the count here. Keep superseded rows with dated reasons and unknown totals null. Test decisions are defined in [AGENTS.md](https://github.com/quadrin/CopperScroll/blob/main/AGENTS.md). Keep atlas/research/PROGRESS_METRICS.md and atlas/research/progress/outcome_ledger.json byte-identical to these files.
+Change a formal count only by adding or revising a source-linked ledger row that states its branch, phase, datum and control conditions; then restate the count here. Keep superseded rows with dated reasons and unknown totals null. Keep atlas/research/PROGRESS_METRICS.md and atlas/research/progress/outcome_ledger.json byte-identical to these files.
