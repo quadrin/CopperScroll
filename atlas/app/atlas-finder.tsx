@@ -1,0 +1,119 @@
+"use client";
+import {useEffect, useRef, useState} from 'react';
+import {ArrowRight, BookOpen, MapPin, Search, X} from 'lucide-react';
+import data from './atlas-data.json';
+import {entryHash} from './atlas-navigation';
+import type {AtlasSection, SearchTarget} from './atlas-site-nav';
+import './atlas-finder.css';
+
+const regions = [
+ ['jericho','Jericho & Qumran'], ['jerusalem','Jerusalem'],
+ ['region','Judean hills & north'],
+];
+const places = data.places.map(place=>({
+ ...place, entries:data.entries.filter(e=>e.candidates.some(c=>c.placeId===place.id)),
+})).sort((a,b)=>a.shortName.localeCompare(b.shortName));
+const byPlace=Object.fromEntries(places.map(p=>[p.id,p]));
+const normalize=(text:string)=>text.toLowerCase().normalize('NFD').replace(/\p{M}|['’ʿ]/gu,'').trim();
+
+type Props = {
+ active?:AtlasSection; entry?:string; place?:string|null;
+ onSelect?:(target:SearchTarget)=>void;
+ onClose:()=>void;
+};
+export default function AtlasFinder({active,entry,place,onSelect,onClose}:Props){
+ const dialog=useRef<HTMLDialogElement>(null);
+ const input=useRef<HTMLInputElement>(null);
+ const results=useRef<HTMLElement>(null);
+ const [query,setQuery]=useState('');
+ const [region,setRegion]=useState('all');
+ const [sites,setSites]=useState(false);
+ const q=normalize(query);
+ const number=q.match(/^(?:entry\s*|#)?(\d+a?)$/)?.[1];
+ const includes=(text:string)=>normalize(text).includes(q);
+ const inRegion=(id:string)=>region==='all'||region===id||(region==='jericho'&&id==='qumran');
+ const matchingPlaces=places.filter(p=>inRegion(p.region)&&includes(p.name+' '+p.shortName));
+ const entries=data.entries.filter(e=>{
+  if(!inRegion(e.region))return false;
+  if(number)return e.id.startsWith(number);
+  return includes([e.title,e.hebrew,e.description,e.lines,...e.candidates.flatMap(c=>[byPlace[c.placeId].name,byPlace[c.placeId].shortName])].join(' '));
+ });
+ useEffect(()=>{
+  const el=dialog.current!;
+  el.showModal();
+  input.current?.focus();
+  return ()=>el.close();
+ },[]);
+ useEffect(()=>{results.current?.scrollTo(0,0);},[sites,q,region]);
+ // The native close event arrives on a later frame, after a new shortcut can fire.
+ function dismiss(){
+  dialog.current?.close();
+  onClose();
+ }
+ function select(target:SearchTarget){
+  dismiss();
+  if(onSelect)onSelect(target);
+  else window.location.assign(entryHash(target.entryId,target.mode)+(target.placeId?'?'+new URLSearchParams({place:target.placeId}):''));
+ }
+ const count=sites?matchingPlaces.length:entries.length;
+ const onMap=active==='map';
+ return <dialog ref={dialog} className="atlas-finder" aria-label="Find an entry or place"
+  onCancel={event=>{event.preventDefault();dismiss();}}
+  onKeyDown={event=>{if(event.key==='Escape')event.stopPropagation();}}
+  onClick={event=>{if(event.target===event.currentTarget)dismiss();}}>
+  <div className="finder-inner">
+   <div className="finder-input">
+    <Search size={21} aria-hidden/>
+    <input ref={input} aria-label="Search entries and places" placeholder="Entry number, name or place…" value={query} onChange={e=>setQuery(e.target.value)}
+     onKeyDown={e=>{
+      if(e.nativeEvent.isComposing)return;
+      const first=results.current?.querySelector<HTMLButtonElement>(':scope > button');
+      if(e.key==='Enter'){e.preventDefault();first?.click();}
+      if(e.key==='ArrowDown'){e.preventDefault();first?.focus();}
+     }}/>
+    <button aria-label="Close search" onClick={dismiss}><X size={20}/></button>
+   </div>
+   <div className="finder-controls">
+    <button aria-pressed={!sites} onClick={()=>setSites(false)}>Entries <span>{entries.length}</span></button>
+    <button aria-pressed={sites} onClick={()=>{setSites(true);if(region==='unplaced')setRegion('all');}}>Places <span>{matchingPlaces.length}</span></button>
+    <select aria-label={sites?'Filter places by region':'Filter by the editors’ region (a model, not evidence)'}
+     title={sites?'Filter places by region':'Regions follow the editors’ placements and entry order. They are a model, not evidence.'}
+     value={region} onChange={e=>setRegion(e.target.value)}>
+     <option value="all">{sites?'All regions':'All entries'}</option>
+     <optgroup label={sites?'Regions':'Editors’ regions'}>
+      {regions.map(([id,label])=><option key={id} value={id}>{label}</option>)}
+     </optgroup>
+     {!sites&&<option value="unplaced">Unplaced</option>}
+    </select>
+   </div>
+   <span className="sr-only" role="status">{count} results</span>
+   <nav ref={results} aria-label={sites?'Place results':'Entry results'} onKeyDown={e=>{
+    if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
+    e.preventDefault();
+    const buttons=Array.from(e.currentTarget.querySelectorAll('button'));
+    const next=buttons.indexOf(e.target as HTMLButtonElement)+(e.key==='ArrowUp'?-1:1);
+    if(next<0)input.current?.focus();
+    else buttons[next]?.focus();
+   }}>
+    {sites?matchingPlaces.map(p=>{
+     const linked=p.entries.find(e=>e.id===entry)??p.entries[0];
+     return <button key={p.id} onClick={()=>select({entryId:linked.id,placeId:p.id,mode:'2d'})}>
+      <MapPin size={18}/><span><strong>{p.shortName}</strong>
+       <small>{p.lat===null?'No mapped coordinates · ':''}{p.entries.length>1?'Entries':'Entry'} {p.entries.map(e=>e.id).join(', ')}</small>
+      </span><ArrowRight size={16}/>
+     </button>;
+    }):entries.map(e=>{
+     const match=q&&!number?e.candidates.find(c=>matchingPlaces.some(p=>p.id===c.placeId)):undefined;
+     const candidate=match??e.candidates.find(c=>c.placeId===place)??e.candidates[0];
+     const target=candidate?byPlace[candidate.placeId]:undefined;
+     return <button key={e.id} onClick={()=>select({entryId:e.id,placeId:candidate?.placeId,mode:onMap&&candidate?'2d':'scroll'})}>
+      <span className="finder-number">{e.id}</span>
+      <span><strong>{e.title}</strong><small>{e.lines} · {target?.shortName??'Location unresolved'}</small></span>
+      {onMap&&candidate?<MapPin size={17}/>:<BookOpen size={17}/>}
+     </button>;
+    })}
+    {!count&&<div className="finder-empty"><p>No matching {sites?'places':'entries'}.</p><button onClick={()=>{setQuery('');setRegion('all');input.current?.focus();}}>Clear search and filters</button></div>}
+   </nav>
+  </div>
+ </dialog>;
+}

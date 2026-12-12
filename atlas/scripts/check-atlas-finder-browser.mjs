@@ -1,0 +1,86 @@
+// Use the same public entrypoint as the Pages smoke tests, including the bare home.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {entries,places}=require('../app/atlas-data.json');
+const {chromium}=require(process.env.ATLAS_PLAYWRIGHT_MODULE||'playwright-core');
+const origin=process.env.ATLAS_TEST_ORIGIN||'http://127.0.0.1:5173/CopperScroll/';
+const browser=await chromium.launch({executablePath:process.env.ATLAS_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']});
+try {
+ for(const width of [1440,320]){
+  const page=await browser.newPage({viewport:{width,height:width>700?920:700},reducedMotion:'reduce'});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  const button=name=>page.getByRole('button',{name,exact:true});
+  const search=button('Search entries and places');
+  const dialog=page.getByRole('dialog',{name:'Find an entry or place'});
+  const input=dialog.getByRole('textbox');
+  const field=page.getByRole('combobox',{name:'Select scroll column'});
+  await page.goto(origin);
+  await search.click();
+  await dialog.waitFor();
+  assert.equal(await dialog.locator('nav button').count(),entries.length);
+  await dialog.getByRole('combobox',{name:/editors’ region/}).waitFor();
+  await dialog.getByRole('button',{name:/^Places/}).click();
+  assert.equal(await dialog.locator('nav button').count(),places.length);
+  assert.equal(await dialog.locator('nav button').filter({hasText:'No mapped coordinates'}).count(),places.filter(p=>p.lat===null).length);
+  const regions=dialog.getByRole('combobox',{name:'Filter places by region'});
+  await regions.selectOption('jericho');
+  await dialog.getByText(/Cave XII\/53/).waitFor();
+  await regions.selectOption('all');
+  await input.fill('zzzz');
+  await dialog.getByText('No matching places.').waitFor();
+  await button('Clear search and filters').click();
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({state:'hidden'});
+  assert(await search.evaluate(el=>el===document.activeElement));
+  await page.keyboard.press('/');
+  await input.fill('סככא');
+  await dialog.getByText('Valley of Sekakah').waitFor();
+  await input.fill('Entry 25');
+  await input.press('Enter');
+  await field.waitFor();
+  assert.equal(await field.inputValue(),'5');
+  await field.selectOption('9');
+  await search.click();
+  await input.fill('#25');
+  await input.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(()=>document.querySelector('.reader-column-choice')?.value==='5');
+  await search.click();
+  await dialog.getByRole('button',{name:/^Places/}).click();
+  await input.fill('IV/17');
+  await input.press('Enter');
+  await button('Close site reference panel').click();
+  await page.locator('.map-place-title').getByText(/Abu Saraj/).waitFor();
+  assert(await button('Zoom to site').isDisabled());
+  await button('Read entry 25').click();
+  await field.waitFor();
+  assert.match(page.url(),/#entry-25\/scroll\?place=abu_saraj_iv17$/);
+  await page.getByRole('navigation',{name:'Atlas sections'}).getByRole('link',{name:'Map',exact:true}).click();
+  await button('Next entry').click();
+  await button('Read entry 26').waitFor();
+  await button('Previous entry').click();
+  await button('Close site reference panel').click();
+  await button('Read entry 25').waitFor();
+  await page.locator('.skip-link').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'explore-surface');
+  await page.getByRole('link',{name:'Copper Scroll home'}).click();
+  await page.locator('.landing-header').getByRole('link',{name:'Scroll',exact:true}).click();
+  await button('3D object').click();
+  await page.locator('.scroll-3d[data-ready=true] canvas').waitFor();
+  for(const name of ['Rolled','Unrolled','Strips']) {
+   await button(name).click();
+   assert.equal(await button(name).getAttribute('aria-pressed'),'true');
+  }
+  await page.locator('.scroll-3d-camera').getByRole('button',{name:'Zoom in'}).click();
+  await button('Reset the view').click();
+  await button('Text view').click();
+  await field.waitFor();
+  assert.equal(await field.inputValue(),'0');
+  assert.deepEqual(errors,[]);
+  console.log('PASS at '+width+'px: entry and place search, keyboard navigation, column reset, unplaced site, map and reading handoff, skip link and 3D object.');
+  await page.close();
+ }
+} finally { await browser.close(); }
