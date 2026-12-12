@@ -6,8 +6,8 @@ Scripts: `scripts/s3b_*.py`. Outputs: `outputs/sprint2_followup_b/`. Context win
 
 ## Short answer
 
-1. **Feature matches at named places are worth little.** At the 51 named places that fall on ASI online sheets, the single-feature clause sets match within 2.5 km almost always (pool 0.90, cave 0.85, tomb + monumental 0.63, pool + twin pools 0.50). The plan's own π_null estimate is near 1.0 for the same sets but rests on only 1–4 distinct places (§3). Either way, every Sprint 1 F ≥ 2 row except E25 has LR′ < 3 and is flagged **"explainable by real-place composition"**.
-2. **E25 (Cave of the Column) is the exception.** cave + pillar + two openings matches near 2.6% of named places, below the random-district q* of 0.087–0.089. Its bound is not loosened (LR′ = 0.367/0.026 ≈ 14 post-hoc; the plan's estimate gives no match at all in the null).
+1. **E55 depends on one place in the planned comparison.** All 45 covered pool mentions refer to Jerusalem. No other place contributes a covered pool mention. In the wider exploratory sample, the twin-pool query matches 8,524/8,524 Jerusalem draws (one place) and 3,940/16,167 draws of other names (50 places, 24.37%). Repeating one name cannot establish the frequency of paired reservoirs across sites.
+2. **E25 has the fewest matches in the wider comparison.** The cave, pillar and two openings query matches 0/8,524 Jerusalem draws and 632/16,167 draws of other names (3.91%). The planned sample gives 0/17 in Jerusalem and 0/94 at three other places. Neither sample counts individual caves.
 3. **Name-level votes split.** T1 (repeat share) votes (b). T2 (biblical share) votes (a). T3 (region runs) votes (a) on the v2 regions but is inside the route-ordered range, so it cannot separate (a) from a (b) composer who orders by district; on the plan's coordinate regions it does not vote (a).
 4. **The Josephus synonym map failed its check twice** (precision and recall 0.67 on check 2, from only 3 features in 100 mentions). The Onomasticon passed (4 of 4). Everything that uses landmark words from Josephus carries this flag.
 
@@ -41,22 +41,26 @@ Check 1 errors drove Amendment 1 (adverbial "well"; "buried at the pyramids"; "v
 
 Feature-bearing mentions are rare: 22 of 601 ONO and 60 of 1,640 JOS (3.6% of C3 tokens). On ASI online sheets they reduce to very few distinct places, so the plan's π_null rests on 1–4 places per clause set (`pi_null.csv`, column `n_distinct_places`). Several sets were reduced (§4.3 rule) and E25 fell back to feature atom only.
 
-A post-hoc sensitivity, **not in the plan**, asks the same question of every named place a composer draws (whatever the source text says about it): π_name(S) = share of C3 name tokens on an ASI sheet with S matched within 2.5 km (51 distinct places, 24,691 tokens; `pi_name_posthoc.csv`).
+### 12 December 2026 check by place ID
 
-| Entry | Candidate | S | q* (Sprint 1) | LR_upper (Sprint 1) | π_null (plan; places) | π_name (post-hoc) | LR′ = p_d/π_name | Flag (LR′ < 3) |
-|---|---|---|---|---|---|---|---|---|
-| E11 | tell_es_sultan | (pool or cistern) + tomb | 0.524 | 1.91 | 1.00 (1; reduced) | 0.852 | 1.17 | yes |
-| E16 | hyrcania | pool | 0.587 | 1.70 | 1.00 (1) | 0.897 | 1.11 | yes |
-| E25 | four candidates | cave + pillar + two openings | 0.087–0.089 | 11.2–11.5 | 0 of 111 tokens (4; reduced to cave) | 0.026 | 14.3 (p_d 0.367) | no |
-| E26 | x35_cave13 | cave | 0.570 | 1.75 | 1.00 (4) | 0.853 | 0.59 (p_d 0.5) | yes |
-| E27 | jer_tombs_kings | tomb + monumental | 0.125 | 7.99 | 1.00 (2) | 0.626 | 1.60 | yes |
-| E29 | jericho_palaces, hyrcania | pool | 0.324, 0.587 | 3.09, 1.70 | 1.00 (1) | 0.897 | 1.11 | yes |
-| E48 | jer_kidron_mon | tomb + monumental | 0.125 | 7.99 | 1.00 (2) | 0.626 | 1.60 | yes |
-| E55 | jer_bethesda | pool + twin pools | 0.096 | 10.44 | 1.00 (1; reduced) | 0.505 | 1.98 | yes |
+The 6 December plan samples mentions carrying a relevant feature. The wider exploratory test samples every covered name. Both ask whether a survey record within 2.5 km satisfies the full query. Report the two groups separately for each test. Jerusalem means the single ID `pleiades:687928`, including name variants. Other IDs can have overlapping search areas. This split does not trace a municipal boundary or reproduce the plan’s out-of-corridor filter.
 
-p_d is 1 where Sprint 1 had no estimable p_d (flagged in `lr_prime.csv`). Sprint 1's LR_upper is 1/q*; `lr_prime.csv` also gives 1/π for a like-for-like comparison.
+Each cell gives matches / covered draws. The planned columns give the number of distinct covered IDs in parentheses. A dash means zero covered draws and no rate.
 
-What this changes: the v2 §2.6 bound used q* from random districts. At named places the same clause sets are 1.5–5 times more likely to be matched (tomb + monumental 5.0×, pool + twin pools 5.3×). For every row except E25, the best a feature match can do against a real-name composer is to move the a:b odds by a factor of about 2 or less. The v2 "n* matches needed to overturn BF(a:b)" figure therefore rises. Against log10 BF(a:b) = 7.44 (Sprint 2 primary; Plan (a) may revise it), matches at the best non-E25 LR′ of 1.98 would need 25 independent matches; at the median LR′ of about 1.2, more than 90. Matches as strong as E25 (LR′ ≈ 14) would need 7. E25 alone keeps a bound near its Sprint 1 value.
+| Entry and query | Planned Jerusalem | Planned other IDs | All names, Jerusalem (1 ID) | All names, other IDs (50 IDs) |
+|---|---:|---:|---:|---:|
+| E55 pool + twin pools | 45/45 (1) | — (0) | 8,524/8,524 | 3,940/16,167 (24.37%) |
+| E11 pool or cistern, plus tomb | 62/62 (1) | — (0) | 8,524/8,524 | 12,510/16,167 (77.38%) |
+| E16 and E29 pool | 45/45 (1) | — (0) | 8,524/8,524 | 13,630/16,167 (84.31%) |
+| E25 cave + pillar + two openings | 0/17 (1) | 0/94 (3) | 0/8,524 | 632/16,167 (3.91%) |
+| E26 cave | 17/17 (1) | 94/94 (3) | 8,524/8,524 | 12,532/16,167 (77.52%) |
+| E27 and E48 tomb + monumental | 22/22 (1) | 25/25 (1) | 8,524/8,524 | 6,927/16,167 (42.85%) |
+
+**How to verify the split.** Run `python3 analysis/likelihood/scripts/s3b_strata.py` from the repository root. The [replay](scripts/s3b_strata.py) checks the [separate counts](outputs/sprint2_followup_b/pi_jerusalem_strata.csv) against the saved inputs. It reproduces the [original sampler](scripts/s3b_run.py) with seed 20261206. Repeated-name statistics and feature shares agree with all six [run summaries](outputs/sprint2_followup_b/synthetic_summary.json). The script holds the original geographic matches fixed.
+
+In the mixed C3-O1 sample of 50,000 draws, 45 pool mentions have the Jerusalem ID and 19 have the Jericho ID. The [planned E55 result](outputs/sprint2_followup_b/pi_null.csv) has 45 covered draws and exactly one ID, so that ID must be Jerusalem. Under the recorded search allowance of one point per ID, coverage and each full query’s result stay fixed for that ID. Every planned query included Jerusalem and matched either every covered draw or none. That determines the Jerusalem contribution in both samples. Subtracting its counts from the [archived all-name totals](outputs/sprint2_followup_b/pi_name_posthoc.csv) gives the other-ID counts.
+
+**What changes.** The exploratory rates weight each place by its frequency in the sampled texts. They cannot estimate the share of distinct places with a feature or the probability that Bethesda fits the scroll. The 6 December pooled ratio and implied independent-match thresholds depend on mixing these groups. Retire those thresholds for current interpretation. The [original ratios and flags](outputs/sprint2_followup_b/lr_prime.csv) remain historical outputs. For E55 the original calculation substituted 1 for an unmeasured detection probability. Neither stratum resolves entry, relative size or date. This check changes no grade or identification.
 
 ## 4. Scroll-level match count M (plan §5.2)
 
@@ -83,8 +87,8 @@ Note: the Amendment 1 file counts only out-of-corridor ASI records. The all-shee
 
 ## 6. Predictions (plan §6)
 
-- P-b1 (single-atom π 2–5 × q*): partly. π_name / q* is 1.5–2.8 for pool and 1.5 for cave; the plan's π_null is capped at 1.0.
-- P-b2 (rare multi-atom sets < 0.05): mixed. Holds for E25 (0.026). Fails for tomb + monumental (0.63) and pool + twin pools (0.50): named places on the sheets are mostly Jerusalem, Jericho and towns with large ASI records.
+- P-b1 (single-atom π 2–5 × q*). Jerusalem matches all wider pool and cave draws. The other IDs match 84.31% for pools and 77.52% for caves. The ratio to q* varies with the candidate.
+- P-b2 (rare multi-atom sets < 0.05). The wider E25 result falls below 5% in both groups. The monumental-tomb and twin-pool results exceed 5% in both groups. Jerusalem contributes one place to each result.
 - P-b3 (scroll repeat share below the C1 median 0.36): yes (0.28).
 
 ## 7. Limits
