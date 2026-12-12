@@ -9,6 +9,7 @@ try{
  page.on('response',r=>{if(r.status()>=400&&r.url().includes('/introduction/'))failedAssets.push(r.url())});
  await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return String(type).includes('webgl')?null:original.call(this,type,...args)}});
  await page.goto(origin+'#what-is-the-copper-scroll');await page.locator('.entry-investigation').waitFor();
+ await page.locator('.story-opening-copy .story-line').first().waitFor({state:'attached'});
  const count=Number(await page.locator('.entry-investigation').getAttribute('data-cue-count'));
  const privateBuild=await page.locator('.investigation-radiographs img').count()===3;
  assert.equal(count,36);const opening=await page.locator('.story-opening-copy .story-line').allTextContents();assert.equal(opening.length,8);assert.match(opening[0],/^In 1952.*Judean Desert/);assert.match(opening[6],/1955–56.*23 strips/);const inventory=await page.locator('.story-sequence-inventory .story-line').allTextContents();assert.deepEqual(inventory,['What did they say?','They described hidden valuables—and gave instructions for finding them.','Editors divide the writing into more than sixty entries.']);

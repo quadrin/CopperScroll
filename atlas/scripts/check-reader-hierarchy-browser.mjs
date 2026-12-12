@@ -33,7 +33,7 @@ try{
   await headings.filter({hasText:'The facing cave'}).click();
   await page.waitForURL(/#entry-26\/scroll$/);
   assert.equal(await reader.locator('.scroll-entry.selected .entry-number').innerText(),'26');
-  assert.equal(await page.getByRole('navigation',{name:'Atlas sections'}).getByRole('link',{name:'Map',exact:true}).getAttribute('href'),'#entry-26/2d','Selecting passage updates navigation context');
+  assert.equal(await page.getByRole('navigation',{name:'Atlas sections'}).getByRole('link',{name:'Map',exact:true}).getAttribute('href'),'#entry-26/2d?place=kh_qumran','Selecting a passage carries its candidate into the map');
   for(let i=0;i<12;i++){
    await column.selectOption(String(i));assert.equal(await column.inputValue(),String(i));
    assert.ok(await reader.locator('.scroll-row').count()>0,`Column ${i+1} has its text`);
