@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { BookOpen, ChevronLeft, ChevronRight, ExternalLink, Lock, RotateCcw, X } from "lucide-react";
+import { BookOpen, ChevronLeft, ChevronRight, ExternalLink, Lock, Minus, Plus, RotateCcw, X } from "lucide-react";
 import { columnAt, layoutScroll, LIGHT_NAMES, LIGHT_ORDER, pickFrame, ROMAN, SHEET_HEIGHT_M, sheetPoint, stripProfile, type ScrollLayout, type StripFit } from "./atlas-scroll-3d-model";
 import "./atlas-scroll-3d.css";
 
@@ -48,6 +48,52 @@ function frontFor(images: MediaImage[], surface: Surface, segment: number, light
   return null;
 }
 const backFor = (images: MediaImage[], segment: number) => images.find(i => i.set === "usc" && i.strip && i.side === "verso" && i.film === "colour" && i.segment === segment) ?? null;
+
+/** Illustrative copper for the unphotographed reverse. The repeating field uses
+ * metres along the whole sheet so it continues uninterrupted across strip cuts.
+ * Photographic surfaces always use their own UVs and never receive this grain. */
+function copperReverse() {
+  const size = 512, canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const pen = canvas.getContext("2d")!, pixels = pen.createImageData(size, size);
+  const field = new Float32Array(size * size);
+  let seed = 29;
+  const random = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296);
+  for (let step = 128; step >= 1; step /= 2) {
+    const n = size / step;
+    const noise = Float32Array.from({length:n*n}, () => random() - .5);
+    const sample = (x:number,y:number) => noise[(y % n) * n + x % n];
+    const amplitude = Math.pow(step, .22);
+    for (let y = 0; y < size; y++) {
+      const j = Math.floor(y / step), v = (y % step) / step;
+      for (let x = 0; x < size; x++) {
+        const i = Math.floor(x / step), u = (x % step) / step;
+        field[y*size+x] += amplitude * (
+          (1-v) * ((1-u)*sample(i,j) + u*sample(i+1,j)) +
+          v * ((1-u)*sample(i,j+1) + u*sample(i+1,j+1))
+        );
+      }
+    }
+  }
+  for (let i = 0; i < field.length; i++) {
+    const patina = Math.max(0, Math.min(1, (field[i] - .32) * 2.3));
+    const grain = (random() - .5) * 72;
+    const light = 1 - .27 * Math.cos(field[i]*3) + grain / 200;
+    const rim = i < size*2 || i >= size*(size-2) ? 54 : 0;
+    pixels.data.set([
+      Math.max(0, (151 - patina * 94) * light + rim),
+      Math.max(0, (89 + patina * 14) * light + rim),
+      Math.max(0, (41 + patina * 52) * light + rim), 255
+    ], i*4);
+  }
+  pen.putImageData(pixels,0,0);
+  const map = new T.CanvasTexture(canvas);
+  map.wrapS = T.RepeatWrapping;
+  map.channel = 1;
+  map.colorSpace = T.SRGBColorSpace;
+  map.anisotropy = 4;
+  return map;
+}
 
 /** Draw the transcription onto one strip, clipped to the columns it carries. */
 function drawText(layout: ScrollLayout, strip: { u0: number; u1: number; columns: number[] }, columns: Line3d[][], font: string) {
@@ -93,7 +139,7 @@ function alphaFrom(image: HTMLImageElement | ImageBitmap, flip = false) {
 export default function Scroll3d({ columns, column, onColumn, onClose }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [media, setMedia] = useState<Media | null | undefined>(undefined);
-  const [target, setTarget] = useState(1);
+  const [target, setTarget] = useState(0);
   const [surface, setSurface] = useState<Surface>("text");
   const [light, setLight] = useState<string | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
@@ -101,7 +147,7 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
   const [scope, setScope] = useState<"here" | "all">("here");
   const [tab, setTab] = useState<string | null>(null);
   const [viewing, setViewing] = useState<number | null>(null);
-  const runtime = useRef<{ setShape: (t: number) => void; fit: () => void; highlight: (column: number, segment: number | null) => void; surface: (s: Surface, light: string | null) => void } | null>(null);
+  const runtime = useRef<{ setShape: (t: number) => void; fit: () => void; zoom: (scale: number) => void; highlight: (column: number, segment: number | null) => void; surface: (s: Surface, light: string | null) => void } | null>(null);
   const latest = useRef({ onColumn, column });
   useEffect(() => { latest.current = { onColumn, column }; }, [onColumn, column]);
   const base = import.meta.env?.BASE_URL ?? "/";
@@ -147,17 +193,21 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
 
     const font = "'Frank Ruhl Libre','SBL Hebrew','Times New Roman',serif";
     const L = layout.length, H = SHEET_HEIGHT_M;
+    const copper = copperReverse();
     const strips: Strip[] = layout.strips.map(s => {
       const n = Math.max(2, Math.ceil((s.u1 - s.u0) / .004));
       const geometry = new T.BufferGeometry();
       const pos = new Float32Array((n + 1) * 2 * 3), uv = new Float32Array((n + 1) * 2 * 2), index: number[] = [];
       for (let i = 0; i <= n; i++) { uv.set([1 - i / n, 0], i * 2); uv.set([1 - i / n, 1], (n + 1) * 2 + i * 2); }
       for (let i = 0; i < n; i++) { const t0 = n + 1 + i, t1 = n + 1 + i + 1; index.push(i + 1, i, t1, i, t0, t1); }
+      const reverse = new Float32Array(uv);
+      for (let i = 0; i < reverse.length; i += 2) reverse[i] = (s.u1 - reverse[i] * (s.u1 - s.u0)) / H;
+      geometry.setAttribute("uv1", new T.BufferAttribute(reverse, 2));
       geometry.setAttribute("position", new T.BufferAttribute(pos, 3)); geometry.setAttribute("uv", new T.BufferAttribute(uv, 2)); geometry.setIndex(index);
       geometry.userData = { n, u0: s.u0, u1: s.u1, h: modelFit?.[s.segment]?.height ?? H, tangent: modelFit?.[s.segment]?.tangent ?? null };
       const text = drawText(layout, s, columns, font);
       const front = new T.Mesh(geometry, new T.MeshStandardMaterial({ map: text, metalness: .35, roughness: .55, side: T.FrontSide }));
-      const back = new T.Mesh(geometry, new T.MeshStandardMaterial({ color: "#55705d", metalness: .3, roughness: .75, side: T.BackSide }));
+      const back = new T.Mesh(geometry, new T.MeshStandardMaterial({ map: copper, metalness: .32, roughness: .55, side: T.BackSide }));
       front.userData.segment = back.userData.segment = s.segment;
       group.add(front, back);
       return { segment: s.segment, u0: s.u0, u1: s.u1, front, back, geometry, text };
@@ -186,7 +236,7 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
       for (const strip of strips) {
         const fm = strip.front.material as T.MeshStandardMaterial, bm = strip.back.material as T.MeshStandardMaterial;
         const front = frontFor(images, s, strip.segment, wanted), back = s === "text" ? null : backFor(images, strip.segment);
-        fm.map = strip.text; fm.alphaMap = null; fm.alphaTest = 0; bm.map = null; bm.alphaMap = null; bm.alphaTest = 0; bm.color.set("#55705d"); fm.needsUpdate = bm.needsUpdate = true;
+        fm.map = strip.text; fm.alphaMap = null; fm.alphaTest = 0; bm.map = copper; bm.alphaMap = null; bm.alphaTest = 0; fm.needsUpdate = bm.needsUpdate = true;
         if (front?.strip) photo(front.strip, false).then(({ map, alpha }) => {
           if (mine !== token) return;
           fm.map = map; fm.alphaTest = .5;
@@ -201,7 +251,7 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
       render();
     }
 
-    let shapeNow = 1;
+    let shapeNow = 0;
     function place(t: number) {
       shapeNow = t;
       const unroll = Math.min(1, t), spread = Math.max(0, t - 1);
@@ -216,20 +266,34 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
           const [x, z] = curved ? [centre + curved[i][0], curved[i][1]] : sheetPoint(u, unroll, L);
           attr.setXYZ(i, x + dx, -h / 2, z); attr.setXYZ(n + 1 + i, x + dx, h / 2, z);
         }
+        // Shade the inside of the coil as it closes. Flat surfaces keep their
+        // original tones, including any source photography.
+        const interior = s.front.material as T.MeshStandardMaterial;
+        const depth = Math.max(0, (u0 + u1) / 2 - unroll * L);
+        interior.color.setScalar(.12 + .88 * Math.exp(-depth * 9));
         attr.needsUpdate = true; s.geometry.computeVertexNormals(); s.geometry.computeBoundingBox(); s.geometry.computeBoundingSphere();
       });
-      group.position.x = -(L / 2) * (1 - unroll) + .06 * (1 - unroll);
-      render();
+      const rolled = 1 - unroll;
+      group.rotation.set(-.66 * rolled, 0, -1.12 * rolled, "ZXY");
+      group.position.set((.06 - L/2) * rolled, 0, 0).applyEuler(group.rotation);
     }
 
     let width = 1, height = 1;
     function render() { renderer.render(scene, camera); }
     function fit() {
       group.updateMatrixWorld(true);
-      const box = new T.Box3().setFromObject(group), size = box.getSize(new T.Vector3()), centre = box.getCenter(new T.Vector3());
+      const box = new T.Box3().setFromObject(group, true), size = box.getSize(new T.Vector3()), centre = box.getCenter(new T.Vector3());
       const vFov = T.MathUtils.degToRad(camera.fov), aspect = width / height;
       const dist = Math.max(size.y / 2 / Math.tan(vFov / 2), size.x / 2 / (Math.tan(vFov / 2) * aspect)) * 1.18 + size.z / 2;
-      controls.target.copy(centre); camera.position.set(centre.x, centre.y + dist * .08, centre.z + dist); camera.near = dist / 200; camera.far = dist * 20; camera.updateProjectionMatrix(); controls.update(); render();
+      controls.target.copy(centre);
+      camera.position.set(centre.x, centre.y + dist * .08, centre.z + dist);
+      camera.near = dist / 200; camera.far = dist * 20;
+      camera.updateProjectionMatrix(); controls.update(); render();
+    }
+    function zoom(scale:number) {
+      const delta = camera.position.clone().sub(controls.target);
+      camera.position.copy(controls.target).addScaledVector(delta, scale);
+      controls.update(); render();
     }
     function resize() { const r = el!.getBoundingClientRect(); width = Math.max(1, r.width); height = Math.max(1, r.height); renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix(); render(); }
     let anim = 0;
@@ -238,7 +302,7 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
       const from = shapeNow, reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced || Math.abs(to - from) < 1e-3) { place(to); fit(); return; }
       const start = performance.now(), ms = 900 + 700 * Math.abs(to - from);
-      const tick = (now: number) => { const p = Math.min(1, (now - start) / ms), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2; place(from + (to - from) * e); if (p < 1) anim = requestAnimationFrame(tick); else fit(); };
+      const tick = (now: number) => { const p = Math.min(1, (now - start) / ms), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2; place(from + (to - from) * e); fit(); if (p < 1) anim = requestAnimationFrame(tick); };
       anim = requestAnimationFrame(tick);
     }
     function highlight(c: number, segment: number | null) {
@@ -250,8 +314,12 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
     }
 
     controls.addEventListener("change", render);
-    const observer = new ResizeObserver(() => { resize(); }); observer.observe(el); resize();
-    place(1); fit();
+    const observer = new ResizeObserver(() => {
+      const {width:w,height:h} = el.getBoundingClientRect();
+      if (width !== w || height !== h) { resize(); fit(); }
+    });
+    observer.observe(el); resize();
+    place(0); fit();
     let down: { x: number; y: number } | null = null;
     const pd = (e: PointerEvent) => { down = { x: e.clientX, y: e.clientY }; };
     const pu = (e: PointerEvent) => {
@@ -264,18 +332,18 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
       setSelected(s.segment); latest.current.onColumn(columnAt(layout!, u));
     };
     renderer.domElement.addEventListener("pointerdown", pd); renderer.domElement.addEventListener("pointerup", pu);
-    runtime.current = { setShape: setShapeAnimated, fit, highlight, surface: applySurface };
+    runtime.current = { setShape: setShapeAnimated, fit, zoom, highlight, surface: applySurface };
     highlight(latest.current.column, null);
     return () => {
       cancelAnimationFrame(anim); runtime.current = null; observer.disconnect(); controls.dispose();
       renderer.domElement.removeEventListener("pointerdown", pd); renderer.domElement.removeEventListener("pointerup", pu);
       for (const s of strips) { s.geometry.dispose(); s.text.dispose(); (s.front.material as T.Material).dispose(); (s.back.material as T.Material).dispose(); }
       cache.forEach(p => p.then(({ map, alpha }) => { map.dispose(); alpha.dispose(); }).catch(() => {}));
-      renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
+      copper.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
     };
   }, [layout, columns, images, base, modelFit]);
 
-  useEffect(() => { runtime.current?.setShape(target); }, [target]);
+  useEffect(() => { runtime.current?.setShape(target); }, [target, layout]);
   useEffect(() => { runtime.current?.highlight(column, selected); }, [column, selected, layout]);
   useEffect(() => { runtime.current?.surface(surface, light); }, [surface, light, layout]);
 
@@ -317,20 +385,28 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
   const shape = target;
   return <div className="scroll-3d" data-ready={!!layout && !failed}>
     <header className="scroll-3d-head">
-      <div><span className="small-caps">3Q15 · the scroll as an object</span><h2>{shape < .5 ? "Rolled" : shape < 1.5 ? "Unrolled" : "Cut into 23 strips"}</h2></div>
+      <div><span className="small-caps">3Q15 · Illustrative model</span><h2>{shape < .5 ? "Rolled" : shape < 1.5 ? "Unrolled" : "Cut into 23 strips"}</h2></div>
       <div className="scroll-3d-actions">
         <div role="group" aria-label="Shape of the scroll">{SHAPES.map(s => <button key={s.id} type="button" aria-pressed={target === s.id} onClick={() => setTarget(s.id)}>{s.label}</button>)}</div>
         {surfaces.length > 0 && <label className="scroll-3d-light">Surface<select value={surface} onChange={e => { setSurface(e.target.value); setLight(null); }}><option value="best">Best photograph per strip</option>{surfaces.map(s => <option key={s} value={s}>{setLabel(s)}</option>)}<option value="text">Transcription</option></select></label>}
         {surface !== "text" && lights.length > 0 && <label className="scroll-3d-light">{layered ? "Layer" : "Light"}<select value={light ?? ""} onChange={e => setLight(e.target.value || null)}><option value="">Best per strip</option>{lights.map(l => <option key={l} value={l}>{LIGHT_NAMES[l] ?? l}</option>)}</select></label>}
-        <button type="button" className="scroll-3d-icon" aria-label="Reset the view" onClick={() => runtime.current?.fit()}><RotateCcw size={15} /></button>
         {media === null && PHOTO_SITE && <a className="reader-text-button scroll-3d-photos" href={`${PHOTO_SITE}#scroll/3d`} target="_blank" rel="noreferrer" title="The photographs of the scroll are on a separate copy of the atlas for approved readers"><Lock size={14} />Photographs (sign-in)</a>}
         <button type="button" className="reader-text-button" onClick={onClose}><BookOpen size={14} />Text view</button>
       </div>
     </header>
+    <div className="scroll-3d-frame">
     <div className="scroll-3d-stage" ref={host} tabIndex={0} role="img" aria-label={`3D model of the Copper Scroll, ${shape < .5 ? "rolled" : shape < 1.5 ? "unrolled" : "cut into strips"}. Select a strip to see its segment and column.`}>
-      {!layout && !failed && <p className="scroll-3d-status" role="status">Unrolling the scroll…</p>}
+      {!layout && !failed && <p className="scroll-3d-status" role="status">Loading the model…</p>}
       {failed && <p className="scroll-3d-status" role="alert">3D rendering is not available in this browser. The text view still works.</p>}
-      <p className="scroll-3d-help">Drag to turn · scroll or pinch to zoom · right-drag to pan · select a strip · turn it over to see the back</p>
+    </div>
+    {!failed && <>
+      <div className="scroll-3d-camera" role="group" aria-label="Model view">
+        <button aria-label="Zoom in" onClick={() => runtime.current?.zoom(.7)}><Plus size={18}/></button>
+        <button aria-label="Zoom out" onClick={() => runtime.current?.zoom(1/.7)}><Minus size={18}/></button>
+        <button aria-label="Reset the view" title="Reset the view" onClick={() => runtime.current?.fit()}><RotateCcw size={16}/></button>
+      </div>
+      <p className="scroll-3d-help">Drag to rotate · Scroll or pinch to zoom</p>
+    </>}
     </div>
     <div className="scroll-3d-foot">
       <div className="scroll-3d-card" aria-live="polite">
@@ -341,10 +417,10 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
           {shownFront && <span>Front: {setLabel(shownFront.set)} · {LIGHT_NAMES[shownFront.light ?? ""] ?? shownFront.light} · <a href={`${base}${shownFront.full}`} target="_blank" rel="noreferrer">full frame <ExternalLink size={11} /></a></span>}
           {shownBack && <span>Back: {setLabel(shownBack.set)} verso, mirrored · <a href={`${base}${shownBack.full}`} target="_blank" rel="noreferrer">full frame <ExternalLink size={11} /></a></span>}
           <button type="button" className="reader-text-button" onClick={onClose}>Read column {ROMAN[column]}</button>
-        </> : <span>Select a strip. The strips of column {ROMAN[column]} are lit.</span>}
+        </> : shape === 0 ? <span>Choose Unrolled to see the text, or Strips to see how the scroll was cut.</span> : <span>Select a strip. The strips of column {ROMAN[column]} are lit.</span>}
       </div>
       <details className="scroll-3d-notes"><summary>What is drawn, and what is assumed</summary>
-        <p>The sheet is about 2.4 m long and 30 cm high, in 23 strips cut in Manchester in 1955–56. The transcription is M. G. Abegg Jr.’s, in modern type, not the engraved letters.</p>
+        <p>The sheet is about 2.4 m long and 30 cm high, in 23 strips cut in Manchester in 1955–56. The modern Hebrew type follows M. G. Abegg Jr.’s transcription. The copper texture on the reverse is simulated wherever photographs are unavailable.</p>
         <p>The columns follow the segment map in the radiograph captions of Brizemeure, Lacoudre and Puech 2006 (plates CCCXXXIII–CCCLVI), which give XI = 19–20 and XII = 21–23. A segment shared by two columns is split at its middle.</p>
         {modelFit && <p>Registered model: each strip is unrolled along its surface from the left, centre and right frames of the 1988 photographs. Its length is a lower limit, and the sheet is drawn at the sum of these lengths, not at 2.4 m. Cut into strips, each strip takes the curve found from the same frames; strips with one frame have a modelled arc. The layers of a strip lie on one grid. The facsimile, the Allegro prints, Milik’s hand copy and the radiographs were fitted automatically and can be off by part of a line; Milik’s column I and several radiographs did not fit and are left out.</p>}
         <p>{modelFit ? "Backs show the USC verso photograph, mirrored, where one exists." : images.length ? "Strip widths are measured on the 1988 photographs, with the strip height taken as 30 cm, and scaled together to 2.4 m because the photographs show the strips curved. The strip outlines are cut out of the photographs automatically; backs show the USC verso photograph, mirrored, where one exists." : "Strip widths are assumed."} The roll is one illustrative roll with the inscribed face inside; the scroll was found as two rolls, and the joins of its three sheets are not drawn.</p>

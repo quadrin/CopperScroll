@@ -1,9 +1,9 @@
 "use client";
 import SiloamNavigation from "./atlas-siloam-navigation";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ChevronDown, Search, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
 import AtlasMap from "./atlas-map";
-import AtlasSiteNav from "./atlas-site-nav";
+import AtlasSiteNav, { type SearchTarget } from "./atlas-site-nav";
 import ContextSheet from './atlas-context-sheet';
 import {contextHash,type InspectionView} from './atlas-context-routes';
 import data from "./atlas-data.json";
@@ -15,6 +15,7 @@ import "./atlas-clean.css";
 import "./atlas-map-cartography.css";
 const entries = data.entries as Entry[];
 const places = data.places as Place[];
+const visibleIds = places.map(p=>p.id);
 const byPlace = Object.fromEntries(places.map(p=>[p.id,p]));
 const primaryPlace = (id:string)=>entries.find(e=>e.id===id)?.candidates[0]?.placeId??null;
 const Workbench = lazy(()=>import("./atlas-workbench"));
@@ -43,23 +44,17 @@ export function AtlasRoute({hash}:{hash:string}){
 export default function Atlas(){
  const [state,setState] = useState<HistoryState>(()=>{if(typeof window==="undefined")return initialExplorer;const saved=window.history.state?.atlas;if(saved&&window.history.state.atlasVersion!==2&&["2d","3d"].includes(saved.mode))return archaeologyForPlace(saved.entryId,saved.placeId);return saved&&explorerHash(saved)===location.hash?saved:explorerFromHash(location.hash,primaryPlace)??initialExplorer});
  const current=useRef(state);
- const [depth,setDepth]=useState(0);
- const [mapRestore,setMapRestore]=useState<{camera?:Camera;nonce:number}>({nonce:0});
+ const [depth,setDepth]=useState(()=>typeof window!=="undefined"&&window.history.state?.atlasVersion===2&&explorerHash(state)===location.hash?window.history.state.atlasDepth??0:0);
+ const [mapRestore,setMapRestore]=useState<{camera?:Camera;nonce:number}>(()=>({camera:state.camera,nonce:0}));
  const [focusNonce,setFocusNonce]=useState(0);
- const [browse,setBrowse]=useState(false);
  const [contextOpen,setContextOpen]=useState(false);
  const contextToggle=useRef<HTMLButtonElement>(null);
  useEffect(()=>{if(!contextOpen)return;const close=(e:PointerEvent)=>{if(!contextToggle.current?.closest(".atlas-explorer-bar")?.contains(e.target as Node))setContextOpen(false)};document.addEventListener("pointerdown",close);return()=>document.removeEventListener("pointerdown",close)},[contextOpen]);
- const [query,setQuery]=useState("");
- const [region,setRegion]=useState("all");
- useEffect(()=>{function escape(event:KeyboardEvent){if(event.key!=="Escape")return;setBrowse(false);setContextOpen(false);}window.addEventListener("keydown",escape);return()=>window.removeEventListener("keydown",escape)},[]);
+ useEffect(()=>{function escape(event:KeyboardEvent){if(event.key!=="Escape"||!contextOpen)return;setContextOpen(false);contextToggle.current?.focus();}window.addEventListener("keydown",escape);return()=>window.removeEventListener("keydown",escape)},[contextOpen]);
  const entry=entries.find(e=>e.id===state.entryId)??entries[0];
  const place=state.placeId?byPlace[state.placeId]??null:null;
  const plan=sitePlans.find(p=>p.id===state.planId)??plansForPlace(state.placeId)[0];
- const feature=plan?.features.find(f=>f.id===state.featureId);
 
- const matches=entries.filter(e=>(region==="all"||e.region===region)&&(!query||[e.id,e.title,e.hebrew,e.description,...e.candidates.map(c=>byPlace[c.placeId].name)].join(" ").toLowerCase().includes(query.toLowerCase())));
- const visibleIds=Array.from(new Set((query||region!=="all"?matches:entries).flatMap(e=>e.candidates.map(c=>c.placeId))));
  const saveSnapshot=useCallback((patch:Partial<HistoryState>)=>{
   current.current={...current.current,...patch};
   const h=window.history.state;
@@ -73,20 +68,19 @@ export default function Atlas(){
   window.history.replaceState({...h,atlas:prev,atlasDepth:h?.atlasDepth??0,atlasVersion:2},"",location.href);
   const nextDepth=replace?h?.atlasDepth??0:(h?.atlasDepth??0)+1;
   window.history[replace?"replaceState":"pushState"]({atlas:next,atlasDepth:nextDepth,atlasVersion:2},"",explorerHash(next));
-  current.current=next;setState(next);setDepth(nextDepth);setBrowse(false);setContextOpen(false);
+  current.current=next;setState(next);setDepth(nextDepth);setContextOpen(false);
   if(next.entryId!==prev.entryId||next.placeId!==prev.placeId)setFocusNonce(n=>n+1);
   if(next.mode!==prev.mode||next.scrollPhoto!==prev.scrollPhoto||next.scroll3d!==prev.scroll3d)window.dispatchEvent(new Event("atlas:modechange"));
  },[]);
  useEffect(()=>{
   const existing=window.history.state;
-  if(existing?.atlas&&existing.atlasVersion===2&&explorerHash(existing.atlas)===location.hash){current.current=existing.atlas;setState(existing.atlas);setDepth(existing.atlasDepth??0);setMapRestore({camera:existing.atlas.camera,nonce:1});}
-  else window.history.replaceState({atlas:current.current,atlasDepth:0,atlasVersion:2},"",explorerHash(current.current));
+  if(!existing?.atlas||existing.atlasVersion!==2||explorerHash(existing.atlas)!==location.hash)window.history.replaceState({atlas:current.current,atlasDepth:0,atlasVersion:2},"",explorerHash(current.current));
   function restore(){
    const h=window.history.state;
    const restored=h?.atlas&&explorerHash(h.atlas)===location.hash?h.atlas:explorerFromHash(location.hash,primaryPlace);
    if(!restored)return;
    if(!h?.atlas)window.history.replaceState({atlas:restored,atlasDepth:0,atlasVersion:2},"",location.href);
-   current.current=restored;setState(restored);setDepth(h?.atlasDepth??0);setMapRestore(old=>({camera:restored.camera,nonce:old.nonce+1}));setBrowse(false);setContextOpen(false);
+   current.current=restored;setState(restored);setDepth(h?.atlasDepth??0);setMapRestore(old=>({camera:restored.camera,nonce:old.nonce+1}));setContextOpen(false);
   }
   window.addEventListener("popstate",restore);window.addEventListener("hashchange",restore);
   return()=>{window.removeEventListener("popstate",restore);window.removeEventListener("hashchange",restore)};
@@ -103,6 +97,19 @@ export default function Atlas(){
   const mode=state.mode==='scroll'&&['compare','assessment','dossier'].includes(view)?'2d':state.mode;
   navigate({mode,workbench:null,inspection:view,recordId:record??(view==='impact'?state.recordId:null),scrollPhoto:mode==='scroll'?state.scrollPhoto:false,scroll3d:mode==='scroll'?state.scroll3d:false});
  }
+ // Search is also available over the photo, model, sources and workbench.
+ // Start a clean selection there, preserving the previous view in history.
+ function openResult({entryId,placeId,mode}:SearchTarget){
+  const site=placeId??primaryPlace(entryId);
+  navigate({
+   ...initialExplorer,entryId,placeId:site,explicitPlace:!!placeId,mode,
+   planId:mode==='2d'?plansForPlace(site)[0]?.id??null:null,
+   inspection:null,scroll3d:false,scrollColumn:undefined,highlightId:null,
+   siloamReading:undefined,siloamSubject:undefined,representation:undefined,
+   enlarged:false,viewport:undefined,photoViewport:undefined,modelCamera:undefined,
+  });
+  if(mode==='scroll')window.dispatchEvent(new Event("atlas:modechange"));
+ }
  function chooseEntry(id:string,placeId?:string){
   const e=entries.find(e=>e.id===id);if(!e)return;
   const focused=placeId??e.candidates[0]?.placeId??null;
@@ -117,14 +124,18 @@ export default function Atlas(){
   if(!context?.registerTool)return;const controller=new AbortController();
   try{void Promise.resolve(context.registerTool({name:"navigate_scroll_entry",title:"Explore a Copper Scroll entry",description:"Select an entry and its candidate sites.",inputSchema:{type:"object",properties:{entryId:{type:"string",enum:entries.map(e=>e.id)}},required:["entryId"],additionalProperties:false},execute:async(input:{entryId:string})=>{const e=entries.find(e=>e.id===input.entryId);if(!e)throw Error("Unknown entry");navigate({entryId:e.id,placeId:primaryPlace(e.id),mode:"site",workbench:null,planId:plansForPlace(primaryPlace(e.id))[0]?.id??null,featureId:null});return {entryId:e.id,title:e.title};}},{signal:controller.signal})).catch(()=>{});}catch{}return()=>controller.abort();
  },[navigate]);
+ const position=entries.indexOf(entry);
  const canBack=depth>0||!["2d","3d"].includes(state.mode)||!!state.featureId||!!state.workbench;
  return <SiloamNavigation state={state} navigate={navigate}><main className="atlas-shell unified-atlas" data-mode={state.mode}>
-  <a className="skip-link" href="#explore-surface">Skip to exploration</a>
-  <AtlasSiteNav entry={entry.id} active={['scroll','scene'].includes(state.mode)?'scroll':'map'} record={state.recordId} place={state.placeId}/>
+  <a className="skip-link" href="#explore-surface" onClick={event=>{event.preventDefault();document.getElementById("explore-surface")?.focus();}}>Skip to exploration</a>
+  <AtlasSiteNav entry={entry.id} active={['scroll','scene'].includes(state.mode)?'scroll':'map'} record={state.recordId} place={state.placeId} onSelect={openResult}/>
   {state.mode!=="scroll"&&<div className="atlas-explorer-bar" aria-label="Current passage and place">
    <button className="atlas-back" aria-label="Back within atlas" disabled={!canBack} onClick={back}><ArrowLeft size={16}/><span>Back</span></button>
-   <button ref={contextToggle} className="atlas-context-toggle" aria-label="Change passage, candidate or site plan" aria-expanded={contextOpen} aria-controls="atlas-context-panel" onClick={()=>setContextOpen(v=>!v)}><span><strong>{entry.id} · {entry.title}</strong><small>{plan?.label??place?.shortName??'Location unresolved'}</small></span><ChevronDown size={18}/></button>
-   <button className="atlas-mobile-find" aria-label="Find an entry or place" aria-expanded={browse} onClick={()=>{setContextOpen(false);setBrowse(v=>!v)}}><Search size={18}/></button>
+   <button ref={contextToggle} className="atlas-context-toggle" aria-label="Change passage, candidate or site plan" aria-expanded={contextOpen} aria-controls="atlas-context-panel" onClick={()=>setContextOpen(v=>!v)}><span><strong>Entry {entry.id} · {entry.title}</strong><small>{place?.shortName??'Location unresolved'}{plan?' · '+plan.label:''}</small></span><ChevronDown size={18}/></button>
+   <div className="atlas-entry-steps">
+    <button aria-label="Previous entry" disabled={!position} onClick={()=>chooseEntry(entries[position-1].id)}><ChevronLeft size={18}/></button>
+    <button aria-label="Next entry" disabled={position===entries.length-1} onClick={()=>chooseEntry(entries[position+1].id)}><ChevronRight size={18}/></button>
+   </div>
    <div id="atlas-context-panel" className="atlas-context-panel" data-expanded={contextOpen}>
     <div className="atlas-context-panel-head"><strong>Passage and place</strong><button aria-label="Close passage and place" onClick={()=>{setContextOpen(false);contextToggle.current?.focus()}}><X size={18}/></button></div>
    <label className="atlas-entry-picker">Passage<select aria-label="Selected passage" value={entry.id} onChange={e=>chooseEntry(e.target.value)}>{entries.map(e=><option key={e.id} value={e.id}>{e.id} · {e.title}</option>)}</select></label>
@@ -133,7 +144,7 @@ export default function Atlas(){
 
    </div>
   </div>}
-  <div id="explore-surface" className="unified-surface">
+  <div id="explore-surface" tabIndex={-1} className="unified-surface">
    {state.workbench?<Suspense fallback={<p>Opening research tools…</p>}><Workbench moduleId={state.workbench} onModule={id=>navigate({workbench:id})} onClose={back}/></Suspense>:<>
     <AtlasMap representation={state.representation} planId={plan?.id} featureId={state.featureId} onFeature={id=>navigate({featureId:id})} onPlan={id=>navigate({planId:id,featureId:null})} entry={entry} places={places} entries={entries} focusId={state.placeId} focusNonce={focusNonce} visibleIds={visibleIds} mode={state.mode} onMode={changeMode} onPlace={choosePlace} onEntry={selectScrollEntry} mobileView="map" onText={()=>read()}
      onExploreSite={()=>exploreCandidate()} onCamera={camera=>saveSnapshot({camera})} restoreCamera={mapRestore.camera} restoreNonce={mapRestore.nonce}
@@ -144,7 +155,6 @@ export default function Atlas(){
 
    </>}
    {state.inspection&&<ContextSheet entryId={entry.id} entryTitle={entry.title} placeId={state.placeId} placeName={place?.shortName} view={state.inspection} record={state.recordId} onView={view=>inspect(view)} onRecord={key=>inspect('record',key)} onClose={()=>navigate({inspection:null,recordId:null})}/>}
-   {browse&&<aside className="unified-browser" aria-label="Find entries"><header><h2>Find an entry or place</h2><button aria-label="Close search" onClick={()=>setBrowse(false)}><X size={18}/></button></header><input autoFocus aria-label="Search entries and places" placeholder="Qumran, Siloam, 29…" value={query} onChange={e=>setQuery(e.target.value)}/><select aria-label="Filter by the editors’ region (a model, not evidence)" title="Regions follow the editors’ placements and entry order. They are a model, not evidence." value={region} onChange={e=>setRegion(e.target.value)}><option value="all">All entries</option><option value="jericho">Editors&rsquo; region: Jericho &amp; Qumran</option><option value="jerusalem">Editors&rsquo; region: Jerusalem</option><option value="region">Editors&rsquo; region: Judean hills &amp; north</option><option value="unplaced">Unplaced</option></select><nav aria-label="Entry results">{matches.map(e=><button key={e.id} aria-current={e.id===entry.id?"true":undefined} onClick={()=>chooseEntry(e.id)}><span>{e.id}</span><div><strong>{e.title}</strong><small>{e.candidates[0]?byPlace[e.candidates[0].placeId].shortName:"Location unresolved"}</small></div></button>)}{matches.length===0&&<p>No matching entry. Try another place name.</p>}</nav></aside>}
   </div>
  </main></SiloamNavigation>;
 }
