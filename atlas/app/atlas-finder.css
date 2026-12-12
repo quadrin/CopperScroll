@@ -1,0 +1,45 @@
+body:has(dialog.atlas-finder[open]) { overflow: hidden; }
+dialog.atlas-finder {
+  position: fixed;
+  inset: 0;
+  width: min(610px, calc(100vw - 24px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  margin: auto;
+  background: #fffdf8;
+  color: var(--atlas-ink);
+  box-shadow: 0 24px 120px #1a130c55;
+  text-align: left;
+  font: 14px/1.45 var(--atlas-sans);
+}
+.atlas-finder::backdrop { background: #1a160f70; backdrop-filter: blur(4px); }
+.finder-inner { display: flex; flex-direction: column; height: min(620px, 86dvh); }
+.finder-input,.finder-controls { display: flex; gap: 12px; align-items: center; flex: none; padding: 12px 18px; border-bottom: 1px solid var(--atlas-rule); }
+.finder-input { color: var(--atlas-copper); }
+.atlas-finder button,.atlas-finder input { padding: 0; background: none; border: 0; font: inherit; color: inherit; }
+.atlas-finder button { display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; cursor: pointer; }
+.atlas-finder :is(button, select):focus-visible { outline: 2px solid var(--atlas-copper); outline-offset: -2px; }
+.finder-input input { flex: 1; min-width: 0; outline: none; font-size: 17px; color: var(--atlas-ink); }
+.finder-input:focus-within { border-color: var(--atlas-copper); }
+.finder-controls { background: var(--atlas-paper); padding-block: 4px; gap: 18px; }
+.finder-controls button { gap: 6px; color: #716b62; }
+.finder-controls button[aria-pressed=true] { color: var(--atlas-copper); font-weight: 650; box-shadow: 0 5px var(--atlas-paper), inset 0 -2px var(--atlas-copper); }
+.finder-controls select { min-width: 0; max-width: 50%; margin-left: auto; border-radius: 4px; background: transparent; border: none; min-height: 44px; font: inherit; color: inherit; }
+.atlas-finder nav { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.atlas-finder nav>button { width: 100%; text-align: left; gap: 18px; padding: 14px 22px; border-bottom: 1px solid #eee9e0; color: #864522; }
+.atlas-finder button:hover { background: #f4ecdf; }
+.atlas-finder nav>button>span:not(.finder-number) { flex: 1; }
+.atlas-finder nav strong { display: block; font: 500 20px/1.25 var(--atlas-serif); color: var(--atlas-ink); margin-top: 3px; }
+.atlas-finder nav small { display: block; font-size: 13px; color: #6e665b; }
+.finder-number { min-width: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.finder-empty { display: grid; justify-items: center; padding: 36px 12px; }
+.finder-empty button { margin-top: 6px; padding-inline: 14px; color: var(--atlas-copper); text-decoration: underline; }
+@media(max-width:520px) {
+  .finder-controls,.finder-input { padding-inline: 12px; gap: 10px; font-size: 13px; }
+  .finder-input input { font-size: 16px; }
+  .finder-controls button { flex-shrink: 0; gap: 4px; }
+  .atlas-finder nav>button { padding: 12px; gap: 10px; }
+}

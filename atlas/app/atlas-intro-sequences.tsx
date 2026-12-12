@@ -1,18 +1,26 @@
 "use client";
-import {InventoryArtScene,ColumnDiagram} from './atlas-intro-inventory-art';
-import {Narration,VisualBeat,beatTiming,useScrollScene} from './atlas-intro-motion';
+import {InventoryVisual} from './atlas-intro-inventory-art';
+import {Narration,beatTiming,useScrollScene} from './atlas-intro-motion';
 import {AnimatedWords} from './atlas-intro-words';
 const inventory=[
- {text:'What did they say?',art:'columns' as const},
- {text:'They described hidden valuables—and gave instructions for finding them.',art:'directions' as const},
- {text:'Editors divide the writing into more than sixty entries.',art:'entries' as const},
+ 'What did they say?',
+ 'They described hidden valuables—and gave instructions for finding them.',
+ 'Editors divide the writing into more than sixty entries.',
 ];
-function InventoryVisual({index,progress=1}:{index:number;progress?:number}){
- return index===0?<ColumnDiagram progress={progress}/>:<InventoryArtScene art={inventory[index].art==='entries'?'entries':'directions'} showDeposit={index===1} showMeasurement={false} progress={progress}/>;
-}
 export function StorySequence({chapter}:{chapter:'inventory'}){
- const scene=useScrollScene(),timing=beatTiming(scene.value,inventory.length);
- return <section className={'story-scene story-sequence story-sequence-'+chapter} ref={scene.ref} data-chapter={chapter} data-progress={scene.value.toFixed(3)} data-reduced={scene.reduced} data-beat={timing.index} style={scene.reduced?undefined:{height:'275svh'}}>
-  {scene.reduced?<div className="story-sequence-static">{inventory.map((beat,i)=><div key={i}><InventoryVisual index={i}/><p><AnimatedWords text={beat.text} reduced/></p></div>)}</div>:<div className="story-sticky"><VisualBeat progress={scene.value} count={inventory.length}><InventoryVisual index={timing.index} progress={timing.animation}/></VisualBeat><Narration lines={inventory.map(b=>b.text)} progress={scene.value}/></div>}
+ const {ref,value,reduced}=useScrollScene('inventory'),timing=beatTiming(value,inventory.length);
+ const position=timing.index===0?0:timing.index-1+timing.animation;
+ return <section className={'story-scene story-sequence story-sequence-'+chapter} ref={ref}
+  data-chapter={chapter} data-progress={value.toFixed(3)} data-reduced={reduced} data-beat={timing.index}
+  style={reduced?undefined:{height:'275svh'}}>
+  {reduced?<div className="story-sequence-static">{inventory.map((text,i)=><div key={text}>
+   <div className="story-plate"><InventoryVisual position={i}/></div>
+   <p><AnimatedWords text={text} reduced/></p>
+  </div>)}</div>:<div className="story-sticky">
+   <div className="story-visual-beat story-plate" data-visual-beat={timing.index} data-visual-complete={timing.animation===1}>
+    <InventoryVisual position={position}/>
+   </div>
+   <Narration lines={inventory} progress={value}/>
+  </div>}
  </section>;
 }
