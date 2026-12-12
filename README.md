@@ -14,6 +14,8 @@ For a new session, read [Current research direction](research/ACTIVE_TEST.md). C
 
 ## What the research supports
 
+Measure progress first by the distinct research questions resolved. Report eliminations, mechanism tests, settled readings and rival comparisons with their evidence and limits. Keep the existing identification grades and report any changes separately.
+
 Within the formal audited scope, no landmark identification has independently distinguished its candidate from the registered alternatives, and no deposit has been confirmed. Three formal candidate assessments remain inconclusive. The [research outcome record](research/PROGRESS_METRICS.md) defines the scope; these counts do not cover every historical proposal or atlas marker.
 
 The [first method tests, 23–24 October](research/first_tests_2026-10-24/README.md) establish limited results: hoard sizes are compatible with the smaller tested weight unit; one historical satellite frame resolves large open pools; text extraction has unmeasured field accuracy; and matching early manuscript photographs stopped after failure. These results identify no hiding place. The [source findings, 29–30 October](research/sources/books_usc_2026-10-30/README.md) record newly received colour photographs, preliminary readings and archaeological corrections.
