@@ -1,224 +1,71 @@
-.atlas-landing{--landing-ink:#202526;--landing-muted:#60686b;background:#fff;color:var(--landing-ink);min-height:100svh;font:15px/1.6 Arial,Helvetica,sans-serif;overflow-x:clip}
-.atlas-landing *{box-sizing:border-box}
-.atlas-landing a{color:inherit;text-underline-offset:3px}
-.atlas-landing a:focus-visible{outline:2px solid #23586c;outline-offset:4px}
-.atlas-landing h1,.atlas-landing h2,.atlas-landing p{margin:0}
-.landing-skip{position:absolute;left:16px;top:-100px;z-index:1000;padding:10px 16px;background:#fff}
-.landing-skip:focus{top:12px}
+.copper-reader .landing-skip{position:fixed;left:12px;top:-160px;z-index:1000;padding:10px 16px;background:#fff;color:#153b35}
+.copper-reader .landing-skip:focus{top:10px}
+.copper-reader #copper-credit{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap;margin:0}
+.copper-reader{background:#191915;color:#f3ebd8;font:16px/1.5 Georgia,serif;min-height:100vh}
+.copper-reader *{box-sizing:border-box}
+.copper-reader main{max-width:none;width:100%;margin:0;padding:0;--nav-height:64px}
+.copper-reader .atlas-site-nav{position:sticky;top:0;z-index:100}
 
-/* Preserve the dark, full-width plate and its single white atlas link. */
-.landing-hero {
-  --edge: max(5vw, 50% - 648px);
-  --dark: #17211e;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: clamp(540px, min(76svh, 55vw), 710px);
-  background: var(--dark);
-  color: #f4eddd;
-  overflow: hidden;
+.copper-reader .atlas-site-nav.landing-header{
+  --atlas-copper:#f5c684;
+  color:#fff3d9;
+  background:linear-gradient(180deg,#4c736a 0,#31554c 7%,#204840 40%,#153b35 88%,#0c2722 100%);
+  box-shadow:inset 0 1px #93ad99,inset 0 -2px #101f1c,0 2px 0 #ad824c,0 7px 16px #180e0a88;
+  border-bottom:1px solid #9b845c;
 }
-.landing-hero-text {
-  margin-left: var(--edge);
-  padding: 68px 0 92px;
-  position: relative;
-  z-index: 1;
-  pointer-events: none;
-  font-family: var(--atlas-sans);
+.copper-reader .atlas-site-nav .atlas-site-brand{
+  font:740 clamp(1.05rem,1.7vw,1.5rem)/1.1 Newsreader,Georgia,serif;
+  letter-spacing:.026em;font-variant:small-caps;text-shadow:0 2px 1px #081d18;
 }
-.landing-object-id {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font: 14px/1.5 'Courier New', monospace;
-  letter-spacing: .12em;
-  color: #e6cfb2;
-}
-.landing-object-id::after { content: ''; width: 36px; height: 1px; background: #cb996c; }
-.landing-hero h1 {
-  font: 425 clamp(58px, 6.05vw, 92px)/1.035 var(--atlas-sans);
-  letter-spacing: -.021em;
-  word-spacing: .02em;
-  margin: 24px 0;
-  max-width: 5.9em;
-  text-wrap: balance;
-}
-.landing-question {
-  max-width: min(34vw, 410px);
-  color: #e4dece;
-  font-size: clamp(17px, 1.32vw, 20px);
-  line-height: 1.54;
-  text-wrap: balance;
-}
-.landing-question span { display: block; }
-.landing-actions { display: flex; align-items: center; gap: clamp(20px, 2vw, 34px); margin-top: 36px; }
-.landing-actions a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 50px; font-size: 15px; }
-.landing-actions a:focus-visible { outline-color: #f7dab8; }
-.landing-actions .landing-primary {
-  justify-content: space-between;
-  gap: clamp(22px, 2.8vw, 48px);
-  background: #fff;
-  padding: 14px 20px;
-  color: var(--landing-ink);
-  font-weight: 550;
-  text-decoration: none;
-}
-.landing-primary:hover { background: #f4eadd; }
-.landing-actions .landing-story {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-  text-decoration-color: #f4eddda6;
-}
-.landing-actions .landing-story:hover { text-decoration-color: currentColor; color: white; }
+.copper-reader .atlas-site-brand svg{color:#edc287;filter:drop-shadow(0 2px 1px #102f27)}
+.copper-reader .atlas-site-nav>nav a,.copper-reader .atlas-site-nav summary,.copper-reader .atlas-search-trigger{color:#fff3d9}
+.copper-reader .atlas-site-nav>nav a:hover,.copper-reader .atlas-site-nav summary:hover,.copper-reader .atlas-search-trigger:hover{color:#ffd08b}
+.copper-reader .atlas-research-menu>div{color:#29251f;--atlas-copper:#844720}
+.copper-reader .atlas-search-trigger kbd{background:#143832;color:#fff3d9;border-color:#85a096}
 
-/* The four hit areas use the same 88-unit line spacing as the engraving. */
-.landing-inscription { position: absolute; inset: 0; }
-.landing-plate {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 88%;
-  max-width: 1860px;
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
+/* Scroll one continuous document underneath the sticky navigation. Only the
+   current viewport needs a drawing buffer, even on the longest phone layout. */
+.copper-reader .manuscript{position:relative;min-height:100vh;background:#5f3822}
+.manuscript .metal{
+  display:block;position:sticky;top:var(--nav-height);width:100%;max-width:none;
+  height:calc(100vh - var(--nav-height));height:calc(100dvh - var(--nav-height));
+  touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
 }
-.landing-plate canvas { display: block; width: 100%; height: 100%; }
-.landing-engraving {
-  position: absolute;
-  inset: 6.86% 3.5% 6.86% 31%;
-  display: grid;
-  grid-template-rows: repeat(4, 1fr);
+.manuscript .metal:focus{outline:none}
+.manuscript .metal:focus-visible{outline:2px solid #ffecb8;outline-offset:-3px}
+@media(max-width:760px){
+  .copper-reader .atlas-site-nav .atlas-site-brand{font-size:1.05rem;gap:5px;letter-spacing:0}
 }
-.landing-engraving button {
-  display: block;
-  position: relative;
-  width: 100%;
-  background: none;
-  padding: 0;
-  border: none;
-  cursor: crosshair;
-  -webkit-tap-highlight-color: transparent;
+@media(max-width:359px){
+  .copper-reader .atlas-site-nav .atlas-site-brand{font-size:.96rem}
 }
-.landing-engraving button:focus-visible { outline: 2px solid #fff1ce; outline-offset: -6px; }
-.landing-engraving button::after {
-  content: '';
-  position: absolute;
-  right: 1.5%;
-  left: 7%;
-  height: 1px;
-  bottom: 13%;
-  background: linear-gradient(to left, #fff2ce, #ffe5b6b0 85%, transparent);
-  box-shadow: 0 1px 3px #2c1d0c88;
-  opacity: 0;
-  transition: opacity .16s ease;
+
+/* The only foreground content on the copper appears on activation. */
+.manuscript .translation{
+  position:fixed;z-index:12;display:flex;flex-wrap:wrap;align-items:center;gap:0 .8rem;
+  width:max-content;max-width:min(92vw,34rem);padding:.32rem .4rem .2rem .8rem;
+  overflow:auto;overscroll-behavior:contain;
+  border:1px solid #dbba84b3;border-radius:5px;
+  background:#132e29;color:#fff6df;box-shadow:0 3px 13px #150a045c;
+  user-select:text;-webkit-user-select:text;
 }
-.landing-engraving button[data-lit=true]::after { opacity: 1; }
-.landing-shade {
-  position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, var(--dark) 12%, #17211ef5 24%, #17211e99 42%, #17211e15 70%, transparent),
-              linear-gradient(0deg, #111b18fa, #111b18bc 8%, #111b181f 18%, transparent 41%);
+.manuscript .translation .english{min-width:0;overflow-wrap:anywhere;font:500 clamp(1.08rem,1.4vw,1.25rem)/1.35 Newsreader,Georgia,serif;padding:.18rem .2rem 0 0}
+.manuscript .translation .translation-actions{display:flex;align-items:center;margin-left:auto;gap:.12rem;flex-shrink:0}
+.manuscript .translation button{
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#ffda9e;font:600 .875rem/1.2 'DM Sans',Arial,sans-serif;
+  min-height:38px;padding:.38rem .45rem;border:0;border-radius:3px;
+  background:none;cursor:pointer;
 }
-.landing-gloss {
-  position: absolute;
-  bottom: 1.7%;
-  right: 4.4%;
-  max-width: 52%;
-  height: 9%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  pointer-events: none;
-  color: #fff7e8;
-  font: 14px/1.45 var(--atlas-sans);
-  text-shadow: 0 1px 4px #17130e;
-}
-.landing-gloss button {
-  display: grid; place-items: center;
-  width: 42px; height: 44px;
-  margin-right: -12px;
-  margin-left: 4px;
-  pointer-events: auto;
-  cursor: pointer;
-  color: inherit;
-}
-.landing-gloss .landing-translation {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  font: clamp(18px, 1.55vw, 23px)/1.38 Georgia, serif;
-}
-.landing-translation>span { font: 14px 'Courier New', monospace; color: #eed8b4; white-space: nowrap; }
-.landing-touch-hint { display: none; }
-.landing-footer {
-  border-top: 1px solid #d9dedf;
-  padding: 22px 5% 28px;
-  display: flex; gap: 40px; justify-content: space-between;
-  color: var(--landing-muted);
-  font: 12px/1.7 Arial,sans-serif;
-}
-.landing-footer>p { max-width: 540px; }
-.landing-footer a { text-decoration: underline; }
-@media (min-width: 1800px) {
-  .landing-shade { background: linear-gradient(90deg, var(--dark) 5%, #17211ee6 27%, transparent 80%),linear-gradient(0deg,#111b18cf,transparent 26%); }
-  .landing-plate { mask-image: linear-gradient(to right,transparent,black 38%); }
-}
-@media (min-width: 821px) and (max-width: 1030px) {
-  .landing-actions { align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 24px; }
-  .landing-hero-text { padding: 52px 0 60px; }
-  .landing-hero h1 { font-size: 5.9vw; }
-  .landing-gloss { font-size: 13px; }
-}
-@media (max-width: 820px) {
-  .landing-hero {
-    --edge: 6%;
-    flex-direction: column;
-    align-items: stretch;
-    min-height: 0;
-  }
-  .landing-inscription { position: relative; order: -1; height: clamp(335px, 89vw, 445px); }
-  .landing-plate { width: min(143%, 1100px); bottom: 32px; }
-  .landing-shade { background: linear-gradient(0deg, var(--dark) 10%, #17211ed9 14%, #17211e26 25%, transparent 57%); }
-  .landing-gloss {
-    right: var(--edge); left: var(--edge); max-width: none; bottom: 0;
-    justify-content: center;
-    height: 16%;
-    font-size: 12px;
-    text-align: center;
-  }
-  .landing-gloss .landing-translation { text-align: left; font-size: 17px; gap: 10px; }
-  .landing-gloss button { flex-shrink: 0; }
-  .landing-hero-text { padding: 22px 0 42px; margin-inline: var(--edge); }
-  .landing-hero h1 { font-size: clamp(49px, 9.8vw, 66px); margin: 15px 0 18px; max-width: none; }
-  .landing-question { max-width: 450px; }
-  .landing-actions { margin-top: 26px; }
-  .landing-object-id { font-size: 13px; }
-  .landing-footer { padding-inline: 6%; gap: 30px; }
-}
-@media (max-width: 580px) {
-  .landing-hero h1 { max-width: 5.9em; font-size: clamp(50px, 13.6vw, 66px); }
-  .landing-question { max-width: 360px; }
-  .landing-actions { gap: 18px; }
-  .landing-actions a { font-size: 14px; min-height: 48px; }
-  .landing-actions .landing-primary { padding: 12px 15px; gap: 16px; white-space: nowrap; }
-  .landing-footer { display: block; padding: 22px 6%; }
-  .landing-footer>p+p { margin-top: 14px; }
-}
-@media (max-width: 380px) {
-  .landing-actions a { font-size: 13px; }
-  .landing-actions .landing-primary { gap: 10px; padding-inline: 12px; }
-  .landing-actions { gap: 13px; }
-  .landing-actions .landing-story { text-wrap: balance; }
-  .landing-inscription { height: 306px; }
-  .landing-hero-text { padding-block: 18px 30px; }
-  .landing-question { font-size: 16px; }
-  .landing-gloss .landing-translation { font-size: 16px; }
-}
-@media (hover: none), (pointer: coarse) {
-  .landing-mouse-hint { display: none; }
-  .landing-touch-hint { display: inline; }
-}
-@media (prefers-reduced-motion:reduce) {
-  .atlas-landing * { scroll-behavior:auto!important;transition:none!important;animation:none!important; }
-  .landing-drag-hint { display: none; }
+.manuscript .translation button:hover{background:#ffffff17}
+.manuscript .translation button:focus-visible{outline:2px solid #fff1c5;outline-offset:-2px}
+.manuscript .translation .dismiss{min-width:38px;color:#f8e9d0}
+.manuscript .translation.complete{display:block;padding:.8rem .94rem .15rem}
+.manuscript .translation.complete .translation-actions{justify-content:flex-end;margin-right:-.4rem}
+@media(max-width:640px){
+  .manuscript .translation{gap:0 .5rem;padding:.25rem .2rem .12rem .5rem}
+  .manuscript .translation .translation-actions{gap:0}
+  .manuscript .translation button{min-height:40px;padding-inline:.28rem}
+  .manuscript .translation .dismiss{min-width:40px}
 }

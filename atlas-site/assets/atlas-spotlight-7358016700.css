@@ -1,0 +1,83 @@
+#page-progress{position:fixed;z-index:950;bottom:.65rem;border:1px solid #b5a997;border-radius:4px;background:#fbf6e9;color:#3b342a;box-shadow:0 2px 9px #1d19151a;padding:.42rem .66rem}
+#page-progress{left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.5rem}
+#page-progress[hidden]{display:none}
+#page-progress i{width:1rem;height:.78rem;background:#deca9f;border:1px solid #9c8459;border-inline:3px double #866e45;border-radius:2px;box-shadow:1px 2px 0 #d1bf99}
+@media(prefers-reduced-motion:no-preference){
+ .paper-turn{transform-origin:0 40vh;animation:turn-sheet .22s ease-out}
+ .paper-turn:after{content:'';position:fixed;top:0;bottom:0;left:-10vw;width:20vw;background:linear-gradient(90deg,transparent,#d8bd8740,#38251525,transparent);pointer-events:none;animation:turn-edge .22s ease-out;z-index:940}
+ @keyframes turn-sheet{from{transform:perspective(1400px) rotateY(-3deg) translateX(.8%)}to{transform:none}}
+ @keyframes turn-edge{to{left:100vw;opacity:0}}
+}
+.atlas-site-nav .atlas-research-menu #paper-sound{cursor:pointer;display:block;width:100%;min-height:44px;padding:8px 14px;background:transparent;color:inherit;border:0;box-shadow:none;text-align:left;font:inherit}
+.atlas-site-nav .atlas-research-menu #paper-sound:hover{background:#f5efe4}
+.copper-reader .landing-skip{position:fixed;left:12px;top:-160px;z-index:1000;padding:10px 16px;background:#fff;color:#153b35}
+.copper-reader .landing-skip:focus{top:10px}
+.copper-reader #copper-credit{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap;margin:0}
+.copper-reader{background:#191915;color:#f3ebd8;font:16px/1.5 Georgia,serif;min-height:100vh}
+.copper-reader *{box-sizing:border-box}
+.copper-reader main{max-width:none;width:100%;margin:0;padding:0;--nav-height:64px}
+.copper-reader .atlas-site-nav{position:sticky;top:0;z-index:100}
+
+.copper-reader .atlas-site-nav.landing-header{
+  --atlas-copper:#f5c684;
+  color:#fff3d9;
+  background:linear-gradient(180deg,#4c736a 0,#31554c 7%,#204840 40%,#153b35 88%,#0c2722 100%);
+  box-shadow:inset 0 1px #93ad99,inset 0 -2px #101f1c,0 2px 0 #ad824c,0 7px 16px #180e0a88;
+  border-bottom:1px solid #9b845c;
+}
+.copper-reader .atlas-site-nav .atlas-site-brand{
+  font:740 clamp(1.05rem,1.7vw,1.5rem)/1.1 Newsreader,Georgia,serif;
+  letter-spacing:.026em;font-variant:small-caps;text-shadow:0 2px 1px #081d18;
+}
+.copper-reader .atlas-site-brand svg{color:#edc287;filter:drop-shadow(0 2px 1px #102f27)}
+.copper-reader .atlas-site-nav>nav a,.copper-reader .atlas-site-nav summary,.copper-reader .atlas-search-trigger{color:#fff3d9}
+.copper-reader .atlas-site-nav>nav a:hover,.copper-reader .atlas-site-nav summary:hover,.copper-reader .atlas-search-trigger:hover{color:#ffd08b}
+.copper-reader .atlas-research-menu>div{color:#29251f;--atlas-copper:#844720}
+.copper-reader .atlas-search-trigger kbd{background:#143832;color:#fff3d9;border-color:#85a096}
+
+/* Scroll one continuous document underneath the sticky navigation. Only the
+   current viewport needs a drawing buffer, even on the longest phone layout. */
+.copper-reader .manuscript{position:relative;min-height:100vh;background:#5f3822}
+.manuscript .metal{
+  display:block;position:sticky;top:var(--nav-height);width:100%;max-width:none;
+  height:calc(100vh - var(--nav-height));height:calc(100dvh - var(--nav-height));
+  touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.manuscript .metal:focus{outline:none}
+.manuscript .metal:focus-visible{outline:2px solid #ffecb8;outline-offset:-3px}
+@media(max-width:760px){
+  .copper-reader .atlas-site-nav .atlas-site-brand{font-size:1.05rem;gap:5px;letter-spacing:0}
+}
+@media(max-width:359px){
+  .copper-reader .atlas-site-nav .atlas-site-brand{font-size:.96rem}
+}
+
+/* The only foreground content on the copper appears on activation. */
+.manuscript .translation{
+  position:fixed;z-index:12;display:flex;flex-wrap:wrap;align-items:center;gap:0 .8rem;
+  width:max-content;max-width:min(92vw,34rem);padding:.32rem .4rem .2rem .8rem;
+  overflow:auto;overscroll-behavior:contain;
+  border:1px solid #dbba84b3;border-radius:5px;
+  background:#132e29;color:#fff6df;box-shadow:0 3px 13px #150a045c;
+  user-select:text;-webkit-user-select:text;
+}
+.manuscript .translation .english{min-width:0;overflow-wrap:anywhere;font:500 clamp(1.08rem,1.4vw,1.25rem)/1.35 Newsreader,Georgia,serif;padding:.18rem .2rem 0 0}
+.manuscript .translation .translation-actions{display:flex;align-items:center;margin-left:auto;gap:.12rem;flex-shrink:0}
+.manuscript .translation button{
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#ffda9e;font:600 .875rem/1.2 'DM Sans',Arial,sans-serif;
+  min-height:38px;padding:.38rem .45rem;border:0;border-radius:3px;
+  background:none;cursor:pointer;
+}
+.manuscript .translation button:hover{background:#ffffff17}
+.manuscript .translation button:focus-visible{outline:2px solid #fff1c5;outline-offset:-2px}
+.manuscript .translation .dismiss{min-width:38px;color:#f8e9d0}
+.manuscript .translation.complete{display:block;padding:.8rem .94rem .15rem}
+.manuscript .translation.complete .translation-actions{justify-content:flex-end;margin-right:-.4rem}
+@media(max-width:640px){
+  .manuscript .translation{gap:0 .5rem;padding:.25rem .2rem .12rem .5rem}
+  .manuscript .translation .translation-actions{gap:0}
+  .manuscript .translation button{min-height:40px;padding-inline:.28rem}
+  .manuscript .translation .dismiss{min-width:40px}
+}
