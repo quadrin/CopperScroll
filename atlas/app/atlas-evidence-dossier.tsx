@@ -1,5 +1,6 @@
 "use client";
 
+import { defaultCandidate } from "./atlas-selection";
 import AtlasDossier from './atlas-dossier';
 import EntryText from './atlas-text';
 import EvidenceReview from './atlas-evidence';
@@ -17,12 +18,12 @@ const dossierHash=(entry:string,place:string)=>contextHash(entry,'dossier',place
 // alternative localities and interpretations. Only its destination changes.
 export default function EvidenceSiteDossier({entryId,placeId}:{entryId:string;placeId:string}){
  const entry=entries.find(item=>item.id===entryId);
- const selectedPlaceId=placeId||entry?.candidates[0]?.placeId||'';
+ const selectedPlaceId=placeId||defaultCandidate(entry?.candidates)?.placeId||'';
  const place=places.find(item=>item.id===selectedPlaceId)??null;
  if(!entry)return <section className="evidence-site-dossier"><p>This passage is unavailable.</p><a href="#entry-21/2d">Open map</a></section>;
  function linkedEntry(id:string){
   const next=entries.find(item=>item.id===id);
-  const target=next?.candidates.some(candidate=>candidate.placeId===selectedPlaceId)?selectedPlaceId:next?.candidates[0]?.placeId??'';
+  const target=defaultCandidate(next?.candidates,selectedPlaceId)?.placeId??'';
   location.hash=dossierHash(id,target);
  }
  return <section className="evidence-site-dossier" aria-label="Complete site evidence">

@@ -42,22 +42,11 @@ This directory contains the source deployed as the [Copper Scroll Atlas](https:/
 
 ## GitHub Pages build
 
-A static build of the same atlas is published at <https://quadrin.github.io/CopperScroll/>. The built assets are committed in `../atlas-site/`; `../index.html` loads them at the repository homepage. The existing `/atlas-site/` URL remains available.
+The reviewed edition uses the existing React entry in `pages/main.tsx`. For an isolated local build, run `build:pages:preview` from `atlas/` with the existing frontend toolchain. It checks the KB snapshot and writes the filtered build to `dist-reviewed/`. The release command `build:pages` checks the same snapshot, replaces `../atlas-site/` and runs `publish-pages.mjs` to prepare the repository homepage locally. It does not upload anything. An explicit `ATLAS_SITE_OUT` redirects Vite and skips homepage preparation. Serve the preview under `/CopperScroll/atlas-site/` and open `#entry-21/2d`. The checked-in `../atlas-site/` is the earlier build and contains unfiltered historical data. Do not combine the trees or serve the raw public directory.
 
-Root `_config.yml` excludes the children of `atlas/`, `research/` and `images/` with `/**` patterns, and disables the documentation theme. Literal `exclude: atlas` also matches `atlas-site`. Adding `include: atlas-site` keeps the parent directory but does not protect its children; do not restore that configuration. The research archives remain in GitHub.
+The Pages config prepares an isolated asset set and module overrides through `scripts/reviewed-inputs.py`. The original map, search, navigation, site renderer, historical comparison and reader use reviewed inputs. The evidence panel substitutes register comparisons for unrestricted research records. The cave investigation, detailed point layers, external library scans, field notes, changelog and workbench are excluded pending review. Check the generated bundle separately before release.
 
-After building, run `bash scripts/check-pages-build.sh <empty-output-directory>`. It uses the same pinned Docker image as GitHub's `jekyll-build-pages` action and validates the actual output with `check-pages-payload.mjs --site-dir ...`. Every app file must retain its bytes, both entrypoints must resolve, archives must be absent and the published output must fit the size limit. Serve that output under `/CopperScroll/` for the browser checks. They load the bare homepage, reject missing local assets, and exercise a failed startup import followed by Reload. Check the deployed commit and artifact in GitHub Actions after pushing; a raw Vite build does not validate Pages publication.
-
-To rebuild it after a change, from this directory:
-
-```sh
-corepack pnpm install --frozen-lockfile
-corepack pnpm run build:pages
-```
-
-The build copies the atlas entry page to `../index.html` and omits `../atlas-site/research/qumran-video-comparison.html`. That comparison embeds frames from a watermarked stock-video preview and archival photographs whose reuse terms have not been checked. The page that links to it, `research/entry21-comparison.html`, is published.
-
-`pages/index.html` and `pages/main.tsx` are the static entry. `vite.pages.config.ts` sets the Pages base path and writes to `../atlas-site/`. The MapLibre worker URL follows the build's base path, so it works both on the hosted Site and under the Pages sub-path.
+The ASI outlines come from `research/regional/asi_jerusalem/maps_used.csv` at the repository root. They show source bounds only. Use the map layer selector or site sources for the inventory. The standalone review and ledger remain available through `build:review` in `dist-public/`. See [public site review](research/public-site-review.md).
 
 ## Research
 
@@ -204,7 +193,7 @@ corepack pnpm run check:kb
 corepack pnpm run build:pages
 ```
 
-The Pages build rejects a stale snapshot. Public export uses the pilot’s public-view filter, retains historical test outcomes and source limits, and does not create new archaeological evidence or alter conclusions.
+The snapshot checks above apply to the research edition. Public export uses the pilot’s public-view filter, retains historical test outcomes and source limits, and does not create new archaeological evidence or alter conclusions.
 
 Run `node scripts/check-kb.mjs`, `node scripts/check-explorer.mjs` and the contextual browser suites: `check-context-evidence-browser.mjs`, `check-map-evidence-browser.mjs`, `check-scroll-context-browser.mjs`, `check-evidence-navigation-browser.mjs`. Browser scripts use the existing `ATLAS_TEST_ORIGIN`, `ATLAS_PLAYWRIGHT_MODULE` and `ATLAS_CHROMIUM` overrides. The Evidence-navigation script now checks legacy redirects.
 
@@ -251,3 +240,9 @@ The current homepage and shared Map/Scroll navigation now link to `#what-is-the-
 The story has six chapters. Scroll normally or press → or ↓ to play the next sequence. Press ← or ↑ to go back. Each press plays one transition and holds the resulting scene for reading. Scrolling or touching the page returns control to you immediately. **Chapters** also opens source notes and switches to an illustrated reading view at the same passage. Readers who prefer reduced motion start in that view. The optional **Continue** link uses a scene number saved in the current browser.
 
 Run `node scripts/check-story-guide-browser.mjs` to check chapter navigation, the static reading view, bookmarking and WebGL fallback. Run `node scripts/check-opening-visual-beats-browser.mjs` to check the live camera holds and object framing. Set `ATLAS_TEST_ORIGIN` to the URL of the running app, including its trailing slash.
+
+### Checking the reviewed Pages edition
+
+From the repository root, run `python3 -B -m unittest discover -s tools -p 'test_reviewed_pages.py'`, `python3 -B -m unittest discover -s tools -p 'test_public_register.py'` and `node atlas/app/atlas-selection.test.mjs` with Node 24. The Pages test compares the ASI sheet and per-entry counts with the pinned CSVs. Regenerate both JSON tables when their source rows change.
+
+For the local browser check, set `ATLAS_TEST_ORIGIN` to a loopback URL ending in `/CopperScroll/atlas-site/`, `PLAYWRIGHT_CORE_PATH` to the existing Playwright Core module, and `CHROME_PATH` to the installed Chrome executable. Run `node atlas/scripts/check-reviewed-pages.cjs`. This check blocks remote requests. It exercises fallback cartography, candidate and source controls, historical layers and five WebGL model draws. It cannot validate external imagery or the archaeological interpretation of a model.

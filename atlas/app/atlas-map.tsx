@@ -2,8 +2,8 @@
 
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowRight, BookOpen, Layers, Map, MapPin, Maximize, Minus,
-  Mountain, Plus, Satellite, SlidersHorizontal, X, ZoomIn,
+  BookOpen, Layers, Map, ChevronLeft, ChevronRight, Maximize, Minus,
+  Mountain, Plus, Satellite, X,
 } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Map as LibreMap, Marker, StyleSpecification, GeoJSONSource } from "maplibre-gl";
@@ -32,28 +32,26 @@ import "./atlas-explore.css";
 import "./atlas-qumran-pilot.css";
 import GroundView from "./atlas-ground";
 import ScrollView from "./atlas-scroll";
+import viewOptions from "./atlas-view-options.json";
+import publicModels from "./atlas-public-models.json";
 import SceneView from "./atlas-scene";
 const LandscapeView=lazy(()=>import("./atlas-landscape"));
 
 
-type Props = { inspection?:ContextEvidenceView|null; onInspect?:(view:ContextEvidenceView,record?:string)=>void; representation?: "model"|"source"|"walk"; planId?: string|null; featureId?: string|null; onFeature?: (id:string|null)=>void; onPlan?: (id:string)=>void; entry: Entry; places: Place[]; entries: Entry[]; focusId: string | null; focusNonce: number; visibleIds: string[]; mode: string; onMode: (mode: string) => void; onPlace: (id: string) => void; onEntry: (id: string) => void; mobileView: string; onText: () => void; onExploreSite?: () => void; onCamera?: (camera: MapCamera) => void; restoreCamera?: MapCamera; restoreNonce?: number; onRecord?: (id: string) => void; recordId?: string | null; scrollPhoto?: boolean; scrollColumn?: number; onScrollColumn?: (column: number) => void; onScrollPhoto?: (show: boolean, id?: string) => void; scroll3d?: boolean; onScroll3d?: (show: boolean) => void };
+type Props = { onChoose:(entry:string,place?:string)=>void; onBack?:()=>void; inspection?:ContextEvidenceView|null; onInspect?:(view:ContextEvidenceView,record?:string)=>void; representation?: "model"|"source"|"walk"; planId?: string|null; featureId?: string|null; onFeature?: (id:string|null)=>void; onPlan?: (id:string)=>void; entry: Entry; places: Place[]; entries: Entry[]; focusId: string | null; focusNonce: number; visibleIds: string[]; mode: string; onMode: (mode: string) => void; onPlace: (id: string) => void; onEntry: (id: string) => void; mobileView: string; onText: () => void; onExploreSite?: () => void; onCamera?: (camera: MapCamera) => void; restoreCamera?: MapCamera; restoreNonce?: number; onRecord?: (id: string) => void; recordId?: string | null; scrollPhoto?: boolean; scrollColumn?: number; onScrollColumn?: (column: number) => void; onScrollPhoto?: (show: boolean, id?: string) => void; scroll3d?: boolean; onScroll3d?: (show: boolean) => void };
 const INITIAL = { center: [35.367, 31.82] as [number,number], zoom: 10.3 };
 const emptyCollection = { type: "FeatureCollection" as const, features: [] };
 // Places read on registered HEXAGON and CORONA images (research/sources/hexagon_registration_2026-11-11). A separate overlay: it changes no site pin.
 type ImageSite={name:string;status:string;group:string;kind:string;errorM:number|null;source:string;image:string;note:string;altNames:string};
-function searchKey(value:string) {
-  return value.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
-}
 const imageSiteLayers=["image-sites-halo","image-sites-points","image-sites-labels"];
-function WalkingPerson({size=32}:{size?:number}){
-  return <svg width={size} height={size} viewBox="0 0 28 36" aria-hidden="true" fill="#f5be24" stroke="#855512" strokeWidth="1.4" strokeLinejoin="round"><circle cx="14" cy="5" r="4"/><path d="M9 11h10l4 10-4 1-2-6v18h-4V23h-2v11H7V16l-2 6-4-1 5-10z"/></svg>;
-}
 export default function AtlasMap(props:Props) {
   const {entry,places,entries,focusId,focusNonce,visibleIds,mode,onMode,onPlace,onEntry,mobileView,onText}=props;
   const offMap=mode==="scroll"||mode==="scene";
   const selectedPlace=places.find(p=>p.id===focusId)??null;
   const plan=sitePlans.find(p=>p.id===props.planId)??plansForPlace(focusId)[0];
-  const modelAvailable=!!plan&&plan.kind!=="survey-map"&&selectedPlace?.lat!=null;
+  const reviewedPlans: Record<string, string[]> = publicModels;
+  const modelAvailable = !!plan && plan.kind !== "survey-map" && selectedPlace?.lat != null &&
+    plan.placeIds.includes(selectedPlace.id) && reviewedPlans[entry.id]?.includes(plan.id);
   const siteRepresentation=mode==="site"?props.representation:undefined;
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<LibreMap|null>(null);
@@ -74,9 +72,6 @@ export default function AtlasMap(props:Props) {
   const [imageSite,setImageSite]=useState<ImageSite|null>(null);
   const [backgroundUnavailable,setBackgroundUnavailable]=useState(false);
   const [imageryState,setImageryState]=useState("idle");
-  const [siteQuery,setSiteQuery]=useState("");
-  const sitesRef=useRef<HTMLDetailsElement>(null);
-  const optionsRef=useRef<HTMLDetailsElement>(null);
   const [panel,setPanel]=useState<MapPanel>(mode==="site"?"plan":null);
   useEffect(()=>{if(props.inspection)setPanel(null);},[props.inspection]);
   const [activeSheet,setActiveSheet]=useState("");
@@ -106,7 +101,7 @@ export default function AtlasMap(props:Props) {
   const [walkTools]=useState(()=>({walker:()=>walker.current,site:()=>siteRuntime.current,container:()=>mapRef.current?.getContainer()??null}));
   // "ancient" draws a plan in its mapped setting without today's mapped features (atlas-ancient-ground.ts).
   const [groundView,setGroundView]=useState<"today"|"ancient">("today"),[ancientApplied,setAncientApplied]=useState(false);
-  const groundChoice=hasAncientGround(plan?.id),ancient=groundChoice&&groundView==="ancient";
+  const groundChoice=hasAncientGround(plan?.id),ancient=groundChoice&&(!viewOptions.modernContext||groundView==="ancient");
   // Remains or a published reconstruction phase, chosen per traced plan.
   const [layerChoice,setLayerChoice]=useState<Record<string,string>>({});
   const planLayer=(plan&&layerChoice[plan.id])??plan?.layers?.[0]?.id??"remains",layerInfo=plan?.layers?.find(l=>l.id===planLayer);
@@ -130,7 +125,6 @@ export default function AtlasMap(props:Props) {
     remember();map.on("moveend",remember);
     return ()=>{map.off("moveend",remember);};
   },[ready,viewingSiloamSource]);
-  const [coordinates,setCoordinates]=useState("31.820° N · 35.367° E");
   const reduced=useRef(false);
   function syncTerrainCamera(map:LibreMap){
     const terrain=map.getTerrain();if(!terrain||map.getCanvas().dataset.walkPosition)return;
@@ -140,23 +134,15 @@ export default function AtlasMap(props:Props) {
     const elevation=terrainCameraElevation.current*factor;
     if(Math.abs(map.getCenterElevation()-elevation)>.02)map.setCenterElevation(elevation);
   }
-  useEffect(()=>{optionsRef.current?.removeAttribute("open");},[focusId,mode]);
   useEffect(()=>{setLocalFeature(props.featureId??null);},[props.featureId,focusId]);
   useEffect(()=>{setPlanViewport({x:0,y:0,zoom:1});},[plan?.id]);
   useEffect(()=>{
-    if(mode==="site")setPanel(plan&&!modelAvailable?"plan":siteRepresentation==="model"||siteRepresentation==="walk"?null:"plan");
+    if(mode==="site")setPanel(siteRepresentation==="model"||siteRepresentation==="walk"?null:"plan");
     else if(mode==="ground")setPanel("photos");else if(mode==="dossier")setPanel("sources");else if(mode==="landscape")setPanel("history");
-    else if(mode==="2d"||mode==="3d")setPanel(plan&&!modelAvailable?"plan":null);
+    else setPanel(null);
   },[mode,siteRepresentation,props.restoreNonce,focusId,plan,modelAvailable]);
   useEffect(()=>{phaseCamera.current=null;setPoolPlanOpen(false);walker.current?.stop();walker.current=null;setWalking(false);},[focusId,plan?.id]);
   useEffect(()=>()=>{walker.current?.stop();walker.current=null;},[]);
-  useEffect(()=>{
-    const close=(e:PointerEvent)=>{for(const panel of [optionsRef.current,sitesRef.current])if(!panel?.contains(e.target as Node))panel?.removeAttribute("open");};
-    const escape=(e:KeyboardEvent)=>{if(e.key!=="Escape")return;for(const panel of [optionsRef.current,sitesRef.current])if(panel?.open){e.stopPropagation();panel.removeAttribute("open");panel.querySelector("summary")?.focus();}};
-    document.addEventListener("pointerdown",close);document.addEventListener("keydown",escape);
-    return()=>{document.removeEventListener("pointerdown",close);document.removeEventListener("keydown",escape);};
-  },[]);
-
   useEffect(()=>{
     let gone=false;let observer:ResizeObserver;let timeout:ReturnType<typeof setTimeout>;
     setReady(false);setError("");setBackgroundUnavailable(false);setImageryState("idle");
@@ -182,7 +168,7 @@ export default function AtlasMap(props:Props) {
         mapRef.current=map;
         map.addControl(new lib.AttributionControl({compact:true}),"bottom-right");
         map.addControl(new lib.ScaleControl({maxWidth:100,unit:"metric"}),"bottom-left");
-        map.on("moveend",event=>{syncTerrainCamera(map);const p=map.getCenter();setCoordinates(`${p.lat.toFixed(3)}° N · ${p.lng.toFixed(3)}° E`);setMapZoom(map.getZoom());if(!map.getCanvas().dataset.walkPosition)latest.current.onCamera?.({center:[p.lng,p.lat],zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()});
+        map.on("moveend",event=>{syncTerrainCamera(map);const p=map.getCenter();setMapZoom(map.getZoom());if(!map.getCanvas().dataset.walkPosition)latest.current.onCamera?.({center:[p.lng,p.lat],zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()});
           // Camera restoration and panel padding must not undo an explicit site choice.
           if(event.originalEvent&&map.getZoom()>=16&&!walker.current&&!map.getCanvas().dataset.archiveOverlay){
             const distance=(place:Place)=>place.lat==null||place.lon==null?Infinity:Math.hypot((place.lon-p.lng)*Math.cos(p.lat*Math.PI/180),place.lat-p.lat)*111320;
@@ -244,7 +230,7 @@ export default function AtlasMap(props:Props) {
           // insets once so even a short phone can fit the whole gazetteer.
           map.setPadding(mapPadding(map));
           if(latest.current.restoreCamera)map.jumpTo(latest.current.restoreCamera);
-          else {const bounds=allSiteBounds(places);if(bounds)map.fitBounds(bounds,{maxZoom:12,duration:0});}
+          else {const bounds=allSiteBounds(places);if(bounds)map.fitBounds(bounds,{padding:12,maxZoom:12,duration:0});}
           setModernLayerCount(map.getStyle().layers.filter(layer=>layer.type==="fill-extrusion"||/building|transportation|landuse|poi/i.test(("source-layer" in layer?layer["source-layer"]??"":"")+" "+layer.id)).length);
           setReady(true);
         });
@@ -264,6 +250,8 @@ export default function AtlasMap(props:Props) {
       m.button.className=`site-pin ${pinStatus} ${focusId===m.place.id?"selected":""}`;
       // Searching entries must not silently remove other sites from the map.
       m.button.style.display="flex";
+      // The finder exposes every site without 28 extra stops in the tab sequence.
+      m.button.tabIndex=focusId===m.place.id?0:-1;
       m.button.setAttribute("aria-pressed",String(focusId===m.place.id));
       m.marker.getElement().hidden=walking||(siteState==="ready"&&mapZoom>=15.5&&focusId===m.place.id);
     }
@@ -306,7 +294,7 @@ export default function AtlasMap(props:Props) {
   },[mode,ready,offMap]);
   useEffect(()=>{const map=mapRef.current;if(ready&&mode==="3d"&&map){map.setTerrain({source:"terrain",exaggeration});syncTerrainCamera(map);}},[exaggeration,ready,mode]);
   useEffect(()=>{
-    const map=mapRef.current;if(!ready||!map||focusNonce===0||offMap||viewingSiloamSource)return;
+    const map=mapRef.current;if(!ready||!map||focusNonce===0||offMap||viewingSiloamSource||mode==="site")return;
     const p=places.find(p=>p.id===focusId);
     const bounds=p?candidateBounds(p):null;
     if(bounds){
@@ -324,16 +312,16 @@ export default function AtlasMap(props:Props) {
     // The Ancient ground view draws the plan's bare build, made without today's mapped features; without one it is drawn smooth.
     const blocks=modelStyle==="minecraft"?import("./atlas-minecraft").then(m=>m.loadMinecraftBuild(plan.id,selectedPlace!.id,planLayer,ancient)).catch(()=>null):Promise.resolve(null);
     const terrain=plan.terrain==="wide"?import("./atlas-minecraft").then(m=>m.loadTerrainPatch(selectedPlace!.id)).catch(()=>null):Promise.resolve(null);
-    const setting=plan.terrain==="wide"&&!ancient?import("./atlas-minecraft").then(m=>m.loadSiteContext(plan.id)).catch(()=>null):Promise.resolve(null);
+    const setting=viewOptions.modernContext&&plan.terrain==="wide"&&!ancient?import("./atlas-minecraft").then(m=>m.loadSiteContext(plan.id)).catch(()=>null):Promise.resolve(null);
     void Promise.all([import("./atlas-map-site-layer"),blocks,terrain,setting]).then(([{createMapSiteLayer},loaded,patch,context])=>{
       if(cancelled||mapRef.current!==map)return;
       const ground=ancient?ancientGround(plan.id):null,pads=ground?ancientGroundPads(ground,patch?.centreElevation):null;
       // A bare build stands for the view only if it was built with the pads the view has now.
       const build=ancient&&loaded&&JSON.stringify(loaded.pads??null)!==JSON.stringify(pads)?null:loaded;
-      map.addLayer(createMapSiteLayer(map,plan,selectedPlace!,runtime=>{if(ground){runtime.model.assumptions.unshift(ancientGroundAssumption(ground,!!pads));setAncientApplied(!!pads);}siteRuntime.current=runtime;setSiteState("ready");setSiteStyle(runtime.style);setSiteUnits(runtime.model.units);setSiteRegistered(runtime.model.landscape.registered?(runtime.model.landscape.registeredBy??"outlines"):false);if(latest.current.representation==="walk"||rejoinWalk.current){rejoinWalk.current=false;void enterWalk();}else if(!viewingSiloamSource&&!map.getCanvas().dataset.archiveOverlay&&(latest.current.focusNonce>0||latest.current.mode==="site"))runtime.focus();},message=>setSiteState(message),build,{layer:planLayer,terrain:patch??undefined,context:context??undefined,pads:pads??undefined}));
+      map.addLayer(createMapSiteLayer(map,plan,selectedPlace!,runtime=>{if(ground){runtime.model.assumptions.unshift(ancientGroundAssumption(ground,!!pads));setAncientApplied(!!pads);}siteRuntime.current=runtime;setSiteState("ready");setSiteStyle(runtime.style);setSiteUnits(runtime.model.units);setSiteRegistered(runtime.model.landscape.registered?(runtime.model.landscape.registeredBy??"outlines"):false);if((latest.current.mode==="site"&&latest.current.representation==="walk")||rejoinWalk.current){rejoinWalk.current=false;void enterWalk();}else if(!viewingSiloamSource&&!map.getCanvas().dataset.archiveOverlay&&(latest.current.mode==="site"))runtime.focus();},message=>setSiteState(message),build,{layer:planLayer,terrain:patch??undefined,context:context??undefined,pads:pads??undefined}));
     }).catch(()=>{if(!cancelled)setSiteState("Source model could not load.");});
     return()=>{cancelled=true;walker.current?.stop();walker.current=null;siteRuntime.current=null;if(mapRef.current===map&&map.getLayer("source-site-detail"))map.removeLayer("source-site-detail");};
-  },[ready,plan?.id,focusId,modelAvailable,offMap,modelStyle,planLayer,ancient]);
+  },[ready,plan?.id,focusId,modelAvailable,offMap,modelStyle,planLayer,ancient,siteRepresentation]);
   function chooseLayer(id:string){
     if(!plan||id===planLayer)return;
     phaseCamera.current=plan.id==="jericho-late"&&walker.current?{plan:plan.id,camera:walker.current.camera()}:null;
@@ -366,15 +354,15 @@ export default function AtlasMap(props:Props) {
     const map=mapRef.current;if(!ready||!map||walking)return;
     const padding=mapPadding(map),width=map.getContainer().clientWidth,height=map.getContainer().clientHeight;
     if(props.inspection){
-      if(width<=700||["compare","tests"].includes(props.inspection))padding.bottom=Math.min(height*.8,height-180);
+      if(width<=800||props.inspection==="tests"||(!viewOptions.reviewed&&props.inspection==="compare"))padding.bottom=Math.min(height*.8,height-180);
       else padding.right=Math.min(644,width*.52+24);
-    }else if(panel){if(width>700)padding.right=Math.min(384,width*.36+24);else padding.bottom=Math.min(height*.47,height-180);}
+    }else if(panel){if(width>800)padding.right=Math.min(434,width*.46+24);else padding.bottom=Math.min(520,height*.57,height-125);}
     map.easeTo({padding,duration:reduced.current?0:220});
   },[panel,props.inspection,ready,walking]);
-  useEffect(()=>{const close=(event:KeyboardEvent)=>{if(event.key!=="Escape")return;if(walker.current)stopWalk();else setPanel(null);};const reset=()=>overview();window.addEventListener("keydown",close);window.addEventListener("atlas:overview",reset);return()=>{window.removeEventListener("keydown",close);window.removeEventListener("atlas:overview",reset);};},[ready]);
+  useEffect(()=>{const close=(event:KeyboardEvent)=>{if(event.key!=="Escape"||event.defaultPrevented||document.querySelector("dialog[open]"))return;if(walker.current)stopWalk();else setPanel(null);};const reset=()=>overview();window.addEventListener("keydown",close);window.addEventListener("atlas:overview",reset);return()=>{window.removeEventListener("keydown",close);window.removeEventListener("atlas:overview",reset);};},[ready]);
   function selectFeature(id:string|null){setLocalFeature(id);props.onFeature?.(id);if(!walking)siteRuntime.current?.focus(id??undefined);}
   function stopWalk(){walker.current?.stop();walker.current=null;setWalking(false);setPoolPlanOpen(false);}
-  function inspectEvidence(view:ContextEvidenceView){stopWalk();setPanel(null);optionsRef.current?.removeAttribute("open");props.onInspect?.(view);}
+  function inspectEvidence(view:ContextEvidenceView){stopWalk();setPanel(null);props.onInspect?.(view);}
   async function enterWalk(at?:[number,number]){
     const map=mapRef.current,site=siteRuntime.current;if(!map||!site){setDropMessage(selectedPlace?.lat==null?"This site has no established map location. Explore its source plan here, or select a mapped site such as Qumran to walk around.":"This site has no source-based 3D coverage yet. Explore its photos and references here.");return;}
     if(walker.current)stopWalk();
@@ -387,10 +375,10 @@ export default function AtlasMap(props:Props) {
   function mapPadding(map:LibreMap){
     const {clientWidth,clientHeight}=map.getContainer();
     // On narrow displays the selected site and scale span the map center.
-    const narrow=clientWidth<=1000&&clientHeight>=420;
+    const narrow=clientWidth<=800&&clientHeight>=420;
     return {
-      top:Math.min(84,clientHeight*.3),
-      bottom:narrow?Math.min(220,clientHeight*.42):Math.min(128,clientHeight*.24),
+      top:Math.min(narrow?86:60,clientHeight*.20),
+      bottom:narrow?Math.min(185,clientHeight*.37):Math.min(136,clientHeight*.28),
       left:Math.min(55,clientWidth*.12),
       right:Math.min(65,clientWidth*.15),
     };
@@ -410,25 +398,114 @@ export default function AtlasMap(props:Props) {
     map.fitBounds(bounds,{pitch:0,bearing:0,maxZoom:12,duration:reduced.current?0:900});
   }
   function fitEntry(){
-    const bounds=entry.candidates.flatMap(c=>{const p=places.find(p=>p.id===c.placeId);const b=p?candidateBounds(p):null;return b?[b]:[]});
+    const bounds=mappedCandidates.flatMap(c=>{const p=places.find(p=>p.id===c.placeId);const b=p?candidateBounds(p):null;return b?[b]:[]});
     if(!bounds.length)return;
     const map=mapRef.current;if(map)map.fitBounds([[Math.min(...bounds.map(b=>b[0][0])),Math.min(...bounds.map(b=>b[0][1]))],[Math.max(...bounds.map(b=>b[1][0])),Math.max(...bounds.map(b=>b[1][1]))]],{maxZoom:16.7,pitch:mode==="3d"?55:0,duration:reduced.current?0:800});
   }
-  const mappedPlaces=places.filter(p=>p.lat!==null&&p.lon!==null);
-  const siteKey=searchKey(siteQuery);
-  const matchingSites=useMemo(()=>places
-    .filter(p=>!siteKey||searchKey(`${p.name} ${p.shortName}`).includes(siteKey))
-    .sort((a,b)=>a.shortName.localeCompare(b.shortName,"en")), [places,siteKey]);
-  const hasPlan=plansForPlace(focusId).length>0;
+  // Keep overview labels inside the canvas, including after rotation and resize.
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(!map||!ready)return;
+    function layout(){
+      const width=map!.getContainer().clientWidth;
+      for(const {button,place} of markers.current){
+        const x=map!.project([place.lon!,place.lat!]).x;
+        button.toggleAttribute("data-label-left",x>width*.54);
+        const reference=["beth_shean","gerizim","jer_bethesda","tell_es_sultan"].includes(place.id);
+        button.toggleAttribute("data-reference",reference&&map!.getZoom()<10&&backgroundUnavailable);
+      }
+    }
+    layout();map.on("moveend",layout);map.on("resize",layout);
+    return ()=>{map.off("moveend",layout);map.off("resize",layout)};
+  },[ready,backgroundUnavailable]);
+  const position=entries.indexOf(entry);
+  const title=selectedPlace?.shortName??"Location unresolved";
+  const candidate=entry.candidates.find(c=>c.placeId===focusId);
+  const identification=!candidate?"No candidate assigned":candidate.status==="eliminated"?"Excluded for this entry":"Proposed identification";
+  const locationLabel=selectedPlace?.locationStatus==="withheld"?"Location withheld":
+    !selectedPlace?"No candidate assigned":selectedPlace.lat==null?"Location unresolved":
+    selectedPlace.locationStatus==="regional"?"Regional locator · approximate":`Coordinate uncertainty ${selectedPlace.precision}`;
+  const mappedCandidates=entry.candidates.filter(c=>c.status!=="eliminated" && places.some(p=>p.id===c.placeId&&p.lat!=null));
+  const controls=!offMap&&!walking&&!props.inspection&&!panel;
+  const closePanel=()=>setPanel(null);
+  useEffect(()=>{
+    const body=container.current?.parentElement?.querySelector(".map-inline-body");
+    if(body)body.scrollTop=0;
+  },[panel]);
+  const trigger=useRef<"layers"|"explore"|null>(null);
+  const panelOpen=!!panel&&!offMap&&!props.inspection&&!walking;
+  useEffect(()=>{
+    if(props.inspection){trigger.current="explore";return;}
+    if(panelOpen){
+      trigger.current=panel==="layers"?"layers":"explore";
+      const panelRoot=container.current?.parentElement?.querySelector<HTMLElement>(".map-inline-panel");
+      panelRoot?.querySelector<HTMLButtonElement>("header button[aria-pressed=true],header > button")?.focus({preventScroll:true});
+    }else if(trigger.current&&controls){
+      const selector=trigger.current==="layers"?".flow-layers":".flow-explore";
+      container.current?.parentElement?.querySelector<HTMLButtonElement>(selector)?.focus({preventScroll:true});
+      trigger.current=null;
+    }
+  },[panelOpen,controls,props.inspection]);
+  useEffect(()=>{
+    const found=()=>{setPanel(null);requestAnimationFrame(()=>container.current?.parentElement?.querySelector<HTMLButtonElement>(".flow-explore")?.focus({preventScroll:true}));};
+    window.addEventListener("atlas:found",found);
+    return ()=>window.removeEventListener("atlas:found",found);
+  },[]);
   const selectedFeature=plan?.features.find(feature=>feature.id===localFeature);
-  const modelSettings=modelAvailable&&<details className="map-model-settings"><summary>3D display settings</summary><p>{plan?.label} · {siteRegistered==="imagery"?"registered to satellite imagery":siteRegistered?"registered to mapped outlines":"approximate alignment"}{siteStyle==="minecraft"?" · built in Minecraft":""}</p><div className="map-model-style" role="group" aria-label="Model style"><button aria-pressed={modelStyle==="minecraft"} onClick={()=>chooseStyle("minecraft")} title="The source model built block by block in a Minecraft server">Blocks</button><button aria-pressed={modelStyle==="smooth"} onClick={()=>chooseStyle("smooth")} title="The source model with smooth geometry">Smooth</button></div>{plan?.layers&&plan.layers.length>1&&<div className="map-model-style map-model-layer" role="group" aria-label="Remains or reconstruction">{plan.layers.map(l=><button key={l.id} aria-pressed={planLayer===l.id} onClick={()=>chooseLayer(l.id)} title={l.label}>{l.kind==="observed"?"Remains":l.label.replace(/\s*\(.*$/,"").replace(/,.*$/,"")}</button>)}</div>}{groundChoice&&<div className="map-model-style map-model-ground" role="group" aria-label="Ground"><button aria-pressed={!ancient} onClick={()=>chooseGround("today")} title="Today's terrain with today's mapped features (OpenStreetMap)">Today</button><button aria-pressed={ancient} onClick={()=>chooseGround("ancient")} title="Today's terrain without the modern mapped features">Ancient ground</button></div>}{ancient&&plan&&<small className="map-layer-note map-ground-note">{ancientGroundCaption(ancientGround(plan.id),ancientApplied)}{modelStyle==="minecraft"&&siteStyle==="smooth"?" Blocks include today’s features, so this view is drawn smooth.":""}</small>}{layerInfo?.kind==="published-reconstruction"&&<small className="map-layer-note">{layerInfo.label}: a published reconstruction. Pale parts with a dashed grid are drawn only by it; heights that no source gives are illustrative.</small>}</details>;
+  const modelSettings=modelAvailable&&<details className="map-model-settings"><summary>3D display settings</summary><p>{plan?.label} · {siteRegistered==="imagery"?"registered to satellite imagery":siteRegistered?"registered to mapped outlines":"approximate alignment"}{siteStyle==="minecraft"?" · built in Minecraft":""}</p><div className="map-model-style" role="group" aria-label="Model style"><button aria-pressed={modelStyle==="minecraft"} onClick={()=>chooseStyle("minecraft")} title="The source model built block by block in a Minecraft server">Blocks</button><button aria-pressed={modelStyle==="smooth"} onClick={()=>chooseStyle("smooth")} title="The source model with smooth geometry">Smooth</button></div>{plan?.layers&&plan.layers.length>1&&<div className="map-model-style map-model-layer" role="group" aria-label="Remains or reconstruction">{plan.layers.map(l=><button key={l.id} aria-pressed={planLayer===l.id} onClick={()=>chooseLayer(l.id)} title={l.label}>{l.kind==="observed"?"Remains":l.label.replace(/\s*\(.*$/,"").replace(/,.*$/,"")}</button>)}</div>}{viewOptions.modernContext&&groundChoice&&<div className="map-model-style map-model-ground" role="group" aria-label="Ground"><button aria-pressed={!ancient} onClick={()=>chooseGround("today")} title="Today's terrain with today's mapped features (OpenStreetMap)">Today</button><button aria-pressed={ancient} onClick={()=>chooseGround("ancient")} title="Today's terrain without the modern mapped features">Ancient ground</button></div>}{ancient&&plan&&<small className="map-layer-note map-ground-note">{ancientGroundCaption(ancientGround(plan.id),ancientApplied)}{modelStyle==="minecraft"&&siteStyle==="smooth"?" Blocks include today’s features, so this view is drawn smooth.":""}</small>}{layerInfo?.kind==="published-reconstruction"&&<small className="map-layer-note">{layerInfo.label}: a published reconstruction. Pale parts with a dashed grid are drawn only by it; heights that no source gives are illustrative.</small>}</details>;
 
   return <section data-inspection={props.inspection??undefined} data-walking={walking} data-site-state={siteState} data-site-plan={plan?.id??""} className={`map-surface ${offMap?"ground-mode":""} ${mode==="scroll"?"scroll-mode":""} ${mode==="scene"?"scene-mode":""}`} onDragOver={e=>e.preventDefault()} aria-label={mode==="scroll"?"The text of the scroll":mode==="landscape"?"Historical landscapes":mode==="dossier"?"Place dossier":"Interactive candidate map"}>
-    <div ref={container} className="map-canvas" aria-hidden={offMap} inert={offMap} data-basemap={basemap} data-site-labels={mapZoom>=15} data-modern-layer-count={modernLayerCount??"loading"} data-map-zoom={mapZoom.toFixed(3)} data-map-center={coordinates} aria-label="Geographic map of the Copper Scroll candidate sites" />
+    <div ref={container} className="map-canvas" onPointerDown={panelOpen?closePanel:undefined} aria-hidden={offMap} inert={offMap} data-basemap={basemap} data-site-labels={mapZoom>=15} data-modern-layer-count={modernLayerCount??"loading"} data-map-zoom={mapZoom.toFixed(3)} aria-label="Geographic map of the Copper Scroll candidate sites" />
     <div className="map-paper-overlay" />
-    {!offMap&&modelAvailable&&(!layerSummary||walking)&&(mapZoom>=15.5||walking)&&<div className="map-site-caption"><span>{walking?"Eye level":"3D site"} · {siteRegistered==="imagery"?"image-aligned":siteRegistered?"outline-aligned":"approximate alignment"}</span><button onClick={()=>setPanel("sources")}>Model &amp; sources</button>{walking&&plan?.id==="jericho-late"&&<JerichoWalk layer={planLayer} onLayer={chooseLayer} open={poolPlanOpen} setOpen={setPoolPlanOpen}/>}</div>}
-    {!offMap&&<div className="map-coordinate-readout" aria-label="Map center coordinates">{coordinates}</div>}
-    {!offMap&&<div className="map-toolbar">
+
+    {walking&&modelAvailable&&<div className="map-site-caption"><span>Eye level · {siteRegistered==="imagery"?"image-aligned":siteRegistered?"outline-aligned":"approximate alignment"}</span><button onClick={()=>{stopWalk();setPanel("sources")}}>Model &amp; sources</button>{walking&&plan?.id==="jericho-late"&&<JerichoWalk layer={planLayer} onLayer={chooseLayer} open={poolPlanOpen} setOpen={setPoolPlanOpen}/>}</div>}
+    {controls&&<>
+      <button className="flow-layers" onClick={openResearchLayers} aria-label="Map layers">
+        <Layers size={18}/>Layers{(layerSummary||mode==="3d"||basemap==="satellite")&&<span aria-label="Active layers"> •</span>}
+      </button>
+      <div className="flow-zoom">
+        <button disabled={!ready} aria-label="Zoom in" onClick={()=>mapRef.current?.zoomIn()}><Plus size={18}/></button>
+        <button disabled={!ready} aria-label="Zoom out" onClick={()=>mapRef.current?.zoomOut()}><Minus size={18}/></button>
+        <button disabled={!ready} aria-label="Return to map overview" title="Show all mapped sites" onClick={overview}><Maximize size={16}/></button>
+      </div>
+      {props.onBack&&<button className="flow-back" onClick={props.onBack} aria-label="Back within atlas"><ChevronLeft size={18}/>Back</button>}
+    </>}
+    {walking&&<button className="flow-exit" onClick={stopWalk}><X size={18}/>Exit walk</button>}
+    {dropMessage&&!offMap&&<div className="map-drop-hint" role="status">{dropMessage}<button aria-label="Dismiss walking message" onClick={()=>setDropMessage("")}><X size={14}/></button></div>}
+    {walking&&<WalkReferences key={focusId??"none"} placeId={focusId} planId={plan?.id} {...walkTools}/>}
+    {walking&&measureOn&&<WalkMeasureCard points={measurePoints} style={siteStyle} units={siteUnits} onClear={()=>setMeasurement({plan:null,points:[]})}/>}
+    {walking&&<div className="map-walk-controls" aria-label="Walk controls">
+      <span>Drag to look · WASD / arrows to move</span>
+      <details className="flow-walk-help"><summary>More controls</summary><small className="walk-keyboard-help">Space jump (hold to repeat) · Ctrl / double-tap W/S sprint · Shift crouch<br/>Double-tap Space to fly: Space up · Shift down · double-tap again to drop<br/>Double-click for mouse look · Esc releases · R resets position</small></details>
+      <div className="walk-options"><button aria-pressed={signsOn} title="Show or hide the feature signs" onClick={()=>{setSignsOn(on=>!on);mapRef.current?.getCanvas().focus();}}>Signs</button><button aria-pressed={measureOn} title="Measure between two points on the display model (exploratory, not a test)" onClick={()=>{const on=!measureOn;setMeasureOn(on);if(!on)setMeasurement({plan:null,points:[]});mapRef.current?.getCanvas().focus();}}>Measure</button></div>
+      <small>{walker.current?.stance().flying?"Flying":walker.current?.stance().grounded?"On ground":"Airborne"}{walker.current?.stance().sprinting?" · Sprinting":""}{walker.current?.stance().crouched?" · Crouching":""}</small><output aria-label="Walk camera position">{walkPosition.map(n=>n.toFixed(1)).join(", ")}</output>
+    </div>}
+    {walking&&<WalkTouchControls walker={()=>walker.current} flying={walker.current?.stance().flying??false} crouched={walker.current?.stance().crouched??false} sprintEnabled={walker.current?.stance().sprintEnabled??false}/>}
+    {controls&&<aside className="flow-dock" aria-label="Selected site" data-place={focusId??""}>
+      <div className="flow-choice">
+        <button aria-label="Previous entry" disabled={!position} onClick={()=>props.onChoose(entries[position-1].id)}><ChevronLeft size={19}/></button>
+        <div className="flow-title" aria-live="polite" aria-atomic="true">
+          <span>Entry {entry.id} · {entry.title}</span>
+          <strong>{title}</strong>
+          {selectedPlace&&<small>{identification}</small>}
+          <small>{locationLabel}</small>
+        </div>
+        <button aria-label="Next entry" disabled={position===entries.length-1} onClick={()=>props.onChoose(entries[position+1].id)}><ChevronRight size={19}/></button>
+      </div>
+      <div className="flow-actions">
+        <button className="flow-explore" onClick={()=>setPanel("overview")}>Explore</button>
+        {modelAvailable&&plan&&(mapZoom<15.5?
+          <a className="flow-model" href={`#entry-${entry.id}/site/${plan.id}/model`} onClick={event=>{if(location.hash===event.currentTarget.hash){event.preventDefault();inspectSite()}}} aria-label="View 3D site model">3D view</a>:
+          <button disabled={siteState!=="ready"} onClick={()=>void enterWalk()} aria-label="Walk around this site">Walk</button>)}
+        <button onClick={onText} aria-label={`Read entry ${entry.id}`}><BookOpen size={17}/>Read</button>
+      </div>
+    </aside>}
+    {!offMap&&!walking&&imageSitesOn&&imageSite&&<aside className="map-image-site-card" aria-label="Image-checked place"><button aria-label="Close" onClick={()=>setImageSite(null)}><X size={14}/></button><strong>{imageSite.name}</strong><span className={`image-site-status ${imageSite.group}`}>{imageSite.status}</span><p>{imageSite.kind}{imageSite.errorM!=null?` · position error approximately ${imageSite.errorM} m`:""}</p>{imageSite.note&&<p>{imageSite.note}</p>}<small>Position: {imageSite.source}{imageSite.image?` · images ${imageSite.image}`:""}. Satellite image work of 11 November 2026; one reader. Not a scroll candidate.</small></aside>}
+    {!offMap&&!ready&&!error&&<div className="map-status" role="status">Unfolding the map…</div>}
+    {controls&&ready&&!(modelAvailable&&mapZoom>=15.5)&&((basemap==="satellite"&&imageryState==="unavailable")||(basemap==="map"&&backgroundUnavailable))&&<div className="flow-notice" role="status">{basemap==="satellite"?"Satellite unavailable":"Basemap unavailable"}</div>}
+    {!offMap&&error&&<div className="map-status" role="status">{error}<button onClick={()=>setRetry(v=>v+1)}>Retry map</button></div>}
+    <ResearchLayers map={ready?mapRef.current:null} site={focusId} visible={!offMap&&!walking&&!props.inspection&&panel==="layers"} plan={activeSheet} setPlan={setActiveSheet} open={openResearchLayers} close={()=>setPanel(null)} onSummary={setLayerSummary}>
+      <section className="flow-base"><h3>Background</h3>
       <Tabs value={mode==="3d"?"3d":basemap==="satellite"?"satellite":"2d"} onValueChange={value=>{stopWalk();if(value!=="3d")setBasemap(value==="satellite"?"satellite":"map");onMode(value==="3d"?"3d":"2d")}} className="map-mode">
         <TabsList aria-label="Map display">
           <TabsTrigger value="2d"><Map size={16} aria-hidden="true"/>Map</TabsTrigger>
@@ -436,87 +513,33 @@ export default function AtlasMap(props:Props) {
           <TabsTrigger value="3d"><Mountain size={16} aria-hidden="true"/>Terrain</TabsTrigger>
         </TabsList>
       </Tabs>
-      <div className="map-toolbar-menus">
-        <button className="map-layers-trigger" aria-expanded={panel==="layers"} onClick={()=>setPanel(panel==="layers"?null:"layers")}><Layers size={16} aria-hidden="true"/>Layers</button>
-        <details ref={sitesRef} name="map-tools" className="map-options map-sites">
-          <summary aria-label="Browse all sites"><MapPin size={16} aria-hidden="true"/>Sites <span>{places.length}</span></summary>
-          <div>
-            <label className="map-site-search">
-              Find a site
-              <input aria-label="Search map sites" type="search" placeholder="Qumran, Siloam…" value={siteQuery} onChange={e=>setSiteQuery(e.target.value)}/>
-            </label>
-            <button disabled={!ready} onClick={()=>{overview();sitesRef.current?.removeAttribute("open")}}>Show all {mappedPlaces.length} mapped sites</button>
-            {!siteKey&&<p className="map-sites-note">{places.length-mappedPlaces.length} more sites have no established coordinates.</p>}
-            <nav aria-label="Map sites">
-              {matchingSites.map(p=><button key={p.id} aria-current={p.id===focusId?"location":undefined} onClick={()=>{
-                setPanel(null);
-                onPlace(p.id);
-                sitesRef.current?.removeAttribute("open");
-                if(p.id===focusId)inspectSite();
-              }}>
-                <strong>{p.shortName}</strong>
-                {siteKey&&!searchKey(p.shortName).includes(siteKey)&&<small>{p.name}</small>}
-                <small>{p.lat===null?"Location unresolved":plansForPlace(p.id).length?"Mapped · detailed plan available":"Mapped · imagery & evidence"}</small>
-              </button>)}
-            </nav>
-            {matchingSites.length===0&&<p role="status" className="map-sites-note">No matching site. Try another name.</p>}
-          </div>
-        </details>
-        <details ref={optionsRef} name="map-tools" className="map-options">
-          <summary><SlidersHorizontal size={16} aria-hidden="true"/>Options</summary>
-          <div>
-            <button disabled={!ready} onClick={()=>{fitEntry();optionsRef.current?.removeAttribute("open")}}>Fit candidate area</button>
-            <button disabled={!ready} onClick={()=>{mapRef.current?.easeTo({bearing:0,duration:reduced.current?0:500});optionsRef.current?.removeAttribute("open")}}>Reset north</button>
-            <button disabled={!ready} onClick={()=>{overview();optionsRef.current?.removeAttribute("open")}}>Show all sites</button>
-            <button onClick={()=>{openResearchLayers();optionsRef.current?.removeAttribute("open")}}>Plans &amp; aerial imagery</button>
-            <button onClick={()=>{onMode("landscape");optionsRef.current?.removeAttribute("open")}}>Historical maps</button>
-            {props.onInspect&&<><button onClick={()=>inspectEvidence("assessment")}>Assessment</button><button onClick={()=>inspectEvidence("compare")}>Compare locations</button></>}
-            <label className="pilot-option image-sites-option"><input type="checkbox" checked={imageSitesOn} onChange={e=>setImageSitesOn(e.target.checked)}/>Image-checked places · {imageSites.features.length}<small>Positions read on satellite images of 1967, 1974 and 1978. Green: checked. Amber: probable. Grey: not confirmed. Names show at close zoom. These are not scroll candidates.</small></label>
+            {!!imageSites.features.length && <label className="pilot-option image-sites-option"><input type="checkbox" checked={imageSitesOn} onChange={e=>setImageSitesOn(e.target.checked)}/>Image-checked places · {imageSites.features.length}<small>Positions read on satellite images of 1967, 1974 and 1978. Green: checked. Amber: probable. Grey: not confirmed. Names show at close zoom. These are not scroll candidates.</small></label>}
             {mode==="3d"&&<label className="relief-option">Relief <span>{exaggeration.toFixed(1)}×</span><input aria-label="Terrain vertical exaggeration" type="range" min="1" max="3" step=".25" value={exaggeration} onChange={e=>setExaggeration(+e.target.value)}/></label>}
             {mode==="3d"&&terrainState==="unavailable"&&<p role="status">Elevation tiles are unavailable. Switch to Map or retry.</p>}
-          </div>
-        </details>
-      </div>
-    </div>}
-    {!offMap&&!walking&&<div className="zoom-controls">
-      <button disabled={!ready} className="tool-button" aria-label="Zoom in" onClick={()=>mapRef.current?.zoomIn()}><Plus size={18}/></button>
-      <button disabled={!ready} className="tool-button" aria-label="Zoom out" onClick={()=>mapRef.current?.zoomOut()}><Minus size={18}/></button>
-      <button disabled={!ready} className="tool-button map-overview" aria-label="Return to map overview" title="Show all mapped sites" onClick={overview}><Maximize size={16}/></button>
-    </div>}
-    {!offMap&&<button className={`map-person ${walking?"active":""}`} aria-label={walking?"Back to map":"Walk around this site"} aria-pressed={walking} title={walking?"Click to return to the map":"Click to enter the 3D site at eye level"} disabled={!ready} onClick={()=>{if(walking)stopWalk();else void enterWalk();}}><WalkingPerson/><span>{walking?"Exit":"Walk"}</span></button>}
-    {dropMessage&&!offMap&&<div className="map-drop-hint" role="status">{dropMessage}<button aria-label="Dismiss walking message" onClick={()=>setDropMessage("")}><X size={14}/></button></div>}
-    {walking&&<WalkReferences key={focusId??"none"} placeId={focusId} planId={plan?.id} {...walkTools}/>}
-    {walking&&measureOn&&<WalkMeasureCard points={measurePoints} style={siteStyle} units={siteUnits} onClear={()=>setMeasurement({plan:null,points:[]})}/>}
-    {walking&&<div className="map-walk-controls" aria-label="Walk controls">
-      <span>Drag to look · WASD / arrows to move</span>
-      <small className="walk-keyboard-help">Space jump (hold to repeat) · Ctrl / double-tap W/S sprint · Shift crouch<br/>Double-tap Space to fly: Space up · Shift down · double-tap again to drop<br/>Double-click for mouse look · Esc releases · R resets position</small>
-      <div className="walk-options"><button aria-pressed={signsOn} title="Show or hide the feature signs" onClick={()=>{setSignsOn(on=>!on);mapRef.current?.getCanvas().focus();}}>Signs</button><button aria-pressed={measureOn} title="Measure between two points on the display model (exploratory, not a test)" onClick={()=>{const on=!measureOn;setMeasureOn(on);if(!on)setMeasurement({plan:null,points:[]});mapRef.current?.getCanvas().focus();}}>Measure</button></div>
-      <small>{walker.current?.stance().flying?"Flying":walker.current?.stance().grounded?"On ground":"Airborne"}{walker.current?.stance().sprinting?" · Sprinting":""}{walker.current?.stance().crouched?" · Crouching":""}</small><output aria-label="Walk camera position">{walkPosition.map(n=>n.toFixed(1)).join(", ")}</output>
-    </div>}
-    {walking&&<WalkTouchControls walker={()=>walker.current} flying={walker.current?.stance().flying??false} crouched={walker.current?.stance().crouched??false} sprintEnabled={walker.current?.stance().sprintEnabled??false}/>}
-    {!offMap&&!walking&&!props.inspection&&<aside className="map-place-panel" aria-label="Selected site">
-      <div className="map-place-summary">
-        <div className="map-place-title">
-          <strong>{selectedPlace?.shortName??"Location unresolved"}</strong>
-          <span>{selectedPlace?.lat==null?"No mapped coordinate":`Location uncertainty · ${selectedPlace.precision}`}</span>
-          {selectedFeature&&<output className="map-selected-feature" aria-label="Selected site feature">{selectedFeature.label}</output>}
-        </div>
-        <button className="map-read-entry" onClick={onText}><BookOpen size={16} aria-hidden="true"/>Read entry {entry.id}</button>
-      </div>
-      <nav className="map-place-actions" aria-label="Explore selected site">
-        <button disabled={!ready||selectedPlace?.lat==null} onClick={inspectSite}><ZoomIn size={16} aria-hidden="true"/>Zoom to site</button>
-        <button className="map-primary-action" aria-expanded={!!panel} aria-controls="map-site-inspector" onClick={()=>setPanel(hasPlan?"plan":"sources")}>Inspect site<ArrowRight size={16} aria-hidden="true"/></button>
-      </nav>
-      {focusId==="jericho_palaces"&&<a className="jericho-walk-link" href="#entry-29/site/jericho-late/walk">Walk the northern pool channel</a>}
-      {layerSummary&&<button className="map-active-layer-note" onClick={openResearchLayers}>{layerSummary}</button>}
-      {!layerSummary&&basemap==="satellite"&&<p className="map-imagery-note">Modern satellite imagery · resolution varies{mapZoom>19?" · enlarged beyond native tile detail":""}. Site pins show approximate locations.</p>}
-    </aside>}
-    {!offMap&&!walking&&imageSitesOn&&imageSite&&<aside className="map-image-site-card" aria-label="Image-checked place"><button aria-label="Close" onClick={()=>setImageSite(null)}><X size={14}/></button><strong>{imageSite.name}</strong><span className={`image-site-status ${imageSite.group}`}>{imageSite.status}</span><p>{imageSite.kind}{imageSite.errorM!=null?` · position error approximately ${imageSite.errorM} m`:""}</p>{imageSite.note&&<p>{imageSite.note}</p>}<small>Position: {imageSite.source}{imageSite.image?` · images ${imageSite.image}`:""}. Satellite image work of 11 November 2026; one reader. Not a scroll candidate.</small></aside>}
-    {!offMap&&!ready&&!error&&<div className="map-status" role="status">Unfolding the map…</div>}
-    {!offMap&&ready&&((basemap==="satellite"&&imageryState==="unavailable")||(basemap==="map"&&backgroundUnavailable))&&<div className="map-status" role="status">{basemap==="satellite"?"Satellite imagery could not load. Try Map, or open the site plan and photos.":"The map background could not load. Site pins and plans remain available."}</div>}
-    {!offMap&&error&&<div className="map-status" role="status">{error}<button onClick={()=>setRetry(v=>v+1)}>Retry map</button></div>}
-    <ResearchLayers map={ready?mapRef.current:null} site={focusId} visible={!offMap&&!walking&&!props.inspection&&panel==="layers"} plan={activeSheet} setPlan={setActiveSheet} open={openResearchLayers} close={()=>setPanel(null)} onSummary={setLayerSummary}/>
-    {!offMap&&panel&&panel!=="layers"&&!props.inspection&&<aside id="map-site-inspector" className={`map-inline-panel map-panel-${panel}`} aria-label="Site reference panel"><header>{panel==="history"?<strong>Historical maps</strong>:<nav aria-label="Site reference views">{([['plan','Plan'],['photos','Photos'],['sources','Sources']] as const).map(([id,label])=><button key={id} aria-pressed={panel===id} onClick={()=>setPanel(id)} disabled={id==='plan'&&!plan}>{label}</button>)}</nav>}<button aria-label="Close site reference panel" onClick={()=>setPanel(null)}><X size={19}/></button></header><div className="map-inspector-context"><strong>{selectedPlace?.shortName??"Unplaced locality"}</strong><span>{selectedPlace?.lat==null?"Location unestablished":`Location uncertainty · ${selectedPlace.precision}`}</span>{selectedFeature&&<output aria-label="Selected site feature">Selected · {selectedFeature.label}</output>}{props.onInspect&&<nav className="map-context-actions" aria-label="Passage evidence"><button onClick={()=>inspectEvidence("assessment")}>Assessment</button><button onClick={()=>inspectEvidence("compare")}>Compare locations</button></nav>}</div><div className="map-inline-body">
+
+        {layerSummary&&<p>Showing {layerSummary}</p>}
+        <button onClick={()=>{setPanel("history");onMode("landscape")}}>Historical maps</button>
+        <button onClick={()=>{closePanel();mapRef.current?.easeTo({bearing:0,pitch:0})}}>Reset north</button>
+      </section>
+    </ResearchLayers>
+    {!offMap&&panel&&panel!=="layers"&&!props.inspection&&<aside id="map-site-inspector" className={`map-inline-panel map-panel-${panel}`} aria-label="Site reference panel"><header>{panel==="history"?<strong>Historical maps</strong>:<nav aria-label="Site reference views">{([['overview','Site'],['plan','Plan'],['photos','Photos'],['sources','Sources']] as const).map(([id,label])=><button key={id} aria-pressed={panel===id} onClick={()=>setPanel(id)} hidden={id==="plan"&&!plan}>{label}</button>)}</nav>}<button aria-label="Close site reference panel" onClick={()=>setPanel(null)}><X size={19}/></button></header><div className="map-inspector-context"><strong>{title}</strong><span>{locationLabel}</span>{selectedFeature&&<output aria-label="Selected site feature">Selected · {selectedFeature.label}</output>}</div><div className="map-inline-body">
+      {panel==="overview"&&<section className="flow-details">
+        <h2>Entry {entry.id} · {entry.title}</h2>
+        {entry.candidates.length>1&&<label>Candidate
+          <select aria-label="Selected candidate" value={focusId??""} onChange={e=>props.onChoose(entry.id,e.target.value)}>
+            {entry.candidates.map(c=><option key={c.placeId} value={c.placeId}>{places.find(p=>p.id===c.placeId)?.shortName} · {c.status}</option>)}
+          </select></label>}
+        <p>{identification}.</p>
+        {!modelAvailable&&selectedPlace?.lat!=null&&<button onClick={()=>{closePanel();requestAnimationFrame(inspectSite)}}>Focus on map</button>}
+        {mappedCandidates.length>1&&<button onClick={()=>{closePanel();requestAnimationFrame(fitEntry)}}>Fit mapped candidates</button>}
+        <button onClick={()=>inspectEvidence("compare")}>Compare candidates &amp; evidence</button>
+        {modelAvailable&&plan?<><h3>3D site view</h3>
+          <p>{plan.source}</p>
+          <button onClick={()=>{closePanel();requestAnimationFrame(inspectSite)}}>View model</button>
+          <button disabled={siteState!=="ready"} onClick={()=>void enterWalk()}>Walk</button>
+          {modelSettings}</>:<p>3D site view unavailable for this comparison.</p>}
+        <button onClick={onText}>Read entry {entry.id}</button>
+      </section>}
       {panel==="plan"&&registeredPlansAt(focusId).length>0&&<button className="map-plan-overlay-button" onClick={()=>{
         const sheets=registeredPlansAt(focusId);
         const sheet=sheets.find(item=>item.id===plan?.id)??sheets[0];
@@ -525,10 +548,10 @@ export default function AtlasMap(props:Props) {
       }}>Overlay site plan on map</button>}
       {panel==="plan"&&plan&&<SiteReference place={selectedPlace} plan={plan} featureId={localFeature} restoreNonce={props.restoreNonce??0} viewport={planViewport} onViewport={setPlanViewport} onFeature={selectFeature} onPlan={id=>props.onPlan?.(id)} onRead={id=>{onEntry(id);onMode("scroll");}}/>}
       {panel==="photos"&&<><GroundView key={focusId} place={selectedPlace} entry={entry} places={places} onPlace={onPlace}/><MapVideoReferences key={focusId} placeId={focusId}/></>}
-      {panel==="sources"&&<>{modelSettings}<MapSourceReferences key={plan?.id??focusId} plan={plan} placeId={focusId} assumptions={siteRuntime.current?.model.assumptions??[]} entry={entry} onInspect={props.onInspect?inspectEvidence:undefined}/></>}
+      {panel==="sources"&&<><MapSourceReferences key={plan?.id??focusId} plan={plan} placeId={focusId} assumptions={siteRuntime.current?.model.assumptions??[]} entry={entry} onInspect={props.onInspect?inspectEvidence:undefined}/></>}
       {panel==="history"&&<Suspense fallback={<p>Opening historical imagery…</p>}><LandscapeView entry={entry} place={selectedPlace} onDossier={()=>setPanel("sources")}/></Suspense>}
     </div></aside>}
-    {mode==="scene"&&<SceneView key={entry.id} entry={entry} onEntry={onEntry} onText={onText}/>}
+    {mode==="scene"&&<SceneView key={entry.id} entry={entry} placeId={focusId} onText={onText}/>}
     {mode==="scroll"&&<ScrollView entry={entry} entries={entries} places={Object.fromEntries(places.map(p=>[p.id,p]))} onEntry={onEntry} photograph={props.scrollPhoto} onPhotograph={props.onScrollPhoto} column={props.scrollColumn} onColumn={props.onScrollColumn} object3d={props.scroll3d} onObject3d={props.onScroll3d} onInspect={props.onInspect}/>}
   </section>;
 }
