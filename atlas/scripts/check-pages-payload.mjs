@@ -14,7 +14,14 @@ assert(bytes<1024**3,'The Pages output must stay below 1 GiB');
 for(const directory of ['atlas','research','images','private-media'])assert(!published.some(p=>p.startsWith(directory+'/')),directory+' archive leaked into the published output');
 // The WSRP 1988 photographs belong only to the access-controlled build.
 assert(!published.some(p=>/(^|\/)(wsrp|media)\//.test(p)||p.endsWith('.enc')),'Protected images or encrypted media leaked into the public Pages output');
-for(const name of ['index.html',...files(root+'atlas-site').map(p=>'atlas-site/'+p)]){
+const built=files(root+'atlas-site').map(p=>'atlas-site/'+p);
+assert.deepEqual(published.filter(p=>p.startsWith('atlas-site/')).sort(),built.sort(),'Stale or missing Atlas files');
+for(const name of ['inventory.html','candidate-register.html','minecraft/index.json']){
+ assert(built.includes('atlas-site/'+name),'Missing reviewed Pages asset: '+name);
+}
+assert(!built.some(name=>/^atlas-site\/(?:context|introduction|research)\//.test(name)||name==='atlas-site/reviewed-map.html'),
+ 'Unreviewed legacy assets or alternate map in the Pages tree');
+for(const name of ['index.html',...built]){
  assert(existsSync(output+'/'+name),'Missing published app file: '+name);
  assert(readFileSync(output+'/'+name).equals(readFileSync(root+name)),'Jekyll changed app bytes: '+name);
 }

@@ -4,6 +4,8 @@ import type {Map as LibreMap, ErrorEvent as MapErrorEvent, MapLayerMouseEvent, R
 import {archiveImagery} from "./atlas-archive-imagery";
 import {geographicPlans, geographicResearchFeatures} from "./atlas-geographic-plans";
 import "./atlas-research-layers.css";
+import type {ReactNode} from "react";
+import sheets from "./atlas-survey-sheets.json";
 
 const prefix = "atlas-research-";
 const photoId = prefix + "photo";
@@ -14,6 +16,7 @@ const base = import.meta.env?.BASE_URL ?? "/";
 type Bounds = [number, number, number, number];
 type Raster = RasterSourceSpecification | ImageSourceSpecification;
 type Props = {
+  children: ReactNode;
   map: LibreMap | null;
   visible: boolean;
   site: string | null;
@@ -84,7 +87,21 @@ function Range({name,value,change}:{name:string;value:number;change:(x:number)=>
   </label>;
 }
 
-export default function ResearchLayers({map,visible,site,plan,setPlan,open,close,onSummary}:Props) {
+export default function ResearchLayers({children,map,visible,site,plan,setPlan,open,close,onSummary}:Props) {
+  const [number,setNumber] = useState("");
+  const extent = sheets.find(row=>row.number===number);
+  useEffect(()=>{
+    if (!map || !extent) return;
+    const id = prefix+"asi-sheet";
+    const [w,s,e,n] = extent.bounds;
+    map.addSource(id,{type:"geojson",data:{type:"Feature",properties:{},
+      geometry:{type:"LineString",coordinates:[[w,s],[w,n],[e,n],[e,s],[w,s]]}}});
+    map.addLayer({id,type:"line",source:id,paint:{"line-color":"#cf6938","line-width":3,"line-dasharray":[3,2]}}, "precision-fill");
+    return ()=>{
+      if(map.getLayer(id))map.removeLayer(id);
+      if(map.getSource(id))map.removeSource(id);
+    };
+  },[map,extent]);
   const [photo,setPhoto] = useState("");
   const [photoOpacity,setPhotoOpacity] = useState(95);
   const [planOpacity,setPlanOpacity] = useState(70);
@@ -97,9 +114,9 @@ export default function ResearchLayers({map,visible,site,plan,setPlan,open,close
   const photoLayer = useRaster(map,photoId,image?.source,photoOpacity);
   const sheetLayer = useRaster(map,planId,planSources.get(plan),planOpacity);
   useEffect(()=>{
-    const labels=[image?.title,sheet?.title,observations?"Research observations":null].filter(Boolean);
+    const labels=[extent && "ASI sheet "+extent.number,image?.title,sheet?.title,observations?"Research observations":null].filter(Boolean);
     onSummary(labels.join(" · "));
-  },[image,sheet,observations,onSummary]);
+  },[image,sheet,observations,extent,onSummary]);
   useEffect(()=>{
     if (!map || !observations) return;
     map.addSource(featuresId,{type:"geojson",data:geographicResearchFeatures});
@@ -138,6 +155,22 @@ export default function ResearchLayers({map,visible,site,plan,setPlan,open,close
   return <aside className="research-layer-panel map-inline-panel" aria-label="Map layers">
     <header><strong>Map layers</strong><button type="button" onClick={close} aria-label="Close map layers">Close</button></header>
     <div className="research-layer-body">
+      {children}
+      <section><h3>Survey sheets</h3>
+        <label>Archaeological Survey of Israel
+          <select aria-label="ASI sheet extent" value={number} onChange={event=>{
+            const value=event.target.value;
+            setNumber(value);
+            const item=sheets.find(row=>row.number===value);
+            if(item)fitResearchBounds(map,item.bounds as Bounds);
+          }}>
+            <option value="">No sheet outline</option>
+            {sheets.map(row=><option key={row.number} value={row.number}>{row.number} · {row.name}</option>)}
+          </select>
+        </label>
+        {extent && <p>{extent.method}. The dashed outline marks the sheet boundary. It does not establish field coverage or identity.</p>}
+        <p>For survey results, open Explore → Sources.</p>
+      </section>
       <section><h3>Aerial imagery</h3><label>Flight or survey<select value={photo} onChange={e=>{
         const id=e.target.value;setPhoto(id);const item=archiveImagery.find(x=>x.id===id);if(item && map){
           const coverage=item.source.type==="raster" && item.source.bounds || item.bounds;
@@ -159,7 +192,7 @@ export default function ResearchLayers({map,visible,site,plan,setPlan,open,close
         <a href={sheet.sourceUrl} target="_blank" rel="noreferrer">{sheet.credit}</a></div>
         {sheetLayer.error&&<p role="status">Plan image could not load. <button onClick={sheetLayer.retry}>Retry plan</button></p>}</>}
       </section>
-      <section><label className="research-layer-check"><input type="checkbox" checked={observations} onChange={e=>setObservations(e.target.checked)}/>Mapped research observations</label>
+      <section hidden={!geographicResearchFeatures.features.length}><label className="research-layer-check"><input type="checkbox" checked={observations} onChange={e=>setObservations(e.target.checked)}/>Mapped research observations</label>
         {observations&&<><label>Find a feature<select value={record} onChange={e=>{
           const id=e.target.value;setRecord(id);const item=geographicResearchFeatures.features.find(f=>f.properties.id===id);
           if(item){const g=item.geometry;const coords=g.type==="Point"?[g.coordinates]:g.type==="Polygon"?g.coordinates.flat():g.coordinates;

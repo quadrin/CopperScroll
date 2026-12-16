@@ -37,7 +37,7 @@ const nav=compile('../app/atlas-navigation.ts');
 const contextRoutes=compile('../app/atlas-context-routes.ts');
 const siloamReading=compile('../app/atlas-siloam-reading.ts');
 const siloamNav=compile('../app/atlas-siloam-navigation.tsx','',{'./atlas-siloam-reading':siloamReading});
-const siteNav=compile('../app/atlas-site-nav.tsx','',{'./atlas-navigation':nav,'./atlas-context-routes':contextRoutes,'./atlas-siloam-navigation':siloamNav});
+const siteNav=compile('../app/atlas-site-nav.tsx','',{'./atlas-view-options.json':JSON.parse(readFileSync(new URL('../app/atlas-view-options.json',import.meta.url))),'./atlas-navigation':nav,'./atlas-context-routes':contextRoutes,'./atlas-siloam-navigation':siloamNav});
 const components=compile('../app/atlas-kb.tsx','',{'./atlas-kb-model':model,'./atlas-kb-filters-model':filters});
 const render=(c,props)=>renderToStaticMarkup(createElement(c,props));
 const onSelect=()=>{};
@@ -90,7 +90,7 @@ const recordSearch=render(components.RecordSearch,{i,onSelect});assert.ok(record
 // One immutable snapshot/index serves map and reader context panels.
 const secacahData=JSON.parse(readFileSync(new URL('../app/atlas-secacah-comparison.json',import.meta.url),'utf8'));
 const secacah=compile('../app/atlas-secacah-comparison.tsx','',{'./atlas-secacah-comparison.json':secacahData});
-const contextual=compile('../app/atlas-context-evidence.tsx','',{'./atlas-kb-model':model,'./atlas-kb':components,'./atlas-secacah-comparison':secacah,'./atlas-components':{EvidenceComponents:()=>null},'./atlas-data.json':catalogue,'./atlas-kb.json':data});
+const contextual=compile('../app/atlas-context-evidence.tsx','',{'./atlas-selection':compile('../app/atlas-selection.ts'),'./atlas-kb-model':model,'./atlas-kb':components,'./atlas-secacah-comparison':secacah,'./atlas-components':{EvidenceComponents:()=>null},'./atlas-data.json':catalogue,'./atlas-kb.json':data});
 const loading=contextual.loadContextEvidence(),sameLoading=contextual.loadContextEvidence();assert.equal(loading,sameLoading);
 const cached=await loading;assert.equal(await contextual.loadContextEvidence(),cached);
 const contextProps={entryId:'25',view:'compare',onView(){},onRecord(){}};
