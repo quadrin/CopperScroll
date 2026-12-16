@@ -6,6 +6,16 @@ The reviewed public snapshot contains evidence metadata and source pointers. It 
 
 Browse all 61 entries and their candidate places from the map, or read all twelve columns in Scroll. Map holds plans, photographs, historical imagery, assessments and complete site records. Scroll holds transcription, readings, attestations and passage sources. The same canonical evidence register supplies both.
 
+## Interactive homepage
+
+The moving copper illustration follows the 181 lines of 3Q15 in column order. Click or tap for a word meaning. Choose **Sentence** or double-click for the English sentence. With the scroll focused, use the horizontal arrows, Enter for a word and Shift+Enter for a sentence. Drag or use Shift and the arrows for an exact range. The card fits the left margin where possible and never changes line spacing. Close it with Escape, a click on bare copper or scrolling. The menu includes the page sound switch. Reduced motion holds the spotlight still and skips page turns.
+
+The [text adapter](app/atlas-landing-text.ts) uses the same [edition](app/atlas-text.json) as the Scroll view. The opening contextual readings match spans of the English sentence. Other short glosses come from the Atlas glossary. The 25 words or groups without independent meanings show “Translation unavailable”. The 70 sentence ranges follow the English punctuation, with five verified breaks within lines. The display uses the edition’s damaged readings, omits cancellations and leaves spaces for unreadable or supplied lettering and unverified numeral shapes. The lettering, layout and light are modern illustrations. No photographic alignment is implied.
+
+Surface adapted from *Copper Scroll Experimental Approaches*. Transcription and morphology by Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, [ETCBC DSS 2.0.1](https://github.com/ETCBC/dss), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Conversion by Jarod Jacobs, Martijn Naaijer and Dirk Roorda.
+
+The checked-in Pages entry points load a separately compiled landing module through an import map. It reuses that snapshot’s React runtime, navigation and edition. The regular Pages build compiles the same React source directly and replaces these static entry points. From `atlas/`, run `node --test app/atlas-landing-text.test.mjs` and point `ATLAS_TEST_ORIGIN` at the local build for `node scripts/check-landing-browser.mjs`.
+
 ## Textual scenes
 
 The central atlas surface includes a **Scene** tab beside Map, Terrain and Photos. Entries 11 and 25 have plan/cutaway models with a depth-trace animation, an exploratory metres-per-cubit control and explicit architecture/origin assumptions. Entry selection synchronizes the register and reading folio. Other entries offer links to these examples. The source is `app/atlas-scene.tsx`; scenes add no archaeological coordinates, dates or confidence changes. Direct links use `#entry-11/scene` and `#entry-25/scene`.
