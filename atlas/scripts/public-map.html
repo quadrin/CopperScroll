@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copper Scroll Atlas</title>
+<style>body{background:#faf8f2;color:#272922;font:1rem/1.55 system-ui;max-width:68rem;margin:auto;padding:1rem 1.5rem}h1,h2{font-family:Georgia,serif}main{display:grid;grid-template-columns:minmax(18rem,1fr) minmax(18rem,1fr);gap:2rem}label,select{display:block;margin:.4rem 0}select{max-width:100%;padding:.4rem}svg{width:100%;max-height:64vh;background:#efeee5;border:1px solid #b7b5a7}circle{fill:#96754b;opacity:.8}circle.selected{fill:#844027;stroke:#272922;stroke-width:2}img{max-width:100%;height:auto}a{color:#704627}@media(max-width:48rem){main{grid-template-columns:1fr}} </style>
+<header><h1>Copper Scroll Atlas</h1><p>Candidate localities · register v102 · 15 December 2026</p><a id="register" href="candidate-register.html">Read the candidate register</a> · <a href="inventory.html">All map and survey records</a></header>
+<main><section><h2>Location index</h2><label>ASI source sheet<select id="sheet"><option value="">Candidate anchors</option></select></label><p id="method"></p><svg id="map" viewBox="0 0 480 540" aria-label="Regional index of geographic anchors, north up" role="img"></svg><small>North up. Larger circles represent regional comparisons. Overlapping symbols can be selected from the candidate list.</small></section>
+<section><label>Scroll entry<select id="entry"></select></label><label>Candidate<select id="place"></select></label><article aria-live="polite"><h2 id="name"></h2><p id="location"></p><p id="rating"></p><p id="note"></p><h3>Survey evidence</h3><a id="inventory" href="inventory.html">Source inventory for this entry</a><p id="survey"></p><p><a href="https://doi.org/10.5281/zenodo.17285091">Villages to Empires v1.2</a> · project extent audit, 17 November 2026. An intersection describes the source index; field coverage is unknown.</p><details><summary>Historical cave and tomb inventories</summary><p>The 1952 cave-survey map yielded 27 legible numbered observations. Some printed numbers are uncertain. Later IAA records are separate comparisons. The original Jerusalem tomb-sector join linked 216 of 226 extracted positions within selected sectors. Other sectors were outside that selection. These inventory counts establish no entry-level identification. Sources: de Vaux, RB 60 (1953), pl. XX; DJD III (1962), pp. 6–12; register v102, B01 and B03.</p></details><h3>Site view</h3><div id="model"></div></article></section></main>
+<script type="application/json" id="meshes">__MESHES__</script>
+<script type="application/json" id="records">__RECORDS__</script>
+<script>
+__MODEL_VIEWER__
+const records=JSON.parse(document.querySelector('#records').textContent);
+const get=id=>document.getElementById(id);
+const ns='http://www.w3.org/2000/svg';
+const entry=get('entry'), place=get('place'), map=get('map');
+for(const row of records.entries) entry.add(new Option('E'+row.entry+' · '+row.title,row.entry));
+function element(tag,attrs) {
+  const node=document.createElementNS(ns,tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  return node;
+}
+const mapped=Object.entries(records.places).filter(([,p])=>p.point);
+const xs=mapped.map(([,p])=>p.point[0]), ys=mapped.map(([,p])=>p.point[1]);
+const west=Math.min(...xs), east=Math.max(...xs), south=Math.min(...ys), north=Math.max(...ys);
+const scale=Math.min(420/((east-west)*Math.cos((north+south)*Math.PI/360)),480/(north-south));
+const project=([lon,lat])=>[240+(lon-(west+east)/2)*Math.cos((north+south)*Math.PI/360)*scale,270+((north+south)/2-lat)*scale];
+for(const [id,p] of mapped){
+  const [cx,cy]=project(p.point);
+  const dot=element('circle',{cx,cy,r:p.state==='regional'?8:4,'data-place':id});
+  const title=element('title',{});title.textContent=p.label;dot.append(title);map.append(dot);
+  dot.onclick=()=>{const row=records.entries.find(r=>r.candidates.some(c=>c.placeId===id&&!c.decision));if(row){entry.value=row.entry;selectEntry(id);}};
+}
+for(const sheet of records.sheets) get('sheet').add(new Option('ASI '+sheet.number+' · '+sheet.name,sheet.number));
+function drawSheet(){
+  map.querySelector('rect')?.remove();map.setAttribute('viewBox','0 0 480 540');
+  const sheet=records.sheets.find(s=>s.number===get('sheet').value);
+  get('method').textContent='';
+  if(!sheet)return;
+  const [w,s,e,n]=sheet.bounds, [x,y]=project([w,n]), [x2,y2]=project([e,s]);
+  map.prepend(element('rect',{x,y,width:x2-x,height:y2-y,fill:'#72947b', 'fill-opacity':0.18,stroke:'#48654b'}));
+  const left=Math.min(0,x-15),top=Math.min(0,y-15);
+  map.setAttribute('viewBox',[left,top,Math.max(480,x2+15)-left,Math.max(540,y2+15)-top].join(' '));
+  get('method').textContent='ASI sheet catalogue envelope. Project reading of the sheet introduction: '+sheet.method+'. This statement has its own survey scope; the rectangle alone cannot establish field coverage.';
+}
+get('sheet').onchange=drawSheet;
+function selectEntry(requested){
+  const row=records.entries.find(r=>r.entry===entry.value);
+  place.replaceChildren();
+  for(const c of row.candidates) place.add(new Option(records.places[c.placeId].label+(c.decision?' (eliminated)':''),c.placeId));
+  const active=row.candidates.find(c=>!c.decision);
+  place.value=row.candidates.some(c=>c.placeId===requested)?requested:active?.placeId??'';
+  place.disabled=!row.candidates.length;
+  render();
+}
+function render(){
+  const row=records.entries.find(r=>r.entry===entry.value), c=row.candidates.find(c=>c.placeId===place.value);
+  const p=records.places[place.value];
+  for(const dot of map.querySelectorAll('circle'))dot.classList.toggle('selected',dot.dataset.place===place.value);
+  get('inventory').href='inventory.html?entry='+row.entry;
+  get('register').href='candidate-register.html#E'+row.entry;
+  get('name').textContent=p?.label??'Unplaced entry';
+  get('location').textContent=(p?{public:'Published site anchor',regional:'Regional locator',withheld:'Location withheld',unresolved:'Location unresolved'}[p.state]:'Location unresolved')+(p?.reason?' · '+p.reason:'');
+  get('rating').textContent=c?[c.label,c.components+' (reading/place/feature/date)',c.decision?'Eliminated for this entry · '+c.decision:''].filter(Boolean).join(' · '):'No adopted candidate.';
+  get('note').textContent=[row.note,row.dispute].filter(Boolean).join(' ');
+  get('survey').textContent=(p?.extent==null?'No historical anchor audited for this comparison.':p.extent?'Historical anchor intersects a source extent.':'Historical anchor falls outside the indexed extents.')+' The 19 November ASI screen tagged '+row.tags+' of 210 descriptions for E'+row.entry+'. Tags can overlap and supply no site identification.';
+  const panel=get('model');panel.replaceChildren();panel.dataset.model=c?.model?.id??'';
+  if(!c?.model){panel.textContent='3D site view unavailable for this comparison.';return;}
+  const img=new Image();img.src='register-models/'+c.model.id+'.png';img.alt='Oblique site-model view of '+p.label;
+  const caption=document.createElement('p');caption.textContent=c.model.source+' · Fixed view of the published reconstruction. Site attribution remains conditional.';panel.append(img,caption);
+  const button=document.createElement('button');button.textContent='Open rotatable 3D view';
+  button.onclick=async()=>{button.disabled=true;try{await showModel(panel,c.model.id);}catch{button.textContent='Interactive view unavailable · cited still shown';}};
+  panel.append(button);
+}
+entry.onchange=()=>selectEntry();place.onchange=render;
+const initial=location.hash.match(/^#(?:entry-|E)(\d+a?)(?:\/.*)?$/);
+if(initial&&records.entries.some(r=>r.entry===initial[1])) entry.value=initial[1];
+selectEntry();
+</script></html>

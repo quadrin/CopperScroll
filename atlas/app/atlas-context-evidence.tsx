@@ -1,5 +1,6 @@
 "use client";
 
+import { defaultCandidate } from "./atlas-selection";
 import {lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {ArrowLeft} from 'lucide-react';
 import {index,entryContext,type KBData,type KBIndex} from './atlas-kb-model';
@@ -44,7 +45,7 @@ export default function ContextEvidence({entryId,view,record,placeId,onView,onRe
    : candidates;
  const selected=record?i.by.get(record):undefined;
  const assessment=(catalogue.entries as Entry[]).find(item=>item.id===entryId);
- const assessedPlace=placeId||assessment?.candidates[0]?.placeId;
+ const assessedPlace=placeId||defaultCandidate(assessment?.candidates)?.placeId;
  // Keep the originating view mounted while inspecting records, preserving its
  // chosen comparison branch, expanded candidate and source scope for Back.
  const contentView=view==='record'?previousView.current:view;

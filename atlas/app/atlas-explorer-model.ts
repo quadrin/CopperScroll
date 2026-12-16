@@ -21,7 +21,7 @@ export type ExplorerState = {
  inspection?:InspectionView|null;
  camera?: Camera; viewport?: Viewport; photoViewport?: Viewport; scrollTop?: number; scrollColumn?: number;
 };
-export const initialExplorer: ExplorerState = { entryId: "21", placeId: "kh_qumran", mode: "site", planId: "qumran-ilan", featureId: null, siteView: "plan", scrollPhoto: false, workbench: null, recordId: null };
+export const initialExplorer: ExplorerState = { entryId: "21", placeId: "kh_qumran", mode: "site", planId: "qumran-settlement", featureId: null, siteView: "plan", scrollPhoto: false, workbench: null, recordId: null };
 export function archaeologyForPlace(entryId:string,placeId:string|null):ExplorerState {
  return {...initialExplorer,entryId,placeId,mode:"site",planId:plansForPlace(placeId)[0]?.id??null,featureId:null};
 }
@@ -46,7 +46,7 @@ export function explorerFromHash(hash: string, primaryPlace: (id: string) => str
   const params=new URLSearchParams(parts[1]);
   const keys=[...params.keys()],placeId=params.get("place"),inspection=params.get('inspect'),record=params.get('record');
   if(!keys.length||new Set(keys).size!==keys.length||keys.some(key=>!['place','inspect','record','reading','subject','feature'].includes(key)))return null;
-  if(params.has('place')&&(!placeId||!atlasData.places.some(place=>place.id===placeId)))return null;
+  if(params.has('place')&&(!placeId||!atlasData.places.some((place:{id:string})=>place.id===placeId)))return null;
   if(params.has('inspect')&&!isInspectionView(inspection))return null;
   if(params.has('record')&&(!inspection||!record))return null;
   const parsed=explorerFromHash(parts[0],primaryPlace);
