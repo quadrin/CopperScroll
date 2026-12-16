@@ -715,19 +715,20 @@
    "מנס"
   ],
   "R": {
-   "level": "u",
+   "level": 1,
    "limiting_word": "המסבא / המעבא",
-   "basis": "Puech (samekh, 'assured' from new photographs) and Lefkovits (המסבא, 'staircase', p. 90) read a staircase; Milik reads ayin, a mine (1960) or foundry (1962). Lefkovits reports that Baker's drawing is ambiguous between ayin and samekh, Milik's has ayin and Allegro's samekh (p. 91). One edition dissents; no plate check covers the word. The pit word also varies (בשוא / בשיא).",
+   "basis": "The CT2/CT3 check of I 13 leaves samekh and ayin unresolved. Puech and Lefkovits read a stair; Milik reads a mine or foundry. The checked sign remains ambiguous.",
    "sources": [
     "text/readings.json e5-stair (line 722; Puech 2006 pp. 182-183, 2015 pp. 26, 36)",
     "research/text/edition_confusions/variants.csv V0070-V0081 (I 13)",
     "tables/landmark_lexicon_index.csv lines 50 (mesibbah, medium), 81 (manos, low)",
     "text/readings.json e5-stair (Lefkovits 2000 pp. 90-93)",
-    "registration/lefkovits2000_items3_5_7_extracted.md"
+    "registration/lefkovits2000_items3_5_7_extracted.md",
+    "Project register v102, 15 Dec 2026, E05; decision B530 (15 Dec, 04:17 UTC)"
    ],
-   "previous_level": 2,
-   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
-   "provisional": true
+   "previous_level": "u",
+   "a1": "Checked ambiguous anchor, level 1 under rubric A1.",
+   "provisional": false
   },
   "P": {
    "level": "u",
@@ -775,6 +776,7 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
+   "R",
    "F"
   ],
   "decisive_next": "A recorded staircase (spiral or tower) with a pit or chamber at its head under the Temple Mount, with a date (Gibson and Jacobson 1996 catalogue Nos. 1-19 read 22 Oct without one; Ch. 6 and Nos. 20-48 remain); P stays limited by the unplaced name Manos.",
@@ -785,10 +787,10 @@
    "16 Oct 2026: R 1→2 after Lefkovits 2000 pp. 90-93 was read (two of three editions read samekh)",
    "17 Oct 2026: new source read under the frozen tests; no level change",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P1 F1 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P1 F1 D2, weak.",
+   "Project register v102, 15 Dec 2026, E05; decision B530 (15 Dec, 04:17 UTC)"
   ],
   "open": [
-   "R",
    "P"
   ]
  },
@@ -1800,7 +1802,7 @@
   "lines": "IV 3-5",
   "candidate": "tell_es_sultan",
   "candidate_name": "Tell es-Sultan (Old Jericho, Elisha's spring)",
-  "atlas_status": "possible",
+  "atlas_status": "eliminated",
   "atlas_confidence": "low",
   "anchor_words": [
    "אמא",
@@ -4998,7 +5000,7 @@
   "lines": "VIII 8-9",
   "candidate": "hyrcania",
   "candidate_name": "Hyrcania (Kh. el-Mird) and its aqueducts",
-  "atlas_status": "possible",
+  "atlas_status": "eliminated",
   "atlas_confidence": "low",
   "anchor_words": [
    "יגר (dam sense)",
@@ -5701,7 +5703,7 @@
   "lines": "IX 7-9",
   "candidate": "natuf",
   "candidate_name": "ʿAin en-Naṭuf, Wadi Khareitun (cave of St Chariton)",
-  "atlas_status": "possible",
+  "atlas_status": "eliminated",
   "atlas_confidence": "low",
   "anchor_words": [
    "החורין",

@@ -1,0 +1,138 @@
+/* Keep the reading surface independent of the map's single navigation row. */
+.atlas-shell.unified-atlas:has(.flow-header) {
+  --ink:#203e36; --paper:#fffdf8; --line:#dbddd4; --rust:#a14822;
+  --float:0 2px 4px #293c3010,0 10px 30px #23312616;
+  display:flex;flex-direction:column;height:100dvh;min-height:0;
+}
+.unified-atlas:has(.flow-header) > .unified-surface {flex:1;min-height:0;height:auto}
+.unified-atlas .atlas-site-nav.flow-header {
+  display:grid;grid-template-columns:1fr minmax(290px,420px) 1fr;
+  padding:0 24px;height:68px;min-height:68px;gap:16px;align-items:center;
+  background:var(--paper);border-bottom:1px solid var(--line);
+}
+.unified-atlas .flow-header .atlas-site-brand {justify-self:start;min-width:0}
+.unified-atlas .flow-header .atlas-search-trigger {
+  display:flex;align-items:center;justify-content:start;gap:10px;
+  background:#f3f3ec;border:1px solid var(--line);padding:0 14px;
+  color:#3e5048;border-radius:24px;font:500 15px/1.3 system-ui;
+  width:100%;height:44px;min-width:0;margin:0;
+}
+.unified-atlas .flow-header .atlas-search-trigger span {display:block}
+.flow-header .atlas-search-trigger kbd {margin-left:auto}
+.unified-atlas .flow-header .atlas-research-menu {justify-self:end;display:block;margin:0}
+.unified-atlas .flow-header .atlas-research-menu summary {width:44px;height:44px;justify-content:center;padding:0}
+.unified-atlas .flow-header .atlas-menu-pages {display:grid}
+.unified-atlas .flow-header .atlas-menu-pages strong {display:none}
+.unified-atlas :is(a,button,summary,select,input):focus-visible {
+  outline:3px solid #006890;outline-offset:2px;
+}
+.unified-atlas :is(.flow-dock,.flow-back,.flow-layers,.flow-zoom,.flow-exit,.flow-notice) {
+  position:absolute;z-index:14;background:var(--paper);color:var(--ink);
+  font:500 14px/1.35 system-ui;border:1px solid #29453526;box-shadow:var(--float);
+  border-radius:12px;box-sizing:border-box;
+}
+.unified-atlas :is(.flow-layers,.flow-back,.flow-exit,.flow-zoom button,.flow-dock button,.flow-dock a,.flow-details button) {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
+  min-height:44px;min-width:44px;text-decoration:none;font:600 14px/1.3 system-ui;
+}
+.unified-atlas :is(.flow-layers,.flow-back,.flow-exit){top:18px;padding:0 15px}
+.unified-atlas .flow-layers {right:18px}
+.unified-atlas :is(.flow-back,.flow-exit){left:18px}
+.unified-atlas .flow-zoom {top:76px;right:18px;display:grid;padding:2px}
+.flow-zoom button+button{border-top:1px solid var(--line)}
+.unified-atlas .flow-notice {bottom:7px;left:50%;transform:translateX(-50%);font-size:11px;box-shadow:none;border:none;background:#fffc;padding:2px 8px;white-space:nowrap}
+.unified-atlas .flow-dock {
+  bottom:calc(34px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  width:min(750px,calc(100% - 36px));display:flex;align-items:center;gap:18px;
+  padding:14px 18px 14px 10px;border-radius:18px;
+}
+.flow-choice,.flow-actions {display:flex;align-items:center;gap:8px}
+.flow-choice{flex:1;min-width:0}
+.flow-choice button {border-radius:50%;flex:none}
+.flow-choice button:disabled {opacity:.3;cursor:default}
+.flow-title {flex:1;min-width:0;display:grid;gap:3px}
+.flow-title > * {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow-title span {font-size:12px;color:var(--rust);font-weight:650}
+.flow-title strong {font:normal 23px/1.2 Georgia,serif;letter-spacing:-.025em}
+.flow-title small {color:#56645e;font-size:12px}
+.flow-actions > *, .flow-details button {
+  padding:0 15px;border-radius:9px;border:1px solid #cbd4cb;background:#fff;color:var(--ink);
+}
+.unified-atlas :is(.flow-zoom button,.flow-choice button,.flow-actions > *,.flow-layers,.flow-back,.flow-details button,.atlas-search-trigger):enabled:hover,
+.unified-atlas .flow-actions a:hover {background:#e6ece4}
+.unified-atlas .flow-actions .flow-explore {background:var(--ink);border-color:var(--ink);color:white}
+.unified-atlas .flow-actions .flow-explore:enabled:hover {background:#345a4f}
+.unified-atlas .map-surface .map-inline-panel {top:14px;right:14px;bottom:14px;width:min(410px,46%);border-radius:16px;box-shadow:var(--float)}
+.unified-atlas .map-surface .map-panel-history {width:min(620px,65%)}
+.flow-details {padding:20px;font:14px/1.55 system-ui;color:var(--ink)}
+.flow-details h2,.flow-details h3 {font:normal 21px/1.3 Georgia,serif;margin:0 0 14px}
+.flow-details h3 {margin:20px 0 8px}
+.flow-details p {margin:10px 0;color:#495a51}
+.flow-details select {display:block;background:white;border:1px solid #bccabc;border-radius:8px;width:100%;height:44px;margin:5px 0}
+.flow-details button,.flow-base > button {margin:5px 5px 0 0}
+.flow-details .map-model-settings {margin:12px 0}
+.flow-base .map-mode [role=tablist] {display:flex;width:100%;height:auto;gap:3px}
+.flow-base .map-mode [role=tab] {flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:4px;padding:4px;color:var(--ink);font-size:13px}
+.flow-base .map-mode [role=tab][aria-selected=true]{background:var(--ink);color:white}
+.flow-header .atlas-search-trigger:before {display:none}
+@media(max-width:800px) {
+  .unified-atlas .atlas-site-nav.flow-header {grid-template-columns:auto 1fr 44px;gap:8px;padding:0 10px;min-height:60px;height:60px}
+  .unified-atlas .flow-header .atlas-site-brand > span,.unified-atlas .flow-header .atlas-search-trigger kbd {display:none}
+  .unified-atlas .flow-header .atlas-site-brand {width:42px;display:flex;justify-content:center}
+  .unified-atlas .flow-header .atlas-search-trigger {font-size:14px;padding:0 11px;gap:7px}
+  .unified-atlas .flow-dock {width:min(440px,calc(100% - 20px));padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:11px;bottom:calc(30px + env(safe-area-inset-bottom))}
+  .flow-title {text-align:center}
+  .flow-title strong {font-size:20px}
+  .flow-actions > * {flex:1;padding:0 4px;white-space:nowrap}
+  .unified-atlas :is(.flow-layers,.flow-back,.flow-exit){top:10px;padding:0 12px}
+  .unified-atlas .flow-layers,.unified-atlas .flow-zoom {right:10px}
+  .unified-atlas .flow-zoom {top:64px}
+  .unified-atlas :is(.flow-back,.flow-exit) {left:10px}
+  .unified-atlas .map-surface .map-inline-panel {top:auto;bottom:6px;left:6px;right:6px;width:auto;height:min(60%,510px)}
+  .unified-atlas .map-inline-panel>header button {padding:5px}
+  .unified-atlas .flow-notice {font-size:10px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .unified-atlas .flow-dock {display:flex;width:calc(100% - 94px);bottom:8px;left:8px;transform:none;gap:6px;padding:8px}
+  .unified-atlas .flow-actions {flex:1}
+  .unified-atlas .map-surface .map-inline-panel {left:auto;right:4px;top:4px;height:auto;width:min(410px,70%)}
+  .unified-atlas .flow-notice {top:10px;bottom:auto}
+}
+.flow-header .atlas-research-menu>summary svg:first-child {display:block;transform:none}
+.atlas-shell.unified-atlas .map-surface .site-pin[data-label-left] .pin-label {left:auto;right:calc(50% + 15px)}
+.atlas-shell.unified-atlas .map-surface>.map-inline-panel {max-width:none}
+@media(min-width:801px){
+  .atlas-shell.unified-atlas .map-surface>.map-inline-panel {top:14px;max-width:46%}
+}
+@media(max-width:800px){
+  .atlas-shell.unified-atlas .map-surface>.map-inline-panel {height:min(55%,510px);width:100%;top:auto;bottom:0;left:0;right:0}
+  .atlas-shell.unified-atlas .map-surface .site-pin .pin-label {max-width:39vw}
+}
+
+.atlas-shell.unified-atlas .site-pin[data-reference]:not(.selected):not(:hover) .pin-label {
+  display:block;font:500 12px/1.2 system-ui;color:#435f54;background:#f1f4f0e6;
+  box-shadow:none;border:0;padding:3px;pointer-events:none;
+}
+.atlas-shell.unified-atlas .site-pin[data-place-id="jer_bethesda"]:not(.selected) .pin-label {
+  left:auto;right:calc(50% + 20px)
+}
+.atlas-shell.unified-atlas .site-pin[data-place-id="tell_es_sultan"]:not(.selected) .pin-label {
+  left:calc(50% + 22px);right:auto;top:calc(50% - 10px)
+}
+.flow-evidence,.unified-atlas .flow-sources .flow-survey {
+  color:#2d423b;font:14px/1.55 system-ui;overflow-wrap:anywhere;
+}
+.flow-evidence>section {border-top:1px solid #deded6;padding:14px 0 8px}
+.flow-evidence>section strong {font-size:16px}
+.flow-evidence p,.flow-survey p {margin:4px 0 10px}
+.flow-evidence a,.unified-atlas .flow-survey a {
+  display:inline-block;padding:9px 0;margin-right:16px;text-decoration:underline;
+  text-underline-offset:3px;color:#205d4b;font-weight:600;
+}
+.flow-evidence small {color:#635d50}
+.unified-atlas :is(.flow-evidence,.flow-sources) summary {cursor:pointer;padding:11px 0;border-top:1px solid #d9ddd4;font:600 14px/1.45 system-ui;color:#29483e}
+.unified-atlas .flow-survey h3 {margin:17px 0 9px;font:20px/1.3 Georgia,serif}
+.flow-walk-help summary {cursor:pointer;padding:4px}
+@media(min-width:801px){
+  .unified-atlas .atlas-context-sheet[data-evidence-view=compare]:has(.flow-evidence){width:min(520px,48vw);top:14px;bottom:14px}
+}

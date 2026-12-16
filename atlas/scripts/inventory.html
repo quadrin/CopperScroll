@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Map and survey inventory · Copper Scroll Atlas</title>
+<style>body{max-width:75rem;margin:2rem auto;padding:0 1rem;background:#faf8f2;color:#272922;font:1rem/1.5 system-ui}h1,h2{font-family:Georgia,serif}label{display:inline-block;margin:.3rem}select,input,button{font:inherit;max-width:100%}table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:.5rem;border-bottom:1px solid #ccc}small{display:block}a{color:#704627}#table{overflow:auto}</style>
+<a href="reviewed-map.html">Return to Atlas map</a><h1>Map and survey inventory</h1>
+<p>Public baseline 1fa3ad82 · register v102, 15 December 2026. Each row represents a source observation, catalogue relationship, asset or discovery lead. Source versions and cartographic derivatives can repeat a physical place. The entry filter gives the research scope; only adopted pairs and expressly documented concordances have an Atlas place ID.</p>
+<details><summary>What the inventory can establish</summary><p>The frozen cave table contains 635 cave units and 30 clusters. The 40 possible duplicate pairs are hypotheses. The later phase table repeats ten supplement IDs. The 1952 numbered catalogue covers 40 records; 27 have legible points in the historical layer. The IAA comparison uses 151 object IDs, with five siglum and eleven alias matches. Identity remains open for the other 135. Vulnerable locations are withheld across all these categories.</p><p>The source-discovery queue includes exact duplicate Git blobs and textual mentions. A queued reference may describe a map already indexed. It does not establish that an original was inspected or that another site was surveyed. Closing those gaps requires the original sheet or plate, edition and figure locator, survey numbering key, dated field coverage or excavation record, and suitable public reproduction rights. A model also needs a scaled plan and independently supported phase and height evidence.</p></details>
+<details><summary>Coverage and gaps · 2,057 unresolved discovery leads</summary>
+<p>Of 3,233 initial leads, 1,176 now have file or reference explanations. <a href="?status=Review%20lead">Review the remaining 1,419 public files and 638 register references</a>. Separate figure tables add 286 map or plan descriptions, 397 caption leads and 179 repeated rows.</p>
+<p>All 61 entries are represented. Of 99 entry–place pairs, 47 use public anchors, 15 use regional locators, 26 withhold locations, 8 remain unresolved and 3 are excluded. E41 has no pair. Report screens link 260 checks to 78 active pairs and four to excluded pairs. Another 112 checks have no current pair match.</p>
+<p>The older Atlas distribution contains 513 copies of source assets and 71 build files. Only 102 of those copies remain unchanged in reviewed inputs. File presence alone cannot establish map visibility. The Atlas offers 18 ASI sheet outlines from 153 catalogue sheets. Bounds do not measure field coverage.</p></details>
+<label>Inventory <select id="family"></select></label><label>Disposition <select id="status"></select></label><label>Entry <select id="entry"></select></label><label>Find record <input type="search" id="query"></label><p aria-live="polite" id="count"></p><div id="table"><table><thead><tr><th>Source record</th><th>Disposition</th><th>Atlas relationship</th></tr></thead><tbody></tbody></table></div><button id="prev">Previous</button> <button id="next">Next</button>
+<script id="data" type="application/json">__INVENTORY__</script><script>
+const {families,states,bases,rows}=JSON.parse(document.querySelector('#data').textContent);
+const get=id=>document.getElementById(id);
+for(const [id,values] of [['family',families],['status',states],['entry',[...new Set(rows.flatMap(r=>r[5].split(',')).filter(Boolean))].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b))]]){
+  get(id).add(new Option('All',''));for(const value of values)get(id).add(new Option(value,value));
+}
+let offset=0;
+function render(){
+  const q=get('query').value.trim().toLowerCase(), family=get('family').value,status=get('status').value,entry=get('entry').value;
+  const selected=rows.filter(([f,s,b,id,p,e])=>(!family||families[f]===family)&&(!status||states[s]===status)&&(!entry||e.split(',').includes(entry))&&(!q||[id,p,bases[b],families[f]].join(' ').toLowerCase().includes(q)));
+  const shown=selected.slice(offset,offset+40),body=document.querySelector('tbody');body.replaceChildren();
+  for(const [f,s,b,id,p,e] of shown){
+    const row=body.insertRow(),source=row.insertCell();source.textContent=id;
+    const familyLabel=document.createElement('small');familyLabel.textContent=families[f];source.append(familyLabel);
+    const state=row.insertCell();state.textContent=states[s];const note=document.createElement('small');note.textContent=bases[b];state.append(note);
+    const relation=row.insertCell();relation.textContent=[p,e?'Scope E'+e.split(',').join(', E'):''].filter(Boolean).join(' · ')||'No adopted place join';
+  }
+  get('count').textContent=selected.length+' records'+(shown.length?' · showing '+(offset+1)+'–'+(offset+shown.length):'');
+  get('prev').disabled=offset===0;get('next').disabled=offset+40>=selected.length;
+}
+for(const id of ['family','status','entry','query'])get(id).oninput=()=>{offset=0;render()};
+get('prev').onclick=()=>{offset-=40;render()};get('next').onclick=()=>{offset+=40;render()};
+for(const id of ['entry','status','family'])get(id).value=new URLSearchParams(location.search).get(id)??'';render();
+</script></html>
