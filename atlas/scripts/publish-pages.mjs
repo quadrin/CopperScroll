@@ -1,5 +1,12 @@
 import { readFile, writeFile, unlink } from "node:fs/promises";
 
+// A custom Vite destination is a preview. Never copy a stale distribution
+// to the repository homepage when the build has been redirected.
+if (process.env.ATLAS_SITE_OUT) {
+  console.log("Custom Atlas output. Skipping repository homepage preparation.");
+  process.exit(0);
+}
+
 const built = new URL("../../atlas-site/index.html", import.meta.url);
 const homepage = new URL("../../index.html", import.meta.url);
 const restrictedComparison = new URL("../../atlas-site/research/qumran-video-comparison.html", import.meta.url);

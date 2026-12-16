@@ -1,3 +1,4 @@
+import SurveyEvidence from "./atlas-survey-evidence";
 import {useState} from 'react';
 import LibraryReferences from './atlas-library-references';
 import references from './atlas-library-references.json';
@@ -5,7 +6,7 @@ import siteMedia from './atlas-site-media.json';
 import type {SitePlan} from './atlas-explorer-model';
 import type {Entry} from './atlas-types';
 import type {ContextEvidenceView} from './atlas-context-evidence';
-export type MapPanel='plan'|'photos'|'sources'|'history'|'layers'|null;
+export type MapPanel="overview"|'plan'|'photos'|'sources'|'history'|'layers'|null;
 type SiteVideo={id:string;title:string;channel?:string;note:string};
 type SiteModel={uid:string;title:string;author:string;license:string;downloadable:boolean;faces:number;note:string};
 const curatedVideos=siteMedia.videos as Record<string,SiteVideo[]>;
@@ -34,5 +35,5 @@ export function MapSourceReferences({plan,placeId,assumptions,entry,onInspect}:{
  const [scan,setScan]=useState<string|null>(null);
  const planRefs:Record<string,{sourceId:string;locator:string}[]>=references.planReferences;
  const files:Record<string,{driveId:string;title:string}>=references.sources;
- return <div className="map-media-references"><LibraryReferences planIds={plan?[plan.id]:[]} placeId={placeId}/>{plan&&<><h3>{plan.source}</h3><p>{plan.credit}</p><p>{plan.limit}</p>{(planRefs[plan.id]??[]).map(ref=><button key={ref.sourceId} onClick={()=>setScan(files[ref.sourceId].driveId)}>View library scan here</button>)}</>}{scan&&<><iframe title="Google Drive source scan" className="map-drive-scan" src={`https://drive.google.com/file/d/${scan}/preview`} allowFullScreen/><p>Drive access follows your account’s permissions.</p></>}{assumptions.length>0&&<details><summary>Model sources and assumptions</summary>{assumptions.map(a=><p key={a}>{a}</p>)}</details>}{onInspect&&<button className="map-evidence-link" onClick={()=>onInspect('dossier')}>Complete site record</button>}</div>;
+ return <div className="map-media-references flow-sources"><LibraryReferences planIds={plan?[plan.id]:[]} placeId={placeId}/>{plan&&<><h3>{plan.source}</h3><details><summary>Plan credit and limits</summary><p>{plan.credit}</p><p>{plan.limit}</p></details>{(planRefs[plan.id]??[]).map(ref=><button key={ref.sourceId} onClick={()=>setScan(files[ref.sourceId].driveId)}>View library scan here</button>)}</>}{scan&&<><iframe title="Google Drive source scan" className="map-drive-scan" src={`https://drive.google.com/file/d/${scan}/preview`} allowFullScreen/><p>Drive access follows your account’s permissions.</p></>}{assumptions.length>0&&<details><summary>Model sources and assumptions</summary>{assumptions.map(a=><p key={a}>{a}</p>)}</details>}<SurveyEvidence entryId={entry.id} placeId={placeId}/></div>;
 }

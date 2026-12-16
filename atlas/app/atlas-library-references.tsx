@@ -9,6 +9,7 @@ const missing: Record<string, string> = catalogue.missingPlanReferences;
 const sources: Record<string, LibrarySource> = catalogue.sources;
 
 export default function LibraryReferences({planIds,placeId,compact=false}:{planIds:string[];placeId?:string|null;compact?:boolean}) {
+ if(!catalogue.libraryUrl)return null;
  const refs=[...planIds.flatMap(id=>planReferences[id]??[]),...(placeId?placeReferences[placeId]??[]:[])];
  const distinct=refs.filter((ref,index)=>refs.findIndex(other=>other.sourceId===ref.sourceId&&other.locator===ref.locator)===index);
  const gaps=planIds.flatMap(id=>missing[id]?[missing[id]]:[]);

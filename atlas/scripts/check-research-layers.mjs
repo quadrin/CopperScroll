@@ -47,7 +47,14 @@ for(const feature of geographicResearchFeatures.features){
   const g=feature.geometry;
   (g.type==='Point'?[g.coordinates]:g.type==='Polygon'?g.coordinates.flat():g.coordinates).forEach(checkPoint);
 }
+const sheets=JSON.parse(readFileSync(new URL('atlas-survey-sheets.json',app),'utf8'));
+assert.equal(new Set(sheets.map(s=>s.number)).size,18);
+for(const {bounds:[west,south,east,north],method} of sheets){
+ checkPoint([west,south]);checkPoint([east,north]);assert(west<east&&south<north&&method);
+}
 const html=renderToStaticMarkup(React.createElement(ui.default,{map:null,visible:true,site:'jericho_palaces',plan:'jericho-stage-6',setPlan(){},open(){},close(){},onSummary(){}}));
-for(const label of ['Selected site','Stage 6','Imagery','Plan opacity','Fit plan','CORONA','HEXAGON','RAF','GeoMOLG','Mapped research observations'])
+assert.match(html,/aria-label="ASI sheet extent"/);
+for(const sheet of sheets)assert(html.includes('value="'+sheet.number+'"'));
+for(const label of ['Survey sheets','No sheet outline','Selected site','Stage 6','Imagery','Plan opacity','Fit plan','CORONA','HEXAGON','RAF','GeoMOLG','Mapped research observations'])
   assert(html.toLowerCase().includes(label.toLowerCase()),label);
 console.log(geographicPlans.length+' plan overlays, '+imagery.archiveImagery.length+' imagery layers and '+geographicResearchFeatures.features.length+' research geometries passed.');
