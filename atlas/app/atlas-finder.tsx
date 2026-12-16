@@ -1,6 +1,9 @@
 "use client";
+import { defaultCandidate } from "./atlas-selection";
 import {useEffect, useRef, useState} from 'react';
 import {ArrowRight, BookOpen, MapPin, Search, X} from 'lucide-react';
+import {plansForPlace} from "./atlas-explorer-model";
+import models from "./atlas-public-models.json";
 import data from './atlas-data.json';
 import {entryHash} from './atlas-navigation';
 import type {AtlasSection, SearchTarget} from './atlas-site-nav';
@@ -11,8 +14,8 @@ const regions = [
  ['region','Judean hills & north'],
 ];
 const places = data.places.map(place=>({
- ...place, entries:data.entries.filter(e=>e.candidates.some(c=>c.placeId===place.id)),
-})).sort((a,b)=>a.shortName.localeCompare(b.shortName));
+ ...place, entries:data.entries.filter(e=>e.candidates.some(c=>c.placeId===place.id && c.status!=="eliminated")),
+})).filter(p=>p.entries.length>0).sort((a,b)=>a.shortName.localeCompare(b.shortName));
 const byPlace=Object.fromEntries(places.map(p=>[p.id,p]));
 const normalize=(text:string)=>text.toLowerCase().normalize('NFD').replace(/\p{M}|['’ʿ]/gu,'').trim();
 
@@ -29,14 +32,17 @@ export default function AtlasFinder({active,entry,place,onSelect,onClose}:Props)
  const [region,setRegion]=useState('all');
  const [sites,setSites]=useState(false);
  const q=normalize(query);
- const number=q.match(/^(?:entry\s*|#)?(\d+a?)$/)?.[1];
+ const number=q.match(/^(?:entry\s*|e|#)?(\d+a?)$/)?.[1];
  const includes=(text:string)=>normalize(text).includes(q);
  const inRegion=(id:string)=>region==='all'||region===id||(region==='jericho'&&id==='qumran');
- const matchingPlaces=places.filter(p=>inRegion(p.region)&&includes(p.name+' '+p.shortName));
+ const allowed:Record<string,string[]>=models;
+ const eligible=(id:string,placeId?:string)=>region!=="models"||!!allowed[id]?.some(key=>
+  !placeId||plansForPlace(placeId).some(plan=>plan.id===key));
+ const matchingPlaces=places.filter(p=>(region==="models"?p.entries.some(e=>eligible(e.id,p.id)):inRegion(p.region))&&includes(p.name+' '+p.shortName));
  const entries=data.entries.filter(e=>{
-  if(!inRegion(e.region))return false;
+  if(region==="models"?!eligible(e.id):!inRegion(e.region))return false;
   if(number)return e.id.startsWith(number);
-  return includes([e.title,e.hebrew,e.description,e.lines,...e.candidates.flatMap(c=>[byPlace[c.placeId].name,byPlace[c.placeId].shortName])].join(' '));
+  return includes([e.title,e.hebrew,e.description,e.lines,...e.candidates.flatMap(c=>[byPlace[c.placeId]?.name,byPlace[c.placeId]?.shortName])].join(' '));
  });
  useEffect(()=>{
   const el=dialog.current!;
@@ -80,6 +86,7 @@ export default function AtlasFinder({active,entry,place,onSelect,onClose}:Props)
      title={sites?'Filter places by region':'Regions follow the editors’ placements and entry order. They are a model, not evidence.'}
      value={region} onChange={e=>setRegion(e.target.value)}>
      <option value="all">{sites?'All regions':'All entries'}</option>
+     <option value="models">With 3D views</option>
      <optgroup label={sites?'Regions':'Editors’ regions'}>
       {regions.map(([id,label])=><option key={id} value={id}>{label}</option>)}
      </optgroup>
@@ -96,20 +103,20 @@ export default function AtlasFinder({active,entry,place,onSelect,onClose}:Props)
     else buttons[next]?.focus();
    }}>
     {sites?matchingPlaces.map(p=>{
-     const linked=p.entries.find(e=>e.id===entry)??p.entries[0];
+     const linked=p.entries.find(e=>eligible(e.id,p.id)&&e.id===entry)??p.entries.find(e=>eligible(e.id,p.id))??p.entries[0];
      return <button key={p.id} onClick={()=>select({entryId:linked.id,placeId:p.id,mode:'2d'})}>
       <MapPin size={18}/><span><strong>{p.shortName}</strong>
-       <small>{p.lat===null?'No mapped coordinates · ':''}{p.entries.length>1?'Entries':'Entry'} {p.entries.map(e=>e.id).join(', ')}</small>
+       <small>{p.locationStatus==='withheld'?'Location withheld · ':p.lat===null?'Location unresolved · ':p.locationStatus==='regional'?'Regional locator · ':''}{p.entries.length>1?'Entries':'Entry'} {p.entries.map(e=>e.id).join(', ')}</small>
       </span><ArrowRight size={16}/>
      </button>;
     }):entries.map(e=>{
      const match=q&&!number?e.candidates.find(c=>matchingPlaces.some(p=>p.id===c.placeId)):undefined;
-     const candidate=match??e.candidates.find(c=>c.placeId===place)??e.candidates[0];
+     const candidate=defaultCandidate(e.candidates,region==="models"?e.candidates.find(c=>eligible(e.id,c.placeId))?.placeId:match?.placeId ?? place);
      const target=candidate?byPlace[candidate.placeId]:undefined;
-     return <button key={e.id} onClick={()=>select({entryId:e.id,placeId:candidate?.placeId,mode:onMap&&candidate?'2d':'scroll'})}>
+     return <button key={e.id} onClick={()=>select({entryId:e.id,placeId:candidate?.placeId,mode:onMap?'2d':'scroll'})}>
       <span className="finder-number">{e.id}</span>
       <span><strong>{e.title}</strong><small>{e.lines} · {target?.shortName??'Location unresolved'}</small></span>
-      {onMap&&candidate?<MapPin size={17}/>:<BookOpen size={17}/>}
+      {onMap?<MapPin size={17}/>:<BookOpen size={17}/>}
      </button>;
     })}
     {!count&&<div className="finder-empty"><p>No matching {sites?'places':'entries'}.</p><button onClick={()=>{setQuery('');setRegion('all');input.current?.focus();}}>Clear search and filters</button></div>}

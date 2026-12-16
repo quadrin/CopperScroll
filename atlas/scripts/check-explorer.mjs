@@ -8,7 +8,9 @@ const contextRoutes=module('../app/atlas-context-routes.ts');
 const plans=JSON.parse(readFileSync(new URL('../app/atlas-site-plans.json',import.meta.url),'utf8'));
 const {entries,places}=JSON.parse(readFileSync(new URL('../app/atlas-data.json',import.meta.url),'utf8'));
 const model=module('../app/atlas-explorer-model.ts',{'./atlas-siloam-reading':module('../app/atlas-siloam-reading.ts'),'./atlas-navigation':nav,'./atlas-site-plans.json':plans,'./atlas-data.json':{entries,places},'./atlas-context-routes':contextRoutes});
-const primary=id=>entries.find(e=>e.id===id)?.candidates[0]?.placeId??null;
+const {defaultCandidate}=module('../app/atlas-selection.ts');
+const primary=id=>defaultCandidate(entries.find(e=>e.id===id)?.candidates)?.placeId??null;
+const approved=JSON.parse(readFileSync(new URL('../app/atlas-public-models.json',import.meta.url),'utf8'));
 assert.equal(new Set(plans.map(p=>p.id)).size,plans.length);
 let roundtrips=0;
 for(const p of plans){
@@ -31,7 +33,17 @@ for(const p of plans){
 }
 for(const hash of ['#entry-61/site/qumran-ilan','#entry-21/site/unknown','#entry-21/site/qumran-ilan/unknown','#entry-21/site/qumran-ilan/D/photo/extra','#entry-21/site/qumran-ilan//photo'])assert.equal(model.explorerFromHash(hash,primary),null,hash);
 assert.equal(model.initialExplorer.mode,'site');
-assert.equal(model.initialExplorer.planId,'qumran-ilan');
+assert.equal(model.initialExplorer.planId,'qumran-settlement');
+assert(approved[model.initialExplorer.entryId].includes(model.initialExplorer.planId));
+for(const [entry,id] of Object.entries({16:'hyrcania',40:'beth_horon',41:null})){
+ assert.equal(model.explorerFromHash(nav.entryHash(entry,'2d'),primary)?.placeId,id);
+}
+for(const [entry,ids] of Object.entries(approved))for(const planId of ids){
+ const state=model.explorerFromHash('#entry-'+entry+'/site/'+planId+'/model',primary);
+ assert.equal(state?.planId,planId);
+ assert.equal(state.representation,'model');
+ assert(entries.find(e=>e.id===entry).candidates.some(c=>c.placeId===state.placeId && c.status!=='eliminated'));
+}
 const generic=model.explorerFromHash('#entry-27/site',primary);
 assert.equal(generic?.mode,'site');assert.equal(generic?.placeId,'jericho_area');assert.equal(generic?.planId,null);
 assert.equal(model.explorerFromHash('#entry-27',primary)?.mode,'site');

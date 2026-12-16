@@ -279,7 +279,34 @@ for entry in entries:
 editorial_model={'note':"Region, 'preferred' status, entry status and the low/medium confidence labels record the editors' placements and entry order. They are models to test, not evidence. The evidence components are the rating.",
                  'fields':['entries[].region','entries[].status','entries[].confidence','entries[].candidates[].status','entries[].candidates[].confidence'],
                  'rules':'https://github.com/quadrin/CopperScroll/blob/main/research/EVIDENCE_TIERS.md'}
+review = json.loads((root / 'register-v102.json').read_text(encoding='utf-8'))
+for pid, decision in review['locationReview'].items():
+    place = places[pid]
+    status = decision['status']
+    place['locationStatus'] = status
+    if status == 'public':
+        place['source'] += '; ' + decision['publicReference']
+        continue
+    place.update(name=decision['label'], shortName=decision['label'], note=decision['reason'],
+                 source=decision['source'])
+    if status == 'regional':
+        # Display cell centers at a tenth-degree resolution. Never serialize the input point here.
+        place.update(kind='area', lat=round(place['lat'], 1), lon=round(place['lon'], 1),
+                     precision='regional locator, approximately 10 km')
+    else:
+        place.update(kind='unplaced', lat=None, lon=None, precision=status)
+register_entries = {row['entry']: row for row in review['entries']}
+for entry in entries:
+    decisions = {row['placeId']: row['decision'] for row in register_entries[entry['id']]['candidates']
+                 if 'decision' in row}
+    for candidate in entry['candidates']:
+        if decision := decisions.get(candidate['placeId']):
+            candidate.update(status='eliminated', statusBasis=f'Register v102, decision {decision}')
+    if note := review['entryNotes'].get(entry['id']):
+        entry['caution'] += ' ' + note
+        entry['sources'] += f"; Project register v102, 15 December 2026, E{entry['id']}"
 out={'snapshot':'e3b51ce6523e947fe217a630d64fa16486fc3c7c','reviewDate':'12 October 2026','editorialModel':editorial_model,'entries':entries,'places':list(places.values())}
+out['registerReview'] = {'version': review['register'], 'date': review['date']}
 assert len(entries)==61 and len(places)==48
 assert all(c['placeId'] in places for e in entries for c in e['candidates'])
 (root.parent/'app/atlas-data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
