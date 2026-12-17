@@ -10,7 +10,8 @@ import type { Map as LibreMap, Marker, GeoJSONSource } from "maplibre-gl";
 import type { Entry, Place } from "./atlas-types";
 import type { ContextEvidenceView } from "./atlas-context-evidence";
 import { allSiteBounds, candidateAreas, candidateBounds } from "./atlas-geography";
-import { imagerySource } from "./atlas-imagery";
+import { addDrawing } from "./atlas-map-drawing";
+import { groundDetail, imageryRequest, imagerySource, registerImagery } from "./atlas-imagery";
 import ResearchLayers, {fitResearchBounds, registeredPlansAt, researchExtent} from "./atlas-research-layers";
 import imageSites from "./atlas-image-sites.json";
 import { modelHash, plansForPlace, sitePlans } from "./atlas-explorer-model";
@@ -44,6 +45,9 @@ const INITIAL = { center: [35.367, 31.82] as [number,number], zoom: 10.3 };
 const emptyCollection = { type: "FeatureCollection" as const, features: [] };
 // Places read on registered HEXAGON and CORONA images (research/sources/hexagon_registration_2026-11-11). A separate overlay: it changes no site pin.
 type ImageSite={name:string;status:string;group:string;kind:string;errorM:number|null;source:string;image:string;note:string;altNames:string};
+// The regional Terrarium tiles end at z13. Avoid the cascade of missing
+// child requests, especially when both hillshading and Terrain are active.
+const elevationSource = {type:"raster-dem",url:"https://tiles.mapterhorn.com/tilejson.json",maxzoom:13} as const;
 const imageSiteLayers=["image-sites-halo","image-sites-points","image-sites-labels"];
 export default function AtlasMap(props:Props) {
   const {entry,places,entries,focusId,focusNonce,visibleIds,mode,onMode,onPlace,onEntry,mobileView,onText}=props;
@@ -74,6 +78,8 @@ export default function AtlasMap(props:Props) {
   const [mapZoom,setMapZoom]=useState(10.3);
   const [basemap,setBasemap]=useState<"map"|"satellite">("map");
   const basemapRef=useRef(basemap);basemapRef.current=basemap;
+  const [aerial,setAerial]=useState(false);
+  const [drawingFailed,setDrawingFailed]=useState(false);
   const [imageSitesOn,setImageSitesOn]=useState(false);
   const imageSitesRef=useRef(imageSitesOn);imageSitesRef.current=imageSitesOn;
   const [imageSite,setImageSite]=useState<ImageSite|null>(null);
@@ -163,7 +169,7 @@ export default function AtlasMap(props:Props) {
   useEffect(()=>{
     if(!started)return;
     let gone=false;let observer:ResizeObserver;let timeout:ReturnType<typeof setTimeout>;
-    setReady(false);setMapFrame("loading");setTerrainState("loading");setError("");setBackgroundUnavailable(false);setImageryState("idle");
+    setReady(false);setMapFrame("loading");setTerrainState("loading");setError("");setBackgroundUnavailable(false);setImageryState("idle");setDrawingFailed(false);
     reduced.current=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const abort=new AbortController();
     async function start(){
@@ -171,8 +177,9 @@ export default function AtlasMap(props:Props) {
         const [lib,{style,fallback}]=await openAtlasMap(abort.signal);
         if(gone||!container.current)return;
         configureAtlasMapWorkers(lib);
+        registerImagery(lib);
         setBackgroundUnavailable(fallback);
-        const map=new lib.Map({container:container.current,style,...INITIAL,canvasContextAttributes:{antialias:true},maxZoom:22,minZoom:6,maxPitch:85,attributionControl:false,renderWorldCopies:false});
+        const map=new lib.Map({container:container.current,style,...INITIAL,transformRequest:imageryRequest,canvasContextAttributes:{antialias:true},maxZoom:22,minZoom:6,maxPitch:85,attributionControl:false,renderWorldCopies:false});
         mapRef.current=map;
         map.addControl(new lib.AttributionControl({compact:true,customAttribution:"Modern relief · Mapterhorn"}),"bottom-right");
         map.addControl(new lib.ScaleControl({maxWidth:100,unit:"metric"}),"bottom-left");
@@ -188,8 +195,9 @@ export default function AtlasMap(props:Props) {
           if(gone)return;
           const source=(e as unknown as {sourceId?:string}).sourceId;
           if(source==="terrain" || source==="hillshade")setTerrainState("unavailable");
+          if(source==="atlas-drawing")setDrawingFailed(true);
           if(source==="satellite")setImageryState("unavailable");
-          if(source&&!source.startsWith("atlas-research-")&&source!=="terrain"&&source!=="hillshade"&&source!=="satellite"&&source!=="precision")setBackgroundUnavailable(true);
+          if(source&&!source.startsWith("atlas-research-")&&source!=="terrain"&&source!=="hillshade"&&source!=="satellite"&&source!=="atlas-drawing"&&source!=="precision")setBackgroundUnavailable(true);
         });
         timeout=setTimeout(()=>{if(!gone){setMapFrame("unavailable");setError("Map tiles are taking longer than expected. The place register remains available.")}},20000);
         // Source failures must not prevent the gazetteer and zoom controls loading.
@@ -199,9 +207,15 @@ export default function AtlasMap(props:Props) {
           const firstLayer=map.getStyle().layers.find(l=>l.type!=="background")?.id;
           map.addSource("satellite",imagerySource);
           map.addLayer({id:"satellite-imagery",type:"raster",source:"satellite",layout:{visibility:basemapRef.current==="satellite"?"visible":"none"},paint:{"raster-fade-duration":200}},firstLayer);
-          map.addSource("hillshade",{type:"raster-dem",url:"https://tiles.mapterhorn.com/tilejson.json"});
+          map.addSource("hillshade",elevationSource);
           const firstSymbol=map.getStyle().layers.find(l=>l.type==="symbol")?.id;
           map.addLayer({id:"relief",type:"hillshade",source:"hillshade",paint:{"hillshade-exaggeration":.68,"hillshade-shadow-color":"#604128","hillshade-highlight-color":"#fff7dd","hillshade-accent-color":"#b28e60"}},firstSymbol);
+          map.addLayer({...groundDetail,layout:{visibility:basemapRef.current==="map"&&aerial?"visible":"none"}},firstSymbol);
+          addDrawing(lib,map,basemapRef.current==="map"&&!aerial,firstSymbol);
+          // Modern water outlines must remain readable over the drawing.
+          for(const layer of style.layers){
+            if((layer.type==="fill"||layer.type==="line")&&/^water(way)?$/.test(layer["source-layer"]??""))map.moveLayer(layer.id,firstSymbol);
+          }
           map.addSource("precision",{type:"geojson",data:emptyCollection});
           map.addLayer({id:"precision-fill",type:"fill",source:"precision",paint:{"fill-color":["case",["get","selected"],"#bf6339","#567e67"],"fill-opacity":["interpolate",["linear"],["zoom"],10,.22,15,.045,18,.015]}});
           map.addLayer({id:"precision-halo",type:"line",source:"precision",filter:["==",["get","selected"],true],paint:{"line-color":"#ffffff","line-width":7,"line-opacity":.8}});
@@ -232,7 +246,13 @@ export default function AtlasMap(props:Props) {
             const marker=new lib.Marker({element:anchor,anchor:"center"}).setLngLat([place.lon,place.lat]).addTo(map);
             markers.current.push({marker,button,place});
           }
-          map.on("sourcedata",e=>{if(e.sourceId==="terrain"&&e.isSourceLoaded){setTerrainState("ready");requestAnimationFrame(()=>{if(mapRef.current===map)syncTerrainCamera(map);});}if(e.sourceId==="satellite"&&e.isSourceLoaded&&e.sourceDataType==="content")setImageryState("ready")});
+          map.on("sourcedata",e=>{
+            if(e.sourceId==="atlas-drawing"&&e.sourceDataType==="content"&&e.isSourceLoaded)setDrawingFailed(false);
+            if(e.sourceId==="terrain"&&e.isSourceLoaded){
+              setTerrainState("ready");requestAnimationFrame(()=>{if(mapRef.current===map)syncTerrainCamera(map);});
+            }
+            if(e.sourceId==="satellite"&&e.isSourceLoaded&&e.sourceDataType==="content")setImageryState("ready");
+          });
           // MapLibre adds fitBounds padding to camera padding. Apply the UI
           // insets once so even a short phone can fit the whole gazetteer.
           map.setPadding(mapPadding(map));
@@ -300,10 +320,11 @@ export default function AtlasMap(props:Props) {
     map.setLayoutProperty("satellite-imagery","visibility",basemap==="satellite"?"visible":"none");
     for(const layer of map.getStyle().layers){
       if(layer.id.startsWith("atlas-research-")||["satellite-imagery","precision-fill","precision-halo","precision-line","source-site-detail",...imageSiteLayers].includes(layer.id)||layer.type==="background")continue;
-      map.setLayoutProperty(layer.id,"visibility",basemap==="satellite"?"none":"visible");
+      const show=basemap==="map"&&(layer.id!=="map-ground-detail"||aerial)&&(layer.id!=="drawn-ground"||!aerial);
+      map.setLayoutProperty(layer.id,"visibility",show?"visible":"none");
     }
     if(basemap==="satellite")setImageryState(value=>value==="idle"?"loading":value);
-  },[basemap,ready]);
+  },[basemap,ready,aerial]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!ready||!map)return;
@@ -320,7 +341,7 @@ export default function AtlasMap(props:Props) {
       map.stop();
       // Keep separate hillshade and elevation sources for MapLibre. Only
       // create the second DEM source on the first terrain request.
-      if(!map.getSource("terrain"))map.addSource("terrain",{type:"raster-dem",url:"https://tiles.mapterhorn.com/tilejson.json"});
+      if(!map.getSource("terrain"))map.addSource("terrain",elevationSource);
       map.setTerrain({source:"terrain",exaggeration});
       map.setCenterClampedToGround(false);
       // Keep the selected scale while terrain below sea level loads. An eased
@@ -465,7 +486,8 @@ export default function AtlasMap(props:Props) {
     const place=places.find(p=>p.id===focusId);
     if(place?.lat==null||place.lon==null)return;
     stopWalk();if(modelAvailable){focusSite();return;}
-    mapRef.current?.flyTo({center:[place.lon,place.lat],zoom:18,pitch:mode==="3d"?65:0,duration:reduced.current?0:1000});
+    // Leave context around the estimate and stay near the native aerial scale.
+    mapRef.current?.flyTo({center:[place.lon,place.lat],zoom:17.25,pitch:mode==="3d"?65:0,duration:reduced.current?0:1000});
   }
   function overview(){
     pendingSite.current=null;
@@ -532,11 +554,16 @@ export default function AtlasMap(props:Props) {
     window.addEventListener("atlas:found",found);
     return ()=>window.removeEventListener("atlas:found",found);
   },[]);
+  const mapNotice=basemap==="map"&&backgroundUnavailable ? "Basemap unavailable"
+    : basemap==="map"&&!aerial&&mapZoom>=15.5&&drawingFailed ? "Detailed relief unavailable"
+    : imageryState!=="unavailable" ? ""
+    : basemap==="satellite" ? "Satellite unavailable"
+    : aerial&&mapZoom>=15.5 ? "Ground imagery unavailable" : "";
   const selectedFeature=plan?.features.find(feature=>feature.id===localFeature);
   const modelSettings=modelAvailable&&<details className="map-model-settings"><summary>3D display settings</summary><p>{plan?.label} · {siteState!=="ready"?"Open the model to check alignment":siteRegistered==="imagery"?"registered to satellite imagery":siteRegistered?"registered to mapped outlines":"approximate alignment"}{siteStyle==="minecraft"?" · built in Minecraft":""}</p><div className="map-model-style" role="group" aria-label="Model style"><button aria-pressed={modelStyle==="minecraft"} onClick={()=>chooseStyle("minecraft")} title="The source model built block by block in a Minecraft server">Blocks</button><button aria-pressed={modelStyle==="smooth"} onClick={()=>chooseStyle("smooth")} title="The source model with smooth geometry">Smooth</button></div>{plan?.layers&&plan.layers.length>1&&<div className="map-model-style map-model-layer" role="group" aria-label="Remains or reconstruction">{plan.layers.map(l=><button key={l.id} aria-pressed={planLayer===l.id} onClick={()=>chooseLayer(l.id)} title={l.label}>{l.kind==="observed"?"Remains":l.label.replace(/\s*\(.*$/,"").replace(/,.*$/,"")}</button>)}</div>}{viewOptions.modernContext&&groundChoice&&<div className="map-model-style map-model-ground" role="group" aria-label="Ground"><button aria-pressed={!ancient} onClick={()=>chooseGround("today")} title="Today's terrain with today's mapped features (OpenStreetMap)">Today</button><button aria-pressed={ancient} onClick={()=>chooseGround("ancient")} title="Today's terrain without the modern mapped features">Ancient ground</button></div>}{ancient&&plan&&<small className="map-layer-note map-ground-note">{ancientGroundCaption(ancientGround(plan.id),ancientApplied)}{modelStyle==="minecraft"&&siteStyle==="smooth"?" Blocks include today’s features, so this view is drawn smooth.":""}</small>}{layerInfo?.kind==="published-reconstruction"&&<small className="map-layer-note">{layerInfo.label}: a published reconstruction. Pale parts with a dashed grid are drawn only by it; heights that no source gives are illustrative.</small>}</details>;
 
   return <section data-inspection={props.inspection??undefined} data-walking={walking} data-site-state={siteState} data-site-plan={plan?.id??""} className={`map-surface ${offMap?"ground-mode":""} ${mode==="scroll"?"scroll-mode":""} ${mode==="scene"?"scene-mode":""}`} onDragOver={e=>e.preventDefault()} aria-label={mode==="scroll"?"The text of the scroll":mode==="landscape"?"Historical landscapes":mode==="dossier"?"Place dossier":"Interactive candidate map"}>
-    <div ref={container} className="map-canvas" data-map-frame={mapFrame} data-terrain={mode==="3d"?terrainState:"off"} onPointerDown={panelOpen?closePanel:undefined} aria-hidden={offMap} inert={offMap} data-basemap={basemap} data-site-labels={mapZoom>=15} data-modern-layer-count={modernLayerCount??"loading"} data-map-zoom={mapZoom.toFixed(3)} aria-label="Geographic map of the Copper Scroll candidate sites" />
+    <div ref={container} className="map-canvas" data-map-frame={mapFrame} data-terrain={mode==="3d"?terrainState:"off"} onPointerDown={panelOpen?closePanel:undefined} aria-hidden={offMap} inert={offMap} data-basemap={basemap} data-drawing={basemap==="map"&&!aerial&&!drawingFailed?"on":"off"} data-model-place={modelAvailable && (siteState==="ready"||siteState==="loading") ? focusId : undefined} data-site-labels={mapZoom>=15} data-modern-layer-count={modernLayerCount??"loading"} data-map-zoom={mapZoom.toFixed(3)} aria-label="Geographic map of the Copper Scroll candidate sites" />
     <div className="map-paper-overlay" />
 
     {walking&&modelAvailable&&<div className="map-site-caption"><span>Eye level · {siteRegistered==="imagery"?"image-aligned":siteRegistered?"outline-aligned":"approximate alignment"}</span><button onClick={()=>{stopWalk();setPanel("sources")}}>Model &amp; sources</button>{walking&&plan?.id==="jericho-late"&&<JerichoWalk layer={planLayer} onLayer={chooseLayer} open={poolPlanOpen} setOpen={setPoolPlanOpen}/>}</div>}
@@ -583,7 +610,7 @@ export default function AtlasMap(props:Props) {
     </aside>}
     {!offMap&&!walking&&imageSitesOn&&imageSite&&<aside className="map-image-site-card" aria-label="Image-checked place"><button aria-label="Close" onClick={()=>setImageSite(null)}><X size={14}/></button><strong>{imageSite.name}</strong><span className={`image-site-status ${imageSite.group}`}>{imageSite.status}</span><p>{imageSite.kind}{imageSite.errorM!=null?` · position error approximately ${imageSite.errorM} m`:""}</p>{imageSite.note&&<p>{imageSite.note}</p>}<small>Position: {imageSite.source}{imageSite.image?` · images ${imageSite.image}`:""}. Satellite image work of 11 November 2026; one reader. Not a scroll candidate.</small></aside>}
     {!offMap&&!ready&&!error&&<div className="map-status" role="status">Unfolding the map…</div>}
-    {controls&&ready&&!(modelAvailable&&mapZoom>=15.5)&&((basemap==="satellite"&&imageryState==="unavailable")||(basemap==="map"&&backgroundUnavailable))&&<div className="flow-notice" role="status">{basemap==="satellite"?"Satellite unavailable":"Basemap unavailable"}</div>}
+    {controls&&ready&&!(modelAvailable&&mapZoom>=15.5)&&mapNotice&&<div className="flow-notice" role="status">{mapNotice}</div>}
     {!offMap&&error&&<div className="map-status" role="status">{error}<button onClick={()=>setRetry(v=>v+1)}>Retry map</button></div>}
     <ResearchLayers map={ready?mapRef.current:null} site={focusId} visible={!offMap&&!walking&&!props.inspection&&panel==="layers"} plan={activeSheet} setPlan={setActiveSheet} open={openResearchLayers} close={()=>setPanel(null)} onSummary={setLayerSummary}>
       <section className="flow-base"><h3>Background</h3>
@@ -596,7 +623,11 @@ export default function AtlasMap(props:Props) {
           <Mountain size={16} aria-hidden/>Terrain<span aria-hidden/>
         </button>
       </div>
-      <small>Modern elevation from Mapterhorn. Shading and ground colors are illustrative.</small>
+      {basemap==="map"&&<label style={{display:"flex",alignItems:"center",gap:8,minHeight:42,cursor:"pointer"}}>
+        <input type="checkbox" style={{accentColor:"#204840"}} checked={aerial} onChange={e=>setAerial(e.target.checked)}/>
+        Use aerial imagery at close zoom
+      </label>}
+      <small>{basemap==="map"&&!aerial?"Modern Mapterhorn relief with interpolated 5 m contours. The surface texture is illustrative.":"Modern Esri imagery. Dates and resolution vary by location. Site models have illustrative ground."}</small>
 
             {!!imageSites.features.length && <label className="pilot-option image-sites-option"><input type="checkbox" checked={imageSitesOn} onChange={e=>setImageSitesOn(e.target.checked)}/>Image-checked places · {imageSites.features.length}<small>Positions read on satellite images of 1967, 1974 and 1978. Green: checked. Amber: probable. Grey: not confirmed. Names show at close zoom. These are not scroll candidates.</small></label>}
             {mode==="3d"&&<label className="relief-option">Relief <span>{exaggeration.toFixed(1)}×</span><input aria-label="Terrain vertical exaggeration" type="range" min="1" max="3" step=".25" value={exaggeration} onChange={e=>setExaggeration(+e.target.value)}/></label>}

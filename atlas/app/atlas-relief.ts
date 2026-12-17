@@ -89,6 +89,16 @@ export function surfacePatch(place:Place){
 export function installSiteRelief(map:LibreMap,places:Place[],Mercator:typeof import("maplibre-gl").MercatorCoordinate){
  const canvas=map.getContainer(),attached=new Set<string>();
  let disposed=false;
+ // The selected model's soil matches its local relief. Only that patch
+ // belongs above modern imagery. All others stay below as offline relief.
+ function insertBefore(id:string){
+   if(canvas.dataset.modelPlace!==id)return "map-ground-detail";
+   return map.getStyle().layers.find(l=>l.type==="symbol"||l.id.startsWith("atlas-research-")||l.id==="precision-fill")?.id;
+ }
+ // Let contour lines show softly around a model. Keep the full local
+ // shading when aerial imagery is selected or the online grid fails.
+ const opacity=():import("maplibre-gl").ExpressionSpecification=>
+   ["interpolate",["linear"],["zoom"],11,0,14,1,15.5,1,16.7,canvas.dataset.drawing==="on" ? .65 : 1];
  async function update(){
    const jobs:Promise<void>[]=[];
    if(disposed||map.getZoom()<11||canvas.dataset.basemap==="satellite"||canvas.getAttribute("aria-hidden")==="true")return;
@@ -115,16 +125,27 @@ export function installSiteRelief(map:LibreMap,places:Place[],Mercator:typeof im
        const name="site-relief-"+id;
        map.addSource(name,{type:"canvas",canvas:image,animate:false,
          coordinates:[[nw.lng,nw.lat],[se.lng,nw.lat],[se.lng,se.lat],[nw.lng,se.lat]]});
-       const below=map.getStyle().layers.find(l=>l.type==="symbol"||l.id==="precision-fill")?.id;
        map.addLayer({id:name,type:"raster",source:name,minzoom:11,
          layout:{visibility:canvas.dataset.basemap==="satellite"?"none":"visible"},
-         paint:{"raster-fade-duration":0,"raster-opacity":["interpolate",["linear"],["zoom"],11,0,14,1]}},below);
+         paint:{"raster-fade-duration":0,"raster-opacity":opacity()}},insertBefore(id));
      }).catch(()=>{attached.delete(id)}));
    }
    await Promise.all(jobs);
  }
- const observer=new MutationObserver(update);
- observer.observe(canvas,{attributeFilter:["aria-hidden","data-basemap"]});
+ const observer=new MutationObserver(changes=>{
+   if(disposed)return;
+   if(changes.some(c=>c.attributeName==="data-drawing")){
+     for(const id of attached)if(map.getLayer("site-relief-"+id))map.setPaintProperty("site-relief-"+id,"raster-opacity",opacity());
+   }
+   for(const change of changes){
+     if(change.attributeName!=="data-model-place")continue;
+     for(const id of [change.oldValue,canvas.dataset.modelPlace]){
+       if(id&&map.getLayer("site-relief-"+id))map.moveLayer("site-relief-"+id,insertBefore(id));
+     }
+   }
+   void update();
+ });
+ observer.observe(canvas,{attributeOldValue:true,attributeFilter:["aria-hidden","data-basemap","data-model-place","data-drawing"]});
  map.on("moveend",update);
  map.once("remove",()=>{disposed=true;observer.disconnect();map.off("moveend",update)});
  return update();
