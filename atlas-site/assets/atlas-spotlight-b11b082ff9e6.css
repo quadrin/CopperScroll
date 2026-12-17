@@ -1,0 +1,129 @@
+/* Compact, unintrusive parchment status. Never cover the page with a scrim. */
+#page-progress {
+  position:fixed; z-index:950; pointer-events:none; user-select:none;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 13px); left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:10px; padding:9px 15px;
+  background:linear-gradient(95deg,#e2c28b,#f7e7c8 9%,#f6e4c1 87%,#e2c697);
+  color:#432e18; border:1px solid #997647; border-radius:4px;
+  box-shadow:inset 0 1px #fff8e0,0 2px 3px #46311b38,0 5px 17px #271d0e26;
+  font:600 13px/1.35 var(--atlas-sans,system-ui); white-space:nowrap;
+}
+@media(max-width:700px){
+  #page-progress{bottom:calc(env(safe-area-inset-bottom,0px) + 4px);padding:4px 12px;font-size:12px}
+}
+#page-progress[hidden]{display:none}
+#page-progress i{
+  position:relative; width:22px; height:14px; margin:2px 0; border-block:1px solid #876334;
+  background:linear-gradient(#9a804b,#9a804b) 45% 35% / 50% 1px no-repeat,
+    linear-gradient(#9a804b,#9a804b) 45% 66% / 38% 1px no-repeat,
+    linear-gradient(90deg,#bf8b4a,#fff3d4 32%,#f9e4b5 70%,#c99653);
+}
+#page-progress i:before,#page-progress i:after {
+  content:''; position:absolute; inset-block:-3px; width:4px; border:1px solid #79562d;
+  border-radius:2px; background:linear-gradient(90deg,#b77d3c,#f9da9f 59%,#ac733b);
+  box-shadow:1px 1px 2px #49300d38;
+}
+#page-progress i:before {left:-1px}
+#page-progress i:after {right:-1px}
+/* The source Atlas has a bottom site dock. Use the space between Back and
+   Layers on the map, dropping below both on the smallest screens. */
+#page-progress[data-kind=map]{bottom:auto;top:calc(87px + env(safe-area-inset-top,0px))}
+@media(max-width:800px) {
+  #page-progress[data-kind=map]{top:calc(76px + env(safe-area-inset-top,0px))}
+}
+@media(max-width:430px) {
+  #page-progress[data-kind=map]{top:calc(125px + env(safe-area-inset-top,0px))}
+}
+body.atlas-loading .map-status:not(:has(button)),
+body.atlas-loading .atlas-startup:not([role=alert]){visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  #page-progress i{animation:unroll-paper .82s ease-in-out infinite alternate}
+  @keyframes unroll-paper{from{transform:scaleX(.62)}to{transform:scaleX(1)}}
+  /* The original 220 ms whole sheet movement. Only the fold passes over
+     the destination. All links and map interactions remain live underneath. */
+  :is(body,#root).paper-turn{transform-origin:0 40vh;animation:turn-sheet .22s cubic-bezier(.2,.65,.37,1)}
+  /* Keep the curl viewport-fixed even when the underlying sheet scrolls. */
+  html:has(.paper-turn){overflow-x:clip}
+  html:has(.paper-turn):after{
+    content:'';position:fixed;inset:-4vh auto auto 0;width:clamp(106px,23vw,330px);
+    height:108dvh;z-index:940;pointer-events:none;
+    background:repeating-linear-gradient(167deg,#764e1906 0 1px,transparent 1px 3px),
+      linear-gradient(90deg,transparent 0%,#422b1024 27%,#39200d70 46%,#966128 47%,
+      #ecd4a6 51%,#fff2d6 58%,#f1d8a7 65%,#c0925d 73%,#57341a81 74%,#30220e26 80%,transparent);
+    animation:turn-edge .22s cubic-bezier(.33,.12,.44,.98) both;
+  }
+  @keyframes turn-sheet{from{transform:perspective(1500px) rotateY(-3deg) translateX(.65%)}to{transform:none}}
+  @keyframes turn-edge{from{transform:translateX(-100%) skewX(-5deg)}to{transform:translateX(100vw) skewX(2deg)}}
+}
+
+.copper-reader .landing-skip{position:fixed;left:12px;top:-160px;z-index:1000;padding:10px 16px;background:#fff;color:#153b35}
+.copper-reader .landing-skip:focus{top:10px}
+.copper-reader #copper-credit{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap;margin:0}
+.copper-reader{background:#191915;color:#f3ebd8;font:16px/1.5 Georgia,serif;min-height:100vh}
+.copper-reader *{box-sizing:border-box}
+.copper-reader main{max-width:none;width:100%;margin:0;padding:0;--nav-height:64px}
+.copper-reader .atlas-site-nav{position:sticky;top:0;z-index:100}
+
+.copper-reader .atlas-site-nav.landing-header{
+  --atlas-copper:#f5c684;
+  color:#fff3d9;
+  background:linear-gradient(180deg,#4c736a 0,#31554c 7%,#204840 40%,#153b35 88%,#0c2722 100%);
+  box-shadow:inset 0 1px #93ad99,inset 0 -2px #101f1c,0 2px 0 #ad824c,0 7px 16px #180e0a88;
+  border-bottom:1px solid #9b845c;
+}
+.copper-reader .atlas-site-nav .atlas-site-brand{
+  font:740 clamp(1.05rem,1.7vw,1.5rem)/1.1 Newsreader,Georgia,serif;
+  letter-spacing:.026em;font-variant:small-caps;text-shadow:0 2px 1px #081d18;
+}
+.copper-reader .atlas-site-brand svg{color:#edc287;filter:drop-shadow(0 2px 1px #102f27)}
+.copper-reader .atlas-site-nav>nav a,.copper-reader .atlas-site-nav summary,.copper-reader .atlas-search-trigger{color:#fff3d9}
+.copper-reader .atlas-site-nav>nav a:hover,.copper-reader .atlas-site-nav summary:hover,.copper-reader .atlas-search-trigger:hover{color:#ffd08b}
+.copper-reader .atlas-research-menu>div{color:#29251f;--atlas-copper:#844720}
+.copper-reader .atlas-search-trigger kbd{background:#143832;color:#fff3d9;border-color:#85a096}
+
+/* Scroll one continuous document underneath the sticky navigation. Only the
+   current viewport needs a drawing buffer, even on the longest phone layout. */
+.copper-reader .manuscript{position:relative;min-height:100vh;background:#5f3822}
+.manuscript .metal{
+  display:block;position:sticky;top:var(--nav-height);width:100%;max-width:none;
+  height:calc(100vh - var(--nav-height));height:calc(100dvh - var(--nav-height));
+  touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.manuscript .metal:focus{outline:none}
+.manuscript .metal:focus-visible{outline:2px solid #ffecb8;outline-offset:-3px}
+@media(max-width:760px){
+  .copper-reader .atlas-site-nav .atlas-site-brand{font-size:1.05rem;gap:5px;letter-spacing:0}
+}
+@media(max-width:359px){
+  .copper-reader .atlas-site-nav .atlas-site-brand{font-size:.96rem}
+}
+
+/* The only foreground content on the copper appears on activation. */
+.manuscript .translation{
+  position:fixed;z-index:12;display:flex;flex-wrap:wrap;align-items:center;gap:0 .8rem;
+  width:max-content;max-width:min(92vw,34rem);padding:.32rem .4rem .2rem .8rem;
+  overflow:auto;overscroll-behavior:contain;
+  border:1px solid #dbba84b3;border-radius:5px;
+  background:#132e29;color:#fff6df;box-shadow:0 3px 13px #150a045c;
+  user-select:text;-webkit-user-select:text;
+}
+.manuscript .translation .english{min-width:0;overflow-wrap:anywhere;font:500 clamp(1.08rem,1.4vw,1.25rem)/1.35 Newsreader,Georgia,serif;padding:.18rem .2rem 0 0}
+.manuscript .translation .translation-actions{display:flex;align-items:center;margin-left:auto;gap:.12rem;flex-shrink:0}
+.manuscript .translation button{
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#ffda9e;font:600 .875rem/1.2 'DM Sans',Arial,sans-serif;
+  min-height:38px;padding:.38rem .45rem;border:0;border-radius:3px;
+  background:none;cursor:pointer;
+}
+.manuscript .translation button:hover{background:#ffffff17}
+.manuscript .translation button:focus-visible{outline:2px solid #fff1c5;outline-offset:-2px}
+.manuscript .translation .dismiss{min-width:38px;color:#f8e9d0}
+.manuscript .translation.complete{display:block;padding:.8rem .94rem .15rem}
+.manuscript .translation.complete .translation-actions{justify-content:flex-end;margin-right:-.4rem}
+@media(max-width:640px){
+  .manuscript .translation{gap:0 .5rem;padding:.25rem .2rem .12rem .5rem}
+  .manuscript .translation .translation-actions{gap:0}
+  .manuscript .translation button{min-height:40px;padding-inline:.28rem}
+  .manuscript .translation .dismiss{min-width:40px}
+}
