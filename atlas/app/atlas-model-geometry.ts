@@ -6,7 +6,7 @@ import type { SitePlan } from "./atlas-explorer-model";
 import { createSiteMaterials, cloneSiteMaterial, chippedBlock } from './atlas-site-materials';
 import { decodeRaster, elementPoints, rasterRectangles, type TracedElement, type TracedPlan } from './atlas-traced';
 import tracedData from './atlas-traced-plans.json';
-import type { TerrainPatch, LandscapePad } from './atlas-model-landscape';
+import type { TerrainPatch, LandscapePad, BenchBlend } from './atlas-model-landscape';
 import {QUMRAN_DISPLAY_LEVEL,QUMRAN_SPOT_LEVELS,qumranLevelPoint,QUMRAN_LEVEL_NOTE} from './atlas-qumran-levels';
 
 const traced=tracedData as unknown as Record<string,TracedPlan>;
@@ -14,7 +14,7 @@ const traced=tracedData as unknown as Record<string,TracedPlan>;
 export const TRACED_HEIGHTS={ruin:.9,wall:3.2,column:3.6,columnBase:.4,depth:2,dashed:.12,podium:1};
 // `context`: the mapped surroundings of a plan placed in its setting (atlas/public/context), when loaded.
 // `pads`: extra ground pads in the model's frame for one view only (the Ancient ground view's published levels, atlas-ancient-ground.ts).
-export type BuildOptions={layer?:string;terrain?:TerrainPatch;context?:ContextFeature[];pads?:LandscapePad[]};
+export type BuildOptions={placeId?:string;layer?:string;terrain?:TerrainPatch;context?:ContextFeature[];pads?:LandscapePad[];blendBench?:BenchBlend};
 // How a plan that has no registration of its own meets its mapped setting: the model point (or marker)
 // that goes onto the mapped target or the place anchor, the model point (or marker) where model height
 // `datumY` meets the modern terrain, and whether its display bench is kept around it.
@@ -169,6 +169,7 @@ export function buildModel(plan:SitePlan,options:BuildOptions={}):ModelGeometry 
   plinth(12,9,.55);
   assumptions.push("Outline sampled from Sion’s Plan 5. Scale follows its 3 m bar; sampling and scanned line widths limit precision.","Wall height 1.55 m is the midpoint of the published 1.4–1.7 m range, applied uniformly for display. Roof thickness and shape, wall thickness and masonry height are illustrative.","The two present openings, pillar and southern blocking wall remain distinct. No threshold elevation, ancient roof profile or deposit point is inferred.");
  } else if(plan.id==="hyrcania-waterworks"){
+  root.userData.fitHilltop=true;
   units="metres";const herodian=options.layer==="herodian",H=HYRCANIA;
   note=herodian?"Herodian east bridge raised to its channel · Patrich 2002 (reconstruction)":"Double pool and east bridge · Patrich 1989 Fig. 22 registered to imagery";
   // Positions are metres from the place anchor (x east, z south): Patrich 1989 Fig. 22 (p. 256), registered to
@@ -260,7 +261,7 @@ export function buildModel(plan:SitePlan,options:BuildOptions={}):ModelGeometry 
   }else{
    // The summit platform stands for the reported 212 × 136 m enclosure (Magen 2008 p. 1746) round the core,
    // the courtyards, the citadel and the fortified enclosure; its walls are not drawn.
-   const [px,pz]=G.platform;slab([[px-68,pz-106],[px+68,pz-106],[px+68,pz+106],[px-68,pz+106]],.25,-.25,earth);
+   const [px,pz]=G.platform;slab([[px-68,pz-106],[px+68,pz-106],[px+68,pz+106],[px-68,pz+106]],.25,-.25,earth).name='summit-soil';
    for(const run of runs([G.northGate,G.eastGate]))walls(run,2.2,1.3,0,"persian-precinct",false);
    walls([sw,G.fortified.sw],2.2,1.3,0,undefined,false);
    court(G.citadel[0],G.citadel[1],25,24,3.8,"citadel");court(G.fortified.c[0],G.fortified.c[1],39,38,3);
@@ -718,7 +719,10 @@ export function buildModel(plan:SitePlan,options:BuildOptions={}):ModelGeometry 
  root.position.set(-center.x,0,-center.z);markers.forEach(p=>{p.x-=center.x;p.z-=center.z});
  if(options.pads)ground.pads.push(...options.pads);
  const osm=placeFrame?siteContext(plan.id):undefined,features=osm?options.context:undefined;if(features){ground.paved=pavedIndex(features);ground.green=greenIndex(features);}
- const context=landscapeGround(ground,plan.placeIds[0],[center.x,center.z],earth,surfaces.block,options.terrain);context.mesh.position.set(center.x,0,center.z);context.mesh.userData.walkSurface=true;context.mesh.userData.siteContext='ground';root.add(context.mesh);context.details.position.set(center.x,0,center.z);context.details.userData.siteContext='details';root.add(context.details);
+ // Compact plans may be displayed at more than one candidate. Sample the
+ // ground under the chosen anchor, preserving the plan's local geometry.
+ const groundPlace=options.placeId&&plan.placeIds.includes(options.placeId)?options.placeId:plan.placeIds[0];
+ const context=landscapeGround(ground,groundPlace,[center.x,center.z],earth,surfaces.block,options.terrain,options.blendBench);context.mesh.position.set(center.x,0,center.z);context.mesh.userData.walkSurface=true;context.mesh.userData.siteContext='ground';root.add(context.mesh);context.details.position.set(center.x,0,center.z);context.details.userData.siteContext='details';root.add(context.details);
  if(osm&&features){
   // Mapped surroundings, added after the framing box so that they do not widen the model's own build.
   // Around a plan that is not registered, none are drawn inside its own ground.

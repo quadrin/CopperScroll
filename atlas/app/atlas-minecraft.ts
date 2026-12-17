@@ -40,15 +40,6 @@ async function loadBuildFile(file:string,list:Index,mismatches:number|null):Prom
  return {header,groups,edition:list.minecraft.edition,version:list.minecraft.version,mismatches};
 }
 
-// Wider modern terrain for a place (atlas/public/terrain), decoded to the landscape patch shape.
-type WideTerrain={lat:number;lon:number;extent:number;size:number;centreElevation:number;data:string};
-export async function loadTerrainPatch(placeId:string){
- const response=await fetch(`${base()}terrain/${placeId}.json`);if(!response.ok)return null;
- const t=await response.json() as WideTerrain,bytes=Uint8Array.from(atob(t.data),c=>c.charCodeAt(0)),view=new DataView(bytes.buffer),elevations=new Array<number>(t.size*t.size);
- for(let i=0;i<elevations.length;i++)elevations[i]=t.centreElevation+view.getInt16(i*2,true)/10;
- return {lat:t.lat,lon:t.lon,anchorPrecision:'wide patch',extent:t.extent,size:t.size,elevations,centreElevation:t.centreElevation};
-}
-
 // The mapped surroundings of a plan placed in its setting (atlas/public/context), or null.
 export async function loadSiteContext(planId:string){
  const {siteContext}=await import('./atlas-model-context'),entry=siteContext(planId);if(!entry)return null;

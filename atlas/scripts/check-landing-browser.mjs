@@ -57,8 +57,16 @@ try{
     await page.keyboard.press('Escape');
     await card.waitFor({state:'detached'});
     await header.locator('summary').click();
-    await button('Page sound').click();
-    assert.equal(await button('Page sound').getAttribute('aria-pressed'),'false');
+    assert.equal(await button('Page sound').count(),0,'Navigation is silent');
+    const cue=page.locator('#page-progress');
+    assert.equal(await cue.getAttribute('role'),'status');
+    assert(await cue.isHidden());
+    await page.evaluate(()=>{
+      window.sheetTurns=0;
+      document.addEventListener('animationstart',event=>{
+        if(event.animationName==='turn-sheet')window.sheetTurns++;
+      });
+    });
     await page.keyboard.press('Escape');
     if(process.env.ATLAS_SCREENSHOT_DIR){
       mkdirSync(process.env.ATLAS_SCREENSHOT_DIR,{recursive:true});
@@ -77,14 +85,21 @@ try{
     await header.getByRole('link',{name:'Scroll',exact:true}).click();
     await page.waitForURL('**/#entry-1/scroll');
     await page.locator('.reading-desk').waitFor();
+    await cue.waitFor({state:'hidden'});
+    assert.equal(await page.evaluate(()=>window.sheetTurns),0,'Reduced motion skips the roll');
     await page.goBack();
     await plate.waitFor();
     if(mobile)await header.locator('summary').click();
     await header.getByRole('link',{name:'What is the Copper Scroll?',exact:true}).click();
     await page.waitForURL('**/#what-is-the-copper-scroll');
-    await page.getByRole('link',{name:'Copper Scroll home',exact:true}).click();
-    await plate.waitFor();
+    await page.locator('.atlas-intro-link[aria-current=page]').first().waitFor({state:'attached'});
+    await cue.waitFor({state:'hidden'});
     await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.getByRole('link',{name:'Copper Scroll home',exact:true}).press('Enter');
+    await plate.waitFor();
+    await page.waitForFunction(()=>window.sheetTurns===1);
+    await page.locator('.paper-turn').waitFor({state:'detached'});
+    assert(await cue.isHidden());
     const previous=await sample();
     await page.waitForTimeout(400);
     assert(!previous.equals(await sample()),'The spotlight should move');

@@ -7,11 +7,15 @@ export type Camera = { center: [number, number]; zoom: number; bearing: number; 
 export type ModelCamera = { position: [number,number,number]; target: [number,number,number]; zoom: number; up?: [number,number,number]; projection?: "orthographic"|"perspective"; navigation?: "pan"|"orbit" };
 export type Viewport = { x: number; y: number; zoom: number };
 export type SiteFeature = { id: string; label: string; x: number; y: number; path?: string; kind: string; entryIds: string[]; description: string; limit: string; sources: string[]; sourceUrl: string };
-export type SitePlan = { id: string; placeIds: string[]; label: string; kind?: "site-plan" | "survey-map"; width: number; height: number; transform?: string; image?: string; shapes?: { d: string; kind: string }[]; annotations?: { x: number; y: number; text: string }[]; north?: { x: number; y: number; dx: number; dy: number }; scale?: { x: number; y: number; length: number; label: string }; features: SiteFeature[]; source: string; sourceUrl?: string; credit: string; licenseUrl?: string; limit: string; traced?: string; layers?: PlanLayer[]; terrain?: "wide" };
+export type SitePlan = { id: string; supplementary?:boolean; placeIds: string[]; label: string; kind?: "site-plan" | "survey-map"; width: number; height: number; transform?: string; image?: string; shapes?: { d: string; kind: string }[]; annotations?: { x: number; y: number; text: string }[]; north?: { x: number; y: number; dx: number; dy: number }; scale?: { x: number; y: number; length: number; label: string }; features: SiteFeature[]; source: string; sourceUrl?: string; credit: string; licenseUrl?: string; limit: string; traced?: string; layers?: PlanLayer[]; terrain?: "wide" };
 // A traced plan can be shown as excavated remains or as a published reconstruction of one phase.
 export type PlanLayer = { id: string; label: string; kind: "observed" | "published-reconstruction" };
 export const sitePlans = planData as SitePlan[];
 export const plansForPlace = (id: string | null) => sitePlans.filter(p => id && p.placeIds.includes(id));
+export function modelHash(entryId:string,plan:SitePlan,placeId:string|null){
+ const alternate=placeId && plan.placeIds.slice(1).includes(placeId);
+ return `#entry-${entryId}/site/${plan.id}/model`+(alternate?"?place="+encodeURIComponent(placeId):"");
+}
 export type ExplorerState = {
  entryId: string; placeId: string | null; mode: string; planId: string | null; featureId: string | null;
  siteView: "plan" | "photo"; highlightId?: string | null; scrollPhoto: boolean; scroll3d?: boolean; workbench: string | null; recordId: string | null;
@@ -29,7 +33,8 @@ export function explorerHash(s: ExplorerState) {
  if (s.workbench) return `#workbench/${s.workbench}?entry=${s.entryId}`;
  const base=s.mode === "site" && s.planId?`#entry-${s.entryId}/site/${s.planId}${s.featureId ? `/${s.featureId}` : ""}${s.siteView === "photo" ? "/photo" : s.representation ? "/"+s.representation : ""}`:entryHash(s.entryId,s.mode)+(s.mode==='scroll'&&s.scrollPhoto?'/photo':s.mode==='scroll'&&s.scroll3d?'/3d':'');
  const params=new URLSearchParams();
- if(s.explicitPlace&&s.placeId&&(["2d","3d","landscape","dossier","ground","scroll"].includes(s.mode)||s.inspection))params.set('place',s.placeId);
+ const alternateModel=s.mode==="site"&&s.representation==="model"&&sitePlans.find(p=>p.id===s.planId)?.placeIds.slice(1).includes(s.placeId??"");
+ if(s.explicitPlace&&s.placeId&&(alternateModel||["2d","3d","landscape","dossier","ground","scroll"].includes(s.mode)||s.inspection))params.set('place',s.placeId);
  if(s.entryId==="49" && s.siloamReading && (s.mode==="scroll" || s.mode==="site" && s.planId==="siloam-receiver")){
   params.set("reading",s.siloamReading);
   if(s.siloamSubject)params.set("subject",s.siloamSubject);
@@ -55,7 +60,12 @@ export function explorerFromHash(hash: string, primaryPlace: (id: string) => str
   if(params.has("reading") && (!isSiloamReading(reading) || parsed.entryId!=="49" || (placeId && placeId!=="jer_siloam") || !(parsed.mode==="scroll" || (parsed.mode==="site" && parsed.planId==="siloam-receiver")))) return null;
   if(params.has("subject") && (!reading || !isSiloamSubject(subject)))return null;
   if(params.has("feature") && (!reading || parsed.mode!=="scroll" || !sitePlans.find(p=>p.id==="siloam-receiver")?.features.some(f=>f.id===feature)))return null;
-  if(!reading&&!inspection&&!["2d","3d","landscape","dossier","ground","scroll"].includes(parsed.mode))return null;
+  // A model may have a second, explicit anchor. Keep it on reload and
+  // reject unrelated entries and locations, including arbitrary source links.
+  const alternateModel=parsed.mode==="site"&&parsed.representation==="model"&&placeId&&
+    sitePlans.find(p=>p.id===parsed.planId)?.placeIds.slice(1).includes(placeId)&&
+    atlasData.entries.some(e=>e.id===parsed.entryId&&e.candidates.some(c=>c.placeId===placeId&&c.status!=="eliminated"));
+  if(!reading&&!inspection&&!alternateModel&&!["2d","3d","landscape","dossier","ground","scroll"].includes(parsed.mode))return null;
   if(placeId&&parsed.mode==='site'&&!sitePlans.find(plan=>plan.id===parsed.planId)?.placeIds.includes(placeId))return null;
   return {...parsed,...(isSiloamReading(reading)?{siloamReading:reading}:{}),...(isSiloamSubject(subject)?{siloamSubject:subject}:{}),...(feature?{featureId:feature}:{}),...(placeId?{placeId,explicitPlace:true,planId:parsed.mode==='site'?parsed.planId:plansForPlace(placeId)[0]?.id??null}:{}),inspection:isInspectionView(inspection)?inspection:null,recordId:record};
  }

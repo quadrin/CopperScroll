@@ -15,8 +15,8 @@ assert.equal(base.hostname, "127.0.0.1");
     page.setDefaultTimeout(12000);
     const open = hash=>page.goto(base.href+"#entry-"+hash);
     await open("29/2d");
-    await page.waitForSelector('.map-surface[data-site-state="ready"]');
-    assert.equal(await page.locator('.maplibregl-marker').count(),28);
+    await page.waitForSelector('.map-surface[data-site-state="idle"] .map-canvas[data-map-frame="ready"]');
+    assert.equal(await page.locator('.site-marker.maplibregl-marker').count(),28);
     await page.locator(".flow-explore").click();
     await page.getByLabel("Site reference panel",{exact:true}).waitFor();
     assert.equal(await page.locator(".flow-dock").count(),0);
@@ -78,7 +78,7 @@ assert.equal(base.hostname, "127.0.0.1");
       await title.getByText(/Coordinate uncertainty.*100 m/).waitFor();
       assert.ok(await title.locator("small").evaluateAll(rows=>rows.every(r=>r.scrollWidth<=r.clientWidth)));
       await page.goto(base.href+"?width="+width+"#entry-21/2d");
-      await page.waitForSelector('.map-surface[data-site-state="ready"]');
+      await page.waitForSelector('.map-surface[data-site-state="idle"] .map-canvas[data-map-frame="ready"]');
       assert.ok(await page.locator(".flow-dock,.flow-layers,.flow-zoom,.flow-header")
         .evaluateAll(nodes=>nodes.every(node=>{
           const box=node.getBoundingClientRect();
