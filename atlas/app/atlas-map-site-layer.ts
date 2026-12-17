@@ -10,6 +10,7 @@ import {createWalkWorld,pullNearPlane,type WalkWorld} from './atlas-walk-physics
 import {createWalkAvatar,type WalkPose} from './atlas-walk-avatar';
 import {applyMinecraftBuild,type MinecraftBuild} from './atlas-minecraft';
 import {elevationAt} from './atlas-model-landscape';
+import {blendBench,blendSiteGround,blendPilot,weatheredBank,type ModelRelief} from './atlas-model-relief';
 import {createWalkSigns,walkSignItems,type WalkSigns} from './atlas-walk-signs';
 import {createWalkMeasure,pickSurface,type WalkMeasure} from './atlas-walk-measure-overlay';
 import type {MeasurePoint} from './atlas-walk-measure';
@@ -20,7 +21,8 @@ export type MapSiteRuntime={model:ModelGeometry;style:'minecraft'|'smooth';span:
  // The measuring tool and photo viewpoints at eye level: the drawn surface under a canvas point (from the last
  // frame drawn while walking), the measurement to draw, and the walkable ground under a point.
  pick:(clientX:number,clientY:number)=>MeasurePoint|null;setMeasure:(points:MeasurePoint[])=>void;groundAt:(x:number,z:number)=>number|null};
-export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(runtime:MapSiteRuntime)=>void,onFailure:(message:string)=>void,build:MinecraftBuild|null=null,options:BuildOptions={}):CustomLayerInterface {
+export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(runtime:MapSiteRuntime)=>void,onFailure:(message:string)=>void,build:MinecraftBuild|null=null,options:BuildOptions&{relief?:ModelRelief|null}={}):CustomLayerInterface {
+ const relief=!build&&options.relief?.id===place.id&&plan.placeIds.includes(place.id)?options.relief:null;
  const anchor:[number,number]=[place.lon!,place.lat!],origin=MercatorCoordinate.fromLngLat(anchor),scale=origin.meterInMercatorCoordinateUnits();
  const scene=new T.Scene(),camera=new T.Camera(),sky=createSiteSky(),avatar=createWalkAvatar(),lantern=new T.PointLight('#ffd9a0',22,16,1.6);let renderer:T.WebGLRenderer|undefined,model:ModelGeometry|undefined,runtime:MapSiteRuntime|undefined,world:WalkWorld|undefined,signs:WalkSigns|undefined,measure:WalkMeasure|undefined,lastProjection:T.Matrix4|null=null;
  let collisionDirty=true;
@@ -42,10 +44,14 @@ export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(ru
  return {id:SITE_LAYER_ID,type:'custom',renderingMode:'3d',
   onAdd(_map,gl){try{
    if(plan.id==='qumran-ilan'){
-    const root=buildQumranPilot(),markers=new globalThis.Map<string,T.Vector3>();
+    const root=buildQumranPilot(relief?weatheredBank:undefined),markers=new globalThis.Map<string,T.Vector3>();
     for(const feature of plan.features)markers.set(feature.id,new T.Vector3((feature.x+120-381)*.2,2,(feature.y+1080-1240)*.2));
     model={root,markers,selectable:[],roof:new T.Group(),note:'Qumran aqueduct segment · published plan relationships',units:'relative',framing:new T.Box3(new T.Vector3(-48,0,-15),new T.Vector3(48,10,24)),landscape:{context:'Source-relative rock setting',credit:'Ilan–Amit 1989 p. 283 Fig. 1; Davey CJD979 (1974); geometry and placement illustrative',mapped:false},assumptions:[PILOT_ACCURACY.limit,'Channel and branch relationships follow Ilan–Amit 1989 p. 283 Fig. 1. The local frame is an approximate display alignment at the gazetteer anchor, not a registered survey.','Rock faces, masonry courses, tunnel cross-section and elevations are illustrative. This partial aqueduct model does not reconstruct the whole Qumran settlement.','Basin 2 and the dam proposed at point 4 follow Ilan–Amit 1989 Fig. 1. Ilan–Amit 2002 Fig. 1 (p. 381) draws a heavy dashed line from point 3 to point 4 across the basin’s east side, with the proposed dam discussed on pp. 381–382. No surviving dam remains are reported: copper marks a published reconstruction. Basin depth and dam height and width are illustrative.']};
-   }else model=buildModel(plan,options);
+    if(relief)blendPilot(model,relief);
+   }else{
+    model=buildModel(plan,{...options,placeId:place.id,blendBench:relief&&!options.terrain?blendBench:undefined});
+    if(relief)blendSiteGround(model,relief);
+   }
    if(build){
     // The block build's ground was fitted once to this terrain patch when it was exported.
     const patch=(terrainPatches as Record<string,Parameters<typeof elevationAt>[0]>)[place.id];
@@ -59,12 +65,12 @@ export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(ru
    lantern.visible=false;scene.add(lantern);
    const span=Math.max(model.framing.getSize(new T.Vector3()).x,model.framing.getSize(new T.Vector3()).z);
    scene.add(new T.HemisphereLight('#dbe7ef','#756a52',1.15));
-   const sun=new T.DirectionalLight('#fff1d8',3.1),middle=model.framing.getCenter(new T.Vector3());sun.position.set(middle.x-span*.8,span*1.3,middle.z+span*.65);sun.target.position.set(middle.x,0,middle.z);scene.add(sun.target);sun.castShadow=true;
+   const sun=new T.DirectionalLight('#fff1d8',3.1),middle=model.framing.getCenter(new T.Vector3());sun.position.set(middle.x-span*.8,span*1.3,middle.z+span*(relief?-.65:.65));sun.target.position.set(middle.x,0,middle.z);scene.add(sun.target);sun.castShadow=true;
    const reach=Math.max(35,span*.75);Object.assign(sun.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach,near:.5,far:span*5});sun.shadow.camera.updateProjectionMatrix();
    sun.shadow.mapSize.setScalar(window.matchMedia('(max-width: 700px)').matches?1024:2048);sun.shadow.bias=-.00015;sun.shadow.normalBias=Math.max(.025,span/2500);sun.shadow.radius=2;scene.add(sun);
    renderer=new T.WebGLRenderer({canvas:map.getCanvas(),context:gl});renderer.autoClear=false;
    renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
-   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
    model.root.updateMatrixWorld(true);
    let meshCount=0,vertexCount=0;model.root.traverse(o=>{if(o instanceof T.Mesh){meshCount++;vertexCount+=o.geometry.getAttribute('position').count*(o instanceof T.InstancedMesh?o.count:1);}});
    runtime={model,style:build?'minecraft':'smooth',span,anchor,baseElevation,location,local,meshCount,vertexCount,renderedFrames:0,
@@ -74,7 +80,32 @@ export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(ru
     setMeasure(points){measure?.set(points);map.triggerRepaint();},
     groundAt(x,z){return runtime!.collisionWorld().floor(x,z,1000,-1000)?.height??null;},
     setWalker(pose){avatar.update(pose);lantern.visible=!!pose;if(pose)lantern.position.set(pose.feet[0],pose.feet[1]+1.5,pose.feet[2]);map.triggerRepaint();},
-    focus(featureId){const point=featureId?model?.markers.get(featureId):undefined,frame=model?.framing.getCenter(new T.Vector3());const center=point?location(point.x,point.z):frame?location(frame.x,frame.z):anchor;const zoom=featureId?22:Math.max(17,Math.min(21.2,21-Math.log2(Math.max(span,20)/40)));const view={center,zoom,pitch:55,bearing:map.getBearing(),padding:{top:80,bottom:140,left:30,right:30}};if(map.getTerrain()){map.stop();map.jumpTo({...view,elevation:baseElevation()});}else map.flyTo({...view,duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1000});},
+    focus(featureId){
+     const point=featureId?model?.markers.get(featureId):undefined,frame=model?.framing.getCenter(new T.Vector3());
+     const center=point?location(point.x,point.z):frame?location(frame.x,frame.z):anchor;
+     const zoom=featureId?22:Math.max(17,Math.min(21.2,21-Math.log2(Math.max(span,20)/40)));
+     const view={center,zoom,pitch:55,bearing:map.getBearing(),padding:{top:80,bottom:140,left:30,right:30}};
+     if(relief&&!featureId&&model&&frame){
+      // Fit the whole site in the space left by the actual map controls.
+      // Only change the camera. Feature close-ups keep their precise center.
+      const {clientWidth:w,clientHeight:h}=map.getContainer();
+      const padding=map.getPadding(),size=model.framing.getSize(new T.Vector3());
+      const aqueduct=plan.id==='qumran-ilan';
+      const fit=Math.min(1,(w-padding.left-padding.right)/(zoom>19?1150:900),aqueduct?1:(h-padding.top-padding.bottom)/655);
+      const ratio=Math.min(1,Math.max(.62,size.x/(size.z||1)));
+      view.padding=padding;
+      if(plan.traced==='jericho-pools-complex'){
+       // The pool court sits off-center in this registered plan.
+       view.center=location(frame.x-24,frame.z-24);
+       view.zoom+=w<=700?.25:.04;
+      }
+      if(model.root.userData.fitHilltop)view.zoom-=w<=700?.38:.2;
+      if(!aqueduct&&w>700)view.zoom+=Math.log2(.92*ratio**.35);
+      view.zoom=Math.max(15.7,view.zoom+Math.log2(Math.max(.16,fit)));
+     }
+     if(map.getTerrain()){map.stop();map.jumpTo({...view,elevation:baseElevation()});}
+     else map.flyTo({...view,duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1000});
+    },
     setFeature(id){model?.root.traverse(o=>{const mesh=o as T.Mesh;if(!mesh.material)return;for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material]){const mat=m as T.MeshStandardMaterial;if(mat.emissive){mat.emissive.set(mesh.userData.featureId===id?'#aa6c31':'#000000');mat.emissiveIntensity=.2;}}});map.triggerRepaint();}
    };map.on('terrain',terrainChanged);map.on('sourcedata',terrainLoaded);onReady(runtime);map.triggerRepaint();
   }catch(e){onFailure(e instanceof Error?e.message:'Site geometry could not load.');}},
@@ -86,7 +117,7 @@ export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(ru
    const baseChanged=!Number.isFinite(lastBase)||Math.abs(base-lastBase)>.02;
    if(baseChanged||!Number.isFinite(lastCameraElevation)||Math.abs(cameraElevation-lastCameraElevation)>.02){terrainDirty||=baseChanged;lastBase=base;lastCameraElevation=cameraElevation;map.triggerRepaint();}
    if(terrainDirty&&plan.id==='qumran-ilan'&&!build){
-    fitQumranGround(model.root,(x,z)=>map.getTerrain()?terrainElevation(location(x,z),base)-base:0);
+    fitQumranGround(model.root,(x,z)=>map.getTerrain()?terrainElevation(location(x,z),base)-base:0,relief&&map.getTerrain()?26:8);
     collisionDirty=true;
     renderer.shadowMap.needsUpdate=true;terrainDirty=false;
    }

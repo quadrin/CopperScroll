@@ -1,6 +1,6 @@
 import data from "./atlas-data.json";
 import register from "../research/register-v102.json";
-import {plansForPlace} from "./atlas-explorer-model";
+import {modelHash,plansForPlace} from "./atlas-explorer-model";
 import models from "./atlas-public-models.json";
 import SurveyEvidence from "./atlas-survey-evidence";
 import type {ContextEvidenceProps} from "./atlas-context-evidence";
@@ -19,17 +19,17 @@ export default function ReviewedEvidence({entryId,placeId,view}:ContextEvidenceP
     {row.candidates.map(c=>{
       const place=data.places.find(p=>p.id===c.placeId);
       const candidate=entry.candidates.find(p=>p.placeId===c.placeId);
-      const plan=plansForPlace(c.placeId).find(p=>permitted[entryId]?.includes(p.id));
-      const status=place?.locationStatus==="withheld"?"Location withheld":place?.lat==null?"Location unresolved":
+      const plans=candidate?.status==="eliminated"?[]:plansForPlace(c.placeId).filter(p=>permitted[entryId]?.includes(p.id));
+      const status=place?.locationStatus==="historical"?"Earlier Atlas estimate":place?.locationStatus==="withheld"?"Location withheld":place?.lat==null?"Location unresolved":
         place.locationStatus==="regional"?"Regional locator":"Public anchor";
       return <section key={c.placeId}>
         <strong>{place?.shortName} {placeId===c.placeId?"· Selected":""}</strong>
         <p>{status} · {candidate?.status} · {c.label} · {c.components}</p>
         {candidate?.status!=="eliminated" && <a href={`#entry-${entryId}/2d?place=${c.placeId}`}>{placeId===c.placeId?"Return to map":"Select on map"}</a>}
-        {plan ? <>
-          <a href={`#entry-${entryId}/site/${plan.id}/model`}>3D view</a>
+        {plans.length ? plans.map(plan=><div key={plan.id}>
+          <a href={modelHash(entryId,plan,c.placeId)}>{plan.supplementary?"Supplementary 3D comparison · "+plan.label:"3D view"}</a>
           <details><summary>Model source and limits</summary><p>{plan.source}</p><p>{plan.limit}</p></details>
-        </> : <small>3D unavailable</small>}
+        </div>) : <small>3D unavailable</small>}
       </section>;
     })}
     <details><summary>Entry sources</summary><p>{entry.sources}</p></details>

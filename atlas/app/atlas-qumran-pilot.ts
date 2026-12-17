@@ -51,9 +51,9 @@ const smooth=(a:number,b:number,v:number)=>T.MathUtils.smoothstep(v,a,b);
 // An irregular, feathered apron replaces the rectangular display tile. Map
 // elevation offsets the whole model consistently, preserving source-plan X/Z.
 const apronRadius=(x:number,z:number)=>Math.hypot(x/118,z/94)/(1+.055*Math.sin(Math.atan2(z,x)*5)+.035*Math.cos(Math.atan2(z,x)*9));
-export function fitQumranGround(root:T.Group,sample:(x:number,z:number)=>number){
+export function fitQumranGround(root:T.Group,sample:(x:number,z:number)=>number,n=8){
  // A small elevation grid avoids thousands of map queries on phone GPUs.
- const n=8,extent=130,values:number[]=[];
+ const extent=130,values:number[]=[];
  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++)values.push(sample((i/n*2-1)*extent,(j/n*2-1)*extent));
  const elevation=(x:number,z:number)=>{
   const u=T.MathUtils.clamp((x/extent+1)*n/2,0,n),v=T.MathUtils.clamp((z/extent+1)*n/2,0,n),i=Math.min(n-1,Math.floor(u)),j=Math.min(n-1,Math.floor(v));
@@ -80,7 +80,9 @@ export function fitQumranGround(root:T.Group,sample:(x:number,z:number)=>number)
  });
 }
 
-export function buildQumranPilot(){
+type Bank=(ground:(x:number,z:number)=>number,toe:(x:number)=>number,
+           height:(x:number)=>number,extent:(x:number,z:number)=>number,portal:T.Vector3)=>T.BufferGeometry;
+export function buildQumranPilot(bank?:Bank){
  const root=new T.Group(),rand=random(979),surfaces=createSiteMaterials('qumran-ilan');
  root.userData.accuracy=PILOT_ACCURACY;
  const {block:stone,plaster,rock}=surfaces;
@@ -113,6 +115,13 @@ export function buildQumranPilot(){
  const edge=(x:number,row:number)=>front(x)-row*.40*ridge(x)/7+.48*Math.sin(x*.63)+.28*Math.sin(x*1.7+row*1.3)+.13*Math.cos(x*4.3+row);
  const level=(x:number,row:number)=>height(x,front(x))-.22+ridge(x)*(row+.24*Math.sin(x*.11+row*2.1)*Math.sin(row*Math.PI/11))/11;
  const cliffRock=cloneSiteMaterial(rock);cliffRock.vertexColors=true;cliffRock.transparent=true;cliffRock.alphaTest=.01;
+ if(bank){
+  // Only the illustrated scenery changes. Preserve the route, opening,
+  // feature classifications and random sequence of the masonry below.
+  const face=mesh(bank(height,front,ridge,apronRadius,mouth),cliffRock);
+  face.name='connected-limestone-bed';face.renderOrder=-1;face.userData.walkSurface=true;
+  cliffRock.bumpScale=.062;
+ }else{
  for(let row=0;row<11;row++){
   const positions:number[]=[],uv:number[]=[],colours:number[]=[];
   function vertex(x:number,y:number,z:number){positions.push(x,y,z);uv.push(x/5,y/5);colours.push(1,1,1,smooth(.05,.9,ridge(x)));}
@@ -140,12 +149,13 @@ export function buildQumranPilot(){
  const back=new T.BufferGeometry();back.setAttribute('position',new T.Float32BufferAttribute(backPositions,3));back.setAttribute('color',new T.Float32BufferAttribute(backColours,4));back.setIndex(backIndices);back.computeVertexNormals();
  const backSoil=cloneSiteMaterial(dirt);backSoil.vertexColors=true;backSoil.transparent=true;
  const slope=mesh(back,backSoil);slope.name='qumran-ridge-back';slope.castShadow=false;slope.renderOrder=-2;slope.userData.walkSurface=true;
+ }
  // Angular scree sits on the ground, with a few large fallen slabs at the bank.
  const rubble=new T.InstancedMesh(chippedBlock(1,.65,1,41),stone,1350),o=new T.Object3D();
  for(let i=0;i<1350;i++){
   const x=(rand()-.5)*156,z=i<160?front(x)+rand()*9:(rand()-.5)*118,r=apronRadius(x,z),s=(i<160?.25+rand()*.7:.035+rand()*.2)*(1-smooth(.55,.8,r));
   o.position.set(x,height(x,z)+s*.2,z);o.rotation.set((rand()-.5)*.5,rand()*6.28,(rand()-.5)*.4);o.scale.set(s*(1+rand()),s,s*(.6+rand()));o.updateMatrix();rubble.setMatrixAt(i,o.matrix);rubble.setColorAt(i,new T.Color().setScalar(.72+rand()*.4));
- }rubble.castShadow=rubble.receiveShadow=true;rubble.userData.walkDetail=true;evidence(rubble,'scenery');root.add(rubble);
+ }rubble.name='landscape-rubble';rubble.castShadow=rubble.receiveShadow=true;rubble.userData.walkDetail=true;evidence(rubble,'scenery');root.add(rubble);
  function channel(points:number[][]){for(let i=1;i<points.length;i++){
   const a=local(points[i-1]),b=local(points[i]),length=a.distanceTo(b),yaw=-Math.atan2(b.z-a.z,b.x-a.x),group=new T.Group();group.position.set((a.x+b.x)/2,height((a.x+b.x)/2,(a.z+b.z)/2)+.15,(a.z+b.z)/2);group.rotation.y=yaw;root.add(group);
   const floor=block(0,0,0,length,.12,.65,plaster,'channel');root.remove(floor);group.add(floor);floor.position.set(0,.06,0);

@@ -37,7 +37,11 @@ export function startMapWalk(map:Map,site:MapSiteRuntime,onChange:(position:[num
  function apply(force=false){
   // A fixed view (a photo's viewpoint) replaces the body's eye, bearing and pitch, without head bob.
   const eye=view?new Vector3(...view.eye):body.eye,foot=body.feet,look=view?view.bearing:bearing,tilt=view?90+view.pitch:pitch,from=site.location(eye.x,eye.z),angle=look*Math.PI/180,ahead=site.location(eye.x+Math.sin(angle)*20,eye.z-Math.cos(angle)*20),headBob=view?0:Math.sin(phase*2)*.025*bobWeight*(body.crouched?.3:1),altitude=site.baseElevation()+.2+eye.y+headBob;
-  const options=map.calculateCameraOptionsFromTo(new LngLat(...from),altitude,new LngLat(...ahead),altitude-Math.tan((90-tilt)*Math.PI/180)*20);
+  // MapLibre's terrain calculation is singular when the view is exactly
+  // horizontal. Nudge the target by under 0.35 mm at 20 m, keeping the eye fixed.
+  const down=90-tilt;
+  const angleDown=Math.abs(down)<.001?(down<0?-.001:.001):down;
+  const options=map.calculateCameraOptionsFromTo(new LngLat(...from),altitude,new LngLat(...ahead),altitude-Math.tan(angleDown*Math.PI/180)*20);
   lastBase=site.baseElevation();walkingView={center:LngLat.convert(options.center!),zoom:options.zoom!,pitch:options.pitch!,bearing:options.bearing!,elevation:options.elevation!};
   canvas.dataset.walkPosition=eye.toArray().map(n=>n.toFixed(3)).join(',');canvas.dataset.walkFeet=foot.toArray().map(n=>n.toFixed(3)).join(',');
   canvas.dataset.walkView=view?'fixed':'walking';canvas.dataset.walkGrounded=String(body.grounded);canvas.dataset.walkFlying=String(body.flying);canvas.dataset.walkSprint=String(body.sprinting);canvas.dataset.walkCrouch=String(body.crouched);canvas.dataset.walkBlocked=String(body.blocked);canvas.dataset.walkBlockedFrames=String(blockedFrames);canvas.dataset.walkSpeed=Math.hypot(body.velocity.x,body.velocity.z).toFixed(3);canvas.dataset.walkTriangles=String(site.collisionWorld().triangles);

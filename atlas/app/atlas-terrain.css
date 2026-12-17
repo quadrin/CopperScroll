@@ -1,0 +1,105 @@
+/* Keep the existing anchor positions, interactive areas and uncertainty rings.
+   The lip and outside halo stay legible on pale paper and dark terrain. */
+.atlas-shell.unified-atlas .map-surface .site-marker .site-pin .pin-head {
+  width:15px; height:15px; border:1.5px solid #102e29; border-radius:50%;
+  background:radial-gradient(circle at 32% 23%,#b3d5bb 0%,#4c806c 23%,#24554e 51%,#102f2b 91%);
+  box-shadow:0 0 0 2px #fff9e9, 0 0 0 3px #1635286b, 0 3px 4px #2b241c70;
+}
+.atlas-shell.unified-atlas .map-surface .site-marker .site-pin.weak .pin-head {
+  background:radial-gradient(circle,#fff7e1 0 40%,#67706b 47%,#414b47 75%);
+  border:1.5px solid #293b39;
+}
+.atlas-shell.unified-atlas .map-surface .site-marker .site-pin.selected .pin-head {
+  width:20px;height:20px; border:2px solid #fff8df;
+  background:radial-gradient(circle at 32% 23%,#ffdd93,#d3783c 26%,#a6441c 57%,#692209);
+  box-shadow:0 0 0 2px #652708, 0 0 0 5px #fff9e8c4, 0 4px 6px #47230f8c;
+}
+.atlas-shell.unified-atlas .map-surface .site-marker:has(.selected) { z-index:2 }
+.atlas-shell.unified-atlas .map-surface .site-marker:is(:hover,:focus-within) { z-index:3 }
+.atlas-shell.unified-atlas .map-surface .site-pin:focus-visible .pin-head { outline:3px solid #102e29;outline-offset:5px }
+.atlas-shell.unified-atlas .site-marker[data-grouped] { display:none }
+.atlas-shell.unified-atlas .map-surface .site-cluster {
+  display:grid;place-content:center;min-width:34px;height:34px;
+  padding:0 6px;cursor:pointer;border:2px solid #fff8e5;border-radius:50%;
+  color:#fff9eb;font:700 13px/1 var(--map-sans);
+  background:radial-gradient(circle at 30% 5%,#53776b,#214a42 54%,#14392f);
+  box-shadow:0 0 0 1px #17382f,0 3px 6px #2e251868;
+}
+.atlas-shell.unified-atlas .map-surface .site-cluster:is(:focus-visible,:hover) {outline:3px solid #873f14;outline-offset:2px;z-index:4}
+@media (max-width:365px) {
+  .atlas-shell.unified-atlas .map-surface .site-marker .site-pin.selected .pin-label {
+    left:50%; right:auto; top:auto; bottom:calc(50% + 17px); transform:translateX(-50%);
+  }
+}
+
+.atlas-shell.unified-atlas .map-surface .site-marker[data-distant] {display:none}
+.atlas-shell.unified-atlas .map-surface [data-overview-name]::after {
+  content:attr(data-overview-name); position:absolute; top:50%; left:calc(50% + 23px);
+  transform:translateY(-50%); pointer-events:none; white-space:nowrap;
+  font:600 12px/1.35 var(--map-sans); padding:3px 5px; border-radius:3px;
+  color:#183c34; background:rgba(255,250,234,.79);
+}
+.atlas-shell.unified-atlas .map-surface [data-label-side=left]::after {left:auto;right:calc(50% + 23px)}
+.atlas-shell.unified-atlas .map-surface .site-pin[data-overview-name]:is(:hover,:focus-visible,.selected)::after {display:none}
+
+.atlas-shell.unified-atlas .map-surface .site-pin[data-overview-name]:not(:hover,:focus-visible,.selected) .pin-label {display:none}
+.unified-atlas .terrain-controls-row, .unified-atlas .terrain-controls-row [role=group] {
+ display:flex; gap:5px; align-items:stretch;
+}
+.unified-atlas .terrain-controls-row {margin:8px 0;flex-wrap:wrap}
+.unified-atlas .terrain-controls-row [role=group] {flex:2}
+.unified-atlas .terrain-controls-row button {
+ display:flex; gap:5px; align-items:center; justify-content:center; flex:1; cursor:pointer;
+ min-height:44px; border-radius:7px; border:1px solid #b4c4b5; padding:5px 9px;
+ font:600 13px var(--atlas-sans); color:#203e36; background:#fffdf8;
+}
+.unified-atlas .terrain-controls-row button[aria-pressed=true] {background:#204840;border-color:#204840;color:#fff9ed}
+.unified-atlas .terrain-controls-row button:disabled {opacity:.62;cursor:default}
+.unified-atlas .terrain-controls-row button:focus-visible {outline:3px solid #a14822;outline-offset:1px}
+.unified-atlas .terrain-controls-row > button span {
+ width:23px;height:14px;display:block;background:#6c746f;border-radius:12px;padding:2px;
+}
+.unified-atlas .terrain-controls-row > button span::before {
+ content:"";display:block;width:10px;height:10px;background:white;border-radius:50%;
+}
+.unified-atlas .terrain-controls-row > button[aria-pressed=true] span {background:#b8d4ba}
+.unified-atlas .terrain-controls-row > button[aria-pressed=true] span::before {margin-left:auto;background:#18332e}
+.unified-atlas .flow-base > small {display:block;color:#5a564b;font:13px/1.4 var(--atlas-sans)}
+/* Keep the compact search row and its contrast in the source layout. */
+.atlas-shell.unified-atlas header.atlas-site-nav.flow-header {
+ color:#fff3d9; background:linear-gradient(180deg,#4c736a,#31554c 7%,#204840 40%,#153b35 88%,#0c2722);
+ box-shadow:inset 0 1px #93ad99,inset 0 -2px #101f1c,0 2px 0 #ad824c,0 5px 14px #180e0a44;
+ border-bottom:1px solid #9b845c;
+}
+.atlas-shell.unified-atlas .flow-header :is(.atlas-site-brand,summary) {color:#fff3d9}
+.atlas-shell.unified-atlas .flow-header .atlas-site-brand svg {color:#edc287}
+.atlas-shell.unified-atlas .flow-header .atlas-search-trigger {color:#203e36}
+.atlas-shell.unified-atlas .flow-header .atlas-research-menu>div {color:#29251f}
+.atlas-shell.unified-atlas .flow-header :is(.atlas-site-brand,summary):focus-visible {outline:3px solid #ffd08b}
+/* Leave the scale and provider credits clear when a remote layer fails. */
+@media(max-width:720px) {
+  .unified-atlas .map-surface .flow-notice {
+    top:96px; left:10px; bottom:auto; transform:none; font-size:11px;
+    color:#403125; background:#fffaf0f2; padding:4px 8px;
+  }
+}
+
+/* Provider credits can occupy several lines when satellite or DEM tiles
+   load. Keep the dock above them, with the scale below the Back control. */
+.atlas-shell.unified-atlas .map-surface:has(>.flow-dock) .maplibregl-ctrl-bottom-left {
+  bottom:auto;top:76px;
+}
+.unified-atlas .flow-title small {white-space:normal;overflow-wrap:anywhere}
+@media(max-width:920px) and (min-height:521px) {
+  .unified-atlas .map-surface .flow-dock {
+    bottom:calc(max(32px,var(--credit-height,0px)) + env(safe-area-inset-bottom,0px));
+  }
+  .atlas-shell.unified-atlas .map-surface:has(>.flow-dock) .maplibregl-ctrl-bottom-left {top:64px}
+  .unified-atlas .map-surface .flow-notice {
+    top:96px; bottom:auto; left:10px; transform:none;
+  }
+}
+@media(max-width:360px) {
+  .unified-atlas .flow-choice {gap:1px}
+  .unified-atlas .flow-title small {font-size:11.5px}
+}

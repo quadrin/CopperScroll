@@ -106,7 +106,7 @@ export default function AtlasFinder({active,entry,place,onSelect,onClose}:Props)
      const linked=p.entries.find(e=>eligible(e.id,p.id)&&e.id===entry)??p.entries.find(e=>eligible(e.id,p.id))??p.entries[0];
      return <button key={p.id} onClick={()=>select({entryId:linked.id,placeId:p.id,mode:'2d'})}>
       <MapPin size={18}/><span><strong>{p.shortName}</strong>
-       <small>{p.locationStatus==='withheld'?'Location withheld · ':p.lat===null?'Location unresolved · ':p.locationStatus==='regional'?'Regional locator · ':''}{p.entries.length>1?'Entries':'Entry'} {p.entries.map(e=>e.id).join(', ')}</small>
+       <small>{p.locationStatus==='historical'?'Historical estimate · ':p.locationStatus==='withheld'?'Location withheld · ':p.lat===null?'Location unresolved · ':p.locationStatus==='regional'?'Regional locator · ':''}{p.entries.length>1?'Entries':'Entry'} {p.entries.map(e=>e.id).join(', ')}</small>
       </span><ArrowRight size={16}/>
      </button>;
     }):entries.map(e=>{
