@@ -5,5 +5,12 @@ exclude:
   - research/**
   - images/**
   - private-media/**
+  - tools/**
+  # Guard against legacy exports accidentally copied into a release.
+  - atlas-site/candidate-register.html
+  - atlas-site/inventory.html
+  - atlas-site/reviewed-map.html
+  - atlas-site/register-models/**
+  - atlas-site/assets/**/register-v*.json*
 # The app is already built and needs no generated documentation theme.
 theme: null
