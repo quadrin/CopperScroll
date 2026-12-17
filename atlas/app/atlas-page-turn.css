@@ -1,12 +1,57 @@
-#page-progress{position:fixed;z-index:950;bottom:.65rem;border:1px solid #b5a997;border-radius:4px;background:#fbf6e9;color:#3b342a;box-shadow:0 2px 9px #1d19151a;padding:.42rem .66rem}
-#page-progress{left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.5rem}
-#page-progress[hidden]{display:none}
-#page-progress i{width:1rem;height:.78rem;background:#deca9f;border:1px solid #9c8459;border-inline:3px double #866e45;border-radius:2px;box-shadow:1px 2px 0 #d1bf99}
-@media(prefers-reduced-motion:no-preference){
- .paper-turn{transform-origin:0 40vh;animation:turn-sheet .22s ease-out}
- .paper-turn:after{content:'';position:fixed;top:0;bottom:0;left:-10vw;width:20vw;background:linear-gradient(90deg,transparent,#d8bd8740,#38251525,transparent);pointer-events:none;animation:turn-edge .22s ease-out;z-index:940}
- @keyframes turn-sheet{from{transform:perspective(1400px) rotateY(-3deg) translateX(.8%)}to{transform:none}}
- @keyframes turn-edge{to{left:100vw;opacity:0}}
+/* Compact, unintrusive parchment status. Never cover the page with a scrim. */
+#page-progress {
+  position:fixed; z-index:950; pointer-events:none; user-select:none;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 13px); left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:10px; padding:9px 15px;
+  background:linear-gradient(95deg,#e2c28b,#f7e7c8 9%,#f6e4c1 87%,#e2c697);
+  color:#432e18; border:1px solid #997647; border-radius:4px;
+  box-shadow:inset 0 1px #fff8e0,0 2px 3px #46311b38,0 5px 17px #271d0e26;
+  font:600 13px/1.35 var(--atlas-sans,system-ui); white-space:nowrap;
 }
-.atlas-site-nav .atlas-research-menu #paper-sound{cursor:pointer;display:block;width:100%;min-height:44px;padding:8px 14px;background:transparent;color:inherit;border:0;box-shadow:none;text-align:left;font:inherit}
-.atlas-site-nav .atlas-research-menu #paper-sound:hover{background:#f5efe4}
+@media(max-width:700px){
+  #page-progress{bottom:calc(env(safe-area-inset-bottom,0px) + 4px);padding:4px 12px;font-size:12px}
+}
+#page-progress[hidden]{display:none}
+#page-progress i{
+  position:relative; width:22px; height:14px; margin:2px 0; border-block:1px solid #876334;
+  background:linear-gradient(#9a804b,#9a804b) 45% 35% / 50% 1px no-repeat,
+    linear-gradient(#9a804b,#9a804b) 45% 66% / 38% 1px no-repeat,
+    linear-gradient(90deg,#bf8b4a,#fff3d4 32%,#f9e4b5 70%,#c99653);
+}
+#page-progress i:before,#page-progress i:after {
+  content:''; position:absolute; inset-block:-3px; width:4px; border:1px solid #79562d;
+  border-radius:2px; background:linear-gradient(90deg,#b77d3c,#f9da9f 59%,#ac733b);
+  box-shadow:1px 1px 2px #49300d38;
+}
+#page-progress i:before {left:-1px}
+#page-progress i:after {right:-1px}
+/* The source Atlas has a bottom site dock. Use the space between Back and
+   Layers on the map, dropping below both on the smallest screens. */
+#page-progress[data-kind=map]{bottom:auto;top:calc(87px + env(safe-area-inset-top,0px))}
+@media(max-width:800px) {
+  #page-progress[data-kind=map]{top:calc(76px + env(safe-area-inset-top,0px))}
+}
+@media(max-width:430px) {
+  #page-progress[data-kind=map]{top:calc(125px + env(safe-area-inset-top,0px))}
+}
+body.atlas-loading .map-status:not(:has(button)),
+body.atlas-loading .atlas-startup:not([role=alert]){visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  #page-progress i{animation:unroll-paper .82s ease-in-out infinite alternate}
+  @keyframes unroll-paper{from{transform:scaleX(.62)}to{transform:scaleX(1)}}
+  /* The original 220 ms whole sheet movement. Only the fold passes over
+     the destination. All links and map interactions remain live underneath. */
+  :is(body,#root).paper-turn{transform-origin:0 40vh;animation:turn-sheet .22s cubic-bezier(.2,.65,.37,1)}
+  /* Keep the curl viewport-fixed even when the underlying sheet scrolls. */
+  html:has(.paper-turn){overflow-x:clip}
+  html:has(.paper-turn):after{
+    content:'';position:fixed;inset:-4vh auto auto 0;width:clamp(106px,23vw,330px);
+    height:108dvh;z-index:940;pointer-events:none;
+    background:repeating-linear-gradient(167deg,#764e1906 0 1px,transparent 1px 3px),
+      linear-gradient(90deg,transparent 0%,#422b1024 27%,#39200d70 46%,#966128 47%,
+      #ecd4a6 51%,#fff2d6 58%,#f1d8a7 65%,#c0925d 73%,#57341a81 74%,#30220e26 80%,transparent);
+    animation:turn-edge .22s cubic-bezier(.33,.12,.44,.98) both;
+  }
+  @keyframes turn-sheet{from{transform:perspective(1500px) rotateY(-3deg) translateX(.65%)}to{transform:none}}
+  @keyframes turn-edge{from{transform:translateX(-100%) skewX(-5deg)}to{transform:translateX(100vw) skewX(2deg)}}
+}

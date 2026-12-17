@@ -32,6 +32,12 @@ for(const p of plans){
  assert.equal(model.explorerFromHash(model.explorerHash(overview),primary)?.siteView,'photo');
 }
 for(const hash of ['#entry-61/site/qumran-ilan','#entry-21/site/unknown','#entry-21/site/qumran-ilan/unknown','#entry-21/site/qumran-ilan/D/photo/extra','#entry-21/site/qumran-ilan//photo'])assert.equal(model.explorerFromHash(hash,primary),null,hash);
+const wadi='#entry-20/site/qumran-ilan/model?place=wadi_qumran';
+const anchored=model.explorerFromHash(wadi,primary);
+assert.equal(anchored?.placeId,'wadi_qumran');
+assert.equal(model.explorerHash(anchored),wadi);
+assert.equal(model.explorerFromHash(wadi.replace('entry-20','entry-21'),primary),null);
+assert.equal(model.explorerFromHash(wadi.replace('qumran-ilan','qumran-settlement'),primary),null);
 assert.equal(model.initialExplorer.mode,'site');
 assert.equal(model.initialExplorer.planId,'qumran-settlement');
 assert(approved[model.initialExplorer.entryId].includes(model.initialExplorer.planId));

@@ -10,7 +10,8 @@ import react from "@vitejs/plugin-react";
 const here = fileURLToPath(new URL(".", import.meta.url));
 const inputs = mkdtempSync(join(tmpdir(), "atlas-pages-"));
 process.once("exit", () => rmSync(inputs, {recursive:true, force:true}));
-execFileSync("python3", ["-B", join(here,"scripts/reviewed-inputs.py"), inputs], {stdio:"inherit"});
+const generator = process.env.ATLAS_MAP_EDITION === "expanded" ? "map-inputs.py" : "reviewed-inputs.py";
+execFileSync("python3", ["-B", join(here,"scripts",generator), inputs], {stdio:"inherit"});
 
 export default defineConfig({
   root: `${here}pages`,

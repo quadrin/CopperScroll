@@ -1,7 +1,7 @@
 "use client";
 
 import type { Entry } from "./atlas-types";
-import { plansForPlace } from "./atlas-explorer-model";
+import { modelHash, plansForPlace } from "./atlas-explorer-model";
 import publicModels from "./atlas-public-models.json";
 
 type Props = { entry: Entry; placeId: string | null; onText: () => void };
@@ -13,7 +13,7 @@ export default function SceneView({ entry, placeId, onText }: Props) {
     <h2>Entry {entry.id} · Site view</h2>
     {plan ? <>
       <p>{plan.source}</p>
-      <a href={`#entry-${entry.id}/site/${plan.id}/model`}>Open {plan.label}</a>
+      <a href={modelHash(entry.id,plan,placeId)}>Open {plan.label}</a>
     </> : <p>3D view unavailable for this comparison.</p>}
     <button onClick={onText}>Read entry</button>
   </section>;

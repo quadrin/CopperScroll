@@ -9,6 +9,7 @@ export type LandscapePad={x:number;z:number;w:number;d:number;height:number;feat
 // `paved` names the block a column's top takes (a mapped path or stair) in the block export.
 // `focus` (model frame) centres the mesh's finest cells on the model when it is not at the anchor.
 // `green` (0 to 1) tints mapped woods, orchards and grass.
+export type BenchBlend=(x:number,z:number,w:number,d:number)=>number;
 export type LandscapeGround={w:number;d:number;holes:Point[][];pads:LandscapePad[];bench?:boolean;paved?:(x:number,z:number)=>string|null;focus?:Point;green?:(x:number,z:number)=>number};
 type Patch={lat:number;lon:number;anchorPrecision:string;extent:number;size:number;elevations:number[];centreElevation:number};
 export type TerrainPatch=Patch;
@@ -23,13 +24,13 @@ export function elevationAt(patch:Patch,x:number,z:number){
 // The terrain a model at this place is built on: a wider patch when one is loaded, else the 800 m default.
 export const placeTerrain=(placeId:string,wide?:Patch)=>wide??terrain[placeId];
 // A wider terrain patch, when one is loaded for the place, replaces the 800 m default.
-export function landscapeGround(ground:LandscapeGround,placeId:string,offset:Point,surface?:T.MeshStandardMaterial,stone?:T.MeshStandardMaterial,wide?:Patch){
+export function landscapeGround(ground:LandscapeGround,placeId:string,offset:Point,surface?:T.MeshStandardMaterial,stone?:T.MeshStandardMaterial,wide?:Patch,blend?:BenchBlend){
  const patch=wide??terrain[placeId],radius=wide?wide.extent/2*.96:Math.min(380,Math.max(ground.w,ground.d)*1.7),n=wide?224:128,positions:number[]=[],colours:number[]=[],indices:number[]=[],holes=ground.holes.map(h=>h.map(([x,z]):Point=>[x-offset[0],z-offset[1]]));
  const [fx,fz]=ground.focus?[ground.focus[0]-offset[0],ground.focus[1]-offset[1]]:[0,0],power=ground.focus?2:1.6;
  const coordinate=(i:number)=>{const t=i/n*2-1;return Math.sign(t)*Math.pow(Math.abs(t),power)*radius};
  const height=(x:number,z:number)=>{
   const source=patch?elevationAt(patch,x,z):Math.max(0,-z*.48)+1.5*Math.sin(x*.25)*Math.sin(z*.18);
-  const bench=ground.bench===false?0:1-smooth((Math.max(Math.abs(x)/(ground.w*.5),Math.abs(z)/(ground.d*.5))-1)/.6);
+  const bench=ground.bench===false?0:blend?blend(x,z,ground.w,ground.d):1-smooth((Math.max(Math.abs(x)/(ground.w*.5),Math.abs(z)/(ground.d*.5))-1)/.6);
   let y=T.MathUtils.lerp(source,-.28,bench);
   for(const p of ground.pads){const dx=x-(p.x-offset[0]),dz=z-(p.z-offset[1]),c=Math.cos(p.angle??0),s=Math.sin(p.angle??0),u=dx*c-dz*s,v=dx*s+dz*c,distance=Math.max(Math.abs(u)-p.w/2,Math.abs(v)-p.d/2,0);
    y=T.MathUtils.lerp(y,p.height+(p.rise??0)*T.MathUtils.clamp(v/p.d+.5,0,1),1-smooth(distance/p.feather));}
@@ -63,7 +64,7 @@ export function landscapeGround(ground:LandscapeGround,placeId:string,offset:Poi
  for(let i=0;i<650;i++){
   let x=0,z=0;for(let attempt=0;attempt<12;attempt++){x=(random()-.5)*radius*1.3;z=(random()-.5)*radius*1.3;if(!holes.some(h=>inside(x,z,h)))break;}
   const size=.06+random()*.31;o.position.set(x,height(x,z)+size*.2,z);o.scale.set(size*(1+random()),size,size);o.rotation.set((random()-.5)*.4,random()*6.28,(random()-.5)*.4);o.updateMatrix();rubble.setMatrixAt(i,o.matrix);rubble.setColorAt(i,new T.Color().setScalar(.78+random()*.35));
- }rubble.castShadow=rubble.receiveShadow=true;rubble.userData.walkDetail=true;details.add(rubble);
+ }rubble.name='landscape-rubble';rubble.castShadow=rubble.receiveShadow=true;rubble.userData.walkDetail=true;details.add(rubble);
  // Sparse dry plants are scenery, with no surveyed vegetation distribution.
  const blades:number[]=[];for(let k=0;k<7;k++){const a=k*2.399,h=.22+(k%3)*.06,r=.12;blades.push(0,0,0,Math.cos(a)*r,h,Math.sin(a)*r,Math.cos(a+.3)*.025,0,Math.sin(a+.3)*.025);}
  const tuft=new T.BufferGeometry();tuft.setAttribute('position',new T.Float32BufferAttribute(blades,3));tuft.computeVertexNormals();const plants=new T.InstancedMesh(tuft,new T.MeshStandardMaterial({color:placeId.includes('gerizim')?'#737756':'#93815a',roughness:1,side:T.DoubleSide}),placeId.includes('gerizim')?100:35);
