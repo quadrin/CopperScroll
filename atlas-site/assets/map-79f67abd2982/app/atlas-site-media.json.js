@@ -1,0 +1,1 @@
+export default {"checked": "2026-10-17", "videoCheck": "YouTube oEmbed returned 200 (embeddable) for every video on 17 Oct 2026.", "modelCheck": "Sketchfab v3 API record (title, author, licence, download flag, faces) on 17 Oct 2026.", "videos": {}, "models": {}};
