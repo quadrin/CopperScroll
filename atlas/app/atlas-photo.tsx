@@ -173,8 +173,8 @@ export default function PhotoReader({ entryId, onEntry, onText, onUnavailable }:
           <div className="reader-controls" role="group" aria-label="Photograph controls">
             <button type="button" onClick={() => zoom(1.3)} aria-label="Zoom out"><Minus size={18} aria-hidden="true"/></button>
             <button type="button" onClick={() => zoom(1 / 1.3)} aria-label="Zoom in"><Plus size={18} aria-hidden="true"/></button>
-            <button type="button" onClick={() => setView(START)} aria-label="Reset photograph view"><RotateCcw size={17} aria-hidden="true"/></button>
-            <button type="button" onClick={() => focus()} aria-label="Focus selected word"><Focus size={18} aria-hidden="true"/></button>
+            <button type="button" onClick={() => setView(START)} aria-label="Reset photograph view" title="Reset photograph view"><RotateCcw size={17} aria-hidden="true"/></button>
+            <button type="button" onClick={() => focus()} aria-label="Focus selected word" title="Focus selected word"><Focus size={18} aria-hidden="true"/></button>
             <span>{Math.round(START.width / view.width * 100)}%</span>
           </div>
         </section>

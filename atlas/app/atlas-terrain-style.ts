@@ -17,8 +17,9 @@ export function terrainOnlyStyle(input: StyleSpecification): StyleSpecification 
   if(layer.type==="line")layer.paint={...layer.paint,"line-color":/water/i.test(layer.id)?"#518596":"#a7977a"};
   if(layer.type==="symbol"){
    const place=(layer["source-layer"]??"")==="place";
-   if(place)layer.maxzoom=Math.min(layer.maxzoom??24,11.5);
-   // Modern towns are for finding your way. They stay quieter than the sites.
+   // Modern towns are for finding your way. They stay quieter than the sites,
+   // and villages leave when the map comes close.
+   if(place)layer.maxzoom=Math.min(layer.maxzoom??24,/city|town/.test(layer.id)?13.5:11.5);
    layer.paint={...layer.paint,"text-color":"#5a5745","text-halo-color":"#f3e7cf","text-halo-width":1.5};
    if(place){
     const {"text-anchor":anchor="center","text-offset":offset=[0,0],"text-font":font,...layout}=layer.layout??{};

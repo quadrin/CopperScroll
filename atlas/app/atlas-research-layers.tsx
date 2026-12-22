@@ -177,7 +177,7 @@ export default function ResearchLayers({children,more,map,visible,site,plan,setP
             {sheets.map(row=><option key={row.number} value={row.number}>{row.number} · {row.name}</option>)}
           </select>
         </label>
-        {extent && <p>{extent.method}. The dashed outline marks the sheet boundary. It does not establish field coverage or identity.</p>}
+        {extent && <p>Survey method: {extent.method}. The dashed outline marks the sheet boundary. It does not establish field coverage or identity.</p>}
         <button type="button" className="at-link" onClick={onSources}>Survey results for this place</button>
       </LayerGroup>
       <LayerGroup name="Aerial imagery" value={image?.title}>

@@ -44,13 +44,17 @@ export function groupSites(map:LibreMap, markers:Site[], lib:typeof import('mapl
       focus?.button.focus({preventScroll:true});
       return;
     }
-    const pins:Pin[] = [];
+    const pins:Pin[] = [], own:Point[] = [];
     let selected:Point|undefined;
     for (const site of markers) {
       if (site.marker.getElement().hidden) continue;
-      const center:[number,number] = [site.place.lon!, site.place.lat!];
+      // An area has no spot to stand on. It shows only as the ring of its own entry.
+      if (site.place.locationStatus === 'regional' && site.button.dataset.mine !== 'true' && site.button.getAttribute('aria-pressed') !== 'true') continue;
+      const center = site.marker.getLngLat().toArray() as [number,number];
       const point = map.project(center);
       if (site.button.getAttribute('aria-pressed') === 'true') selected = point;
+      // The other places proposed for the entry in hand each keep a pin.
+      else if (site.button.dataset.mine === 'true') own.push(point);
       else pins.push({center, point, sites:[site]});
     }
     // Merge nearby screen centres, recalculating after each merge to avoid
@@ -72,17 +76,24 @@ export function groupSites(map:LibreMap, markers:Site[], lib:typeof import('mapl
     // individual pins, the active label, and counts already placed.
     const occupied:Position[]=pins.filter(p=>p.sites.length===1).map(p=>p.point);
     if(selected)occupied.push(selected);
-    const label=canvas.querySelector<HTMLElement>('.site-pin.selected .pin-label');
-    const above=!!label?.parentElement?.hasAttribute('data-label-above');
-    const labelWidth=label?.offsetWidth || 0;
-    const textX=(selected?.x??-Infinity)+(above?-labelWidth/2:label?.parentElement?.hasAttribute('data-label-left')?-labelWidth-16:16);
-    const textY=(selected?.y??-Infinity) - (above ? 30 : 0);
+    occupied.push(...own);
+    // The boxes of the names already on the ground: of the chosen place, and of
+    // the entry's other places.
+    const labels = markers.flatMap(({button,marker}) => {
+      const text = button.querySelector<HTMLElement>('.pin-label');
+      if (marker.getElement().hidden || !text?.offsetWidth || !(button.dataset.mine === 'true' || button.getAttribute('aria-pressed') === 'true')) return [];
+      const {x,y} = map.project(marker.getLngLat()), w = text.offsetWidth;
+      if (button.hasAttribute('data-rim')) return [{left:x-w/2, right:x+w/2, middle:y}];
+      const above = button.hasAttribute('data-label-above'), below = button.hasAttribute('data-label-below');
+      const left = above || below ? x-w/2 : button.hasAttribute('data-label-left') ? x-w-16 : x+16, middle = y+(above?-30:below?30:0);
+      return [{left, right:left+w, middle}];
+    });
     function freeOffset(point:Position):[number,number] {
       for(let r=0;r<=72;r+=6) {
         for(let a=0;a<24;a++) {
           const dx=Math.round(r*Math.cos(a*Math.PI/12)),dy=Math.round(r*Math.sin(a*Math.PI/12));
           const x=point.x+dx,y=point.y+dy;
-          if (x>textX-20 && x<textX+labelWidth+20 && Math.abs(y-textY)<34)continue;
+          if (labels.some(l=>x>l.left-20 && x<l.right+20 && Math.abs(y-l.middle)<34))continue;
           if (occupied.some(p=>Math.hypot(x-p.x,y-p.y)<39))continue;
           if (point.y>=22 && point.y<canvas.clientHeight-22 && (y<22||y>canvas.clientHeight-22))continue;
           occupied.push({x,y});return [dx,dy];
@@ -110,7 +121,7 @@ export function groupSites(map:LibreMap, markers:Site[], lib:typeof import('mapl
     }
     if(map.getZoom()<12.9 && canvas.dataset.siteLabels!=='true'){
       const reserved=occupied.map(({x,y})=>[x-20,y-20,x+20,y+20]);
-      if(selected)reserved.push([textX-4,textY-17,textX+labelWidth+4,textY+17]);
+      for(const l of labels)reserved.push([l.left-4,l.middle-17,l.right+4,l.middle+17]);
       const box=canvas.getBoundingClientRect();
       for(const el of document.querySelectorAll('.flow-dock,.flow-layers,.flow-zoom,.flow-back,.map-site-caption,.map-inline-panel,.research-layer-panel,.atlas-context-sheet')){
         const b=el.getBoundingClientRect();
@@ -155,7 +166,7 @@ export function groupSites(map:LibreMap, markers:Site[], lib:typeof import('mapl
     if (groups.length && map.getZoom() >= 13) schedule();
   }
   const observer = new MutationObserver(schedule);
-  observer.observe(surface, {subtree:true, attributeFilter:['aria-pressed','hidden','aria-hidden','data-walking','data-site-labels']});
+  observer.observe(surface, {subtree:true, attributeFilter:['aria-pressed','data-mine','data-rim','data-every-site','hidden','aria-hidden','data-walking','data-site-labels']});
   map.on('moveend',schedule);
   map.on('resize',schedule);
   map.on('zoom',zoom);

@@ -30,7 +30,7 @@ try{
   async function assertPassage(){
    assert.match(await page.evaluate(()=>location.hash),/^#entry-25\/scroll/,'Text research stays with its passage');
    assert.equal(await page.locator('.reading-desk .reader-column-choice').inputValue(),'5');
-   assert.equal(await page.locator('.reading-desk .scroll-entry.selected .entry-number').innerText(),'25');
+   assert.equal(await page.locator(`.reading-desk ${viewport.width>760?'.entry-page':'.scroll-entry.selected'} .entry-number`).innerText(),'25');
   }
   await openFromSources('Reading alternatives');
   await page.locator('.kb-context-evidence[data-evidence-view="readings"]').waitFor();
