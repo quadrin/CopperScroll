@@ -1,63 +1,55 @@
 /* The last frame of each stage and the first of the next are the same plate.
    Overlap the unused sticky viewport instead of scrolling past it twice. */
-.atlas-introduction[data-reading=false] .story-sequence-inventory,
-.atlas-introduction[data-reading=false] .entry-investigation {
+.atlas-introduction[data-reading=false] :is(.story-sequence-inventory,.entry-investigation){
   margin-top:-100svh;
   opacity:0;
   pointer-events:none;
 }
-.atlas-introduction[data-reading=false] :is(.story-sequence-inventory,.entry-investigation)[data-onstage] {
+.atlas-introduction[data-reading=false] :is(.story-sequence-inventory,.entry-investigation)[data-onstage]{
   opacity:1;
   pointer-events:auto;
 }
-.atlas-introduction {
-  --plate-side:max(28px,5vw);
-  --plate-top:54px;
-  --plate-bottom:calc(max(30px,env(safe-area-inset-bottom)) + clamp(124px,16svh,154px) + clamp(16px,2.5svh,28px));
+
+/* The inventory stage. The picture takes the height, the sentence its row. */
+.story-scene{position:relative}
+.story-sticky{
+  position:sticky;
+  top:0;
+  display:grid;
+  grid-template-rows:minmax(0,1fr) var(--reading);
+  gap:var(--reading-gap);
+  height:100svh;
+  padding:var(--plate-top) var(--plate-side) var(--reading-foot);
+  overflow:hidden;
+  background:var(--sheet);
 }
-.atlas-introduction .story-opening-final-art.story-opening-columns {
-  inset:var(--plate-top) var(--plate-side) var(--plate-bottom);
-}
-.atlas-introduction .story-sequence-inventory .story-sticky {
-  grid-template-rows:minmax(0,1fr) calc(var(--plate-bottom) - 36px);
-  gap:16px;
-  padding:var(--plate-top) var(--plate-side) 20px;
-}
-.atlas-introduction .story-sequence-inventory .story-narration { align-self:center; }
-.atlas-introduction .story-plate {
+.story-sticky .story-narration{width:var(--measure);margin-inline:auto}
+
+.story-plate{
   display:grid;
   grid-template:minmax(0,1fr)/minmax(0,1fr);
-  width:100%; height:100%; place-items:center;
-}
-.atlas-introduction .story-plate>svg { grid-area:1/1; width:100%; height:100%; }
-.atlas-introduction .story-column-diagram,
-.atlas-introduction .story-plate>svg,
-.atlas-introduction .investigation-passage .story-column-diagram {
-  max-width:1160px;
+  place-items:center;
+  width:100%;
+  height:100%;
   min-height:0;
+  overflow:hidden;
 }
-.atlas-introduction .story-plate .story-inventory-art { background:var(--story-paper); }
-.atlas-introduction .story-sequence-static .story-plate { height:clamp(230px,46svh,480px); }
-.atlas-introduction .investigation-column-locator text { font-size:27px; }
-@media(max-width:700px) {
- .atlas-introduction { --plate-top:52px; --plate-side:18px; --plate-bottom:calc(max(24px,env(safe-area-inset-bottom)) + 158px); }
-}
-@media(max-width:690px) and (orientation:portrait) {
- .atlas-introduction .investigation-column-locator text { font-size:32px; }
-}
-@media(max-height:650px) {
- .atlas-introduction { --plate-side:16px; --plate-bottom:136px; }
- .atlas-introduction .story-sequence-inventory .story-narration {font-size:clamp(18px,3.6svh,21px);}
-}
-@media(max-height:650px) and (min-width:701px), (max-height:500px) and (min-width:460px) {
- .atlas-introduction { --plate-bottom:120px; }
-}
-@media(max-height:440px) {
- .atlas-introduction { --plate-top:44px; --plate-side:14px; --plate-bottom:112px; }
-}
-.story-passage { position:relative; }
-.story-passage>* { position:absolute; inset:0; width:100%; height:100%; }
-.story-pillar-reveal>.investigation-cave-wrap { width:100%; height:100%; }
-.investigation-art[data-carry-phrase=true] {overflow:visible; z-index:1; pointer-events:none}
-.story-phrase-anchor, .story-phrase-anchor>span {display:inline-block}
-.story-phrase-anchor>span {transform-origin:center}
+.story-plate>svg{grid-area:1/1;width:100%;height:100%;min-height:0;max-width:1160px}
+.story-plate>.story-inventory-art{overflow:hidden;background:var(--sheet)}
+
+/* The twelve columns. They hold still from the end of the opening until
+   Entry 25 is chosen; only then does anything in them turn copper. */
+.story-column-diagram{width:100%;height:100%;min-height:0;max-width:1160px}
+.story-column-diagram text{font-family:var(--atlas-text);font-weight:500;fill:var(--ink-2)}
+.story-column-diagram path[stroke="#a46035"]{stroke:var(--rule-2)}
+.story-column-diagram [data-entry-bracket]{stroke:var(--patina)}
+.story-column-diagram [data-writing-column="6"] text[fill="#974f2e"]{font-weight:800;fill:var(--copper)}
+
+/* From the diagram to the passage, and from the passage to the cave. */
+.story-passage{position:relative}
+.story-passage>*{position:absolute;inset:0;width:100%;height:100%}
+.story-pillar-reveal>.investigation-cave-wrap{width:100%;height:100%}
+.investigation-art[data-carry-phrase=true]{z-index:1;overflow:visible;pointer-events:none}
+.story-phrase-anchor,
+.story-phrase-anchor>span{display:inline-block}
+.story-phrase-anchor>span{transform-origin:center}

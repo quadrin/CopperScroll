@@ -2,6 +2,7 @@
 import {lazy,Suspense,useEffect,useLayoutEffect,useRef} from 'react';
 import {X} from 'lucide-react';
 import {inspectionLabels,type InspectionView} from './atlas-context-routes';
+import Boundary,{Reload} from './atlas-boundary';
 import './atlas-context-sheet.css';
 const Content=lazy(()=>import('./atlas-context-evidence'));
 type Props={entryId:string;entryTitle:string;placeId?:string|null;placeName?:string;view:InspectionView;record?:string|null;onView:(view:InspectionView)=>void;onRecord:(key:string)=>void;onClose:()=>void};
@@ -21,7 +22,10 @@ export default function ContextSheet({entryId,entryTitle,placeId,placeName,view,
  },[]);
  const wide=['compare','graph','tests'].includes(view);
  return <aside className={'atlas-context-sheet'+(wide?' context-sheet-wide':'')} role="dialog" aria-modal="false" aria-labelledby="context-sheet-title" data-evidence-view={view}>
-  <header><div><h2 id="context-sheet-title">{inspectionLabels[view]}</h2><p>{entryId} · {entryTitle}{view==='assessment'&&placeName?' / '+placeName:''}</p></div><button ref={close} type="button" onClick={onClose} aria-label="Close contextual evidence"><X size={20}/></button></header>
-  <div ref={body} className="context-sheet-body"><Suspense fallback={<p role="status">Opening records…</p>}><Content key={entryId} entryId={entryId} view={view} record={record??undefined} placeId={placeId??undefined} onView={onView} onRecord={onRecord}/></Suspense></div>
+  <header>
+   <div><h2 id="context-sheet-title">{inspectionLabels[view]}</h2><p>{entryId} · {entryTitle}{view==='assessment'&&placeName?' / '+placeName:''}</p></div>
+   <button ref={close} type="button" className="at-key" onClick={onClose} aria-label="Close contextual evidence"><X size={20}/></button>
+  </header>
+  <div ref={body} className="context-sheet-body"><Boundary fallback={<p role="alert"><Reload>These records could not load.</Reload></p>}><Suspense fallback={<p role="status">Opening records…</p>}><Content key={entryId} entryId={entryId} view={view} record={record??undefined} placeId={placeId??undefined} onView={onView} onRecord={onRecord}/></Suspense></Boundary></div>
  </aside>;
 }

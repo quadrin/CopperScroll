@@ -73,7 +73,7 @@ export function groupSites(map:LibreMap, markers:Site[], lib:typeof import('mapl
     const occupied:Position[]=pins.filter(p=>p.sites.length===1).map(p=>p.point);
     if(selected)occupied.push(selected);
     const label=canvas.querySelector<HTMLElement>('.site-pin.selected .pin-label');
-    const above=canvas.clientWidth<=365;
+    const above=!!label?.parentElement?.hasAttribute('data-label-above');
     const labelWidth=label?.offsetWidth || 0;
     const textX=(selected?.x??-Infinity)+(above?-labelWidth/2:label?.parentElement?.hasAttribute('data-label-left')?-labelWidth-16:16);
     const textY=(selected?.y??-Infinity) - (above ? 30 : 0);
@@ -112,17 +112,17 @@ export function groupSites(map:LibreMap, markers:Site[], lib:typeof import('mapl
       const reserved=occupied.map(({x,y})=>[x-20,y-20,x+20,y+20]);
       if(selected)reserved.push([textX-4,textY-17,textX+labelWidth+4,textY+17]);
       const box=canvas.getBoundingClientRect();
-      for(const el of surface.querySelectorAll('.flow-dock,.flow-layers,.flow-zoom,.flow-back,.map-site-caption,.map-inline-panel')){
+      for(const el of document.querySelectorAll('.flow-dock,.flow-layers,.flow-zoom,.flow-back,.map-site-caption,.map-inline-panel,.research-layer-panel,.atlas-context-sheet')){
         const b=el.getBoundingClientRect();
         reserved.push([b.left-box.left-4,b.top-box.top-4,b.right-box.left+4,b.bottom-box.top+4]);
       }
       const context=document.createElement('canvas').getContext('2d')!;
-      context.font='600 13px system-ui';
-      function placeName(button:HTMLButtonElement,name:string,{x,y}:Position){
+      context.font='500 14px Atlas,"Times New Roman",serif';
+      function placeName(button:HTMLButtonElement,name:string,{x,y}:Position,sides=['right','left']){
         const width=Math.ceil(context.measureText(name).width)+16;
-        for(const side of ['right','left']){
+        for(const side of sides){
           const a=side==='right'?x+23:x-23-width,b=a+width;
-          if(a<7||b>canvas.clientWidth-7||y<65||y>canvas.clientHeight-35||
+          if(a<7||b>canvas.clientWidth-7||y<20||y>canvas.clientHeight-35||
               (b>canvas.clientWidth-65&&y>canvas.clientHeight-255))continue;
           if(reserved.some(([x1,y1,x2,y2])=>a<=x2&&b>=x1&&y+15>=y1&&y-15<=y2))continue;
           button.dataset.overviewName=name;
@@ -131,16 +131,19 @@ export function groupSites(map:LibreMap, markers:Site[], lib:typeof import('mapl
           break;
         }
       }
+      // The background map writes Jerusalem itself, up to the scale where its towns end.
+      const named=canvas.dataset.basemap!=='satellite'&&map.getZoom()<11.5&&!!map.getLayer('label_city');
       for(const {sites,button,point} of groups){
         const inRegion=(region:string)=>sites.filter(s=>s.place.region===region).length/sites.length;
-        if(inRegion('jerusalem')>=.85)placeName(button,'Jerusalem area',point);
+        if(inRegion('jerusalem')>=.85){if(!named)placeName(button,'Jerusalem area',point);}
         else if(inRegion('jericho')>=.85 && sites.some(s=>s.place.id.startsWith('jericho_')))
           placeName(button,'Jericho area',point);
       }
       for(const {sites,point} of pins){
         if(sites.length!==1)continue;
         const {button,place}=sites[0];
-        placeName(button,place.shortName.split(/ · | \/ /)[0],point);
+        // The background map writes a town just to the right of Beth Shean.
+        placeName(button,place.shortName.split(/ · | \/ /)[0],point,place.id==='beth_shean'?['left','right']:undefined);
       }
     }
     if (focus) (groups.find(g => g.sites.includes(focus))?.button ?? focus.button).focus({preventScroll:true});

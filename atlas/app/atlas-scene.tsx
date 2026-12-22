@@ -13,8 +13,8 @@ export default function SceneView({ entry, placeId, onText }: Props) {
     <h2>Entry {entry.id} · Site view</h2>
     {plan ? <>
       <p>{plan.source}</p>
-      <a href={modelHash(entry.id,plan,placeId)}>Open {plan.label}</a>
+      <a className="at-key-primary" href={modelHash(entry.id,plan,placeId)}>Open {plan.label}</a>
     </> : <p>3D view unavailable for this comparison.</p>}
-    <button onClick={onText}>Read entry</button>
+    <button className="at-key" onClick={onText}>Read entry</button>
   </section>;
 }

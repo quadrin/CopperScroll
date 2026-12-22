@@ -28,6 +28,81 @@ export function installPageTurns() {
   progress.append(paper, label);
   document.body.append(progress);
 
+  // Restore the page-sound setting from the original Atlas. Use the user's
+  // activation to unlock audio, but play only when the page is actually ready.
+  const key = 'atlas-paper-sound';
+  let preference, audio, playing, generation = 0;
+  try { preference = localStorage.getItem(key); } catch {}
+  const audible = () => preference === 'on' || (preference !== 'off' && !reduced.matches);
+  const control = document.createElement('button');
+  const state = document.createElement('span');
+  control.type = 'button';
+  control.id = 'paper-sound';
+  control.setAttribute('aria-label', 'Page sound');
+  control.append('Page sound', state);
+  function updateControl() {
+    state.textContent = audible() ? 'On' : 'Off';
+    control.setAttribute('aria-pressed', String(audible()));
+  }
+  updateControl();
+  // The router can replace the entire header. Reuse one control across menus.
+  listen(document, 'toggle', event => {
+    const menu = event.target;
+    if (menu.open && menu.matches?.('.atlas-site-nav .atlas-research-menu')) {
+      const list = menu.querySelector(':scope > div');
+      if (list && control.parentNode !== list) list.append(control);
+    }
+  }, {capture:true});
+  listen(control, 'click', () => {
+    preference = audible() ? 'off' : 'on';
+    try { localStorage.setItem(key, preference); } catch {}
+    updateControl();
+  });
+  function prepareAudio() {
+    if (!audible()) return;
+    try {
+      const Context = window.AudioContext || window.webkitAudioContext;
+      if (!Context) return;
+      audio ??= new Context();
+      if (audio.state !== 'running') return audio.resume().catch(() => {});
+    } catch {} // Muted or unavailable audio never prevents navigation.
+  }
+  function silence() {
+    generation++;
+    if (playing) {
+      try { playing.stop(); } catch {}
+      playing = null;
+    }
+  }
+  function rustle(unlocked) {
+    if (!audio || !audible()) return;
+    const ticket = generation, start = performance.now();
+    Promise.resolve(unlocked).then(() => {
+      if (ticket !== generation || !audible() || document.hidden ||
+          audio.state !== 'running' || performance.now() - start > 120) return;
+      // The original 190 ms filtered noise sweep, timed to the 220 ms curl.
+      const length = .19, now = audio.currentTime;
+      const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * length), audio.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let i=0; i<samples.length; i++) samples[i] = Math.random()*2-1;
+      const source = audio.createBufferSource(), filter = audio.createBiquadFilter(), gain = audio.createGain();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(2500, now);
+      filter.frequency.exponentialRampToValueAtTime(750, now+length);
+      gain.gain.setValueAtTime(.001, now);
+      gain.gain.exponentialRampToValueAtTime(.065, now+.04);
+      gain.gain.exponentialRampToValueAtTime(.001, now+length);
+      source.buffer = buffer;
+      source.connect(filter).connect(gain).connect(audio.destination);
+      source.onended = () => {
+        source.disconnect(); filter.disconnect(); gain.disconnect();
+        if (playing === source) playing = null;
+      };
+      playing = source;
+      source.start();
+    }).catch(() => {}); // Audio output can change while the route loads.
+  }
+
   let pending, frame, expiry, turningTo;
   const observer = new MutationObserver(check);
   const visibleMap = () => root.querySelector('.map-canvas:not([aria-hidden="true"])');
@@ -42,14 +117,16 @@ export function installPageTurns() {
     root.classList.remove('paper-turn');
   }
   function finish(ready = false) {
-    const turn = ready && pending?.turn && !reduced.matches && !document.hidden;
+    const turn = ready && pending?.turn && !document.hidden;
+    const unlocked = pending?.unlocked;
     observer.disconnect();
     clearTimeout(expiry);
     cancelAnimationFrame(frame);
     pending = null;
     progress.hidden = true;
     document.body.classList.remove('atlas-loading');
-    if (turn) {
+    if (turn) rustle(unlocked);
+    if (turn && !reduced.matches) {
       turningTo = location.hash;
       root.classList.add('paper-turn');
     }
@@ -83,7 +160,7 @@ export function installPageTurns() {
   function begin(kind, turn) {
     if (pending) finish();
     stopTurn();
-    pending = {kind, turn};
+    pending = {kind, turn, unlocked:turn ? prepareAudio() : undefined};
     observer.observe(root, {subtree: true, childList: true, attributes: true,
       attributeFilter: ['data-map-frame', 'data-site-state', 'aria-hidden', 'aria-current']});
     progress.dataset.kind = kind;
@@ -124,6 +201,7 @@ export function installPageTurns() {
   // Some in-app actions use pushState and do not fire hashchange.
   listen(window, 'atlas:modechange', routeChanged);
   function interrupt() {
+    silence();
     stopTurn();
     if (pending) pending.turn = false;
   }
@@ -133,8 +211,8 @@ export function installPageTurns() {
   for (const type of ['animationend', 'animationcancel']) {
     listen(root, type, e => {if (e.target === root && e.animationName === 'turn-sheet') stopTurn()});
   }
-  listen(reduced, 'change', () => { if (reduced.matches) interrupt(); });
-  listen(window, 'pagehide', () => {finish(); stopTurn()});
+  listen(reduced, 'change', () => { updateControl(); if (reduced.matches) interrupt(); });
+  listen(window, 'pagehide', () => {finish(); interrupt()});
   // Requests from the 3D view, Walk and Retry get feedback without a page turn.
   const mapObserver = new MutationObserver(() => {
     if (pending || section(location.hash) !== 'map') return;
@@ -150,6 +228,9 @@ export function installPageTurns() {
     stopTurn();
     mapObserver.disconnect();
     events.abort();
+    silence();
+    control.remove();
+    if (audio) audio.close().catch(() => {});
     progress.remove();
   };
 }

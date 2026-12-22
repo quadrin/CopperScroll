@@ -60,7 +60,7 @@ export default function AtlasFieldNotes(){
    <span className="fa-rule"/>
    <h1>Field notes</h1>
    <p className="fa-subtitle">places checked on air photographs of 1918, satellite images of 1974–1978 and in the survey books</p>
-   <p className="fa-edition"><span className="fa-sc">copper scroll project</span><br/>Notes of 13–14 November 2026<br/><i>{lib===null?'Figures are in the access-controlled version only.':'Access-controlled version: the figures are private study copies.'}</i></p>
+   <p className="fa-edition"><span className="fa-sc">Copper Scroll project</span><br/>Notes of 13–14 November 2026<br/><i>{lib===null?'Figures are in the access-controlled version only.':'Access-controlled version: the figures are private study copies.'}</i></p>
    <nav className="fa-contents" aria-label="Chapters">
     {CHAPTERS.map((c,i)=><a key={c.id} href="#field-notes" onClick={jump('fa-ch-'+c.id)}><span className="fa-sc">{ROMAN[i]}</span> {c.title}</a>)}
     <a href="#field-notes" onClick={jump('fa-ch-other')}><span className="fa-sc">{ROMAN[CHAPTERS.length]}</span> Other work without a place</a>

@@ -1,306 +1,239 @@
-// Full-length version of the public Atlas spotlight. The viewport moves in
-// document coordinates. Neither lighting nor the metal restarts at a line.
-import {width,period,copper,layout,lettering} from './atlas-landing-metal.js';
+// The moving view of the sheet: what the lamp, the pointer, the keyboard and
+// the scroll do to it. Drawing the metal is atlas-copper.js.
+import {copperSheet} from './atlas-copper.js';
+import {layout,LETTERS,SCRIPTS} from './atlas-landing-metal.js';
 
-const vertex=`
-attribute vec2 point;
-varying vec2 uv;
-void main(){
-  uv=vec2(point.x,1.0-point.y);
-  gl_Position=vec4(point*2.0-1.0,0.,1.);
-}`;
-const fragment=`
-precision highp float;
-varying vec2 uv;
-uniform sampler2D field;
-uniform sampler2D letters;
-uniform vec2 lamp,view,maskSize;
-uniform float distanceDown,maskTop;
-uniform vec3 glow;
-// Right edge and row of the start, then left edge and row of the end (RTL).
-uniform vec4 selected;
-
-vec4 copperAt(vec2 p){
-  float y=mod(p.y,${period}.0);
-  return texture2D(field,vec2(p.x/${width}.0,(y+1.0)/${period+2}.0));
-}
-float heightAt(vec2 p){
-  return dot(copperAt(p).rg,vec2(256.,1.))*(255./2048.);
-}
-float ink(vec2 p){return texture2D(letters,p/maskSize).a;}
-float bevel(vec2 p){
-  return (ink(p)*2.+ink(p+vec2(.9,0.))+ink(p-vec2(.9,0.))+
-          ink(p+vec2(0.,.9))+ink(p-vec2(0.,.9)))/6.;
-}
-void main(){
-  vec2 local=uv*view;
-  vec2 world=local+vec2(${width}.0-view.x,distanceDown);
-  vec2 written=local+vec2(0.,distanceDown-maskTop);
-  vec4 metal=copperAt(world);
-  vec2 ex=vec2(.5,0.),ey=ex.yx;
-  vec2 slope=vec2(heightAt(world-ex)-heightAt(world+ex),
-                  heightAt(world-ey)-heightAt(world+ey));
-  float depth=bevel(written);
-  slope+=6.5*vec2(bevel(written+ex)-bevel(written-ex),
-                   bevel(written+ey)-bevel(written-ey));
-  // The plate bends gently under the viewer. Its grain moves with the page.
-  slope.y+=(uv.y-.5)*.294;
-  vec2 rough=texture2D(field,fract((world*2.0)/vec2(${width}.0,${period+2}.0))).ba;
-  slope+=(rough.yx-vec2(.5,.04))*.35;
-  vec3 n=normalize(vec3(slope,1.));
-  float p=min(1.,metal.b+depth*.54);
-  float g=clamp((p-.45)*1.6,0.,.85);
-  float grain=(metal.a-.5)*36.+(rough.y-.5)*10.;
-  vec3 base=vec3(196.,118.,70.)+grain*vec3(1.,.75,.5);
-  base=mix(mix(base,vec3(112.,58.,30.),.35*p),vec3(78.,140.,118.),g);
-
-  vec2 d=lamp-local;
-  float r2=dot(d,d),inv=inversesqrt(r2+22500.);
-  float illum=dot(n,vec3(d,150.))*inv;
-  float fall=1./(1.+r2/420000.);
-  float shine=max(0.,illum+n.z)*inversesqrt(2.+300.*inv);
-  float spec=pow(shine,32.)*fall*(1.-p*.55)*.88;
-  float light=.22+1.03*max(0.,illum)*fall;
-  vec3 rgb=base*(light/255.)+spec*vec3(1.,.8,.61);
-  bool inside=local.y>selected.y-35. && local.y<selected.w+35.
-    && (local.y>selected.y+35. || local.x<=selected.x)
-    && (local.y<selected.w-35. || local.x>=selected.z);
-  if(inside || (local.x>glow.x && local.x<glow.y && abs(local.y-glow.z)<36.)){
-    rgb=mix(rgb,vec3(1.,.93,.63),smoothstep(.05,.92,depth)*.97);
-    rgb+=vec3(.24,.11,.035)*ink(written);
-  }
-  gl_FragColor=vec4(rgb,1.);
-}`;
-
-function hardware(canvas,field,writing){
-  const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false});
-  if(!gl)return null;
-  const program=gl.createProgram();
-  for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
-    const shader=gl.createShader(type);
-    gl.shaderSource(shader,source);gl.compileShader(shader);
-    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
-    gl.attachShader(program,shader);gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
-  gl.useProgram(program);
-  const quad=gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER,quad);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
-  const point=gl.getAttribLocation(program,'point');
-  gl.enableVertexAttribArray(point);
-  gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
-  const location=name=>gl.getUniformLocation(program,name);
-  const textures=['field','letters'].map((name,i)=>{
-    const texture=gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0+i);
-    gl.bindTexture(gl.TEXTURE_2D,texture);
-    for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    if(!i)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,width,period+2,0,gl.RGBA,gl.UNSIGNED_BYTE,field);
-    gl.uniform1i(location(name),i);
-    return texture;
-  });
-  const lamp=location('lamp'),view=location('view'),down=location('distanceDown'),
-    size=location('maskSize'),top=location('maskTop'),glow=location('glow'),selected=location('selected');
-  return {
-    draw(frame,offset,x,y,word,first,last){
-      if(writing.update(frame,offset)){
-        gl.activeTexture(gl.TEXTURE1);
-        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,writing.mask);
-        gl.uniform2f(size,writing.mask.width/2,writing.mask.height/2);
-        gl.uniform1f(top,writing.origin);
-      }
-      gl.viewport(0,0,canvas.width,canvas.height);
-      gl.uniform2f(view,frame.W,frame.H);gl.uniform2f(lamp,x,y);
-      gl.uniform1f(down,offset);
-      gl.uniform3f(glow,word?.left??0,word?.right??0,(word?.y??0)-offset);
-      gl.uniform4f(selected,first?.right??0,(first?.y??-100)-offset,last?.left??0,(last?.y??-100)-offset);
-      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-    },
-    dispose(){
-      for(const texture of textures)gl.deleteTexture(texture);
-      gl.deleteBuffer(quad);gl.deleteProgram(program);
-    }
-  };
-}
-
-// Canvas fallback for browsers with WebGL disabled. Sample the same data,
-// with one pixel per plate unit to keep the cost bounded on high-DPI screens.
-function software(canvas,field,writing){
-  const ctx=canvas.getContext('2d',{alpha:false});
-  const stride=4*width;
-  const height=i=>((field[i]<<8)+field[i+1])/2048;
-  let image,ink;
-  return {
-    draw(view,offset,lx,ly,word,first,last){
-      const W=canvas.width,H=canvas.height;
-      if(!image||image.width!==W||image.height!==H)image=ctx.createImageData(W,H);
-      if(writing.update(view,offset))ink=writing.pixels();
-      const pixels=image.data,row=writing.mask.width*4;
-      for(let y=0;y<H;y++){
-        const sy=Math.round(offset)+y,dy=ly-y;
-        let f=(sy%period+1)*stride+(width-W)*4;
-        let m=(sy-writing.origin)*row*2+3;
-        for(let x=0;x<W;x++,f+=4,m+=8){
-          const dx=lx-x,r2=dx*dx+dy*dy,inv=1/Math.sqrt(r2+22500);
-          const a=ink[m]/255;
-          const nx=(height(f-4)-height(f+4))*.5+(ink[m+8]-ink[m-8])*(3.25/255);
-          const ny=(height(f-stride)-height(f+stride))*.5+(ink[m+2*row]-ink[m-2*row])*(3.25/255)+.294*(y/H-.5);
-          const nz=1/Math.sqrt(1+nx*nx+ny*ny);
-          const dot=(nx*dx+ny*dy+150)*nz*inv,fall=1/(1+r2/420000);
-          const p=Math.min(1,field[f+2]/255+a*.54),g=Math.min(.85,Math.max(0,p-.45)*1.6);
-          const grain=(field[f+3]/255-.5)*36;
-          let shine=Math.max(0,dot+nz)/Math.sqrt(2+300*inv);
-          for(let i=0;i<5;i++)shine*=shine;
-          const spec=shine*fall*(1-p*.55)*224;
-          const light=.22+1.03*Math.max(0,dot)*fall;
-          const selected=first&&sy>first.y-35&&sy<last.y+35&&
-            (sy>first.y+35||x<=first.right)&&(sy<last.y-35||x>=last.left);
-          const lit=selected||(word&&x>=word.left&&x<=word.right&&Math.abs(sy-word.y)<36)?a:0;
-          const k=(y*W+x)*4;
-          pixels[k]=(((196+grain)*(1-.35*p)+112*.35*p)*(1-g)+78*g)*light+spec+lit*222;
-          pixels[k+1]=(((118+grain*.75)*(1-.35*p)+58*.35*p)*(1-g)+140*g)*light+spec*.8+lit*206;
-          pixels[k+2]=(((70+grain*.5)*(1-.35*p)+30*.35*p)*(1-g)+118*g)*light+spec*.61+lit*122;
-          pixels[k+3]=255;
+// Without WebGL the sheet is a still picture of the same metal (a background
+// in the stylesheet). Only the letters and the lamp are drawn over it.
+function plainSheet(canvas){
+  const pen=canvas.getContext('2d');
+  let view;
+  return {live:false,fit(next){view=next;},dispose(){},draw({down,lamp,word,glow,range,level}){
+    const k=canvas.width/view.W;
+    pen.setTransform(k,0,0,k,0,0);
+    pen.clearRect(0,0,view.W,view.H);
+    const light=pen.createRadialGradient(lamp[0],lamp[1],0,lamp[0],lamp[1],view.W*.62);
+    light.addColorStop(0,'rgba(255,212,158,.30)');
+    light.addColorStop(.42,'rgba(70,34,16,.12)');
+    light.addColorStop(1,'rgba(20,9,4,.56)');
+    pen.fillStyle=light;pen.fillRect(0,0,view.W,view.H);
+    pen.font=view.font;pen.direction='rtl';pen.textAlign='right';pen.textBaseline='alphabetic';
+    pen.lineJoin='round';pen.lineWidth=view.stroke*.7;
+    const from=Math.max(0,Math.floor((down-view.first)/view.pitch));
+    const to=Math.min(view.rows.length-1,Math.floor((down+view.H-view.first)/view.pitch));
+    for(let i=from;i<=to;i++){
+      const y=view.first+i*view.pitch+view.base-down,middle=view.first+(i+.5)*view.pitch;
+      for(const {text,x,width} of view.rows[i]?.words??[]){
+        const at=x-width/2;
+        const held=range&&middle>range[1]-9&&middle<range[3]+9&&
+          (middle>range[1]+9||at<=range[0])&&(middle<range[3]-9||at>=range[2]);
+        const over=word&&Math.abs(word.y-middle)<9&&at>word.left&&at<word.right;
+        const on=Math.max(held?level:0,over?glow:0);
+        pen.fillStyle='rgba(255,206,160,.42)';pen.fillText(text,x+.8,y+1.3,width);
+        pen.fillStyle=pen.strokeStyle='#2b140a';pen.strokeText(text,x,y,width);pen.fillText(text,x,y,width);
+        if(on>0){
+          pen.globalAlpha=on;pen.fillStyle='#ffcf8a';
+          pen.shadowColor='#ff9d3c';pen.shadowBlur=14*k;
+          pen.fillText(text,x,y,width);
+          pen.shadowBlur=0;pen.globalAlpha=1;
         }
       }
-      ctx.putImageData(image,0,0);
-    },dispose(){}
-  };
+    }
+  }};
 }
 
-export function mountCopperPlate(canvas,lines,select){
-  const host=canvas.parentElement;
+export function mountCopperPlate(canvas,lines,on){
+  const host=canvas.parentElement,nav=document.querySelector('.atlas-site-nav');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const field=copper();
-  const gpu=hardware(canvas,field,lettering());
-  const renderer=gpu||software(canvas,field,lettering());
-  let view,scale,animation=0,previous=0,elapsed=0,painted=0,dirty=true;
-  let pointer=null,focus=-1,offset=0,lx=.63,ly=.18;
-  let touch=null,gesture=null,ignoreClick=false,active=null;
+  const coarse=matchMedia('(pointer: coarse)');
+  // A phone held upright. The stylesheet docks readings by the same rule.
+  const upright=matchMedia('(max-width:699.98px) and (max-aspect-ratio:115/100)');
+  let surface=canvas,renderer=null;
+  // A canvas keeps its first context. When that one cannot draw the metal, the
+  // letters need another canvas on top.
+  function plain(reason){
+    console.warn('The copper is drawn without WebGL.',reason);
+    surface=document.createElement('canvas');
+    surface.className='metal flat';
+    surface.setAttribute('aria-hidden','true');
+    canvas.classList.add('failed');
+    canvas.after(surface);
+    renderer=plainSheet(surface);
+  }
+  try{renderer=copperSheet(canvas)??plainSheet(canvas);}
+  catch(error){plain(error);}
 
-  function resize(){
+  let view,scale=1,roll=0,offset=0,budget=coarse.matches?2.1e6:3.3e6;
+  let animation=0,previous=0,elapsed=0,painted=0,dirty=true,lost=false,gone=false,lettered=false;
+  let takeover=0,patience=0,pointer=null,focus=-1,lx=.62,ly=.34,column=0,slow=0;
+  let touch=null,gesture=null,ignoreClick=false,active=null,card=null,left;
+  // The lit word fades in while the one before it fades out.
+  const light={word:null,glow:0,was:null,ember:0,range:null,level:0};
+
+  function resolution(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
-    if(!w||!h)return;
-    if(view&&view.width===w&&view.height===h)return;
+    const density=Math.min(devicePixelRatio||1,2.5,Math.sqrt(budget/(w*h)));
+    surface.width=Math.round(w*density);surface.height=Math.round(h*density);
+    renderer.fit(view,surface.width/view.W);
+    dirty=true;
+  }
+  function measure(){
+    const w=canvas.clientWidth,h=canvas.clientHeight,top=nav?nav.offsetHeight:0;
+    if(!w||!h||!lettered)return;
+    if(view&&view.width===w&&view.height===h&&view.top===top)return;
+    // Turning a phone wraps the text again. Stay with the same words.
+    const place=view&&offset>view.pitch?view.targets.find(t=>t.y>offset+roll)?.index:null;
     if(active)close();
-    view=layout(lines,{width:w,height:h});
-    view.width=w;view.height=h;
-    scale=w/view.W;
+    view=layout(lines,{width:w,height:h,roll:top,phone:upright.matches});
+    Object.assign(view,{width:w,height:h,top});
+    scale=w/view.W;roll=top/scale;
     host.style.height=Math.ceil(view.length*scale)+'px';
-    const resolution=gpu?Math.min(2,Math.max(1.5,scale*devicePixelRatio)):1;
-    canvas.width=Math.round(view.W*resolution);
-    canvas.height=Math.round(view.H*resolution);
     if(focus>=view.targets.length)focus=-1;
+    resolution();
+    if(place!=null)window.scrollTo({top:page(view.targets[place].y-view.pitch*.6)-top,behavior:'instant'});
     refresh();
+  }
+  const page=y=>host.getBoundingClientRect().top+scrollY+y*scale;
+  // A phone's own toolbar covers the foot of the canvas until it slides away.
+  const foot=()=>Math.min(view.height,innerHeight);
+
+  // Where the sheet stands now. Keys can come faster than frames, so what they
+  // set off cannot go by where it stood when it was last drawn.
+  function settle(){
+    const now=Math.max(0,-host.getBoundingClientRect().top/scale);
+    if(now!==offset){offset=now;dirty=true;}
   }
   function draw(time){
     animation=0;
-    if(document.hidden||!view)return;
-    const dt=previous?Math.min(80,time-previous):16;
+    if(gone||lost||document.hidden||!view)return;
+    const still=motion.matches,dt=previous?Math.min(80,time-previous):16;
     previous=time;
-    if(!motion.matches)elapsed+=dt;
-    const rect=canvas.getBoundingClientRect();
-    offset=Math.max(0,(rect.top-host.getBoundingClientRect().top)/scale);
-    const phone=view.W===400;
-    const px=pointer?(pointer.x-rect.left)/rect.width:0;
-    const py=pointer?(pointer.y-rect.top)/rect.height:0;
-    const keyboard=view.targets[focus];
-    const word=keyboard||(pointer&&hit(pointer.x,pointer.y));
-    canvas.style.cursor=word?'pointer':'default';
-    const targetX=pointer?px:.55+.22*Math.sin(elapsed/7500+.68);
-    const targetY=pointer ? py : (phone ? .48+.28*Math.sin(elapsed/4500) : .19+.13*Math.sin(elapsed/11000));
-    const ease=1-Math.exp(-dt/(pointer?115:650));
-    if(motion.matches){lx=.62;ly=phone ? .42 : .25;}
-    else {lx+=(targetX-lx)*ease;ly+=(targetY-ly)*ease;}
-    if(dirty||time-painted>=(pointer?14:40)){
-      renderer.draw(view,offset,lx*view.W,ly*view.H,
-        gesture?.drag?null:word,view.targets[active?.start],view.targets[active?.end]);
+    if(!still)elapsed+=dt;
+    settle();
+
+    const word=gesture?.drag?null:view.targets[focus]||(pointer&&hit(pointer.x,pointer.y))||null;
+    canvas.style.cursor=word&&focus<0?'pointer':'';
+    if(word!==light.word){
+      if(light.glow>light.ember){light.was=light.word;light.ember=light.glow;}
+      light.word=word;light.glow=0;dirty=true;
+    }
+    if(active){
+      const a=view.targets[active.start],b=view.targets[active.end];
+      light.range=[a.right,a.y,b.left,b.y];
+    }
+    const ease=(value,goal,time_)=>{
+      if(value===goal)return goal;
+      dirty=true;
+      const next=value+(goal-value)*(still?1:1-Math.exp(-dt/time_));
+      return Math.abs(goal-next)<.012?goal:next;
+    };
+    light.glow=ease(light.glow,word?1:0,75);
+    light.ember=ease(light.ember,0,170);
+    light.level=ease(light.level,active?1:0,active?90:170);
+
+    // The lamp drifts over the sheet until a pointer takes hold of it.
+    const aimX=pointer?pointer.x/view.width:.55+.25*Math.sin(elapsed/7500+.35);
+    const aimY=pointer?pointer.y/view.height:(view.phone?.46:.42)+.2*Math.sin(elapsed/(view.phone?5200:10400)-.4);
+    if(still){lx=.62;ly=.36;}
+    else{
+      const pull=1-Math.exp(-dt/(pointer?120:700));
+      lx+=(aimX-lx)*pull;ly+=(aimY-ly)*pull;
+    }
+    const moving=!still&&Math.abs(lx-aimX)+Math.abs(ly-aimY)>.0005;
+    if(dirty||(moving&&time-painted>=(pointer?14:38))){
+      // Drop resolution rather than frames if the GPU cannot keep up.
+      if(time-painted<120&&pointer&&dt>34){
+        if(++slow>18&&budget>9e5){slow=0;budget*=.66;resolution();}
+      }else slow=Math.max(0,slow-.5);
+      renderer.draw({down:offset,turn:offset,roll:renderer.live===false?0:roll,lamp:[lx*view.W,ly*view.H],...light});
+      if(!painted){
+        canvas.dataset.ready='';
+        // The header's own picture of the roll goes once the drawn one covers it.
+        if(renderer.live!==false)takeover=setTimeout(()=>document.documentElement.classList.add('live-roll'),still?0:520);
+      }
       painted=time;dirty=false;
+      follow();
+      let at=0;
+      while(at<view.columns.length-1&&view.columns[at+1].y<=offset+view.H*.5)at++;
+      if(view.columns[at].column!==column){column=view.columns[at].column;on.column(column);}
+      host.toggleAttribute('data-midway',offset*scale>40&&offset<view.length-view.H*1.2);
     }
-    if(!motion.matches&&(!pointer||Math.abs(lx-targetX)+Math.abs(ly-targetY)>.0004)){
-      animation=requestAnimationFrame(draw);
-    }
+    if(!still||light.glow!==(word?1:0)||light.ember||light.level!==(active?1:0))animation=requestAnimationFrame(draw);
   }
   function refresh(){
     dirty=true;
     if(!animation)animation=requestAnimationFrame(draw);
   }
   function hit(x,y){
-    const r=host.getBoundingClientRect();
-    const px=(x-r.left)/scale,py=(y-r.top)/scale;
-    return view.targets.find(w=>px>=w.left&&px<=w.right&&Math.abs(py-w.y)<35);
+    const px=x/scale,py=y/scale+offset;
+    return view.targets.find(w=>px>=w.left&&px<=w.right&&Math.abs(py-w.y)<view.pitch*.46);
   }
-  // The copper and its hit targets stay fixed. Find the closest clear space
-  // on the left using the same rows as the renderer, including phone wraps.
+
+  // A reading belongs to its word. It sits just under it, or over it near the
+  // bottom of the window, and travels with the sheet. Phones have no room
+  // beside a word, so there it rests on the bottom edge.
   function present(el,index,start,end){
+    card=el;
     active={index,start,end,anchor:active?.anchor};
-    const rect=canvas.getBoundingClientRect(),origin=host.getBoundingClientRect().top;
-    const top=Math.ceil(rect.top)+8,bottom=Math.floor(rect.bottom)-8;
-    const left=Math.max(8,Math.min(32,Math.round(rect.width*.02)));
-    const anchor=origin+view.targets[index].y*scale;
-    const clearance=Math.ceil(25*scale)+2;
-    const rows=new Map();
-    for(const word of view.targets){
-      const y=origin+word.y*scale;
-      if(y+clearance<top)continue;
-      if(y-clearance>bottom)break;
-      // Words run right to left. The final word sets the free width.
-      rows.set(y,Math.floor(word.left*scale)-left-6);
+    settle();
+    const word=view.targets[index],half=view.reach;
+    const top=(view.targets[start].y-half-offset)*scale,bottom=(view.targets[end].y+half-offset)*scale;
+    const low=view.top+10,high=foot()-14;
+    el.style.maxHeight=el.style.maxWidth='';
+    if(view.phone){
+      el.dataset.at='edge';el.style.transform='';
+      // The label sits above a word's reading, and gives way to a sentence.
+      const room=foot()-el.offsetHeight-(el.classList.contains('complete')?14:62);
+      host.style.setProperty('--dock',el.offsetHeight+'px');
+      // Bring covered words up, but never nudge the page by a few pixels.
+      const by=Math.min(bottom-room,top-low);
+      if(by>24)window.scrollBy({top:by,behavior:motion.matches?'instant':'smooth'});
+    }else{
+      const text=el.querySelector('.english'),actions=el.querySelector('.translation-actions');
+      // Several words chosen together have no translation, only keys.
+      el.classList.remove('stacked');
+      if(text)el.classList.toggle('stacked',actions.offsetTop>text.offsetTop+text.offsetHeight/2+8);
+      const under=high-bottom,above=top-low;
+      let side=el.offsetHeight<=under?'under':el.offsetHeight<=above?'above':under>=above?'under':'above';
+      let room=side==='under'?under:above;
+      // Where neither side has the height for it, read beside the lit words if
+      // the copper there is bare, or else over the bottom edge.
+      const rail=host.querySelector('.copper-columns')?.offsetWidth||0;
+      const bare=Math.min(...view.targets.slice(start,end+1).map(t=>t.left))*scale-rail-32;
+      if(room<el.offsetHeight){side=bare>=240?'beside':'edge';room=high-low;}
+      el.style.maxHeight=Math.floor(room)+'px';
+      el.style.maxWidth=side==='beside'?Math.floor(bare)+'px':'';
+      el.dataset.at=side;
+      const w=el.offsetWidth,h=el.offsetHeight,middle=(word.left+word.right)/2*scale;
+      const x=side==='beside'?rail+16:Math.max(74,Math.min(view.width-w-20,middle-w/2));
+      el.style.setProperty('--point',Math.max(18,Math.min(w-18,middle-x))+'px');
+      el.toggleAttribute('data-point',start===end&&(side==='under'||side==='above'));
+      active.spot={x,y:side==='under'?offset*scale+bottom:side==='above'?offset*scale+top-h:side==='beside'?offset*scale+Math.max(low,Math.min(high-h,top)):null};
     }
-
-    const wide=Math.min(390,rect.width-2*left);
-    const minimum=el.classList.contains('complete')?180:116;
-    const widths=new Set([wide,...rows.values()]);
-    el.style.maxHeight=(bottom-top)+'px';
-    let best;
-    for(const limit of [...widths].sort((a,b)=>b-a)){
-      if(limit>wide||limit<minimum)continue;
-      el.style.maxWidth=limit+'px';
-      const w=el.offsetWidth,h=el.offsetHeight;
-      if(el.scrollWidth>el.clientWidth)continue;
-      // Test the vertical intervals between rows that extend into this card.
-      let from=top;
-      function fit(to){
-        if(to-from<h)return;
-        const y=Math.max(from,Math.min(anchor-h/2,to-h));
-        const score=Math.abs(y+h/2-anchor)+h*.2;
-        if(!best||score<best.score)best={score,y,limit};
-      }
-      for(const [y,room] of rows){
-        if(room>=w)continue;
-        fit(y-clearance);
-        from=y+clearance;
-      }
-      fit(bottom);
-      if(best&&best.score<=h*.2)break;
+    refresh();follow();
+  }
+  function follow(){
+    if(!active)return;
+    const half=view.reach;
+    const first=(view.targets[active.start].y-half-offset)*scale,last=(view.targets[active.end].y+half-offset)*scale;
+    if(!gesture?.drag&&(last<view.top||first>view.height)){close();return;}
+    if(card&&active.spot){
+      const {x,y}=active.spot;
+      card.style.transform=`translate(${Math.round(x)}px,${Math.round(y==null?foot()-14-card.offsetHeight:y-offset*scale)}px)`;
     }
-
-    // On dense screens a long quotation may have no clear margin. Keep it
-    // opposite the selected word and scroll inside the card if necessary.
-    if(!best){
-      const below=bottom-anchor>=anchor-top;
-      const room=(below?bottom-anchor:anchor-top)-clearance;
-      el.style.maxWidth=wide+'px';
-      el.style.maxHeight=Math.max(52,room)+'px';
-      best={limit:wide,y:below?bottom-el.offsetHeight:top};
-    }
-    el.style.maxWidth=best.limit+'px';
-    el.style.left=left+'px';
-    el.style.top=Math.round(best.y)+'px';
-    refresh();
   }
   function close(restore=false){
-    active=null;gesture=null;
-    select(null);
+    left=active?.index;
+    active=null;gesture=null;card=null;
+    host.style.removeProperty('--dock');
+    on.select(null);
     if(restore)canvas.focus({preventScroll:true});
+    left=undefined;
     refresh();
   }
   function choose(index,mode='word',anchor=index){
     active={index,start:Math.min(index,anchor),end:Math.max(index,anchor),anchor};
-    select({index,mode,anchor});
+    on.select({index,mode,anchor});
     refresh();
   }
   function point(e){
@@ -308,10 +241,10 @@ export function mountCopperPlate(canvas,lines,select){
     pointer={x:e.clientX,y:e.clientY};focus=-1;
     if(gesture&&gesture.id===e.pointerId){
       const distance=Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y);
-      if(distance>7)ignoreClick=true;
       const next=hit(e.clientX,e.clientY);
+      // A press that slides within its word still opens that word.
       if(next&&distance>7&&gesture.index!==next.index){
-        if(!gesture.drag){select(null);gesture.drag=true;}
+        if(!gesture.drag){on.select(null);card=null;gesture.drag=ignoreClick=true;host.style.removeProperty('--dock');}
         gesture.index=next.index;
         active={index:next.index,start:Math.min(gesture.start,next.index),end:Math.max(gesture.start,next.index)};
       }
@@ -319,7 +252,7 @@ export function mountCopperPlate(canvas,lines,select){
     refresh();
   }
   function start(e){
-    if(!e.isPrimary||e.button!==0)return;
+    if(!e.isPrimary||e.button!==0||!view)return;
     if(e.pointerType==='touch')touch=e.pointerId;
     ignoreClick=false;
     const word=hit(e.clientX,e.clientY);
@@ -338,33 +271,40 @@ export function mountCopperPlate(canvas,lines,select){
     if(e.pointerType==='touch')leave();
   }
   function click(e){
-    if(ignoreClick){ignoreClick=false;return;}
+    if(ignoreClick||!view){ignoreClick=false;return;}
     const word=hit(e.clientX,e.clientY);
     if(!word){close();return;}
-    const sentence=e.detail>1&&active?.index===word.index;
-    choose(word.index,sentence?'sentence':'word');
+    choose(word.index,e.detail>1&&active?.index===word.index?'sentence':'word');
   }
   function leave(){pointer=null;touch=null;refresh();}
   function cancel(){
     if(gesture?.drag)close();
     gesture=null;ignoreClick=true;leave();
   }
+  const height=word=>(word.y-offset)*scale;
+  const visible=()=>Math.max(0,view.targets.findIndex(w=>height(w)-view.pitch*.4*scale>view.top));
+  function focused(){
+    // Arriving by keyboard lights the first word in view. Coming back from a
+    // reading lights the word it belonged to.
+    if(!view||focus>=0||active||!canvas.matches(':focus-visible'))return;
+    settle();
+    pointer=null;focus=left??visible();on.focus(focus);refresh();
+  }
   function blur(){focus=-1;refresh();}
   function scroll(){
-    if(active&&!gesture?.drag)close();
-    if(focus>=0){
-      const y=host.getBoundingClientRect().top+view.targets[focus].y*scale;
-      if(y<canvas.getBoundingClientRect().top||y>innerHeight)focus=-1;
+    if(view&&focus>=0){
+      settle();
+      const y=height(view.targets[focus]);
+      if(y<view.top||y>innerHeight)focus=-1;
     }
     refresh();
   }
   function key(e){
-    if(e.altKey||e.metaKey||e.ctrlKey)return;
+    if(e.altKey||e.metaKey||e.ctrlKey||!view)return;
     if(!['ArrowLeft','ArrowRight','Enter',' '].includes(e.key))return;
-    e.preventDefault();pointer=null;
+    e.preventDefault();pointer=null;settle();
     const from=focus<0?active?.index:focus;
-    const first=view.targets.findIndex(w=>w.y>offset+28);
-    focus=from??Math.max(0,first);
+    focus=from??visible();
     if(e.key==='Enter'||e.key===' '){
       choose(focus,e.shiftKey?'sentence':'word');return;
     }
@@ -372,15 +312,20 @@ export function mountCopperPlate(canvas,lines,select){
     if(from!=null)focus=Math.max(0,Math.min(view.targets.length-1,focus+(e.key==='ArrowLeft'?1:-1)));
     if(e.shiftKey){
       choose(focus,focus===anchor?'word':'range',anchor);active.anchor=anchor;
-    }else if(active)close();
-    const next=view.targets[focus];
-    if(next&&(next.y-offset>view.H-35||next.y<offset+35))window.scrollBy(0,(next.y-offset-view.H/2)*scale);
+    }else{
+      if(active)close();
+      on.focus(focus);
+    }
+    const y=height(view.targets[focus]),edge=view.pitch*.5*scale;
+    if(y+edge>foot()||y-edge<view.top)window.scrollBy({top:y-foot()*.45,behavior:'instant'});
     refresh();
   }
   function outside(e){if(active&&!host.contains(e.target))close();}
   function escape(e){
-    if(active&&e.key==='Escape'){e.preventDefault();close(true);}
-    else if(e.key==='Escape')blur();
+    if(e.key!=='Escape')return;
+    // Escape in the header closes the reading and leaves the focus there.
+    if(active){e.preventDefault();close(host.contains(document.activeElement));}
+    else blur();
   }
   function copy(){
     if(!active)return '';
@@ -393,21 +338,66 @@ export function mountCopperPlate(canvas,lines,select){
   function clipboard(e){
     if(active&&host.contains(document.activeElement)&&window.getSelection().isCollapsed){
       e.clipboardData.setData('text/plain',copy());e.preventDefault();
+      on.copied();
     }
   }
+  function go(to,byKey=false){
+    const target=view?.columns.find(c=>c.column===to);
+    if(!target)return;
+    if(active)close();
+    window.scrollTo({top:page(target.y)-view.top-14*scale,behavior:byKey||motion.matches?'instant':'smooth'});
+    if(!byKey)return;
+    // A reader on the keyboard goes along, to the column's first word.
+    pointer=null;focus=view.targets.findIndex(word=>word.column===to);
+    canvas.focus({preventScroll:true});on.focus(focus);refresh();
+  }
+  // Most browsers give a lost context back at once, or when the reader returns
+  // to the page. If none comes while the page is seen, go on without it.
+  function contextLost(e){e.preventDefault();lost=true;bide();}
+  function bide(){
+    clearTimeout(patience);
+    if(lost&&!document.hidden)patience=setTimeout(()=>resume('The graphics context was lost.'),2000);
+  }
+  function resume(reason){
+    clearTimeout(patience);
+    if(!lost)return;
+    if(!reason)try{if(!(renderer=copperSheet(canvas)))reason='There is no graphics context.';}catch(error){reason=error;}
+    if(reason){
+      plain(reason);
+      clearTimeout(takeover);document.documentElement.classList.remove('live-roll');
+    }
+    lost=false;
+    if(view)resolution();
+    refresh();
+  }
+  function contextBack(){resume();}
+  function seen(){if(lost)bide();refresh();}
   const events=[
     [canvas,'pointerdown',start],[canvas,'pointermove',point],[canvas,'pointerup',release],
     [canvas,'pointerleave',leave],[canvas,'pointercancel',cancel],[canvas,'keydown',key],
-    [canvas,'click',click],[document,'pointerdown',outside],[document,'keydown',escape],
-    [document,'copy',clipboard],[canvas,'blur',blur],[window,'scroll',scroll],[motion,'change',refresh],
-    [document,'visibilitychange',refresh]
+    [canvas,'click',click],[canvas,'focus',focused],[canvas,'blur',blur],
+    [canvas,'webglcontextlost',contextLost],[canvas,'webglcontextrestored',contextBack],
+    [document,'pointerdown',outside],[document,'keydown',escape],[document,'copy',clipboard],
+    [document,'visibilitychange',seen],[window,'scroll',scroll],[motion,'change',refresh]
   ];
-  for(const [el,name,fn] of events)el.addEventListener(name,fn,{passive:name!=='keydown'&&name!=='copy'});
-  const observer=new ResizeObserver(resize);
-  observer.observe(canvas);resize();
-  return {present,close,copy,dispose(){
-    observer.disconnect();cancelAnimationFrame(animation);
+  for(const [el,name,fn] of events)el.addEventListener(name,fn,{passive:!['keydown','copy','webglcontextlost'].includes(name)});
+  const observer=new ResizeObserver(measure);
+  observer.observe(canvas);if(nav)observer.observe(nav);
+  // Measure with the real letters. A slow font only delays them, and the
+  // metal behind the canvas is already visible.
+  const face=document.fonts.load(LETTERS,SCRIPTS).catch(()=>{});
+  Promise.race([face,new Promise(done=>setTimeout(done,2500))]).then(()=>{
+    if(gone)return;
+    lettered=true;measure();on.ready();
+    const drawnWith=document.fonts.check(LETTERS,SCRIPTS);
+    if(!drawnWith)face.then(()=>{if(!gone&&document.fonts.check(LETTERS,SCRIPTS)){view.width=0;measure();}});
+  });
+  return {present,close,copy,go,open:index=>{if(view&&!active)choose(index);},dispose(){
+    gone=true;
+    observer.disconnect();cancelAnimationFrame(animation);clearTimeout(takeover);clearTimeout(patience);
     for(const [el,name,fn] of events)el.removeEventListener(name,fn);
+    document.documentElement.classList.remove('live-roll');
+    if(surface!==canvas){surface.remove();canvas.classList.remove('failed');}
     renderer.dispose();
   }};
 }

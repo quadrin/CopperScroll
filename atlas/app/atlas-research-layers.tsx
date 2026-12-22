@@ -1,10 +1,10 @@
 "use client";
-import {useEffect, useState} from "react";
+import {useEffect, useState, type ReactNode} from "react";
+import {X} from "lucide-react";
 import type {Map as LibreMap, ErrorEvent as MapErrorEvent, MapLayerMouseEvent, RasterSourceSpecification, ImageSourceSpecification} from "maplibre-gl";
 import {archiveImagery} from "./atlas-archive-imagery";
 import {geographicPlans, geographicResearchFeatures} from "./atlas-geographic-plans";
 import "./atlas-research-layers.css";
-import type {ReactNode} from "react";
 import sheets from "./atlas-survey-sheets.json";
 
 const prefix = "atlas-research-";
@@ -17,14 +17,18 @@ type Bounds = [number, number, number, number];
 type Raster = RasterSourceSpecification | ImageSourceSpecification;
 type Props = {
   children: ReactNode;
+  more?: ReactNode;
   map: LibreMap | null;
   visible: boolean;
   site: string | null;
   plan: string;
   setPlan: (id: string) => void;
+  photo: string;
+  setPhoto: (id: string) => void;
   open: () => void;
   close: () => void;
-  onSummary: (summary:string) => void;
+  onSources: () => void;
+  onOverlays: (names:string[]) => void;
 };
 
 export function registeredPlansAt(site: string | null) {
@@ -38,11 +42,9 @@ export function researchExtent(points: number[][]): Bounds {
 
 export function fitResearchBounds(map: LibreMap | null, bounds: Bounds) {
   if (!map) return;
-  const {clientWidth: width, clientHeight: height} = map.getContainer();
-  const mobile = width <= 700;
+  // This margin is added to the camera's own, which keeps clear of the sheets.
   map.fitBounds([[bounds[0],bounds[1]],[bounds[2],bounds[3]]], {
-    padding: {left: 32, top: Math.min(85,height*.17), right: mobile ? 32 : Math.min(width*.42,402),
-      bottom: mobile ? Math.min(height*.49,300) : 55}, maxZoom: 18.8, pitch:0, bearing:0, duration:0
+    padding:16, maxZoom:18.8, pitch:0, bearing:0, duration:0
   });
 }
 
@@ -82,12 +84,21 @@ const planSources = new Map<string,ImageSourceSpecification>(geographicPlans.map
 }]));
 
 function Range({name,value,change}:{name:string;value:number;change:(x:number)=>void}) {
-  return <label className="research-opacity">{name}<output>{value}%</output>
+  return <label className="layer-range">{name}<output>{value}%</output>
     <input aria-label={name} type="range" min="0" max="100" value={value} onChange={e=>change(Number(e.target.value))}/>
   </label>;
 }
 
-export default function ResearchLayers({children,map,visible,site,plan,setPlan,open,close,onSummary}:Props) {
+// One kind of layer. Its line states what is on the map now; it starts open if something is.
+export function LayerGroup({name,value,children}:{name:string;value?:string|null;children:ReactNode}) {
+  const [open] = useState(!!value);
+  return <details className="at-group" open={open}>
+    <summary><span>{name}</span><output>{value||"none"}</output></summary>
+    <div className="layer-group">{children}</div>
+  </details>;
+}
+
+export default function ResearchLayers({children,more,map,visible,site,plan,setPlan,photo,setPhoto,open,close,onSources,onOverlays}:Props) {
   const [number,setNumber] = useState("");
   const extent = sheets.find(row=>row.number===number);
   useEffect(()=>{
@@ -96,13 +107,12 @@ export default function ResearchLayers({children,map,visible,site,plan,setPlan,o
     const [w,s,e,n] = extent.bounds;
     map.addSource(id,{type:"geojson",data:{type:"Feature",properties:{},
       geometry:{type:"LineString",coordinates:[[w,s],[w,n],[e,n],[e,s],[w,s]]}}});
-    map.addLayer({id,type:"line",source:id,paint:{"line-color":"#cf6938","line-width":3,"line-dasharray":[3,2]}}, "precision-fill");
+    map.addLayer({id,type:"line",source:id,paint:{"line-color":"#8a4018","line-width":3,"line-dasharray":[3,2]}}, "precision-fill");
     return ()=>{
       if(map.getLayer(id))map.removeLayer(id);
       if(map.getSource(id))map.removeSource(id);
     };
   },[map,extent]);
-  const [photo,setPhoto] = useState("");
   const [photoOpacity,setPhotoOpacity] = useState(95);
   const [planOpacity,setPlanOpacity] = useState(70);
   const [observations,setObservations] = useState(false);
@@ -114,19 +124,18 @@ export default function ResearchLayers({children,map,visible,site,plan,setPlan,o
   const photoLayer = useRaster(map,photoId,image?.source,photoOpacity);
   const sheetLayer = useRaster(map,planId,planSources.get(plan),planOpacity);
   useEffect(()=>{
-    const labels=[extent && "ASI sheet "+extent.number,image?.title,sheet?.title,observations?"Research observations":null].filter(Boolean);
-    onSummary(labels.join(" · "));
-  },[image,sheet,observations,extent,onSummary]);
+    onOverlays([extent && "ASI sheet "+extent.number,image?.title,sheet?.title,observations && "Research observations"].filter(name=>typeof name==="string"));
+  },[image,sheet,observations,extent,onOverlays]);
   useEffect(()=>{
     if (!map || !observations) return;
     map.addSource(featuresId,{type:"geojson",data:geographicResearchFeatures});
     const before = map.getLayer("image-sites-halo") ? "image-sites-halo" : undefined;
     map.addLayer({id:featureLayers[0],source:featuresId,type:"fill",filter:["==",["geometry-type"],"Polygon"],
-      paint:{"fill-color":"#9b451f","fill-opacity":.2}},before);
+      paint:{"fill-color":"#8a4018","fill-opacity":.2}},before);
     map.addLayer({id:featureLayers[1],source:featuresId,type:"line",filter:["!=",["geometry-type"],"Point"],
-      paint:{"line-color":"#9b451f","line-width":3,"line-dasharray":[3,1.4]}},before);
+      paint:{"line-color":"#8a4018","line-width":3,"line-dasharray":[3,1.4]}},before);
     map.addLayer({id:featureLayers[2],source:featuresId,type:"circle",filter:["==",["geometry-type"],"Point"],
-      paint:{"circle-color":"#9b451f","circle-stroke-color":"#fff","circle-stroke-width":2,"circle-radius":6}},before);
+      paint:{"circle-color":"#8a4018","circle-stroke-color":"#fff","circle-stroke-width":2,"circle-radius":6}},before);
     const clicked = (event:MapLayerMouseEvent) => {
       const id=event.features?.[0]?.properties?.id;
       if(typeof id==="string"){setRecord(id);open();}
@@ -153,12 +162,12 @@ export default function ResearchLayers({children,map,visible,site,plan,setPlan,o
     if (item) fitResearchBounds(map,researchExtent(item.corners));
   }
   return <aside className="research-layer-panel map-inline-panel" aria-label="Map layers">
-    <header><strong>Map layers</strong><button type="button" onClick={close} aria-label="Close map layers">Close</button></header>
+    <header><h2>Layers</h2><button type="button" onClick={close} aria-label="Close map layers"><X size={20}/></button></header>
     <div className="research-layer-body">
       {children}
-      <section><h3>Survey sheets</h3>
+      <LayerGroup name="Survey sheet" value={extent && extent.number+" · "+extent.name}>
         <label>Archaeological Survey of Israel
-          <select aria-label="ASI sheet extent" value={number} onChange={event=>{
+          <select className="at-field" aria-label="ASI sheet extent" value={number} onChange={event=>{
             const value=event.target.value;
             setNumber(value);
             const item=sheets.find(row=>row.number===value);
@@ -169,37 +178,40 @@ export default function ResearchLayers({children,map,visible,site,plan,setPlan,o
           </select>
         </label>
         {extent && <p>{extent.method}. The dashed outline marks the sheet boundary. It does not establish field coverage or identity.</p>}
-        <p>For survey results, open Explore → Sources.</p>
-      </section>
-      <section><h3>Aerial imagery</h3><label>Flight or survey<select value={photo} onChange={e=>{
-        const id=e.target.value;setPhoto(id);const item=archiveImagery.find(x=>x.id===id);if(item && map){
-          const coverage=item.source.type==="raster" && item.source.bounds || item.bounds;
-          const {lng,lat}=map.getCenter();
-          if(lng<coverage[0]||lng>coverage[2]||lat<coverage[1]||lat>coverage[3]||map.getZoom()<10)fitResearchBounds(map,item.bounds);
-        }
-      }}><option value="">Basemap only</option>{archiveImagery.map(item=><option key={item.id} value={item.id}>{item.title}{item.title.includes(item.date)?"":" · "+item.date}</option>)}</select></label>
-      {image&&<><p>{image.note}</p><Range name="Imagery opacity" value={photoOpacity} change={setPhotoOpacity}/>
-        <div className="research-layer-actions"><button onClick={()=>fitResearchBounds(map,(image.source.type==="raster" && image.source.bounds || image.bounds) as Bounds)}>Fit coverage</button><a href={image.sourceUrl} target="_blank" rel="noreferrer">{image.credit}</a></div>
-        {photoLayer.error&&<p role="status">Imagery could not load here. <button onClick={photoLayer.retry}>Retry imagery</button></p>}</>}
-      </section>
-      <section><h3>Registered plans</h3><label>Plan overlay<select value={plan} onChange={e=>choosePlan(e.target.value)}>
-        <option value="">No plan overlay</option>
-        {local.length>0&&<optgroup label="Selected site">{local.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</optgroup>}
-        <optgroup label="Other mapped plans">{geographicPlans.filter(item=>!local.includes(item)).map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</optgroup>
-      </select></label>{sheet&&<><p>{sheet.detail}</p>
-        <Range name="Plan opacity" value={planOpacity} change={setPlanOpacity}/>
-        <div className="research-layer-actions"><button onClick={()=>fitResearchBounds(map,researchExtent(sheet.corners))}>Fit plan</button>
-        <a href={sheet.sourceUrl} target="_blank" rel="noreferrer">{sheet.credit}</a></div>
-        {sheetLayer.error&&<p role="status">Plan image could not load. <button onClick={sheetLayer.retry}>Retry plan</button></p>}</>}
-      </section>
-      <section hidden={!geographicResearchFeatures.features.length}><label className="research-layer-check"><input type="checkbox" checked={observations} onChange={e=>setObservations(e.target.checked)}/>Mapped research observations</label>
-        {observations&&<><label>Find a feature<select value={record} onChange={e=>{
+        <button type="button" className="at-link" onClick={onSources}>Survey results for this place</button>
+      </LayerGroup>
+      <LayerGroup name="Aerial imagery" value={image?.title}>
+        <label>Flight or survey<select className="at-field" value={photo} onChange={e=>{
+          const id=e.target.value;setPhoto(id);const item=archiveImagery.find(x=>x.id===id);if(item && map){
+            const coverage=item.source.type==="raster" && item.source.bounds || item.bounds;
+            const {lng,lat}=map.getCenter();
+            if(lng<coverage[0]||lng>coverage[2]||lat<coverage[1]||lat>coverage[3]||map.getZoom()<10)fitResearchBounds(map,item.bounds);
+          }
+        }}><option value="">Basemap only</option>{archiveImagery.map(item=><option key={item.id} value={item.id}>{item.title}{item.title.includes(item.date)?"":" · "+item.date}</option>)}</select></label>
+        {image&&<><p>{image.note}</p><Range name="Imagery opacity" value={photoOpacity} change={setPhotoOpacity}/>
+          <div className="layer-actions"><button type="button" className="at-key" onClick={()=>fitResearchBounds(map,(image.source.type==="raster" && image.source.bounds || image.bounds) as Bounds)}>Fit coverage</button><a className="at-link" href={image.sourceUrl} target="_blank" rel="noreferrer">{image.credit}</a></div>
+          {photoLayer.error&&<p role="status">Imagery could not load here. <button type="button" className="at-link" onClick={photoLayer.retry}>Retry imagery</button></p>}</>}
+      </LayerGroup>
+      <LayerGroup name="Site plan" value={sheet?.title}>
+        <label>Plan overlay<select className="at-field" value={plan} onChange={e=>choosePlan(e.target.value)}>
+          <option value="">No plan overlay</option>
+          {local.length>0&&<optgroup label="Selected site">{local.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</optgroup>}
+          <optgroup label="Other mapped plans">{geographicPlans.filter(item=>!local.includes(item)).map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</optgroup>
+        </select></label>
+        {sheet&&<><p>{sheet.detail}</p><Range name="Plan opacity" value={planOpacity} change={setPlanOpacity}/>
+          <div className="layer-actions"><button type="button" className="at-key" onClick={()=>fitResearchBounds(map,researchExtent(sheet.corners))}>Fit plan</button><a className="at-link" href={sheet.sourceUrl} target="_blank" rel="noreferrer">{sheet.credit}</a></div>
+          {sheetLayer.error&&<p role="status">Plan image could not load. <button type="button" className="at-link" onClick={sheetLayer.retry}>Retry plan</button></p>}</>}
+      </LayerGroup>
+      {geographicResearchFeatures.features.length>0&&<LayerGroup name="Research observations" value={observations?feature?.properties.title??"shown":null}>
+        <label className="at-check"><input type="checkbox" checked={observations} onChange={e=>setObservations(e.target.checked)}/>Mapped research observations</label>
+        {observations&&<><label>Find a feature<select className="at-field" value={record} onChange={e=>{
           const id=e.target.value;setRecord(id);const item=geographicResearchFeatures.features.find(f=>f.properties.id===id);
           if(item){const g=item.geometry;const coords=g.type==="Point"?[g.coordinates]:g.type==="Polygon"?g.coordinates.flat():g.coordinates;
             fitResearchBounds(map,researchExtent(coords as number[][]));}
         }}><option value="">Choose a feature</option>{geographicResearchFeatures.features.map(f=><option key={f.properties.id} value={f.properties.id}>{f.properties.title}</option>)}</select></label>
-        {feature&&<><strong>{feature.properties.status}</strong><p>{feature.properties.detail}</p><a href={feature.properties.sourceUrl} target="_blank" rel="noreferrer">{feature.properties.credit}</a></>}</>}
-      </section>
+        {feature&&<><p><strong>{feature.properties.status}</strong> {feature.properties.detail}</p><a className="at-link" href={feature.properties.sourceUrl} target="_blank" rel="noreferrer">{feature.properties.credit}</a></>}</>}
+      </LayerGroup>}
+      {more}
     </div>
   </aside>;
 }

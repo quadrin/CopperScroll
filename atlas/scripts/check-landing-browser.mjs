@@ -6,6 +6,8 @@ const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.ATLAS_PLAYWRIGHT_MODULE||'playwright-core');
 const origin=process.env.ATLAS_TEST_ORIGIN||'http://127.0.0.1:5173/CopperScroll/atlas-site/';
 const browser=await chromium.launch({executablePath:process.env.ATLAS_CHROMIUM||'/usr/bin/chromium'});
+// The first word opens by itself once in a session. Most of this check starts after that.
+const returning=page=>page.addInitScript(()=>sessionStorage.setItem('atlas-opened','1'));
 try{
   for(const [width,height] of [[1440,900],[761,844],[390,844],[320,640]]){
     const mobile=width<=640;
@@ -14,50 +16,114 @@ try{
     page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(origin).origin?r.continue():r.abort());
     page.setDefaultTimeout(12000);
+    await returning(page);
     await page.goto(origin+'#home');
     const plate=page.locator('.manuscript canvas');
     const header=page.locator('.landing-header');
     const card=page.locator('.manuscript .translation');
     const english=card.locator('.english');
     const button=name=>page.getByRole('button',{name,exact:true});
-    await plate.waitFor();
+    await page.locator('#copper-plate[data-ready]').waitFor();
     await page.evaluate(()=>document.fonts.ready);
     const rect=await plate.boundingBox();
     assert.equal(rect.width,width);
     assert.equal(rect.y+rect.height,height);
     assert(await header.evaluate(h=>h.scrollWidth<=h.clientWidth));
-    assert.equal(await page.locator('.manuscript').innerText(),'');
+    // The drawing says what it is before anyone touches it.
+    assert(await page.locator('.copper-credit summary').isVisible());
+    assert.equal(await page.locator('.copper-credit summary').innerText(),'Modern illustration, approximate lettering');
+    assert.equal(await page.locator('h1').count(),1);
     const layout=()=>page.evaluate(()=>[scrollY,document.documentElement.scrollHeight,document.documentElement.scrollWidth]);
     const geometry=await layout();
     assert.equal(geometry[2],width);
     assert(geometry[1]>height*10);
-    const sample=()=>page.screenshot({clip:{x:Math.round(width*.67),y:Math.round(rect.y+rect.height*.38),width:Math.floor(width*.25),height:30}});
+    const sample=()=>page.screenshot({clip:{x:Math.round(width*.67),y:Math.round(rect.y+rect.height*.44),width:Math.floor(width*.25),height:30}});
     const before=await sample();
-    const units=mobile?400:Math.round(Math.min(900,Math.max(660,408*width/rect.height)));
-    const x=width*.82,y=rect.y+(mobile?60:72)*width/units;
+    // The middle of the first word, from the layout in atlas-landing-metal.js.
+    const phone=width<700,units=phone?410:Math.round(Math.min(1120,Math.max(700,520*width/height)));
+    const roll=(await header.boundingBox()).height;
+    const x=width*(1-(phone?60:110)/units),y=roll+(phone?56:62)*width/units;
     if(mobile)await page.touchscreen.tap(x,y);
     else await page.mouse.click(x,y);
-    assert.equal(await english.innerText(),'"In the ruin"');
+    assert.equal(await english.innerText(),'“In the ruin”');
     const box=await card.boundingBox();
-    assert(box.x>=0&&box.x<=32&&box.y>=rect.y&&box.y+box.height<=height);
+    assert(box.x>=0&&box.x+box.width<=width+1&&box.y>=roll&&box.y+box.height<=height+1);
+    if(phone)assert(Math.abs(box.y+box.height-height)<2,'A phone reads along its bottom edge');
+    else assert(box.y>y&&box.y-y<width*.09,'A reading hangs under its word');
     assert(before.equals(await sample()),'A word gloss must leave other lines still');
-    await button('Sentence').click();
-    assert.match(await english.innerText(),/seventeen talents\."$/);
+    await button('Read the sentence').focus();
+    await page.keyboard.press('Enter');
+    assert.match(await english.innerText(),/seventeen talents\.”$/);
     assert.deepEqual(await layout(),geometry);
-    await button('Word').click();
-    assert.equal(await english.innerText(),'"In the ruin"');
+    assert(await button('Back to the word').evaluate(el=>el===document.activeElement),'Changing the reading must keep focus');
+    await button('Back to the word').click();
+    assert.equal(await english.innerText(),'“In the ruin”');
     await button('Close translation').click();
     assert(before.equals(await sample()));
     await plate.focus();
     await page.keyboard.press('ArrowLeft');
+    while(!/^בחרובא/.test(await page.locator('.copper-reader>[role=status]').innerText()))await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Enter');
-    assert.equal(await english.innerText(),'"In the ruin"');
+    assert.equal(await english.innerText(),'“In the ruin”');
     await page.keyboard.press('Shift+Enter');
     assert.match(await english.innerText(),/Valley of Achor/);
     await page.keyboard.press('Escape');
     await card.waitFor({state:'detached'});
+    // Several words can be copied, but only a whole sentence has a translation.
+    await page.keyboard.press('Shift+ArrowLeft');
+    await button('Copy').waitFor();
+    assert.equal(await english.count(),0);
+    await page.keyboard.press('Escape');
+    await card.waitFor({state:'detached'});
+    await button('Column VII').click();
+    await page.locator('.copper-columns [aria-current=location]',{hasText:/^VII$/}).waitFor();
+    assert(await page.evaluate(()=>scrollY>innerHeight));
+    await button('Column I').click();
+    await page.waitForFunction(()=>scrollY<innerHeight);
+    // A held key repeats faster than the page is drawn. It must reach the same word as single presses.
+    const walk=held=>plate.evaluate(async(el,held)=>{
+      const frame=()=>new Promise(requestAnimationFrame);
+      scrollTo({top:0,behavior:'instant'});el.blur();await frame();await frame();el.focus();
+      for(let i=0;i<60;i++){
+        el.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true,cancelable:true}));
+        if(!held){await frame();await frame();}
+        else if(i%3===2)await frame();
+      }
+      await new Promise(done=>setTimeout(done,200));
+      return document.querySelector('.copper-reader>[role=status]').textContent;
+    },held);
+    const reached=await walk(false);
+    assert.match(reached,/Column I, line \d+/);
+    assert.equal(await walk(true),reached,'Held arrow keys must not skip words');
+    // A reading opened while the sheet is still moving stays open, and closing it returns to its word.
+    const status=page.locator('.copper-reader>[role=status]');
+    await plate.evaluate(el=>{
+      const press=(key,shiftKey=false)=>el.dispatchEvent(new KeyboardEvent('keydown',{key,shiftKey,bubbles:true,cancelable:true}));
+      for(let i=0;i<40;i++)press('ArrowLeft');
+      press('Enter');
+    });
+    await page.waitForTimeout(300);
+    const place=/Column \w+, line \d+/,opened=(await status.innerText()).match(place)[0];
+    assert.notEqual(opened,reached.match(place)[0]);
+    await button('Close translation').focus();
+    await page.keyboard.press('Enter');
+    await card.waitFor({state:'detached'});
+    assert.equal((await status.innerText()).match(place)[0],opened,'Closing a reading keeps the reader on its word');
+    // A column chosen by keyboard is read from its first word.
+    await button('Column IX').focus();
+    await page.keyboard.press('Enter');
+    assert.match(await status.innerText(),/Column IX, line 1\./);
+    assert(await plate.evaluate(el=>el===document.activeElement));
+    // The drawing is described as a modern illustration before its keys are.
+    assert.match(await plate.evaluate(el=>document.getElementById(el.getAttribute('aria-describedby').split(' ')[0]).textContent),/^Modern illustration/);
+    await button('Column I').click();
+    await page.waitForFunction(()=>scrollY<innerHeight);
     await header.locator('summary').click();
-    assert.equal(await button('Page sound').count(),0,'Navigation is silent');
+    const sound=page.locator('#paper-sound');
+    const pressed=await sound.getAttribute('aria-pressed');
+    await sound.click();
+    assert.notEqual(await sound.getAttribute('aria-pressed'),pressed,'Page sound can be turned off');
+    await sound.click();
     const cue=page.locator('#page-progress');
     assert.equal(await cue.getAttribute('role'),'status');
     assert(await cue.isHidden());
@@ -82,14 +148,24 @@ try{
     await english.waitFor();
     await page.evaluate(()=>scrollTo(0,0));
     await card.waitFor({state:'detached'});
+    // The header stays in view while the code of the next page arrives.
+    await page.evaluate(()=>{
+      window.bare=0;
+      const look=()=>{
+        if(![...document.querySelectorAll('.atlas-site-nav')].some(nav=>nav.getBoundingClientRect().height>20))window.bare++;
+        window.looking=requestAnimationFrame(look);
+      };
+      look();
+    });
     await header.getByRole('link',{name:'Scroll',exact:true}).click();
     await page.waitForURL('**/#entry-1/scroll');
     await page.locator('.reading-desk').waitFor();
     await cue.waitFor({state:'hidden'});
+    assert.equal(await page.evaluate(()=>{cancelAnimationFrame(window.looking);return window.bare;}),0,'The header stays while a page opens');
     assert.equal(await page.evaluate(()=>window.sheetTurns),0,'Reduced motion skips the roll');
     await page.goBack();
     await plate.waitFor();
-    if(mobile)await header.locator('summary').click();
+    if(width<=920)await header.locator('summary').click();
     await header.getByRole('link',{name:'What is the Copper Scroll?',exact:true}).click();
     await page.waitForURL('**/#what-is-the-copper-scroll');
     await page.locator('.atlas-intro-link[aria-current=page]').first().waitFor({state:'attached'});
@@ -110,6 +186,29 @@ try{
     assert(held.equals(await sample()),'Reduced motion holds the light still');
     assert.deepEqual(errors,[]);
     await page.close();
-    console.log('PASS',width,'word, sentence, fixed layout, navigation and light');
+    console.log('PASS',width,'word, sentence, columns, fixed layout, navigation and light');
+  }
+  for(const webgl of [true,false]){
+    const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    if(!webgl)await page.addInitScript(()=>{
+      const real=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(kind,...rest){return /webgl/.test(kind)?null:real.call(this,kind,...rest);};
+    });
+    await page.goto(origin+'#home');
+    const english=page.locator('.manuscript .translation .english');
+    await english.waitFor({timeout:12000});
+    assert.equal(await english.innerText(),'“In the ruin”','A first visit opens on the first word');
+    assert.equal(await page.evaluate(()=>document.activeElement.tagName),'BODY','Opening it must not take focus');
+    await page.reload();
+    await page.locator('#copper-plate[data-ready]').waitFor();
+    await page.waitForTimeout(1500);
+    assert.equal(await english.count(),0,'It opens by itself once');
+    await page.touchscreen.tap(390*(1-60/410),58+56*390/410);
+    assert.equal(await english.innerText(),'“In the ruin”');
+    assert.deepEqual(errors,[]);
+    await page.close();
+    console.log('PASS first visit',webgl?'with':'without','WebGL');
   }
 }finally{await browser.close();}

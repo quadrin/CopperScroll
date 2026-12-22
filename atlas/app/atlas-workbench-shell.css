@@ -1,0 +1,100 @@
+/* The frame around the workbench: the way back, the passage it was opened
+   from, and the choice of another passage, candidate or plan.
+
+   Only the published workbench has this bar, so the interface build alone
+   loads this file. The map shares .atlas-shell and .unified-surface, and
+   stylesheets stay loaded after a change of page. Every rule here starts from
+   the bar, so none can reach the map. */
+.atlas-explorer-bar{--gutter:max(clamp(1rem,3vw,3rem),calc(50% - 38rem))}
+
+.atlas-explorer-bar{
+  position:relative;
+  z-index:20;
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:0 1.25rem;
+  min-height:52px;
+  padding:0 var(--gutter);
+  border-bottom:1px solid var(--rule);
+  background:var(--sheet-2);
+  color:var(--ink);
+  font:400 var(--t-ui)/1.3 var(--atlas-text);
+}
+.atlas-explorer-bar~.unified-surface{position:relative;display:flex;flex:1;min-height:0;overflow:hidden;background:var(--sheet)}
+.atlas-explorer-bar~.unified-surface>p{margin:auto;color:var(--ink-2);font:400 var(--t-body)/1.5 var(--atlas-text)}
+
+.atlas-explorer-bar :is(.atlas-back,.atlas-context-toggle){
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  min-height:44px;
+  text-align:left;
+  cursor:pointer;
+}
+.atlas-explorer-bar :is(.atlas-back:enabled,.atlas-context-toggle):hover{color:var(--copper)}
+.atlas-explorer-bar .atlas-back{flex:none;padding-right:1.25rem;border-right:1px solid var(--rule);font-weight:500}
+.atlas-explorer-bar .atlas-back:disabled{color:var(--ink-3);cursor:default}
+.atlas-explorer-bar .atlas-context-toggle{min-width:0}
+.atlas-context-toggle>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .8rem;min-width:0}
+.atlas-context-toggle :is(strong,small){overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.atlas-context-toggle small{color:var(--ink-2);font-size:var(--t-note);font-weight:400}
+.atlas-context-toggle>svg{flex:none;transition:transform .18s var(--ease)}
+.atlas-context-toggle[aria-expanded=true]>svg{transform:rotate(180deg)}
+
+.atlas-entry-steps{
+  display:flex;
+  flex:none;
+  margin-left:auto;
+  border:1px solid var(--rule-2);
+  border-radius:var(--corner);
+  background:var(--key-face);
+  box-shadow:var(--key-edge);
+}
+:is(.atlas-entry-steps,.atlas-context-panel-head)>button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  min-height:42px;
+  cursor:pointer;
+}
+.atlas-entry-steps>button+button{border-left:1px solid var(--rule)}
+.atlas-entry-steps>button:enabled:hover{background:#fff}
+.atlas-entry-steps>button:disabled{color:var(--rule-2);cursor:default}
+
+/* The choices drop from the bar as a sheet of their own. */
+.atlas-context-panel{
+  position:absolute;
+  inset:100% 0 auto;
+  display:none;
+  gap:.75rem 1.25rem;
+  max-height:calc(100dvh - var(--nav-h) - 60px);
+  padding:.5rem var(--gutter) 1.5rem;
+  overflow:hidden auto;
+  overscroll-behavior:contain;
+  background:var(--sheet);
+  box-shadow:var(--sheet-shadow);
+}
+.atlas-context-panel[data-expanded=true]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.atlas-context-panel-head{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;min-height:44px}
+.atlas-context-panel-head>strong{font:700 var(--t-lead)/1.25 var(--atlas-text)}
+.atlas-context-panel-head>button{min-height:44px;border:1px solid var(--rule-2);border-radius:var(--corner);background:var(--key-face);box-shadow:var(--key-edge)}
+.atlas-context-panel>label{display:block;min-width:0;color:var(--ink-2);font:400 var(--t-note)/1.4 var(--atlas-text)}
+
+@media(max-width:760px){
+  .atlas-explorer-bar{gap:0 .25rem;min-height:56px}
+  .atlas-explorer-bar .atlas-back{justify-content:center;width:44px;margin-left:-.75rem;padding:0;border:0}
+  .atlas-back>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .atlas-explorer-bar .atlas-context-toggle{flex:1;justify-content:space-between;min-height:52px;padding-right:.75rem}
+  .atlas-context-toggle>span{display:block}
+  .atlas-context-toggle :is(strong,small){display:block}
+  .atlas-context-panel[data-expanded=true]{grid-template-columns:minmax(0,1fr)}
+}
+@media(pointer:coarse){.atlas-entry-steps>button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.atlas-context-toggle>svg{transition:none}}
+@media print{
+  .atlas-explorer-bar{display:none}
+  .atlas-shell:has(>.atlas-explorer-bar){display:block;height:auto;overflow:visible}
+  .atlas-explorer-bar~.unified-surface{display:block;overflow:visible}
+}

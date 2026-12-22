@@ -1,14 +1,96 @@
-.map-site-caption .jericho-walk { position: relative; font: 14px/1.45 Arial, sans-serif; color: #28343b; }
-.map-site-caption .jericho-walk summary { cursor: pointer; color: #245b7c; }
-.map-site-caption .jericho-walk-card { position: absolute; top: calc(100% + .5rem); left: 0; width: min(21rem, 55vw); max-height: min(58vh, 35rem); overflow: auto; overscroll-behavior: contain; padding: .8rem; background: #fff; border: 1px solid #cbd3d9; box-shadow: 0 3px 10px #18293322; }
-.map-site-caption .jericho-walk-phases { display: flex; gap: .3rem; }
-.atlas-shell.unified-atlas .map-surface>.map-site-caption .jericho-walk-phases button { padding: .35rem .45rem; border: 1px solid #cbd3d9; text-decoration: none; }
-.atlas-shell.unified-atlas .map-surface>.map-site-caption .jericho-walk-phases button[aria-pressed=true] { background: #244e6b; color: #fff; }
-.jericho-walk-card p, .jericho-walk-card figure { margin: .6rem 0 0; }
-.jericho-walk-card svg { display: block; width: 100%; max-height: 13rem; background: #f8f8f5; }
-.jericho-walk-card figcaption, .jericho-walk-card .jericho-walk-citations { font-size: .79rem; line-height: 1.4; }
-@media (max-width: 700px) {
-  .map-site-caption .jericho-walk { position: static; }
-  .map-site-caption .jericho-walk-card { left: 0; width: min(20rem, calc(100vw - 4rem)); max-height: 45vh; }
+/* The two phases of the northern pools, opened from the plate at the top of the walk. */
+.jericho-walk {
+  flex: none;
+  border-left: 1px solid rgb(244 235 218 / .28);
 }
-.map-place-panel .jericho-walk-link { display: inline-block; margin-top: .5rem; font-size: .85rem; color: #245b7c; }
+.jericho-walk > summary {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  list-style: none;
+  cursor: pointer;
+}
+.jericho-walk > summary::-webkit-details-marker {
+  display: none;
+}
+.jericho-walk > summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.jericho-walk[open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+.jericho-walk-card {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -1px;
+  width: min(23rem, calc(100vw - 28px));
+  max-height: min(62vh, 36rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--corner);
+  background: var(--sheet);
+  box-shadow: var(--sheet-shadow);
+  color: var(--ink);
+}
+.jericho-walk-phases {
+  display: flex;
+}
+.jericho-walk-phases > button {
+  min-width: 0;
+  padding-inline: .5em;
+  font-size: var(--t-note);
+  white-space: normal;
+}
+.jericho-walk-card :is(p, figure) {
+  margin: 12px 0 0;
+}
+.jericho-walk-card svg {
+  display: block;
+  width: 100%;
+  max-height: 14rem;
+  background: #fff;
+}
+.jericho-walk-card figcaption,
+.jericho-walk-card .jericho-walk-citations {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+.jericho-walk-citations a {
+  color: var(--copper);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+/* No room beside the reference photographs: a plate of its own. */
+@media (max-width: 900px) {
+  .jericho-walk {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: -1px;
+    border: 1px solid var(--patina-deep);
+    border-radius: var(--corner);
+    background: rgb(18 48 42 / .92);
+    box-shadow: inset 0 1px rgb(132 170 156 / .5), 0 1px 3px rgb(11 32 26 / .4);
+  }
+  .jericho-walk > summary {
+    padding: 0 .8rem;
+    white-space: nowrap;
+  }
+  .jericho-walk-card {
+    top: calc(100% + 8px);
+    width: min(23rem, calc(100vw - 20px));
+    max-height: 48vh;
+  }
+}
