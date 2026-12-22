@@ -1,0 +1,149 @@
+/* The scroll as a road on a ribbon: a strip of its own copper along the left
+   edge of the Map and the Scroll. The road is scaled in lines of text. */
+.map-surface[data-strip] { --strip: 66px; --unrolled: 246px; }
+.map-surface[data-strip] > :is(.flow-dock, .scroll-view) { left: var(--strip); }
+
+.scroll-road {
+  --road: 48px;
+  --unit: 14px; /* one line of text */
+  --cut: #4a1f0c;
+  --hang: 0px;
+  position: absolute;
+  z-index: 16;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--strip);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  color: #1c0a03;
+  font: 700 .9375rem/1.15 var(--atlas-text);
+  font-variant-numeric: lining-nums tabular-nums;
+  background:
+    linear-gradient(90deg, #c07a45d1, #e0a06bd1 34%, #dc9a64d1 70%, #b56d3ad1),
+    #d9965f url('./textures/strip.webp') 50% 0/auto 620px;
+  background-blend-mode: normal, luminosity;
+  box-shadow: inset -1px 0 #ffdcb866, inset -7px 0 9px -7px var(--cut), 3px 0 12px -3px #1a0c05a6;
+}
+.scroll-road::-webkit-scrollbar { display: none; }
+/* The broken edge of the header hangs over the top of the strip. */
+.scroll-road section:first-child { --hang: 9px; }
+.scroll-road section {
+  position: relative;
+  flex: 1 1 var(--hang);
+  min-height: calc(34px + var(--hang));
+  border-bottom: 1px solid #5b2a10b3;
+  box-shadow: 0 1px #ffdcb873;
+}
+.scroll-road section[data-open] {
+  flex: none;
+  height: calc(var(--lines) * var(--unit) + 40px + var(--hang));
+  background: linear-gradient(90deg, #fff1df73, #fff1df33);
+}
+.scroll-road button { padding: 0; color: inherit; font: inherit; font-variant-numeric: inherit; cursor: pointer; }
+.scroll-road button:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; border-radius: 2px; }
+
+/* The column's name. The whole of a closed column is its key. */
+.strip-column { position: absolute; z-index: 1; inset: var(--hang) 0 0; width: 100%; }
+.strip-column b { position: absolute; top: 50%; left: 0; width: 38px; transform: translateY(-50%); font-size: .875rem; font-weight: 600; text-align: center; }
+[data-open] > .strip-column { inset: var(--hang) 0 auto; height: 30px; }
+[data-open] > .strip-column b { font-weight: 800; }
+.scroll-road section[data-home]:not([data-open]) .strip-column b { text-decoration: underline 2px; text-underline-offset: 4px; }
+.scroll-road section:not([data-open]):hover { background: #fff1df40; }
+
+/* The road, and the scale of lines beside it. */
+.scroll-road ol { position: absolute; inset: calc(5px + var(--hang)) 0 5px; margin: 0; padding: 0; list-style: none; }
+[data-open] > ol { inset: calc(32px + var(--hang)) 0 8px; }
+.scroll-road ol::before { content: ""; position: absolute; inset: calc(-6px - var(--hang)) auto -6px calc(var(--road) - 1px); width: 3px; background: var(--cut); box-shadow: 1px 0 #ffdcb899; }
+[data-open] > ol::before { top: calc(-32px - var(--hang)); bottom: -8px; }
+[data-open] > ol::after { content: ""; position: absolute; inset: 0 auto 0 calc(var(--road) + 5px); width: 6px; background: repeating-linear-gradient(#5b2a1080 0 1px, #0000 1px var(--unit)); }
+.scroll-road li { position: absolute; inset-inline: 0; top: calc(var(--first) / var(--lines) * 100%); height: calc(var(--span) / var(--lines) * 100%); }
+.scroll-road i { position: absolute; z-index: 1; top: 50%; left: calc(var(--road) + .5px); width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: #2b1006; box-shadow: 0 0 0 1px #e8b184; pointer-events: none; }
+[data-open] > ol i { width: 12px; height: 12px; margin: -6px; background: radial-gradient(circle at 50% 30%, #1a0c05, var(--cut)); box-shadow: 0 1px #ffe3c4cc, 0 0 0 1px #5b2a10; }
+.scroll-road [data-unmapped] i { width: 11px; height: 2px; margin: -1px -5.5px; border-radius: 1px; background: var(--cut); box-shadow: 0 1px #ffdcb8b3; }
+[data-open] > ol [data-unmapped] i { width: 15px; height: 3px; margin: -1.5px -7.5px; }
+/* Lines that still belong to the last entry of the column before. */
+.strip-carried::before { content: ""; position: absolute; inset: 0 auto 0 calc(var(--road) - 7px); width: 3px; border-radius: 2px; background: #5b2a1099; }
+
+.scroll-road li button { position: absolute; inset: 50% 0 auto; width: 100%; height: max(100%, 24px); transform: translateY(-50%); }
+.scroll-road li b { position: absolute; top: 50%; left: 0; width: 36px; transform: translateY(-50%); text-align: right; text-shadow: 0 1px #ffdcb880; }
+.scroll-road li button:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.scroll-road li [aria-current] { z-index: 2; height: max(100%, 26px); border-radius: 2px; background: var(--sheet); box-shadow: inset 0 0 0 1px #5b2a10, 0 1px 4px #2a140866; }
+.scroll-road li [aria-current] b { font-size: 1.0625rem; text-shadow: none; }
+
+/* The names stand on the part that unrolls. */
+.scroll-road button > span {
+  position: absolute;
+  top: 50%;
+  left: 72px;
+  right: 10px;
+  overflow: hidden;
+  transform: translateY(-50%);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+}
+.strip-column > span { font-size: .875rem; font-weight: 500; }
+
+@media (min-width: 761px) and (min-height: 479px) {
+  .scroll-road, .map-surface[data-strip] > .flow-dock { transition: width .22s var(--ease), left .22s var(--ease); }
+  .scroll-road[data-unrolled] { width: var(--unrolled); box-shadow: inset -1px 0 #ffdcb866, 6px 0 22px -4px #1a0c0599; }
+  .scroll-road[data-unrolled] button > span { visibility: visible; opacity: 1; transition: opacity .16s; }
+  .scroll-road li button:hover > span { text-decoration: underline; text-underline-offset: 3px; }
+  .map-surface > .scroll-road[data-unrolled] ~ .flow-dock { left: var(--unrolled); }
+  /* The strip steps through the entries and turns the columns. */
+  .map-surface[data-strip] :is(.flow-choice .at-set, .reader-step, .reader-column-choice, .reader-column > svg) { display: none; }
+  .map-surface[data-strip] .reader-column { min-width: 0; padding: 0; background: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-road, .map-surface[data-strip] > .flow-dock, .scroll-road[data-unrolled] button > span { transition: none; }
+}
+
+/* On a phone: a band over the map. The Scroll keeps its own keys there, and a
+   phone on its side has no room for either. */
+@media (max-width: 760px), (max-height: 478px) {
+  .map-surface[data-strip] { --strip: 0px; }
+  .scroll-mode > .scroll-road { display: none; }
+}
+@media (max-height: 478px) { .scroll-road { display: none; } }
+@media (max-width: 760px) and (min-height: 479px) {
+  .map-surface[data-strip]:not(.scroll-mode) { --strip-top: 58px; }
+  .map-surface[data-strip] > :is(.flow-zoom, .flow-layers, .flow-back) { margin-top: var(--strip-top); }
+  .scroll-road {
+    --unit: 24px;
+    inset: 0 0 auto;
+    flex-direction: row;
+    width: 100%;
+    height: var(--strip-top);
+    overflow: auto hidden;
+    direction: rtl;
+    background:
+      linear-gradient(#e6aa76e0, #dc9a64e0 60%, #b56d3ae0),
+      #d9965f url('./textures/strip.webp') 50% 0/auto 620px;
+    box-shadow: inset 0 -1px #ffdcb866, 0 4px 10px -4px #1a0c05a6;
+  }
+  .scroll-road section:first-child { --hang: 0px; }
+  .scroll-road section[data-open] { width: calc(var(--lines) * var(--unit) + 40px); height: auto; min-height: 0; border-bottom: 0; border-left: 1px solid #5b2a10b3; background: none; box-shadow: -1px 0 #ffdcb873; }
+  .scroll-road section[data-home] { background: linear-gradient(#fff1df80, #fff1df30); }
+  [data-open] > .strip-column { inset: 0 0 0 auto; width: 34px; height: 100%; background: linear-gradient(270deg, #5b2a1033, #5b2a100d); pointer-events: none; }
+  .strip-column b { top: 22px; width: 100%; }
+  [data-open] > .strip-column b { font-weight: 700; }
+  [data-open] > ol { inset: 0 36px 0 4px; }
+  [data-open] > ol::before { inset: 42px -36px auto -4px; width: auto; height: 3px; box-shadow: 0 1px #ffdcb899; }
+  [data-open] > ol::after { inset: 47px 0 auto; width: auto; height: 5px; background: repeating-linear-gradient(270deg, #5b2a1080 0 1px, #0000 1px var(--unit)); }
+  .scroll-road li { inset: 0 calc(var(--first) / var(--lines) * 100%) auto auto; width: calc(var(--span) / var(--lines) * 100%); height: 100%; }
+  .scroll-road li i, [data-open] > ol i { top: 43.5px; left: 50%; }
+  [data-open] > ol [data-unmapped] i { width: 3px; height: 15px; margin: -7.5px -1.5px; }
+  .strip-carried::before { inset: 36px 0 auto; width: auto; height: 3px; }
+  .scroll-road li button, .scroll-road li [aria-current] { inset: 0; height: 100%; transform: none; }
+  .scroll-road li b { top: 22px; width: 100%; text-align: center; }
+}
+@media print { .scroll-road { display: none; } }
+@media (forced-colors: active) {
+  .scroll-road { border: solid CanvasText; border-width: 0 1px 0 0; }
+  .scroll-road i, .scroll-road ol::before { forced-color-adjust: none; background: CanvasText !important; box-shadow: none !important; }
+  .scroll-road li [aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

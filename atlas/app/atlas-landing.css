@@ -122,6 +122,11 @@
 @media(hover:hover){.copper-credit summary:hover{color:var(--lamp)}}
 .copper-credit summary:focus-visible{outline:2px solid var(--lamp);outline-offset:-4px}
 .copper-credit p{margin:0;padding:0 16px 14px}
+/* Wide and low, it stays under the column keys. */
+@media(min-width:900px){
+  .copper-credit[open]{max-width:56rem}
+  .copper-credit p{columns:2;column-gap:28px;padding-bottom:8px}
+}
 
 @media(pointer:coarse){
   .copper-columns button{height:min(44px,(100svh - var(--nav-h) - var(--dock,0px) - 74px)/12)}

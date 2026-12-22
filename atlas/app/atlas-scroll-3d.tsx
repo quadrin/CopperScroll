@@ -187,13 +187,21 @@ function alphaFrom(image: HTMLImageElement | ImageBitmap, flip = false) {
   ctx.putImageData(data, 0, 0); return new T.CanvasTexture(canvas);
 }
 
+// The shape and the chosen strip belong to a step of the browser's history, so
+// Back and a reload find them as they were left.
+const kept = (): { shape?: number; strip?: number | null } => window.history.state?.object3d ?? {};
+function keep(shape: number, strip: number | null) {
+  const step = window.history.state;
+  if (step?.atlas) window.history.replaceState({ ...step, object3d: { shape, strip } }, "", window.location.href);
+}
+
 export default function Scroll3d({ columns, column, onColumn, onClose }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [media, setMedia] = useState<Media | null | undefined>(undefined);
-  const [target, setTarget] = useState(0);
+  const [target, setTarget] = useState<number>(() => kept().shape ?? 0);
   const [surface, setSurface] = useState<Surface>("text");
   const [light, setLight] = useState<string | null>(null);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(() => kept().strip ?? null);
   const [failed, setFailed] = useState(false);
   const [scope, setScope] = useState<"here" | "all">("here");
   const [tab, setTab] = useState<string | null>(null);
@@ -209,8 +217,8 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
   }, []);
   const release = useRef<(() => void) | null>(null);
   const runtime = useRef<{ setShape: (t: number) => void; fit: () => void; zoom: (scale: number) => void; turn: (across: number, over: number) => void; highlight: (column: number, segment: number | null) => void; surface: (s: Surface, light: string | null) => void } | null>(null);
-  const latest = useRef({ onColumn, column });
-  useEffect(() => { latest.current = { onColumn, column }; }, [onColumn, column]);
+  const latest = useRef({ chooseStrip, column });
+  useEffect(() => { latest.current = { chooseStrip, column }; });
   const base = import.meta.env?.BASE_URL ?? "/";
 
   // The media library exists only in the access-controlled build.
@@ -271,7 +279,8 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
     // photograph is shown matt, with its own tones.
     function dress(mesh: T.Mesh, map: T.Texture, simulated: boolean, gloss = 1) {
       const m = mesh.material as T.MeshStandardMaterial;
-      m.map = m.emissiveMap = map;
+      // The light repeats the surface's own tones. A photograph is darker than the copper and takes twice as much.
+      m.map = m.emissiveMap = map; m.emissiveIntensity = simulated ? .55 : 1.1;
       m.bumpMap = simulated ? relief : null; m.bumpScale = gloss ? 3 : 1;
       m.roughnessMap = m.metalnessMap = simulated ? sheen : null;
       m.roughness = simulated ? 1 : .9; m.metalness = simulated ? gloss : 0;
@@ -310,6 +319,18 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
       group.add(front, back, rim);
       return { segment: s.segment, u0: s.u0, u1: s.u1, front, back, rim, text };
     });
+    // The chosen strip stands in a slim frame of the site's two coppers: the
+    // light one shows against dark photographs, the dark one against light
+    // surfaces. It covers nothing of the strip and follows its curve. Each step
+    // around the strip has six corners: three outward, in front and behind.
+    const STEPS = 20, around = 2 * (STEPS + 1), corners: number[] = [];
+    for (const sides of [[[0, 1], [0, 2], [1, 3]], [[2, 4], [3, 5], [4, 5]]]) for (let k = 0; k < around; k++) for (const [a, b] of sides) {
+      const here = k * 6, next = (k + 1) % around * 6; corners.push(here + a, here + b, next + a, here + b, next + b, next + a);
+    }
+    const frame = new T.Mesh(new T.BufferGeometry(), ["#dfa16f", "#8a4018"].map(color => new T.MeshBasicMaterial({ color, side: T.DoubleSide })));
+    frame.geometry.setAttribute("position", new T.BufferAttribute(new Float32Array(around * 18), 3)); frame.geometry.setIndex(corners);
+    for (const tone of [0, 1]) frame.geometry.addGroup(tone * corners.length / 2, corners.length / 2, tone);
+    frame.frustumCulled = false; scene.add(frame);
     // Photographs: strip cut-outs, mapped to the strip rectangle. A verso
     // photograph is seen from behind, so it is mirrored onto the back face.
     const loader = new T.TextureLoader();
@@ -399,7 +420,24 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
 
     // Until the reader moves it, the model is fitted to the stage.
     let width = 1, height = 1, moved = false;
-    function render() { renderer.render(scene, camera); }
+    function render() { drawFrame(); renderer.render(scene, camera); }
+    /** Lay the frame around the chosen strip, as wide on the screen from any distance. */
+    function drawFrame() {
+      const front = aim ? strips[aim - 1].front : null;
+      frame.visible = !!front;
+      if (!front) return;
+      frame.position.copy(group.position); frame.quaternion.copy(group.quaternion);
+      const [at, look, to] = [front.geometry.getAttribute("position"), front.geometry.getAttribute("normal"), frame.geometry.getAttribute("position")] as T.BufferAttribute[], n = at.count / 2 - 1;
+      const far = camera.position.distanceTo(frame.localToWorld(front.geometry.boundingSphere!.center.clone()));
+      const pixel = 2 * far * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) / height, wide = 3 * pixel;
+      for (let k = 0; k < around; k++) {
+        const top = k > STEPS, step = top ? around - 1 - k : k, i = Math.round(step * n / STEPS) + (top ? n + 1 : 0);
+        const nx = look.getX(i), nz = look.getZ(i), end = step === 0 ? -1 : step === STEPS ? 1 : 0;
+        [0, .6 * wide, wide].forEach((out, ring) => [.3 * wide, -THICKNESS_M - .3 * wide].forEach((off, side) =>
+          to.setXYZ(k * 6 + ring * 2 + side, at.getX(i) - nz * end * out + nx * off, at.getY(i) + (top ? out : -out), at.getZ(i) + nx * end * out + nz * off)));
+      }
+      to.needsUpdate = true;
+    }
     function fit() {
       moved = false;
       group.updateMatrixWorld(true);
@@ -430,9 +468,10 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
     }
     function highlight(c: number, segment: number | null) {
       aim = segment;
+      // The strips of the open column are lit. The chosen one takes most light.
       for (const s of strips) {
         const chosen = s.segment === segment, lit = chosen || layout!.strips[s.segment - 1].columns.includes(c);
-        for (const [mesh, on] of [[s.front, lit], [s.back, chosen]] as [T.Mesh, boolean][]) { const m = mesh.material as T.MeshStandardMaterial; m.emissive.set(on ? "#ffcf9e" : "#000000"); m.emissiveIntensity = chosen ? .55 : .2; }
+        for (const [mesh, on] of [[s.front, lit], [s.back, chosen]] as [T.Mesh, boolean][]) (mesh.material as T.MeshStandardMaterial).emissive.set(on ? "#ffcf9e" : "#000000").multiplyScalar(chosen ? 1 : .36);
       }
       render();
     }
@@ -460,7 +499,7 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
       const hit = ray.intersectObjects(strips.flatMap(s => [s.front, s.back]))[0];
       if (!hit || !hit.uv) return;
       const s = strips[(hit.object.userData.segment as number) - 1], u = s.u1 - hit.uv.x * (s.u1 - s.u0);
-      setSelected(s.segment); latest.current.onColumn(columnAt(layout!, u));
+      latest.current.chooseStrip(s.segment, columnAt(layout!, u));
     };
     renderer.domElement.addEventListener("pointerdown", pd); renderer.domElement.addEventListener("pointerup", pu);
     // The browser may drop the drawing and hand it back. Nothing moves here, so ask for it again.
@@ -473,6 +512,7 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
       renderer.domElement.removeEventListener("pointerdown", pd); renderer.domElement.removeEventListener("pointerup", pu);
       for (const s of strips) { s.text.dispose(); for (const mesh of [s.front, s.back, s.rim]) { mesh.geometry.dispose(); (mesh.material as T.Material).dispose(); } }
       cache.forEach(p => p.then(({ map, alpha }) => { map.dispose(); alpha.dispose(); }).catch(() => {}));
+      frame.geometry.dispose(); for (const m of frame.material) m.dispose();
       for (const texture of [...metal, room]) texture.dispose();
       renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
     };
@@ -535,10 +575,20 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
 
   // Another column, from the browser's Back or the text, lets go of a strip that does not carry it.
   useEffect(() => { setSelected(s => s && layout && !layout.strips[s - 1].columns.includes(column) ? null : s); }, [column, layout]);
-  function chooseStrip(segment: number | null) {
+  // A step made elsewhere, such as a column chosen on the strip, takes them over.
+  useEffect(() => { if (!window.history.state?.object3d) keep(target, selected); }, [column]);
+  useEffect(() => {
+    const back = () => { setTarget(kept().shape ?? 0); setSelected(kept().strip ?? null); };
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
+  function chooseShape(shape: number) { setTarget(shape); keep(shape, selected); }
+  function chooseStrip(segment: number | null, at?: number) {
     setSelected(segment);
     const carried = segment && layout ? layout.strips[segment - 1].columns : [];
-    if (carried.length && !carried.includes(column)) onColumn(carried[0]);
+    const next = at ?? (carried.length && !carried.includes(column) ? carried[0] : column);
+    if (next !== column) onColumn(next);
+    keep(target, segment);
   }
   function steer(event: ReactKeyboardEvent) {
     const view = runtime.current, turns: Record<string, [number, number]> = { ArrowLeft: [-.04, 0], ArrowRight: [.04, 0], ArrowUp: [0, -.03], ArrowDown: [0, .03] };
@@ -555,7 +605,7 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
     <header className={surfaces.length > 0 ? "reader-bar with-photographs" : "reader-bar"}>
       <h2>3Q15, illustrative model</h2>
       <div className="scroll-3d-actions">
-        <div className="at-set" role="group" aria-label="Shape of the scroll">{SHAPES.map(s => <button key={s.id} type="button" aria-pressed={target === s.id} onClick={() => setTarget(s.id)}>{s.label}</button>)}</div>
+        <div className="at-set" role="group" aria-label="Shape of the scroll">{SHAPES.map(s => <button key={s.id} type="button" aria-pressed={target === s.id} onClick={() => chooseShape(s.id)}>{s.label}</button>)}</div>
         {surfaces.length > 0 && <label className="scroll-3d-light">Surface<select className="at-field" value={surface} onChange={e => { setSurface(e.target.value); setLight(null); }}><option value="best">Best photograph per strip</option>{surfaces.map(s => <option key={s} value={s}>{setLabel(s)}</option>)}<option value="text">Transcription</option></select></label>}
         {surface !== "text" && lights.length > 0 && <label className="scroll-3d-light">{layered ? "Layer" : "Light"}<select className="at-field" value={light ?? ""} onChange={e => setLight(e.target.value || null)}><option value="">Best per strip</option>{lights.map(l => <option key={l} value={l}>{LIGHT_NAMES[l] ?? l}</option>)}</select></label>}
         {media === null && PHOTO_SITE && <a className="at-link scroll-3d-photos" href={`${PHOTO_SITE}#scroll/3d`} target="_blank" rel="noreferrer" title="The photographs of the scroll are on a separate copy of the atlas for approved readers"><Lock size={16} aria-hidden="true"/>Photographs (sign-in)</a>}

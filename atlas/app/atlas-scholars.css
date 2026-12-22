@@ -1,0 +1,97 @@
+/* Four maps of the same land in one view, so that the eye compares places and not pictures. */
+.scholars { container: scholars / inline-size; padding: 14px 18px 20px; }
+.scholars > p { max-width: 86ch; margin: 0 0 8px; text-wrap: pretty; }
+.scholars-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; margin: 16px 0 20px; }
+.scholars figure { margin: 0; }
+.scholars h3 { margin: 0 0 6px; font: 700 var(--t-body)/1.2 var(--atlas-text); }
+.scholars h3 small { font: 400 var(--t-ui)/1.2 var(--atlas-text); color: var(--ink-2); }
+.scholars-land {
+  container: land / inline-size;
+  position: relative;
+  aspect-ratio: 1.8;
+  outline: 1px solid #5b2a1066;
+  outline-offset: -1px;
+  background: #d3cda2 url('./textures/land.webp') 0 0 / 100% 100%;
+}
+.scholars-area {
+  --size: max(9px, var(--root) * 1.87cqw);
+  --edge: calc(var(--size) / 2 + 9px);
+  position: absolute;
+  left: clamp(var(--edge), var(--x), 100% - var(--edge));
+  top: clamp(var(--edge), var(--y), 100% - var(--edge));
+  width: 0;
+  height: 0;
+  font: 600 var(--t-note)/1.15 var(--atlas-text);
+  color: var(--ink);
+}
+.scholars-area i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--patina);
+  color: var(--on-patina);
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+  box-shadow: 0 0 0 1.5px #fafaf6d9;
+  transform: translate(-50%, -50%);
+}
+/* A place beyond the picture stands at its edge and points the way. */
+.scholars-area[data-far] i::after {
+  position: absolute;
+  top: calc(50% - 3px);
+  left: calc(50% - 4.5px);
+  width: 9px;
+  height: 6px;
+  background: var(--patina);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: rotate(var(--turn)) translateY(calc(var(--size) / -2 - 4.5px));
+  content: "";
+}
+.scholars-area b {
+  position: absolute;
+  left: calc(var(--size) / 2 + 5px);
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 0 0 2px #f3ecd2, 0 0 3px #f3ecd2, 0 0 4px #f3ecd2, 0 0 7px #f3ecd2;
+  transform: translateY(-50%);
+}
+.scholars-area small { display: block; font-size: var(--t-note); font-weight: 400; }
+.scholars-area[data-area=jerusalem] b { transform: translateY(calc(-50% - 8px)); }
+/* Each name stands on the side where the land leaves room for it. */
+.scholars-area:is([data-area=jerusalem], [data-area=south], [data-area=qabu], [data-area=buqeia], [data-area=archelais],
+  [data-area=nebo], [data-area=gerizim], [data-area=beth_shean], [data-area=yarmuk]) b { right: calc(var(--size) / 2 + 5px); left: auto; text-align: right; }
+.scholars-area[data-area=qelt] b { bottom: calc(var(--size) / 2 + 2px); left: 0; transform: translateX(-50%); }
+.scholars-area[data-mine] { z-index: 2; }
+.scholars-area[data-mine] i { background: #dfa16f; color: #2a1208; box-shadow: 0 0 0 2px #8a4018, 0 0 0 4px #fafaf6e6; }
+.scholars-area[data-mine][data-far] i::after { background: #8a4018; }
+.scholars-area[data-mine] b { color: #4f1f08; }
+@media (forced-colors: active) {
+  .scholars-area i { border: 2px solid CanvasText; }
+  .scholars-area[data-mine] i { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}
+.scholars figcaption p { margin: 8px 0 0; font: 400 var(--t-note)/1.4 var(--atlas-text); color: var(--ink-2); overflow-wrap: break-word; }
+.scholars figcaption p:first-child { color: var(--ink); }
+.scholars figcaption strong { color: var(--copper); }
+.scholars-table { border-top: 1px solid var(--rule); }
+.scholars table { width: 100%; border-collapse: collapse; table-layout: fixed; font: 400 var(--t-note)/1.4 var(--atlas-text); }
+.scholars :is(th, td) { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+.scholars thead th { position: sticky; top: 0; z-index: 1; background: var(--sheet); font-weight: 700; }
+.scholars th:first-child { width: 3.6rem; }
+.scholars tbody th button { min-width: 2.2rem; min-height: 28px; scroll-margin: 52px 0 12px; text-align: left; }
+.scholars td[data-open] { color: var(--ink-3); }
+.scholars tr[aria-current] { background: #dfa16f3d; }
+.scholars-source { font: 400 var(--t-note)/1.45 var(--atlas-text); color: var(--ink-2); }
+@container scholars (max-width: 639px) {
+  .scholars-maps { grid-template-columns: minmax(0, 1fr); }
+  .scholars-land { margin-inline: -18px; }
+}
+@container scholars (max-width: 619px) {
+  /* Five columns do not fit a phone, so the table scrolls inside its own frame. */
+  .scholars-table { overflow: auto; max-height: 65vh; }
+  .scholars table { min-width: 600px; }
+  .scholars th:first-child { position: sticky; left: 0; background: var(--sheet); }
+  .scholars thead th:first-child { z-index: 2; }
+}

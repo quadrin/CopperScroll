@@ -13,6 +13,10 @@ const plans = [
   [57,'gerizim-precinct'], [55,'bethesda-pools'], [49,'siloam-receiver'], [9,'east-gate-warren'],
   [3,'temple-great-sea'], [51,'kidron-bene-hezir']
 ];
+// These places are withheld, or known only as an area. Their models have no
+// ground to stand on, so a link to one opens its plan.
+const unplaced=['hyrcania-waterworks','doq-waterworks','kidron-bene-hezir'];
+const walked='qumran-settlement';
 // A generic fallback can render valid WebGL without the intended plan.
 // Compare geometry with the source-based, unpruned Smooth draws.
 const referenceVertices={
@@ -33,7 +37,7 @@ const referenceVertices={
 };
 const subset=process.argv.slice(2);
 for (const name of subset) assert(plans.some(([,id])=>id===name),'Unknown plan '+name);
-const chosen=plans.filter(([entry,id])=>!subset.length || entry===16 || subset.includes(id));
+const chosen=plans.filter(([entry,id])=>!subset.length || id===walked || subset.includes(id));
 const errors=[], blocked=new Set();
 const use=target=>touch ? target.tap() : target.press('Enter');
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
@@ -95,7 +99,7 @@ async function checkOverview(p) {
   await p.locator('.paper-turn').waitFor({state:'detached'});
   assert.deepEqual(await p.evaluate(()=>window.transitionCheck),{shown:true,turns:[['ready',true]]});
   const count=await p.locator('.map-canvas .site-marker.maplibregl-marker').count();
-  assert.equal(count,41,'Expected 41 historical pins. Check ATLAS_TEST_ORIGIN. The review edition has 28.');
+  assert.equal(count,28,'28 of the 41 places have a reviewed position.');
   await use(button(p,'Return to map overview'));
   await p.waitForFunction(()=>Number(document.querySelector('.map-canvas').dataset.mapZoom)<=12.01 &&
     document.querySelector('.site-cluster'));
@@ -111,8 +115,8 @@ async function checkOverview(p) {
       total:groups.reduce((sum,g)=>sum+Number(g.textContent),0)+document.querySelectorAll('.site-marker:not([data-grouped])').length,
       groupedSelection:!!document.querySelector('.site-marker[data-grouped] .selected')};
   });
-  assert.equal(result.ids,41);
-  assert.equal(result.total,41);
+  assert.equal(result.ids,28);
+  assert.equal(result.total,28);
   assert(!result.groupedSelection);
   console.log('PASS',width,'Map from header, real loading status, one post-ready roll and overview',result);
 }
@@ -125,13 +129,22 @@ async function checkModel(p,entry,id) {
   assert.equal(await surface.getAttribute('data-site-plan'),id);
   const dock=p.locator('.flow-dock');
   await dock.waitFor();
-  if(entry===16)assert.equal(await dock.getAttribute('data-place'),'hyrcania');
   const labels=await dock.locator('.flow-title small').allTextContents();
   assert.equal(labels.length,2,id+' missing identification or uncertainty');
-  assert.match(labels[0],/Proposed identification|No candidate assigned|Excluded for this entry/);
-  assert.match(labels[1],/Coordinate uncertainty \S|Regional locator · approximate|Historical estimate · \S/);
-  assert.doesNotMatch(labels[1],/undefined|null|withheld/i);
-  if([16,31,51].includes(entry))assert.match(labels[1],/^Historical estimate/);
+  assert.match(labels[0],/Proposed place|No candidate assigned|Excluded for this entry/);
+  assert.match(labels[1],/^(Position known to about \S+ k?m|Shown only as an area, about \S+ km around|Location withheld)$/);
+  assert.equal(await p.locator('.site-marker').count(),28);
+  if(unplaced.includes(id)){
+    assert.match(labels[1],id==='doq-waterworks'?/^Shown only as an area/:/^Location withheld$/);
+    await waitStatus(p);
+    assert.equal(await surface.getAttribute('data-site-state'),'unavailable');
+    assert.equal(await p.locator('.flow-model').count(),0,'No key opens a model without ground');
+    await p.locator('.flow-dock .site-stage svg[aria-label]').waitFor();
+    await use(button(p,'Site'));
+    await p.getByText('The map does not mark this place exactly, so its 3D model is not shown there.').waitFor();
+    console.log('PLAN',id,labels.join(' / '));
+    return;
+  }
   await p.locator('.map-surface[data-site-state="ready"]').waitFor();
   await waitStatus(p);
   const canvas=p.locator('canvas[data-site-frames][data-site-meshes][data-site-build]');
@@ -144,9 +157,8 @@ async function checkModel(p,entry,id) {
   assert.equal(info.vertices,referenceVertices[id],id+' unexpected geometry');
   assert(info.frames>0 && info.meshes>0 && info.vertices>0 && Number.isFinite(info.elevation),
     id+' did not draw geometry');
-  assert.equal(await p.locator('.site-marker').count(),41);
   console.log('DRAW',id,info.meshes,'meshes,',info.vertices,'vertices,',labels.join(' / '));
-  if(entry!==16)return;
+  if(id!==walked)return;
   await use(button(p,'Walk around this site'));
   await p.locator('.map-surface[data-walking=true]').waitFor();
   await p.waitForFunction(()=>{
@@ -156,13 +168,13 @@ async function checkModel(p,entry,id) {
   assert.match(await p.locator('.map-site-caption').innerText(),/image-aligned|outline-aligned|approximate alignment/i);
   await use(button(p,'Exit walk'));
   await p.locator('.map-surface[data-walking=false]').waitFor();
-  await use(button(p,'Read entry 16'));
+  await use(button(p,'Read entry '+entry));
   await p.locator('.reading-desk').waitFor();
   await waitStatus(p);
-  assert.match(new URL(p.url()).hash,/^#entry-16\/scroll\b/);
+  assert.match(new URL(p.url()).hash,new RegExp('^#entry-'+entry+'/scroll\\b'));
   assert.equal(await p.locator('.map-canvas').getAttribute('aria-hidden'),'true');
   assert.equal(await p.locator('.paper-turn').count(),0);
-  console.log('PASS direct Hyrcania, walk camera, alignment, exit and entry 16 Scroll');
+  console.log('PASS model, walk camera, alignment, exit and the Scroll of entry',entry);
 }
 
 (async()=>{
