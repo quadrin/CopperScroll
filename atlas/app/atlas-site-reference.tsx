@@ -134,6 +134,7 @@ export default function SiteReference(p:Props){
  }
  function move(event:React.PointerEvent<HTMLDivElement>){
   const d=drag.current;if(!d?.pointers.has(event.pointerId))return;
+  if(!event.buttons)return release(event); // Let go outside the plan.
   const point=local(event.clientX,event.clientY);
   if(d.held){if(Math.hypot(point.x-d.start.x,point.y-d.start.y)*fitScale<5)return;d.held=false;event.currentTarget.setPointerCapture(event.pointerId);}
   d.pointers.set(event.pointerId,point);
@@ -174,7 +175,7 @@ export default function SiteReference(p:Props){
     </g>
    </svg>
    {imageError&&<p className="reference-image-error">The source image could not load. <a className="at-link" href={`${base}${plan.image}`} target="_blank" rel="noreferrer">Open the original figure</a></p>}
-   <div className="site-zoom-controls at-set" role="group" aria-label="Plan view"><button aria-label="Zoom out site view" onClick={()=>zoom(1/1.3)} disabled={camera.zoom<=1}><Minus size={17}/></button><button aria-label="Zoom in site view" onClick={()=>zoom(1.3)} disabled={camera.zoom>=32}><Plus size={17}/></button><button aria-label="Fit site view" title="Show the whole plan" onClick={()=>update(fit)}><Maximize size={15}/></button></div>
+   <div className="site-zoom-controls at-set" role="group" aria-label="Plan view"><button aria-label="Zoom out site view" onClick={()=>zoom(1/1.3)} aria-disabled={camera.zoom<=1}><Minus size={17}/></button><button aria-label="Zoom in site view" onClick={()=>zoom(1.3)} aria-disabled={camera.zoom>=32}><Plus size={17}/></button><button aria-label="Fit site view" title="Show the whole plan" onClick={()=>update(fit)}><Maximize size={15}/></button></div>
   </div>
   <footer className="reference-plan-source">
    {p.onOverlay&&<button className="map-plan-overlay-button at-key" onClick={p.onOverlay}>Overlay site plan on map</button>}

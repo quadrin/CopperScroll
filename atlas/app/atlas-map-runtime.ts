@@ -4,13 +4,13 @@ import {terrainOnlyStyle,terrainFallback} from './atlas-terrain-style';
 // Import the renderer and request the style in parallel. A navigation can
 // start both before React has mounted the canvas. Never fetch on hover.
 function startMap(){
- const abort=new AbortController();
- const style=fetch("https://tiles.openfreemap.org/styles/liberty",{
-   signal:AbortSignal.any([abort.signal,AbortSignal.timeout(12000)])
- }).then(async response=>{
+ // One controller for both ends, leaving the page and running late:
+ // AbortSignal.any is missing before Safari 17.4 and Firefox 124.
+ const abort=new AbortController(),late=setTimeout(()=>abort.abort(),12000);
+ const style=fetch("https://tiles.openfreemap.org/styles/liberty",{signal:abort.signal}).then(async response=>{
    if(!response.ok)throw Error("Basemap unavailable");
    return {style:terrainOnlyStyle(await response.json()),fallback:false};
- }).catch(()=>({style:structuredClone(terrainFallback),fallback:true}));
+ }).catch(()=>({style:structuredClone(terrainFallback),fallback:true})).finally(()=>clearTimeout(late));
  const result=Promise.all([import("maplibre-gl"),style]);
  return {abort,result};
 }
