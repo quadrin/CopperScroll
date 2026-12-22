@@ -48,9 +48,7 @@ def payload():
                 if c['placeId'] in plans[key]['placeIds']:
                     row['model'] = {'id': key, 'source': plans[key]['source']}
             candidates.append(row)
-        dispute = ('The register gives F1; the Atlas evidence table gives F2. Both retain weak overall. '
-                   'The source conflict remains open.' if eid in {'12','12a','21'} else '')
-        entries.append(dict(entry=eid, title=titles[eid], candidates=candidates, dispute=dispute,
+        entries.append(dict(entry=eid, title=titles[eid], candidates=candidates,
                             note=review['entryNotes'].get(eid, ''),
                             tags=review['asiScreen']['recordsExplicitlyTaggedByEntry'].get(eid, 0)))
     with (ATLAS.parent / 'research/regional/asi_jerusalem/maps_used.csv').open() as f:
