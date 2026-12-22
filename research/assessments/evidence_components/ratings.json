@@ -1358,8 +1358,8 @@
    }
   },
   "F": {
-   "level": 2,
-   "basis": "If the court is the outer enclosure, its south corners (SW, SE) are specific recorded features with the kind (corner) and attribute (south). The court's size and the nine-cubit depth datum are unknown; none is contradicted.",
+   "level": 1,
+   "basis": "If the court is the outer enclosure, its south corners (SW, SE) are specific recorded features with the kind (corner) and attribute (south). The court's size and the nine-cubit depth datum are unknown; none is contradicted. Owner decision 7 Dec 2026 (register v53, edit-log B518): F 2 → 1. Once Warren's 0.91 m datum offset is corrected (Reich & Baruch 2016), every modern SW foundation level misses both the 9- and the 16-cubit band; no source documents a window-period surface within 30 m of the SE corner, and the project overlays there sit 4–7 m off the 1936 frame (station 1149). The south corners remain recorded corners, but no corner is recorded at a depth the entry can use.",
    "sources": [
     "tables/phase5_assessments.csv line 31",
     "tables/phase5_reports.csv lines 201-202"
@@ -1384,7 +1384,8 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "F"
   ],
   "decisive_next": "No reproduction can supply the court's name: round 2 found no traces in the gap (III 1). Only an independent source naming the court could change R. Round 3 on the DJD III photographs (17 Oct 2026) could not decide; the WSRP 1988 masters are the remaining independent source.",
   "flags": [],
@@ -1393,7 +1394,8 @@
    "R 0→1: Review: the court name is lost but restored by each edition; the rubric puts a restoration-dependent word at 1, and 0 only for words lost with no reading.",
    "16 Oct 2026: plate check round 2 (levels kept)",
    "17 Oct 2026: plate check round 3 (levels kept)",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none.",
+   "7 Dec 2026: F 2 → 1 (owner's word 21:08 UTC; register v53; edit-log B518)."
   ],
   "open": [
    "P"
@@ -1439,8 +1441,8 @@
    }
   },
   "F": {
-   "level": 2,
-   "basis": "Warren describes the enclosure's south-east angle, its masonry and the rock beneath: a specific corner with the 'eastern' attribute. Depth datum unknown.",
+   "level": 1,
+   "basis": "Warren describes the enclosure's south-east angle, its masonry and the rock beneath: a specific corner with the 'eastern' attribute. Depth datum unknown. Owner decision 7 Dec 2026 (register v53, edit-log B519): F 2 → 1. No source documents a window-period surface within 30 m of the SE corner, the project overlays at the corner sit 4–7 m off the 1936 frame (station 1149), and the corrected SW levels (Warren's 0.91 m offset, Reich & Baruch 2016) miss both depth bands.",
    "sources": [
     "tables/phase5_reports.csv line 202 (Warren 1871 pp. 135-159)",
     "tables/phase5_assessments.csv line 22 (Recovery pp. 135-141)"
@@ -1465,14 +1467,16 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "F"
   ],
   "decisive_next": "An independent source naming the court. The plate check of III 1 was made (rounds 2 and 3, and the WSRP 1988 scans on 30 Oct 2026): the gap is lost metal and no reproduction can supply the name.",
   "flags": [],
   "review": [
    "P 1→0: Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence).",
    "R 0→1: Review: the court name is lost but restored by each edition; the rubric puts a restoration-dependent word at 1, and 0 only for words lost with no reading.",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none.",
+   "7 Dec 2026: F 2 → 1 (owner's word 21:08 UTC; register v53; edit-log B519)."
   ],
   "open": [
    "P"
@@ -1517,8 +1521,8 @@
    }
   },
   "F": {
-   "level": 2,
-   "basis": "The enclosure's eastern corners (SE and NE angles) are recorded by Warren: specific corners with the 'eastern' attribute; which one and the depth datum are unknown.",
+   "level": 1,
+   "basis": "The enclosure's eastern corners (SE and NE angles) are recorded by Warren: specific corners with the 'eastern' attribute; which one and the depth datum are unknown. Owner decision 7 Dec 2026 (register v53, edit-log B520): F 2 → 1, on the same grounds as the SE-corner row: no documented window-period surface within 30 m of the SE corner, a 4–7 m frame offset there, and the corrected SW levels miss both depth bands.",
    "sources": [
     "tables/phase5_reports.csv line 202 (Warren 1871 pp. 135-159)"
    ]
@@ -1541,14 +1545,16 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "F"
   ],
   "decisive_next": "An independent source naming the court. The plate check of III 1 was made (rounds 2 and 3, and the WSRP 1988 scans on 30 Oct 2026): the gap is lost metal and no reproduction can supply the name.",
   "flags": [],
   "review": [
    "P 1→0: Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence).",
    "R 0→1: Review: the court name is lost but restored by each edition; the rubric puts a restoration-dependent word at 1, and 0 only for words lost with no reading.",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F2 D2, none.",
+   "7 Dec 2026: F 2 → 1 (owner's word 21:08 UTC; register v53; edit-log B520)."
   ],
   "open": [
    "P"
@@ -2573,8 +2579,8 @@
    }
   },
   "F": {
-   "level": 2,
-   "basis": "A specific aqueduct with an intake: Ilan–Amit point 3, the visible channel start. The stone and the 'north' relation are unknown, and the dam at the head is reconstructed. Ilan and Amit 2002 pp. 381-385 (read 21 Oct): the 2002 text describes the points as in 1989; dam no. 4 is reconstructed only ('It seems that a dam was built', pp. 381-382; 'No remains of an installation survive'); the p. 385 run-off wall ('a kind of low dam') is at the last turn, no. 19, by the settlement, not at no. 16 (corrected 22 Oct; Stacey's 'no. 16 eastward' is his own phasing). No level change. Re-read 30 Oct from the loan copy (pp. 380–386): the p. 385 wording is confirmed; 'at no. 19' comes from the preceding sentence and Fig. 1, not the wall sentence itself (strong inference). The 2002 Fig. 1 is the 1989 drawing with English labels, points 1–19 identical, so point 16 is the same bend (direct comparison; was inferred). Sections D-D (no. 14) and E-E (no. 17) show the change in technique at no. 16, which the authors put down to terrain and Stacey to two stages.",
+   "level": 1,
+   "basis": "A specific aqueduct with an intake: Ilan–Amit point 3, the visible channel start. The stone and the 'north' relation are unknown, and the dam at the head is reconstructed. Ilan and Amit 2002 pp. 381-385 (read 21 Oct): the 2002 text describes the points as in 1989; dam no. 4 is reconstructed only ('It seems that a dam was built', pp. 381-382; 'No remains of an installation survive'); the p. 385 run-off wall ('a kind of low dam') is at the last turn, no. 19, by the settlement, not at no. 16 (corrected 22 Oct; Stacey's 'no. 16 eastward' is his own phasing). No level change. Re-read 30 Oct from the loan copy (pp. 380–386): the p. 385 wording is confirmed; 'at no. 19' comes from the preceding sentence and Fig. 1, not the wall sentence itself (strong inference). The 2002 Fig. 1 is the 1989 drawing with English labels, points 1–19 identical, so point 16 is the same bend (direct comparison; was inferred). Sections D-D (no. 14) and E-E (no. 17) show the change in technique at no. 16, which the authors put down to terrain and Stacey to two stages. Owner decision 7 Dec 2026 (register v53, edit-log B517): F 2 → 1. The pool is on the south side and the flow comes from the west, so the 'north' relation codes n (Sprint 3 relation scoring, Amendment 4), which conflicts with F 2; de Vaux 1959 p. 233 confirms no aqueduct fed ʿAin Feshkha, so no second conduit carries the relation. This resolves the 6 Dec review flag.",
    "sources": [
     "tables/feature_constraints.csv lines 2–7",
     "research/sites/entry21_feature_comparison.md 'Ranking and tests'",
@@ -2604,7 +2610,8 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "F"
   ],
   "decisive_next": "Recovery of the lost link word and the restored noun at V 1–2; the plate check found smooth filled lacunae, so only a new imaging source (e.g. the copy/radiograph originals at higher resolution) could change R.",
   "flags": [
@@ -2613,7 +2620,8 @@
   ],
   "review": [
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F2 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F2 D2, weak.",
+   "7 Dec 2026: F 2 → 1 (owner's word 21:08 UTC; register v53; edit-log B517)."
   ],
   "open": [
    "P"
@@ -3397,17 +3405,19 @@
   },
   "F": {
    "level": 2,
-   "basis": "Under Puech's reading (a cave at the base of the boulder, facing east; dig at the entrance), a specific recorded cave matches kind, facing and the boulder relation: a conglomerate cave facing east (opening 5.5 × 1.8 m) with a large boulder and ceiling fall in its north part (Patrich and Arubas, IEJ 39, p. 43); rocks 1–4 lie just inside the mouth, rock 2 at the drip line (ʿAtiqot 41 Region X, Plan 1 p. 180, caption misprinted 'X/57'). Not shown: that the large boulder stood before 70 CE, or the scroll's 'base' relation. Under the heap (הרגם) reading a natural rockfall fits only loosely; under Lefkovits's sepulchre-builder reading nothing fits.",
+   "basis": "Rests on two matches: a specific recorded cave, and its facing. X/35 is a natural conglomerate cave that faces east (Patrich and Arubas, IEJ 39, p. 43 and Fig. 2; ʿAtiqot 41 Region X, Plan 1 p. 180, caption misprinted 'X/57'). The boulder is present but is not counted as a clean match: Puech's text puts the cave at the base of the boulder, while here a large boulder and smaller ceiling blocks lie inside the north part of the cave, just within the mouth. Milik's 'Grotte de la Base de la Pierre' is a cave whose front holds up an overhanging block (RB 66, 1959, p. 337), which is not how X/35 is described. Unknown: whether the boulder stood there before 70 CE, and the nine-cubit depth (4.0–4.7 m). Bedrock at 0.2–1 m in the south and centre (pp. 45–46) rules that depth out there; the north-east part of the mouth, by the lower entrance (Fig. 2, Point M), was not dug to bedrock. Under the heap (הרגם) reading a natural rockfall fits only loosely; under Lefkovits's sepulchre-builder reading nothing fits. Owner decision 22 Dec 2026 (edit-log B534): F 2 kept, basis rewritten.",
    "sources": [
     "research/assessments/evidence_components/sources/entry26_x35_cave13_2026-12-04.md 'The cave', 'Ratings given'",
-    "research/regional/caves_entry25/caves.csv row A41:X/35"
+    "research/regional/caves_entry25/caves.csv row A41:X/35",
+    "research/assessments/evidence_components/sources/entry26_x35_cave13_d_review_2026-12-22.md"
    ]
   },
   "D": {
-   "level": 3,
-   "basis": "Two deliberate deposits in the cave are dated in the window: a Herodian oil juglet buried about 1 m deep in Pit B beside the boulder (Patrich and Arubas p. 49; 1988), and, under fallen rocks 1–4, two Darom lamps, a knife-pared lamp and a year-2 revolt prutah of 67 CE (basket 40, IAA 16538; ʿAtiqot 41 p. 180, permit L-640, 1993). The page prints the lamps '2nd c. CE' but cites pre-73 Masada parallels; Eshel (p. 390) calls them late Second Temple. The finds under the rocks put the rockfall horizon at or after the 67 CE deposit. Limits: the 1993 layer reached only about 0.4 m (cracks to 2.5 m), far above the entry's nine cubits; the finds date use of the cave and the last placement of the rocks, not the boulder's arrival.",
+   "level": 2,
+   "basis": "The cave was used in the window. The date of the boulder is unknown. Use: a Herodian oil juglet hidden about 1 m deep in Pit B beside the boulder (Patrich and Arubas p. 49; 1988); a pit more than 3 m deep in the north-west corner with mostly Period Ib pottery, date jars and stoppers, some perhaps as late as 68 or 70 CE (Patrich 1994, p. 91; 1991 season); and, below fallen rocks 1–4, two Darom lamps, a knife-pared lamp and a year-2 revolt prutah of 67 CE (basket 40, IAA 16538; ʿAtiqot 41 p. 180, permit L-640, 1993). The page prints the lamps '2nd c. CE' but cites pre-73 Masada parallels; Eshel (p. 390) and Porat and Eshel 2008 (p. 336 n. 44) put them in the late Second Temple period. These finds do not date the rockfall. If the rocks sealed the coin, they fell in or after 67 CE; if the coin slipped or was tucked beneath them, it gives no date for the fall. The 1988 section draws blocks resting on fill, not on bedrock (Fig. 2). Owner decision 22 Dec 2026 (edit-log B534): D 3 → 2, because the rubric's level 3 needs a date for the feature itself.",
    "sources": [
-    "research/assessments/evidence_components/sources/entry26_x35_cave13_2026-12-04.md 'The cave', 'What would defeat it'"
+    "research/assessments/evidence_components/sources/entry26_x35_cave13_2026-12-04.md 'The cave', 'What would defeat it'",
+    "research/assessments/evidence_components/sources/entry26_x35_cave13_d_review_2026-12-22.md"
    ],
    "date_class": "A-"
   },
@@ -3421,17 +3431,19 @@
   "weakest": 2,
   "label": "weak",
   "limited_by": [
-   "F"
+   "F",
+   "D"
   ],
-  "decisive_next": "The L-640 basket and locus sheets (IAA archive): depth and context of basket 40 and the lamps, and whether the large boulder of Patrich and Arubas p. 43 is one of rocks 1–4. Then a plate reading of VI 8 (הרגב vs הרגם).",
+  "decisive_next": "Desk-only tie-breaker, no archive request planned (owner, 22 Dec 2026): the 1993 permit L-640 basket and locus sheets, for whether basket 40 and the lamps lay in a layer pressed under a rock or in gaps around it, and whether the large boulder of Patrich and Arubas p. 43 is one of rocks 1–4. Finds sealed under a rock would put that fall in or after 67 CE; rocks resting on an earlier surface, with window pottery built up against them, would support D 3. Then a plate reading of VI 8 (הרגב vs הרגם).",
   "flags": [
    "Rated on Puech's reading of VI 8 only; R carries the reading risk.",
-   "Excavation reached about 0.4 m (cracks to 2.5 m); the nine-cubit depth was not tested.",
+   "The 1993 layer was about 0.4 m thick; the cracks were dug to about 2.5 m and the north-west pit (1991) to more than 3 m, all behind the mouth. Nine cubits are ruled out by bedrock in the south and centre and untested in the north-east part of the mouth.",
    "Review flag, 6 Dec 2026 (Sprint 3 relation scoring, Amendment 5; no level, U or status change): X/42, the 'Cave of the Rock' in Region X near X/35, is a named rival for the heap/rockfall reading in the broad east sector (45–135°). Its photograph is captioned 'looking west' into the mouth, so the mouth faces about east, and a ceiling collapse blocks the entrance (ʿAtiqot 41 Hebrew Region X, Fig. 12 caption p. 182). Set S26c (facing E + heap/rockfall), 348 caves with the candidate excluded: broad sector k = 1, combined LR_upper 18.3, p_LE 0.11; strict sector (67.5–112.5°) k = 0. X/42's own facing is not on a plan, so strict is m for it. Under RUBRIC.md U a named rival counts as 'not unique'; U is left 'untested' for the owner to decide. Decided 6 Dec 2026: U set to 'not unique' (B514)."
   ],
   "review": [
    "4 Dec 2026: added by owner decision (\"Add X/35 (Patrich & Arubas Cave 13) at ~F 2 / D 3, noting the 0.4 m excavation limit and the 67 CE revolt-coin horizon\"). Edit-log row B471.",
-   "6 Dec 2026 (owner decision, Alex 05:12Z): U untested → not unique on a named rival; levels, label and status unchanged (edit-log row B514)."
+   "6 Dec 2026 (owner decision, Alex 05:12Z): U untested → not unique on a named rival; levels, label and status unchanged (edit-log row B514).",
+   "22 Dec 2026 (owner decision, Alex 20:49Z): D 3 → 2, D_class A- kept; F 2 kept with a new basis. Label unchanged (weak). Edit-log row B534."
   ],
   "open": [
    "R",
@@ -8415,10 +8427,11 @@
    ]
   },
   "D": {
-   "level": 2,
-   "basis": "The drain was cut after the first course of the Herodian SW corner; the street over it was paved after 26–36 CE (Pilate coins under the paving), and both were used until 70 CE (Shukron and Reich 2011 pp. 179–181). The cisterns were breached as cisterns before about 30 CE, but the manholes kept the sumps reachable from the street; no fill earlier than 70 is reported (Warren's 8 ft 6 in of mud in 1868 is undated). The chambers' use as sumps in the window is inferred, not dated.",
+   "level": 1,
+   "basis": "D rates the cisterns, not the drain. Evidence that they were usable in the window is thin. They are older than the drain, which cut through them; the south one (L15) is dated to Iron Age II by its clay plaster and 'no longer served any purpose' once breached (Reich and Shukron 2012, NSJ 17, p. 224). Access from the street is contested: the 2012 report, after digging there, says the paving passes over the south shaft and cuts off access from the street, and HA-ESI 123 agrees; the 2011 article joins both shafts to the street (pp. 160–161), and Warren 1884 Pl. XXVIII draws the south one open. The north shaft has not been re-examined. No dated fill is reported in either chamber (Warren's 8 ft 6 in of mud in 1868 is undated). What is dated is the drain and street: cut after the first course of the Herodian south-west corner, paved after 26–36 CE (Pilate coins under the paving), used until 70 CE (Shukron and Reich 2011 pp. 179–181). The chambers could still be reached from inside the drain, so D is not 0.",
    "sources": [
-    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'Date of the drain', 'The owner's test'"
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'Date of the drain', 'The owner's test'",
+    "research/assessments/evidence_components/sources/entry59_drain_review_2026-12-22.md"
    ],
    "date_class": "A-"
   },
@@ -8429,15 +8442,17 @@
     "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md"
    ]
   },
-  "decisive_next": "Warren's field notes, or the Robinson's Arch sheets of the PEF portfolio (Warren 1884, Plans, Elevations, Sections; Internet Archive planselevationss00warr, the same PDF the repo uses for Plate VII; not in the bucket, and archive.org is blocked from this session): what lay in the sumps below the 1868 mud, and whether each manhole is bonded to the Herodian pavement course. A dated fill in the sumps earlier than 66 CE, or manholes later than the pavement, defeats the row.",
+  "decisive_next": "IAA permit file A-6131 (Reich and Shukron 2011): a photograph or section of the paving over the south cistern's shaft; and any record of the north cistern's shaft, plaster and fill. A window-dated deposit in either chamber, or a north shaft open to the street, would raise D. Both shafts sealed by the paving, or fills dated wholly outside 50 BCE–135 CE, would defeat the row.",
   "flags": [
    "Added 4 Dec 2026 by owner decision under the minority reading הבור ('cistern'). The drain was a refuge and a Roman search target in 70 CE (Josephus, War 6.429ff).",
    "No coordinate assigned. The southern chamber is under the Robinson's Arch pavement, about 12–20 ft from the Western Wall.",
-   "Review flag, 6 Dec 2026 (Sprint 3 relation scoring, Amendment 4; U stays untested): named rival. Warren records a rock-cut cistern near Bir Eyyub, fed by the Kedron aqueducts, which he calls 'similar … to those found under Robinson's Arch'. Two aqueducts enter it, and its entry is 9 ft or more above the floor, so 9 ft of water stays in it (Recovery pp. 202–205). It is undated, and Warren says the work was 'never completed'. In the Jerusalem drain-and-cistern set it is the one independent unit besides the candidate's own exit passage (k_J = 2). Decided 6 Dec 2026: U set to 'not unique' (B515)."
+   "Review flag, 6 Dec 2026 (Sprint 3 relation scoring, Amendment 4; U stays untested): named rival. Warren records a rock-cut cistern near Bir Eyyub, fed by the Kedron aqueducts, which he calls 'similar … to those found under Robinson's Arch'. Two aqueducts enter it, and its entry is 9 ft or more above the floor, so 9 ft of water stays in it (Recovery pp. 202–205). It is undated, and Warren says the work was 'never completed'. In the Jerusalem drain-and-cistern set it is the one independent unit besides the candidate's own exit passage (k_J = 2). Decided 6 Dec 2026: U set to 'not unique' (B515).",
+   "22 Dec 2026 (B535): D no longer relies on manholes reached from the street. Alternative not taken: refocus the row on the drain and keep D 2."
   ],
   "review": [
    "4 Dec 2026: candidate added (owner decision); rated from Warren 1871 pp. 80–83 and Shukron and Reich 2011 pp. 158–185",
-   "6 Dec 2026 (owner decision, Alex 05:12Z): U untested → not unique on a named rival; levels, label and status unchanged (edit-log row B515)."
+   "6 Dec 2026 (owner decision, Alex 05:12Z): U untested → not unique on a named rival; levels, label and status unchanged (edit-log row B515).",
+   "22 Dec 2026 (owner decision, 21:08 UTC): D 2 → 1, class A- kept; the row stays on the cisterns. F, U, label and status unchanged; limited by R and D (edit-log row B535)."
   ],
   "open": [
    "P"
@@ -8445,7 +8460,8 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "D"
   ]
  },
  {

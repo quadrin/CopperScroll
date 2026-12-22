@@ -463,6 +463,8 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
       setSelected(s.segment); latest.current.onColumn(columnAt(layout!, u));
     };
     renderer.domElement.addEventListener("pointerdown", pd); renderer.domElement.addEventListener("pointerup", pu);
+    // The browser may drop the drawing and hand it back. Nothing moves here, so ask for it again.
+    renderer.domElement.addEventListener("webglcontextrestored", render);
     runtime.current = { setShape: setShapeAnimated, fit, zoom, turn, highlight, surface: applySurface };
     highlight(latest.current.column, null);
     release.current = () => controls.dispose();
@@ -584,14 +586,14 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
         <div aria-live="polite">
           {strip ? <>
             {stripFit ? <p>{stripFit.measured ? `At least ${(stripFit.arc * 100).toFixed(1)} cm along the surface, measured across the left, centre and right frames` : `About ${(stripFit.arc * 100).toFixed(1)} cm along the surface, modelled: this strip has one frame only`} · {(stripFit.chord * 100).toFixed(1)} cm wide as photographed · {(stripFit.height * 100).toFixed(1)} cm high by the scale in the frame</p>
-              : <p>Width {((strip.u1 - strip.u0) * 100).toFixed(1)} cm · {strip.measured ? "measured on a 1988 photograph (strip height = 30 cm), then scaled with all strips to a 2.4 m sheet" : "assumed: the mean of the photographed strips"}</p>}
+              : <p>Width {((strip.u1 - strip.u0) * 100).toFixed(1)} cm · {strip.measured ? "measured on a 1988 photograph (strip height = 30 cm), then scaled with all strips to a 2.4 m sheet" : layout?.strips.some(s => s.measured) ? "assumed: the mean of the photographed strips" : "assumed: an equal share of a 2.4 m sheet"}</p>}
             {shownFront && <p>Front: {setLabel(shownFront.set)} · {LIGHT_NAMES[shownFront.light ?? ""] ?? shownFront.light} · <a href={`${base}${shownFront.full}`} target="_blank" rel="noreferrer">full frame <ExternalLink size={14} aria-hidden="true"/></a></p>}
             {shownBack && <p>Back: {setLabel(shownBack.set)} verso, mirrored · <a href={`${base}${shownBack.full}`} target="_blank" rel="noreferrer">full frame <ExternalLink size={14} aria-hidden="true"/></a></p>}
           </> : failed ? null : shape === 0 ? <p>The text is on the inside. Choose Unrolled to see it.</p> : <p>{shape === 2 && "Cut into 23 strips. "}The strips of column {ROMAN[column]} are lit.{surface === "text" && " Light letters are restored or supplied by the edition."}</p>}
         </div>
       </div>
       <details className="at-group scroll-3d-notes"><summary>What is drawn, and what is assumed</summary>
-        <p>The sheet is about 2.4 m long and 30 cm high, in 23 strips cut in Manchester in 1955–56. The modern Hebrew type follows M. G. Abegg Jr.’s transcription. Letters that the edition restores or supplies are drawn light, letters struck out are left out, and numerals are in modern figures. The copper texture is simulated wherever photographs are unavailable.</p>
+        <p>The sheet is about 2.4 m long and 30 cm high, in 23 strips cut in Manchester in 1955–56. The modern Hebrew type follows M. G. Abegg Jr.’s transcription. Letters that the edition restores or supplies are drawn light, letters struck out are left out, damaged letters look like clear ones, and numerals are in modern figures. Type size and line length are not to scale, so some strips show no text. The copper texture is simulated wherever photographs are unavailable.</p>
         <p>The columns follow the segment map in the radiograph captions of Brizemeure, Lacoudre and Puech 2006 (plates CCCXXXIII–CCCLVI), which give XI = 19–20 and XII = 21–23. A segment shared by two columns is split at its middle.</p>
         {modelFit && <p>Registered model: each strip is unrolled along its surface from the left, centre and right frames of the 1988 photographs. Its length is a lower limit, and the sheet is drawn at the sum of these lengths, not at 2.4 m. Cut into strips, each strip takes the curve found from the same frames; strips with one frame have a modelled arc. The layers of a strip lie on one grid. The facsimile, the Allegro prints, Milik’s hand copy and the radiographs were fitted automatically and can be off by part of a line; Milik’s column I and several radiographs did not fit and are left out.</p>}
         <p>{modelFit ? "Backs show the USC verso photograph, mirrored, where one exists." : images.length ? "Strip widths are measured on the 1988 photographs, with the strip height taken as 30 cm, and scaled together to 2.4 m because the photographs show the strips curved. The strip outlines are cut out of the photographs automatically; backs show the USC verso photograph, mirrored, where one exists." : "Strip widths are assumed."} The roll is one illustrative roll with the inscribed face inside; the scroll was found as two rolls, and the joins of its three sheets are not drawn.</p>
@@ -613,8 +615,8 @@ export default function Scroll3d({ columns, column, onColumn, onClose }: Props) 
         <figcaption><strong>{current.title}</strong><span>{setLabel(current.set)}{describe(current) ? ` · ${describe(current)}` : ""} · {current.w}&nbsp;×&nbsp;{current.h}&nbsp;px</span><span><a href={`${base}${current.full}`} target="_blank" rel="noreferrer">Open full size <ExternalLink size={14} aria-hidden="true"/></a>{current.link && <> · <a href={current.link} target="_blank" rel="noreferrer">Source record <ExternalLink size={14} aria-hidden="true"/></a></>}</span></figcaption>
       </figure>
       <button type="button" className="scroll-3d-viewer-close" aria-label="Close" onClick={() => setViewing(null)}><X size={18} /></button>
-      <button type="button" className="scroll-3d-viewer-prev" aria-label="Previous image" disabled={viewing === 0} onClick={() => setViewing(v => v == null ? v : Math.max(0, v - 1))}><ChevronLeft size={22} /></button>
-      <button type="button" className="scroll-3d-viewer-next" aria-label="Next image" disabled={viewing === list.length - 1} onClick={() => setViewing(v => v == null ? v : Math.min(list.length - 1, v + 1))}><ChevronRight size={22} /></button>
+      <button type="button" className="scroll-3d-viewer-prev" aria-label="Previous image" aria-disabled={viewing === 0} onClick={() => setViewing(v => v == null ? v : Math.max(0, v - 1))}><ChevronLeft size={22} /></button>
+      <button type="button" className="scroll-3d-viewer-next" aria-label="Next image" aria-disabled={viewing === list.length - 1} onClick={() => setViewing(v => v == null ? v : Math.min(list.length - 1, v + 1))}><ChevronRight size={22} /></button>
     </div>, document.body)}
   </div>;
 }

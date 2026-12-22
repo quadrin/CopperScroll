@@ -226,7 +226,7 @@ export default function AtlasMap(props:Props) {
           if(source==="terrain"||source==="hillshade"){if(failed)setTerrainState("unavailable");}
           else if(source==="atlas-drawing")setDrawingFailed(failed);
           else if(source==="satellite")setImageryState(failed?"unavailable":"ready");
-          else if(!source.startsWith("atlas-research-")&&source!=="precision")setBackgroundUnavailable(failed||fallback);
+          else if(source in style.sources)setBackgroundUnavailable(failed||fallback);
         };
         map.on("error",e=>{
           const {sourceId:source,tile}=e as unknown as {sourceId?:string;tile?:unknown};
@@ -581,7 +581,7 @@ export default function AtlasMap(props:Props) {
     }
     const map=mapRef.current,site=siteRuntime.current;if(!map||!site){setDropMessage(selectedPlace?.lat==null?"This site has no established map location. Explore its source plan here, or select a mapped site such as Qumran to walk around.":"This site has no source-based 3D coverage yet. Explore its photos and references here.");return;}
     if(walker.current)stopWalk();
-    const {startMapWalk}=await import("./atlas-map-walk");if(mapRef.current!==map||siteRuntime.current!==site)return;
+    const {startMapWalk}=await import("./atlas-map-walk");if(mapRef.current!==map||siteRuntime.current!==site||walker.current)return;
     const saved=phaseCamera.current;
     phaseCamera.current=null;
     setPanel(null);setDropMessage("");setWalking(true);try{walker.current=startMapWalk(map,site,setWalkPosition,at,{onPick:pickPoint,resume:saved?.plan===plan?.id?saved?.camera:undefined});}catch(error){setWalking(false);setDropMessage(error instanceof Error?error.message:"This spot has no clear standing space.");}
@@ -654,9 +654,10 @@ export default function AtlasMap(props:Props) {
     return ()=>{map.off("moveend",layout);map.off("resize",layout)};
   },[ready,backgroundUnavailable]);
   const position=entries.indexOf(entry);
+  const step=(by:number)=>{const next=entries[position+by];if(next)props.onChoose(next.id);};
   const title=selectedPlace?.shortName??"Location unresolved";
   const candidate=entry.candidates.find(c=>c.placeId===focusId);
-  const identification=!candidate?"No candidate assigned":candidate.status==="eliminated"?"Excluded for this entry":"Proposed identification";
+  const identification=!candidate?"No candidate assigned":candidate.status==="eliminated"?"Excluded for this entry":"Proposed identification"+(entry.candidates.length>1?" · "+candidate.status:"");
   const locationLabel=locationOf(selectedPlace);
   const mappedCandidates=entry.candidates.filter(c=>c.status!=="eliminated" && places.some(p=>p.id===c.placeId&&p.lat!=null));
   const docked=!offMap&&!walking&&!props.inspection;
@@ -737,8 +738,9 @@ export default function AtlasMap(props:Props) {
         <div className="flow-choice">
           <span className="flow-entry">Entry {entry.id}</span>
           <div className="at-set">
-            <button aria-label="Previous entry" disabled={!position} onClick={()=>props.onChoose(entries[position-1].id)}><ChevronLeft size={20}/></button>
-            <button aria-label="Next entry" disabled={position===entries.length-1} onClick={()=>props.onChoose(entries[position+1].id)}><ChevronRight size={20}/></button>
+            {/* At either end the key keeps the focus and does nothing. */}
+            <button aria-label="Previous entry" aria-disabled={!position} onClick={()=>step(-1)}><ChevronLeft size={20}/></button>
+            <button aria-label="Next entry" aria-disabled={position===entries.length-1} onClick={()=>step(1)}><ChevronRight size={20}/></button>
           </div>
         </div>
         <div className="flow-title" aria-live="polite" aria-atomic="true">
@@ -750,8 +752,9 @@ export default function AtlasMap(props:Props) {
           </div>
         </div>
         {entry.candidates.length>1&&<label className="flow-candidate">
-          <span aria-hidden>{entry.candidates.findIndex(c=>c.placeId===focusId)+1} of {entry.candidates.length}</span><ChevronDown size={18}/>
-          <select aria-label="Selected candidate" value={focusId??""} onChange={e=>props.onChoose(entry.id,e.target.value)}>
+          <span aria-hidden>{candidate?`${entry.candidates.indexOf(candidate)+1} of ${entry.candidates.length}`:`${entry.candidates.length} candidates`}</span><ChevronDown size={18}/>
+          <select aria-label="Selected candidate" value={candidate?.placeId??""} onChange={e=>props.onChoose(entry.id,e.target.value)}>
+            {!candidate&&<option value="" disabled>Choose a candidate</option>}
             {entry.candidates.map(c=><option key={c.placeId} value={c.placeId}>{places.find(p=>p.id===c.placeId)?.shortName} · {c.status}</option>)}
           </select>
         </label>}
@@ -810,12 +813,12 @@ export default function AtlasMap(props:Props) {
     <ResearchLayers map={ready?mapRef.current:null} site={focusId} visible={openPanel==="layers"} plan={activeSheet} setPlan={setActiveSheet} photo={activePhoto} setPhoto={setActivePhoto} open={openResearchLayers} close={closePanel} onSources={()=>setPanel("sources")} onOverlays={setOverlays} more={<>
       {imageSites.features.length>0&&<LayerGroup name="Image-checked places" value={imageSitesOn?imageSites.features.length+" shown":null}>
         <label className="at-check"><input type="checkbox" checked={imageSitesOn} onChange={e=>setImageSitesOn(e.target.checked)}/>Image-checked places · {imageSites.features.length}</label>
-        <p>Positions read on satellite images of 1967, 1974 and 1978. Green: checked. Amber: probable. Grey: not confirmed. Names show at close zoom. These are not scroll candidates.</p>
+        <p>Positions read on satellite images of 1967, 1974 and 1978. Green: checked. Amber: probable or possible. Blue-grey: seen. Grey: not confirmed. Names show at close zoom. These are not scroll candidates.</p>
       </LayerGroup>}
       <details className="at-group pin-key"><summary>What the pins show</summary><ul className="layer-group">
         <li><span className="pin-head" aria-hidden/>Coordinate, with its uncertainty stated</li>
         {places.some(p=>p.locationStatus==="historical")&&<li data-location="historical"><span className="pin-head" aria-hidden/>Historical estimate</li>}
-        <li data-location="regional"><span className="pin-head" aria-hidden/>Regional locator · approximate</li>
+        {places.some(p=>p.locationStatus==="regional")&&<li data-location="regional"><span className="pin-head" aria-hidden/>Regional locator · approximate</li>}
         <li data-status="weak"><span className="pin-head" aria-hidden/>Weak match for the entry</li>
         <li data-chosen><span className="pin-head" aria-hidden/>The place now chosen</li>
       </ul></details>
@@ -856,7 +859,7 @@ export default function AtlasMap(props:Props) {
         <dt>Double-click</dt><dd>Look with the mouse; Esc releases it</dd>
         <dt>R</dt><dd>Return to the starting point</dd>
       </dl></details>
-      <p className="walk-readout"><small>{walker.current?.stance().flying?"Flying":walker.current?.stance().grounded?"On ground":"Airborne"}{walker.current?.stance().sprinting?" · Sprinting":""}{walker.current?.stance().crouched?" · Crouching":""}</small><output aria-label="Walk camera position" aria-live="off" title="Eye position from the origin of the model: east or west, north or south, height">{Math.abs(walkPosition[0]).toFixed(1)} {walkPosition[0]<0?"W":"E"}, {Math.abs(walkPosition[2]).toFixed(1)} {walkPosition[2]<0?"N":"S"}, {walkPosition[1].toFixed(1)} up</output></p>
+      <p className="walk-readout"><small>{walker.current?.stance().flying?"Flying":walker.current?.stance().grounded?"On ground":"Airborne"}{walker.current?.stance().sprinting?" · Sprinting":""}{walker.current?.stance().crouched?" · Crouching":""}</small><output aria-label="Walk camera position" aria-live="off" title={"Eye position from the origin of the model: "+(siteRegistered?"east or west, north or south, height":"x, height, z")}>{siteRegistered?`${Math.abs(walkPosition[0]).toFixed(1)} ${walkPosition[0]<0?"W":"E"}, ${Math.abs(walkPosition[2]).toFixed(1)} ${walkPosition[2]<0?"N":"S"}, ${walkPosition[1].toFixed(1)} up`:walkPosition.map(n=>n.toFixed(1)).join(", ")}</output></p>
     </div>}
     {walking&&<WalkTouchControls walker={()=>walker.current} flying={walker.current?.stance().flying??false} crouched={walker.current?.stance().crouched??false} sprintEnabled={walker.current?.stance().sprintEnabled??false}/>}
     {!offMap&&!walking&&imageSitesOn&&imageSite&&<aside className="map-image-site-card" aria-label="Image-checked place"><button aria-label="Close" onClick={()=>setImageSite(null)}><X size={18}/></button><strong>{imageSite.name}</strong><span className={`image-site-status ${imageSite.group}`}>{imageSite.status}</span><p>{imageSite.kind}{imageSite.errorM!=null?` · position error approximately ${imageSite.errorM} m`:""}</p>{imageSite.note&&<p>{imageSite.note}</p>}<small>Position: {imageSite.source}{imageSite.image?` · images ${imageSite.image}`:""}. Satellite image work of 11 November 2026; one reader. Not a scroll candidate.</small></aside>}

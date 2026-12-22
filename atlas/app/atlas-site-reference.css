@@ -82,7 +82,7 @@
 .site-stage>svg{display:block;width:100%;height:100%;overflow:visible;user-select:none;-webkit-user-select:none}
 .site-zoom-controls{position:absolute;right:10px;bottom:10px}
 :is(.site-zoom-controls,.photo-controls)>button{flex:none;width:38px;min-height:36px;padding:0}
-:is(.site-zoom-controls,.photo-controls)>button:disabled{color:var(--rule-2);cursor:default}
+:is(.site-zoom-controls,.photo-controls)>button:is(:disabled,[aria-disabled=true]){color:var(--rule-2);cursor:default}
 .site-shape{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .site-shape-wall{fill:var(--wall)}
 .site-shape-rock{fill:var(--rock);stroke:var(--ink-3)}

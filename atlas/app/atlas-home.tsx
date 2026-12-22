@@ -25,7 +25,8 @@ function Opening({hash,failed,children='Opening the atlas…'}:{hash:string;fail
  </div>;
 }
 export default function AtlasHome(){
- useEffect(installPageTurns,[]);
+ // The page turn is an extra. If it cannot start, the pages still open.
+ useEffect(()=>{try{return installPageTurns();}catch{}},[]);
  const [hash,setHash]=useState<string|null>(null);
  useEffect(()=>{const restore=()=>setHash(location.hash);restore();window.addEventListener('hashchange',restore);window.addEventListener('popstate',restore);return()=>{window.removeEventListener('hashchange',restore);window.removeEventListener('popstate',restore)};},[]);
  // The workbench bundle carries its own older copy of the map. Leaving the
