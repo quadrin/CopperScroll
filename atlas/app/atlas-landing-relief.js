@@ -8,7 +8,7 @@ import {layout,LETTERS,SCRIPTS} from './atlas-landing-metal.js';
 function plainSheet(canvas){
   const pen=canvas.getContext('2d');
   let view;
-  return {live:false,fit(next){view=next;},dispose(){},draw({down,lamp,word,glow,range,level}){
+  return {fit(next){view=next;},dispose(){},draw({down,lamp,word,glow,range,level}){
     const k=canvas.width/view.W;
     pen.setTransform(k,0,0,k,0,0);
     pen.clearRect(0,0,view.W,view.H);
@@ -65,7 +65,7 @@ export function mountCopperPlate(canvas,lines,on){
 
   let view,scale=1,roll=0,offset=0,budget=coarse.matches?2.1e6:3.3e6;
   let animation=0,previous=0,elapsed=0,painted=0,dirty=true,lost=false,gone=false,lettered=false;
-  let takeover=0,patience=0,pointer=null,focus=-1,lx=.62,ly=.34,column=0,slow=0;
+  let patience=0,pointer=null,focus=-1,lx=.62,ly=.34,column=0,slow=0;
   let touch=null,gesture=null,ignoreClick=false,active=null,card=null,left;
   // The lit word fades in while the one before it fades out.
   const light={word:null,glow:0,was:null,ember:0,range:null,level:0};
@@ -145,12 +145,8 @@ export function mountCopperPlate(canvas,lines,on){
       if(time-painted<120&&pointer&&dt>34){
         if(++slow>18&&budget>9e5){slow=0;budget*=.66;resolution();}
       }else slow=Math.max(0,slow-.5);
-      renderer.draw({down:offset,turn:offset,roll:renderer.live===false?0:roll,lamp:[lx*view.W,ly*view.H],...light});
-      if(!painted){
-        canvas.dataset.ready='';
-        // The header's own picture of the roll goes once the drawn one covers it.
-        if(renderer.live!==false)takeover=setTimeout(()=>document.documentElement.classList.add('live-roll'),still?0:520);
-      }
+      renderer.draw({down:offset,lamp:[lx*view.W,ly*view.H],...light});
+      if(!painted)canvas.dataset.ready='';
       painted=time;dirty=false;
       follow();
       let at=0;
@@ -362,10 +358,7 @@ export function mountCopperPlate(canvas,lines,on){
     clearTimeout(patience);
     if(!lost)return;
     if(!reason)try{if(!(renderer=copperSheet(canvas)))reason='There is no graphics context.';}catch(error){reason=error;}
-    if(reason){
-      plain(reason);
-      clearTimeout(takeover);document.documentElement.classList.remove('live-roll');
-    }
+    if(reason)plain(reason);
     lost=false;
     if(view)resolution();
     refresh();
@@ -394,9 +387,8 @@ export function mountCopperPlate(canvas,lines,on){
   });
   return {present,close,copy,go,open:index=>{if(view&&!active)choose(index);},dispose(){
     gone=true;
-    observer.disconnect();cancelAnimationFrame(animation);clearTimeout(takeover);clearTimeout(patience);
+    observer.disconnect();cancelAnimationFrame(animation);clearTimeout(patience);
     for(const [el,name,fn] of events)el.removeEventListener(name,fn);
-    document.documentElement.classList.remove('live-roll');
     if(surface!==canvas){surface.remove();canvas.classList.remove('failed');}
     renderer.dispose();
   }};

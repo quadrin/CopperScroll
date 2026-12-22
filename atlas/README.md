@@ -8,7 +8,7 @@ Browse all 61 entries and their candidate places from the map, or read all twelv
 
 ## Interactive homepage
 
-The moving copper illustration follows the 181 lines of 3Q15 in column order and fills the window. The shared header is the rolled top of the same sheet and turns as the page scrolls. The numerals at the left edge go to a column.
+The moving copper illustration follows the 181 lines of 3Q15 in column order and fills the window. The shared header is drawn as missing metal, the dark of the scroll’s holes with a broken lower edge. The numerals at the left edge go to a column.
 
 Point at the copper, or focus it, and the whole word lights. Click, tap or press Enter to read that word. **Read the sentence**, a double-click or Shift+Enter gives the English sentence. The left and right arrows move from word to word. Drag, or hold Shift with the arrows, for an exact range, which can be copied. A reading sits beside its word and travels with the sheet; on phones it rests on the bottom edge. Escape or a click on bare copper closes it. The first word opens by itself once in a browser session, to show what a click does. Only an English phrase taken word for word from the translation has quotation marks. A dictionary entry has none. It keeps its senses and doubts; only remarks that quote a Hebrew spelling are left out or paraphrased.
 
