@@ -39,8 +39,13 @@ try{
    assert.ok(await reader.locator('.scroll-row').count()>0,`Column ${i+1} has its text`);
   }
   await column.selectOption('5');
-  await toolbar.getByRole('button',{name:'English translation',exact:true}).click();
-  await reader.locator('.scroll-en:not([hidden])').first().waitFor();
+  await toolbar.getByRole('button',{name:'Next column',exact:true}).click();assert.equal(await column.inputValue(),'6','Next steps to column VII');
+  await toolbar.getByRole('button',{name:'Previous column',exact:true}).click();assert.equal(await column.inputValue(),'5','Previous steps back to column VI');
+  // The translation stands beside the text on wide windows, and starts hidden on phones.
+  const english=toolbar.getByRole('button',{name:'English translation',exact:true}),shown=reader.locator('.scroll-en:not([hidden])');
+  assert.equal(await english.getAttribute('aria-pressed'),String(viewport.width>=900));
+  if(viewport.width>=900){await english.click();assert.equal(await shown.count(),0,'The toggle hides the translation');}
+  await english.click();await shown.first().waitFor();
   if(viewport.width<640){
    const boxes=await toolbar.locator('select,button').evaluateAll(elements=>elements.map(e=>{const r=e.getBoundingClientRect();return {top:r.top,right:r.right};}));
    assert.ok(Math.max(...boxes.map(b=>b.top))-Math.min(...boxes.map(b=>b.top))<2&&boxes.every(b=>b.right<=viewport.width),'English-on mobile toolbar stays in one row');

@@ -52,9 +52,15 @@ assert.equal(new Set(sheets.map(s=>s.number)).size,18);
 for(const {bounds:[west,south,east,north],method} of sheets){
  checkPoint([west,south]);checkPoint([east,north]);assert(west<east&&south<north&&method);
 }
-const html=renderToStaticMarkup(React.createElement(ui.default,{map:null,visible:true,site:'jericho_palaces',plan:'jericho-stage-6',setPlan(){},open(){},close(){},onSummary(){}}));
+const html=renderToStaticMarkup(React.createElement(ui.default,{map:null,visible:true,site:'jericho_palaces',plan:'jericho-stage-6',setPlan(){},open(){},close(){},onSources(){},onOverlays(){}}));
 assert.match(html,/aria-label="ASI sheet extent"/);
 for(const sheet of sheets)assert(html.includes('value="'+sheet.number+'"'));
-for(const label of ['Survey sheets','No sheet outline','Selected site','Stage 6','Imagery','Plan opacity','Fit plan','CORONA','HEXAGON','RAF','GeoMOLG','Mapped research observations'])
+for(const label of ['Archaeological Survey of Israel','No sheet outline','Survey results for this place','Selected site','Stage 6','Imagery','Plan opacity','Fit plan','CORONA','HEXAGON','RAF','GeoMOLG','Mapped research observations'])
   assert(html.toLowerCase().includes(label.toLowerCase()),label);
+// Each group states what it shows while closed, and is open if it shows something.
+const stage=geographicPlans.find(plan=>plan.id==='jericho-stage-6');
+for(const [name,value] of [['Survey sheet','none'],['Aerial imagery','none'],['Site plan',stage.title],['Research observations','none']]){
+  const group=html.match(new RegExp('<details class="at-group"( open="")?><summary><span>'+name+'</span><output>(.*?)</output>'));
+  assert(group,name);assert.equal(group[2],renderToStaticMarkup(React.createElement('i',null,value)).slice(3,-4));assert.equal(!!group[1],value!=='none',name);
+}
 console.log(geographicPlans.length+' plan overlays, '+imagery.archiveImagery.length+' imagery layers and '+geographicResearchFeatures.features.length+' research geometries passed.');
