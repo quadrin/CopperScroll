@@ -1802,7 +1802,7 @@
   "lines": "IV 3-5",
   "candidate": "tell_es_sultan",
   "candidate_name": "Tell es-Sultan (Old Jericho, Elisha's spring)",
-  "atlas_status": "eliminated",
+  "atlas_status": "possible",
   "atlas_confidence": "low",
   "anchor_words": [
    "אמא",
@@ -1867,20 +1867,14 @@
   ],
   "decisive_next": "A new imaging source for the IV 3 lacuna (pool vs Hyrcania). The plate check on the radiographs could not decide (tables/plate_check.csv, IV 3); without a reading the TS branch has no place anchor.",
   "flags": [
-   "ELIMINATED as a rival (owner's word 29 Nov 2026, 17:42 PT, row B379). Row and levels kept for history."
+   "Eliminated as a rival 29 Nov 2026 (row B379); elimination lifted 22 Dec 2026 (row B531, owner's word 22 Dec 2026, 04:29 UTC). Levels unchanged."
   ],
   "review": [
    "P 1→0: Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence).",
    "29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B379): row eliminated as a rival; levels unchanged",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F1 D1, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F1 D1, none.",
+   "22 Dec 2026 (owner's word 22 Dec 2026, 04:29 UTC, row B531): elimination B379 lifted, status possible; levels unchanged"
   ],
-  "eliminated": {
-   "date": "2026-11-29",
-   "row": "B379",
-   "by": "owner's word 29 Nov 2026, 17:42 PT",
-   "basis": "P 0 with no place anchor; only a new reading of the IV 3 lacuna could reopen it",
-   "levels_kept": true
-  },
   "open": [
    "P"
   ]
@@ -5703,7 +5697,7 @@
   "lines": "IX 7-9",
   "candidate": "natuf",
   "candidate_name": "ʿAin en-Naṭuf, Wadi Khareitun (cave of St Chariton)",
-  "atlas_status": "eliminated",
+  "atlas_status": "possible",
   "atlas_confidence": "low",
   "anchor_words": [
    "החורין",
@@ -5776,21 +5770,14 @@
   "decisive_next": "Any rock-cut burial chamber with a channel near ʿAin en-Naṭuf in a source other than Hirschfeld 1985 (searched 12 Nov 2026: none).",
   "flags": [
    "phase3_site_index.csv row 40 lists natuf as the only possible place; Beth-Horon was added after Phase 3 (F8.4) and Beit Guvrin is recorded but not mapped. The atlas has no row for the Horite tombs.",
-   "ELIMINATED as a rival for entry 40 (owner's word 29 Nov 2026, 18:46 PT, row B392). Row and levels kept for history."
+   "Eliminated as a rival 29 Nov 2026 (row B392); elimination lifted 22 Dec 2026 (row B532, owner's word 22 Dec 2026, 04:29 UTC). Levels unchanged."
   ],
   "review": [
    "P 1→0: Review: the name read (Horon) points to Beth-Horon, not to this spring, so no evidence puts the named place here; P is 0.",
    "29 Nov 2026 (owner's word 29 Nov 2026, 18:46 PT, row B392): row eliminated as a rival for entry 40; levels unchanged",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F1 D1, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F1 D1, none.",
+   "22 Dec 2026 (owner's word 22 Dec 2026, 04:29 UTC, row B532): elimination B392 lifted, status possible; levels unchanged"
   ],
-  "eliminated": {
-   "date": "2026-11-29",
-   "row": "B392",
-   "by": "owner's word 29 Nov 2026, 18:46 PT",
-   "scope": "entry 40 only; the entry 38 row of this place is not changed",
-   "basis": "P 0: kept by entry order only; the name read points to Beth-Horon or to the Ḥorites; no tomb is recorded at the spring",
-   "levels_kept": true
-  },
   "open": [
    "R",
    "P"
