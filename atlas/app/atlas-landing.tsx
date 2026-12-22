@@ -31,7 +31,7 @@ function read({index,mode,anchor=index}:Reading){
 // The signs of the edition stay in its English, explained where they occur.
 const signs:[RegExp,string][]=[
   [/\[[^\]]*\p{L}/u,'Words in square brackets are restored by the editors.'],
-  [/…/,'… marks a gap.'],
+  [/(^|[^(])…/,'… marks a gap.'], // “(…)” is the translation’s own sign.
   [/◦/,'◦ marks an illegible letter.']
 ];
 
@@ -139,8 +139,8 @@ export default function AtlasLanding({entry='21'}:{entry?:string}){
       </nav>
       <details className="copper-credit">
         <summary id="copper-note">Modern illustration, approximate lettering</summary>
-        <p>Modern illustration with approximate lettering and layout. The letters are a
-          present-day typeface, Frank Ruhl Libre. Surface redrawn after Copper Scroll Experimental Approaches.
+        <p>Modern illustration with approximate lettering and layout. The letters are
+          present-day typefaces, Frank Ruhl Libre and, for the Greek, STIX Two Text. Surface redrawn after Copper Scroll Experimental Approaches.
           Reading adapted from Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, ETCBC DSS 2.0.1,
           CC BY-NC 4.0. Unreadable or supplied text and unverified numeral shapes appear as spaces.
           Letters the editors strike out are omitted, and damaged letters look like clear ones.

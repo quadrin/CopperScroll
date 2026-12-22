@@ -18,7 +18,13 @@ export default function ContextSheet({entryId,entryTitle,placeId,placeName,view,
   const previous=document.activeElement as HTMLElement|null;close.current?.focus();
   const escape=(event:KeyboardEvent)=>{if(event.key==='Escape'&&!event.defaultPrevented){event.preventDefault();lastClose.current();}};
   document.addEventListener('keydown',escape);
-  return()=>{document.removeEventListener('keydown',escape);if(previous?.isConnected)previous.focus({preventScroll:true});else document.querySelector<HTMLElement>('.atlas-site-nav a[aria-current="page"]')?.focus({preventScroll:true});};
+  return()=>{
+   document.removeEventListener('keydown',escape);
+   // A link inside a closed menu cannot take the focus back. The menu's own key can.
+   const back=!previous?.isConnected?document.querySelector<HTMLElement>('.atlas-site-nav a[aria-current="page"]')
+    :previous.closest('details:not([open])')?.querySelector<HTMLElement>('summary')??previous;
+   back?.focus({preventScroll:true});
+  };
  },[]);
  const wide=['compare','graph','tests'].includes(view);
  return <aside className={'atlas-context-sheet'+(wide?' context-sheet-wide':'')} role="dialog" aria-modal="false" aria-labelledby="context-sheet-title" data-evidence-view={view}>
