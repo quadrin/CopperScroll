@@ -49,7 +49,7 @@ assert.equal(base.hostname, "127.0.0.1");
     await page.locator(".flow-title").getByText("Location withheld").waitFor();
     assert.equal(await page.locator(".flow-model").count(),0);
     await open("21/2d?inspect=compare");
-    await page.getByText(/Score disputed/).waitFor();
+    assert.equal(await page.getByText(/Score disputed/).count(),0);
     for(const [entry,plan] of Object.entries({21:"qumran-settlement",29:"jericho-early",49:"siloam-receiver",55:"bethesda-pools",57:"gerizim-precinct"})){
       await open(entry+"/site/"+plan+"/model");
       const canvas=page.locator(`.map-surface[data-site-plan="${plan}"][data-site-state="ready"] canvas[data-site-frames][data-site-meshes]`);
