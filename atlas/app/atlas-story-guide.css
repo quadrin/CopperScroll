@@ -74,6 +74,9 @@
   flex-direction:column;
   transform:translateY(-50%);
 }
+/* The cover starts under the header, the chapters at the top of the window. The
+   marks keep their place, so a second click finds the mark of the first. */
+.story-guide[data-cover=true] .story-rail{top:calc(50svh - 64px)}
 .story-rail button{
   position:relative;
   justify-content:flex-end;

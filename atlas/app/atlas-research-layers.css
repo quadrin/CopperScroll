@@ -46,8 +46,10 @@
 .research-layer-body .at-group>summary{justify-content:space-between}
 .layer-group{padding:0 0 12px}
 .pin-key>ul{margin:0;list-style:none}
-.pin-key li{display:flex;align-items:center;gap:.8rem;min-height:2rem;padding-left:4px}
+.pin-key li{display:flex;align-items:center;gap:.8rem;min-height:2rem;padding:4px 0 4px 4px;line-height:1.35}
 .pin-key .pin-head{flex:none}
+.pin-key .pin-circle{flex:none;width:15px;height:15px;border:2px dashed var(--patina);border-radius:50%}
+.pin-key .pin-far{flex:none;margin-inline:3px;border-radius:50%;background:var(--patina)}
 .layer-group>label:not(.at-check,.layer-range){display:block;color:var(--ink-2)}
 .layer-group select{margin-top:4px;color:var(--ink);text-overflow:ellipsis}
 .layer-group>.at-link{min-height:36px}

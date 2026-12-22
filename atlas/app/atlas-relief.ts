@@ -87,6 +87,7 @@ export function surfacePatch(place:Place){
 // The local patches add detail only near the approved locations. Online
 // terrain supplies the regional map and the independent pitch/elevation mode.
 export function installSiteRelief(map:LibreMap,places:Place[],Mercator:typeof import("maplibre-gl").MercatorCoordinate){
+ const shows=12.4; // the zoom at which the local detail begins to show
  const canvas=map.getContainer(),attached=new Set<string>();
  let disposed=false;
  // The selected model's soil matches its local relief. Only that patch
@@ -95,10 +96,11 @@ export function installSiteRelief(map:LibreMap,places:Place[],Mercator:typeof im
    if(canvas.dataset.modelPlace!==id)return "map-ground-detail";
    return map.getStyle().layers.find(l=>l.type==="symbol"||l.id.startsWith("atlas-research-")||l.id==="precision-fill")?.id;
  }
+ // The painted land comes first and the local detail follows it down.
  // Let contour lines show softly around a model. Keep the full local
  // shading when aerial imagery is selected or the online grid fails.
  const opacity=():import("maplibre-gl").ExpressionSpecification=>
-   ["interpolate",["linear"],["zoom"],11,0,14,1,15.5,1,16.7,canvas.dataset.drawing==="on" ? .65 : 1];
+   ["interpolate",["linear"],["zoom"],shows,0,14.4,1,15.5,1,16.7,canvas.dataset.drawing==="on" ? .65 : 1];
  async function update(){
    const jobs:Promise<void>[]=[];
    if(disposed||map.getZoom()<11||canvas.dataset.basemap==="satellite"||canvas.getAttribute("aria-hidden")==="true")return;
@@ -106,6 +108,8 @@ export function installSiteRelief(map:LibreMap,places:Place[],Mercator:typeof im
    for(const place of places){
      const id=place.id,lat=place.lat,lon=place.lon;
      if(lat==null||lon==null||!patches.has(id)||attached.has(id))continue;
+     // Further out nothing of a patch shows. Only the chosen place is ready early.
+     if(map.getZoom()<shows&&canvas.dataset.modelPlace!==id)continue;
      // Match the source grids and the model's projected metre frame.
      const origin=Mercator.fromLngLat([lon,lat]),half=span/2*origin.meterInMercatorCoordinateUnits();
      const nw=new Mercator(origin.x-half,origin.y-half).toLngLat();
@@ -152,7 +156,12 @@ export function installSiteRelief(map:LibreMap,places:Place[],Mercator:typeof im
    void update();
  });
  observer.observe(canvas,{attributeOldValue:true,attributeFilter:["aria-hidden","data-basemap","data-model-place","data-drawing"]});
- map.on("moveend",update);
- map.once("remove",()=>{disposed=true;observer.disconnect();map.off("moveend",update)});
+ // On the way in, load as soon as the detail can show, not on arrival.
+ let ahead=false;
+ const passing=()=>{if(ahead||map.getZoom()<shows)return;ahead=true;void update()};
+ const settled=()=>{ahead=false;void update()};
+ map.on("zoom",passing);
+ map.on("moveend",settled);
+ map.once("remove",()=>{disposed=true;observer.disconnect();map.off("zoom",passing);map.off("moveend",settled)});
  return update();
 }

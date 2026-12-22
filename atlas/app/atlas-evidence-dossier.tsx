@@ -29,7 +29,7 @@ export default function EvidenceSiteDossier({entryId,placeId}:{entryId:string;pl
  return <section className="evidence-site-dossier" aria-label="Complete site evidence">
   <div className="evidence-dossier-tools">
    {!!entry.candidates.length&&<label>Candidate site<select aria-label="Evidence candidate site" value={place?.id??''} onChange={event=>{location.hash=dossierHash(entry.id,event.target.value)}}>{!place&&<option value="">Location unresolved</option>}{place&&!entry.candidates.some(candidate=>candidate.placeId===place.id)&&<option value={place.id}>Context · {place.shortName}</option>}{entry.candidates.map(candidate=><option key={candidate.placeId} value={candidate.placeId}>{places.find(item=>item.id===candidate.placeId)?.shortName??candidate.placeId}</option>)}</select></label>}
-   {place&&<a href={`#entry-${entry.id}/2d?place=${encodeURIComponent(place.id)}`}>View this site on the map</a>}
+   {place&&<a href={`#entry-${entry.id}/2d?place=${encodeURIComponent(place.id)}`}>{place.lat===null?"Go to the map":"View this site on the map"}</a>}
   </div>
   {placeId&&!place&&<p role="status">This site ID is unavailable. Choose a listed candidate to inspect its evidence.</p>}
   <AtlasDossier entry={entry} place={place} onEntry={linkedEntry} onRead={()=>{location.hash=`#entry-${entry.id}/scroll${place?'?'+new URLSearchParams({place:place.id}):''}`}} onLandscape={()=>{location.hash=`#entry-${entry.id}/landscape${place?'?'+new URLSearchParams({place:place.id}):''}`}}/>

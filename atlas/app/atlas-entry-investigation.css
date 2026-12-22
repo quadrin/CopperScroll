@@ -309,6 +309,8 @@
 @container (max-width:439px) or ((max-width:599px) and (min-height:206px)){
   .intro-atlas-geography>:is(.intro-atlas-map,.intro-atlas-locator){height:calc(100% - var(--credit))}
   .intro-atlas-geography>.intro-atlas-map{overflow:visible}
+  /* The credit may stand outside the map. The land and its pins may not. */
+  .intro-atlas-map>.maplibregl-canvas-container{position:absolute;inset:0;overflow:hidden}
   .intro-atlas-map .maplibregl-ctrl-bottom-right{left:0;bottom:calc(-1*var(--credit));height:var(--credit)}
   .intro-atlas-map .maplibregl-ctrl.maplibregl-ctrl-attrib{float:none;margin:4px 0 0}
 }
@@ -469,6 +471,7 @@
 @media(max-height:440px){
   .entry-investigation[data-reflection=true] .investigation-sticky{--reading:70px}
   .investigation-hebrew{line-height:1.05}
-  .investigation-passage-text p{line-height:1.12}
+  /* The label and six lines have to fit the height of the picture. */
+  .investigation-passage-text p{font-size:min(1.75rem,(100cqh - 1.6rem)/6.8);line-height:1.12}
   .investigation-source-label{margin-bottom:.1em;line-height:1.3}
 }

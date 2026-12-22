@@ -1,0 +1,46 @@
+/* The one line that explains the drawn walk, in the drawing's own ink: lower right, above the
+   credits. Signs, photographs and sheets go over it. */
+.ink-note{
+  position:absolute;z-index:0;right:16px;bottom:52px;
+  box-sizing:border-box;width:max-content;max-width:min(21rem,100% - 32px);margin:0;
+  color:#4a2f33;font:500 var(--t-ui)/1.35 var(--atlas-text);
+  text-align:right;text-wrap:balance;pointer-events:none;
+  /* The ground's own colour around the letters: unseen on open ground, and clear over walls and shadows. */
+  text-shadow:0 0 2px #ecd0a2,0 0 2px #ecd0a2,0 0 3px #ecd0a2,0 0 6px #ecd0a2,0 0 10px #ecd0a2;
+}
+/* Above the strip of controls where the two would meet, and above the credits where these stand there too. */
+@media(max-width:1380px){
+  .ink-note{bottom:74px}
+}
+@media(max-width:1260px){
+  .ink-note{bottom:108px}
+}
+@media(hover:none),(pointer:coarse){
+  /* Above both thumbs' keys. */
+  .ink-note{
+    right:calc(var(--walk-right) + 2px);
+    bottom:calc(var(--walk-bottom) + 3*var(--walk-cell) + 20px);
+  }
+  /* A phone on its side: between them. */
+  @media(orientation:landscape) and (max-height:520px){
+    .ink-note{
+      right:calc(var(--walk-right) + 186px);
+      bottom:calc(60px + env(safe-area-inset-bottom,0px));
+      max-width:min(21rem,100% - 372px);
+    }
+  }
+}
+/* It gives way to a photograph, and to a sheet that would lie over part of it. */
+.map-surface:has(.photo-view-panel) .ink-note{visibility:hidden}
+@media(max-height:600px){
+  .map-surface:has(.walk-references,.walk-measure-card) .ink-note{visibility:hidden}
+}
+@media(max-width:1380px) and (hover:hover) and (pointer:fine){
+  .map-surface:has(.flow-walk-help[open]) .ink-note{visibility:hidden}
+  @media(max-height:860px){
+    .map-surface:has(.walk-references) .ink-note{visibility:hidden}
+  }
+  @media(max-width:780px){
+    .map-surface:has(.walk-measure-card) .ink-note{visibility:hidden}
+  }
+}

@@ -88,15 +88,17 @@ export default function SiteReference(p:Props){
   return list;
  },[plan]);
  // Long lettering on a drawing is a note about it, and reads better in the caption.
- const notes=plan.annotations?.filter(a=>a.text.length>27)??[];
+ // A plan that is not placed on the map does not speak of its place there.
+ const notes=plan.annotations?.filter(a=>a.text.length>27&&!(place?.locationStatus==="withheld"&&a.text.startsWith("Registered")))??[];
  const labels=plan.annotations?.filter(a=>a.text.length<=27).map(a=>letter(a,plan,u,room))??[];
  const pair=plan.features.length>12&&plan.features.every(f=>f.label.length<=18);
 
  function update(value:Viewport){const next={...value,zoom:clamp(value.zoom)};current.current=next;setCamera(next);p.onViewport(next);}
  // Zoom about a point of the stage (in plan units, from its top left), or about the middle.
+ // All the way out, the whole drawing is back in its frame.
  function zoom(factor:number,at?:Point){
   const c=current.current,next=clamp(c.zoom*factor),k=1/next-1/c.zoom;
-  update({zoom:next,x:c.x+(at?(at.x-width/2)*k:0),y:c.y+(at?(at.y-height/2)*k:0)});
+  update(next>1?{zoom:next,x:c.x+(at?(at.x-width/2)*k:0),y:c.y+(at?(at.y-height/2)*k:0)}:fit);
  }
  function local(clientX:number,clientY:number):Point{
   const rect=svg.current?.getBoundingClientRect();if(!rect)return{x:0,y:0};
@@ -135,10 +137,11 @@ export default function SiteReference(p:Props){
  function move(event:React.PointerEvent<HTMLDivElement>){
   const d=drag.current;if(!d?.pointers.has(event.pointerId))return;
   if(!event.buttons)return release(event); // Let go outside the plan.
-  const point=local(event.clientX,event.clientY);
+  const point=local(event.clientX,event.clientY);d.pointers.set(event.pointerId,point);
+  // The whole drawing is showing: one finger on it scrolls the sheet.
+  if(d.pointers.size===1&&d.origin.zoom<=1&&event.pointerType!=='mouse')return;
   if(d.held){if(Math.hypot(point.x-d.start.x,point.y-d.start.y)*fitScale<5)return;d.held=false;event.currentTarget.setPointerCapture(event.pointerId);}
-  d.pointers.set(event.pointerId,point);
-  if(d.pointers.size===2){const[a,b]=[...d.pointers.values()];update({...d.origin,zoom:d.origin.zoom*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,d.distance)});}
+  if(d.pointers.size===2){const[a,b]=[...d.pointers.values()];zoom(d.origin.zoom*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,d.distance)/current.current.zoom);}
   else update({...d.origin,x:d.origin.x+(point.x-d.start.x)/d.origin.zoom,y:d.origin.y+(point.y-d.start.y)/d.origin.zoom});
  }
  function release(event:React.PointerEvent<HTMLDivElement>){const d=drag.current;if(!d)return;d.pointers.delete(event.pointerId);if(!d.pointers.size)drag.current=null;else{const point=[...d.pointers.values()][0];drag.current={...d,origin:current.current,start:point,distance:0};}}
@@ -155,7 +158,7 @@ export default function SiteReference(p:Props){
 
  return <section className="site-reference" aria-label={`${place?.shortName??plan.label} plan and features`}>
   {plan.id==="siloam-receiver" && <SiloamComparison/>}
-  {place?.lat==null&&<p className="reference-location-note">Location not established; no map position is assigned.</p>}
+  {(place?.lat==null||place.locationStatus==="regional")&&<p className="reference-location-note">{place?.locationStatus==="withheld"?"The Atlas does not show where this place is.":place?.locationStatus==="regional"?"The map shows this place only as an area.":"Location not established; no map position is assigned."}</p>}
   <div ref={stage} className="site-stage" tabIndex={0} role="region" aria-label="Interactive site plan: drag to pan, plus or minus to zoom" data-zoom={camera.zoom.toFixed(3)} data-pan={`${camera.x.toFixed(2)},${camera.y.toFixed(2)}`} style={{aspectRatio:`${width}/${height}`,touchAction:camera.zoom>1?'none':'pan-y'}}
    onKeyDown={event=>{if(event.target!==event.currentTarget)return;const moves:Record<string,[number,number]>={ArrowLeft:[30,0],ArrowRight:[-30,0],ArrowUp:[0,30],ArrowDown:[0,-30]};if(moves[event.key]){event.preventDefault();update({...camera,x:camera.x+moves[event.key][0]/camera.zoom,y:camera.y+moves[event.key][1]/camera.zoom});}else if(['+','='].includes(event.key)){event.preventDefault();zoom(1.25);}else if(event.key==='-'){event.preventDefault();zoom(.8);}}}
    onPointerDown={press} onPointerMove={move} onPointerUp={release} onPointerCancel={release}>
@@ -183,7 +186,7 @@ export default function SiteReference(p:Props){
    {notes.length>0&&<p>{notes.map(a=>a.text).join('. ')}.</p>}
    <p><strong>{plan.source}</strong>. {plan.credit}{plan.sourceUrl&&<> <a className="at-link" href={plan.sourceUrl} target="_blank" rel="noreferrer">Original source</a></>}{plan.licenseUrl&&<> <a className="at-link" href={plan.licenseUrl} target="_blank" rel="noreferrer">Licence</a></>}</p>
    <LibraryReferences planIds={[plan.id]} compact/>
-   <details className="at-group"><summary><span>Alignment &amp; scale</span>{opening(plan.limit)&&<span className="at-value">{opening(plan.limit)}</span>}</summary><p>{plan.limit}</p></details>
+   <details className="at-group"><summary><span>Alignment &amp; scale</span>{place?.locationStatus!=="withheld"&&opening(plan.limit)&&<span className="at-value">{opening(plan.limit)}</span>}</summary>{place?.locationStatus==="withheld"&&/plac|register/i.test(plan.limit)&&!/^No geographic/.test(plan.limit)&&<p>The source’s own alignment, as it was drawn. The Atlas does not place this plan on the map.</p>}<p>{plan.limit}</p></details>
   </footer>
   <div className={`site-feature-list${pair?' site-feature-pairs':''}`} role="group" aria-label="Site structures">
    {groups.map(group=><div key={group.items[0].i} className="site-feature-group"><h3>{group.kind}</h3>

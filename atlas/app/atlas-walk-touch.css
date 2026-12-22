@@ -293,5 +293,15 @@
       width: 300px;
       max-height: none;
     }
+    /* The photo view has a close key of its own: the plate stays above it. */
+    .map-surface[data-walking=true]:has(.photo-view-panel) .map-walk-controls {
+      top: var(--walk-top);
+    }
+    /* Beside the pad, like the measurements, so the phases can be compared on foot. */
+    .map-surface[data-walking=true] .jericho-walk-card {
+      left: 156px;
+      width: min(23rem, calc(100vw - var(--walk-left) - var(--walk-right) - 342px));
+      max-height: calc(100dvh - var(--walk-top) - var(--walk-bottom) - 106px);
+    }
   }
 }

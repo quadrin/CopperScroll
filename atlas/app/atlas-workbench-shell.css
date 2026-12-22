@@ -24,7 +24,7 @@
 .atlas-explorer-bar~.unified-surface{position:relative;display:flex;flex:1;min-height:0;overflow:hidden;background:var(--sheet)}
 .atlas-explorer-bar~.unified-surface>p{margin:auto;color:var(--ink-2);font:400 var(--t-body)/1.5 var(--atlas-text)}
 
-.atlas-explorer-bar :is(.atlas-back,.atlas-context-toggle){
+.atlas-explorer-bar .atlas-context-toggle{
   display:inline-flex;
   align-items:center;
   gap:.45rem;
@@ -32,9 +32,9 @@
   text-align:left;
   cursor:pointer;
 }
-.atlas-explorer-bar :is(.atlas-back:enabled,.atlas-context-toggle):hover{color:var(--copper)}
-.atlas-explorer-bar .atlas-back{flex:none;padding-right:1.25rem;border-right:1px solid var(--rule);font-weight:500}
-.atlas-explorer-bar .atlas-back:disabled{color:var(--ink-3);cursor:default}
+.atlas-explorer-bar .atlas-context-toggle:hover{color:var(--copper)}
+/* "Back to atlas" at the other end leads to the same page. */
+.atlas-explorer-bar .atlas-back{display:none}
 .atlas-explorer-bar .atlas-context-toggle{min-width:0}
 .atlas-context-toggle>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .8rem;min-width:0}
 .atlas-context-toggle :is(strong,small){overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
@@ -84,8 +84,6 @@
 
 @media(max-width:760px){
   .atlas-explorer-bar{gap:0 .25rem;min-height:56px}
-  .atlas-explorer-bar .atlas-back{justify-content:center;width:44px;margin-left:-.75rem;padding:0;border:0}
-  .atlas-back>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .atlas-explorer-bar .atlas-context-toggle{flex:1;justify-content:space-between;min-height:52px;padding-right:.75rem}
   .atlas-context-toggle>span{display:block}
   .atlas-context-toggle :is(strong,small){display:block}

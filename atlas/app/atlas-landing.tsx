@@ -119,6 +119,18 @@ export default function AtlasLanding({entry='21'}:{entry?:string}){
     return ()=>{for(const name of events)window.removeEventListener(name,begun);};
   },[]);
 
+  // Like the translation, the note folds away on Escape or a press elsewhere.
+  const credit=useRef<HTMLDetailsElement>(null);
+  useEffect(()=>{
+    const fold=(event:Event)=>{
+      const note=credit.current;
+      if(!note?.open||(event instanceof KeyboardEvent?event.key!=='Escape':note.contains(event.target as Node)))return;
+      note.open=false;
+    };
+    window.addEventListener('keydown',fold);window.addEventListener('pointerdown',fold);
+    return ()=>{window.removeEventListener('keydown',fold);window.removeEventListener('pointerdown',fold);};
+  },[]);
+
   const spoken=selection?read(selection):focused==null?null:{token:tokens[focused],english:'',quoted:false,start:focused,end:focused};
   return <div className="copper-reader">
     <a className="landing-skip" href="#copper-plate" onClick={event=>{
@@ -137,7 +149,7 @@ export default function AtlasLanding({entry='21'}:{entry?:string}){
           aria-current={column===i+1?'location':undefined}
           onClick={event=>control.current?.go(i+1,event.detail===0)}>{name}</button>)}
       </nav>
-      <details className="copper-credit">
+      <details className="copper-credit" ref={credit}>
         <summary id="copper-note">Modern illustration, approximate lettering</summary>
         <p>Modern illustration with approximate lettering and layout. The letters are
           present-day typefaces, Frank Ruhl Libre and, for the Greek, STIX Two Text. Surface redrawn after Copper Scroll Experimental Approaches.

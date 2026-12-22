@@ -14,17 +14,18 @@ import {blendBench,blendSiteGround,blendPilot,weatheredBank,type ModelRelief} fr
 import {createWalkSigns,walkSignItems,type WalkSigns} from './atlas-walk-signs';
 import {createWalkMeasure,pickSurface,type WalkMeasure} from './atlas-walk-measure-overlay';
 import type {MeasurePoint} from './atlas-walk-measure';
+import type {Ink,InkSetting} from './atlas-ink';
 import terrainPatches from './atlas-model-terrain.json';
 
 export const SITE_LAYER_ID='source-site-detail';
-export type MapSiteRuntime={model:ModelGeometry;style:'minecraft'|'smooth';span:number;anchor:[number,number];baseElevation:()=>number;collisionWorld:()=>WalkWorld;setWalker:(pose:WalkPose|null)=>void;setSigns:(on:boolean)=>void;location:(x:number,z:number)=>[number,number];local:(lng:number,lat:number)=>[number,number];focus:(featureId?:string)=>void;setFeature:(id:string|null)=>void;renderedFrames:number;meshCount:number;vertexCount:number;
+export type MapSiteRuntime={model:ModelGeometry;style:'minecraft'|'smooth'|'drawn';span:number;anchor:[number,number];baseElevation:()=>number;collisionWorld:()=>WalkWorld;setWalker:(pose:WalkPose|null)=>void;setSigns:(on:boolean)=>void;location:(x:number,z:number)=>[number,number];local:(lng:number,lat:number)=>[number,number];focus:(featureId?:string)=>void;setFeature:(id:string|null)=>void;renderedFrames:number;meshCount:number;vertexCount:number;
  // The measuring tool and photo viewpoints at eye level: the drawn surface under a canvas point (from the last
  // frame drawn while walking), the measurement to draw, and the walkable ground under a point.
  pick:(clientX:number,clientY:number)=>MeasurePoint|null;setMeasure:(points:MeasurePoint[])=>void;groundAt:(x:number,z:number)=>number|null};
-export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(runtime:MapSiteRuntime)=>void,onFailure:(message:string)=>void,build:MinecraftBuild|null=null,options:BuildOptions&{relief?:ModelRelief|null}={}):CustomLayerInterface {
+export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(runtime:MapSiteRuntime)=>void,onFailure:(message:string)=>void,build:MinecraftBuild|null=null,options:BuildOptions&{relief?:ModelRelief|null;ink?:((setting:InkSetting)=>Ink)|null}={}):CustomLayerInterface {
  const relief=!build&&options.relief?.id===place.id&&plan.placeIds.includes(place.id)?options.relief:null;
  const anchor:[number,number]=[place.lon!,place.lat!],origin=MercatorCoordinate.fromLngLat(anchor),scale=origin.meterInMercatorCoordinateUnits();
- const scene=new T.Scene(),camera=new T.Camera(),sky=createSiteSky(),avatar=createWalkAvatar(),lantern=new T.PointLight('#ffd9a0',22,16,1.6);let renderer:T.WebGLRenderer|undefined,model:ModelGeometry|undefined,runtime:MapSiteRuntime|undefined,world:WalkWorld|undefined,signs:WalkSigns|undefined,measure:WalkMeasure|undefined,lastProjection:T.Matrix4|null=null;
+ const scene=new T.Scene(),camera=new T.Camera(),sky=createSiteSky(),avatar=createWalkAvatar(),lantern=new T.PointLight('#ffd9a0',22,16,1.6);let renderer:T.WebGLRenderer|undefined,model:ModelGeometry|undefined,runtime:MapSiteRuntime|undefined,world:WalkWorld|undefined,signs:WalkSigns|undefined,measure:WalkMeasure|undefined,ink:Ink|undefined,lastProjection:T.Matrix4|null=null;
  let collisionDirty=true;
  let terrainDirty=true,lastBase=NaN,lastCameraElevation=NaN;
  const terrainChanged=()=>{terrainDirty=true;map.triggerRepaint();};
@@ -79,9 +80,10 @@ export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(ru
    renderer=new T.WebGLRenderer({canvas:map.getCanvas(),context:gl});renderer.autoClear=false;
    renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+   if(!build)ink=options.ink?.({map,renderer,scene,model,planId:plan.id,layer:options.layer});
    model.root.updateMatrixWorld(true);
    let meshCount=0,vertexCount=0;model.root.traverse(o=>{if(o instanceof T.Mesh){meshCount++;vertexCount+=o.geometry.getAttribute('position').count*(o instanceof T.InstancedMesh?o.count:1);}});
-   runtime={model,style:build?'minecraft':'smooth',span,anchor,baseElevation,location,local,meshCount,vertexCount,renderedFrames:0,
+   runtime={model,style:build?'minecraft':ink?'drawn':'smooth',span,anchor,baseElevation,location,local,meshCount,vertexCount,renderedFrames:0,
     collisionWorld(){if(collisionDirty||!world){world=createWalkWorld(model!.root);collisionDirty=false;}return world;},
     setSigns(on){signs?.setEnabled(on);map.triggerRepaint();},
     pick(clientX,clientY){if(!lastProjection||!model)return null;const r=map.getCanvas().getBoundingClientRect();if(!r.width||!r.height)return null;const p=pickSurface(model.root,lastProjection,(clientX-r.left)/r.width*2-1,1-(clientY-r.top)/r.height*2);return p?[p.x,p.y,p.z]:null;},
@@ -146,11 +148,11 @@ export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(ru
     const canvas=map.getCanvas();canvas.dataset.walkCameraPosition=eye.toArray().map(n=>n.toFixed(3)).join(',');canvas.dataset.walkCameraError=eye.distanceTo(new T.Vector3(...walking)).toFixed(3);
     signs?.update(camera.projectionMatrix,eye);lastProjection=camera.projectionMatrix.clone();measure?.update(lastProjection);
    }
-   sky.update(camera.projectionMatrix,eye,!!walking);
-   renderer.resetState();renderer.clearDepth();renderer.render(scene,camera);avatar.render(renderer,map.getCanvas().clientWidth/map.getCanvas().clientHeight);renderer.resetState();runtime.renderedFrames++;
-   const canvas=map.getCanvas();canvas.dataset.siteFrames=String(runtime.renderedFrames);canvas.dataset.siteMeshes=String(runtime.meshCount);canvas.dataset.siteVertices=String(runtime.vertexCount);canvas.dataset.siteBuild=build?.header.id??'smooth';
+   sky.update(camera.projectionMatrix,eye,!!walking&&!ink);
+   renderer.resetState();renderer.clearDepth();if(ink)ink.render(camera,eye,!!walking);else{renderer.render(scene,camera);avatar.render(renderer,map.getCanvas().clientWidth/map.getCanvas().clientHeight);}renderer.resetState();runtime.renderedFrames++;
+   const canvas=map.getCanvas();canvas.dataset.siteFrames=String(runtime.renderedFrames);canvas.dataset.siteMeshes=String(runtime.meshCount);canvas.dataset.siteVertices=String(runtime.vertexCount);canvas.dataset.siteBuild=build?.header.id??(ink?'drawn':'smooth');
    canvas.dataset.siteElevation=base.toFixed(2);canvas.dataset.siteAnchor=new T.Vector3().applyMatrix4(camera.projectionMatrix).toArray().map(n=>n.toFixed(4)).join(',');
   },
-  onRemove(){signs?.dispose();measure?.dispose();map.off('terrain',terrainChanged);map.off('sourcedata',terrainLoaded);disposeSiteScene(scene);avatar.dispose();scene.traverse(o=>{if(o instanceof T.DirectionalLight)o.shadow.dispose();});renderer?.dispose();for(const key of ['siteFrames','siteMeshes','siteVertices','siteBuild','siteElevation','siteAnchor'])delete map.getCanvas().dataset[key];}
+  onRemove(){ink?.dispose();signs?.dispose();measure?.dispose();map.off('terrain',terrainChanged);map.off('sourcedata',terrainLoaded);disposeSiteScene(scene);avatar.dispose();scene.traverse(o=>{if(o instanceof T.DirectionalLight)o.shadow.dispose();});renderer?.dispose();for(const key of ['siteFrames','siteMeshes','siteVertices','siteBuild','siteElevation','siteAnchor'])delete map.getCanvas().dataset[key];}
  };
 }

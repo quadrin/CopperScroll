@@ -11,6 +11,9 @@ import "./atlas-reader.css";
 import type { Entry, Place } from "./atlas-types";
 import Boundary, { Reload } from "./atlas-boundary";
 import { plain, ReadingCard, runs, Segments, Signs, Translation, useScrollText, type Selection, type TrSeg, type Word } from "./atlas-text";
+import EntryPage from "./atlas-entry-page";
+import { ownLine } from "./atlas-entry-page-model";
+import { ROMAN } from "./atlas-strip-model";
 import type { Line3d } from "./atlas-scroll-3d";
 import type { ContextEvidenceView } from "./atlas-context-evidence";
 
@@ -19,24 +22,25 @@ const Scroll3d = lazy(() => import("./atlas-scroll-3d"));
 // The whole scroll, column by column, one line to a row. With the translation
 // shown, the line numbers are a spine: the Hebrew runs left from it, the
 // English right.
-// A word's reading stands in the margin beside its line, or under it.
+// On a wide window the chosen entry is a page of its own, with its readers
+// around the text. On a narrow one a word's reading stands under its line.
 
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 const transcriptionCredit = <>Modern Hebrew transcription by M. G. Abegg Jr. (ETCBC, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>). Translation and notes by this project.</>;
 type Row = { ref: string; no: number; w: Word[]; tr: TrSeg[]; owner: string[] };
-type Props = { onInspect?: (view: ContextEvidenceView, record?: string) => void; entry: Entry; entries: Entry[]; places: Record<string, Place>; onEntry: (id: string) => void; photograph?: boolean; column?: number; onColumn?: (column: number) => void; onPhotograph?: (show: boolean, id?: string) => void; object3d?: boolean; onObject3d?: (show: boolean) => void };
+type Props = { onInspect?: (view: ContextEvidenceView, record?: string) => void; entry: Entry; entries: Entry[]; places: Record<string, Place>; onEntry: (id: string) => void; photograph?: boolean; column?: number; onColumn?: (column: number) => void; onView?: (column: number) => void; again?: number; onPhotograph?: (show: boolean, id?: string) => void; object3d?: boolean; onObject3d?: (show: boolean) => void };
 type Head = { id: string; continued: boolean; midLine: boolean };
 
-// Wide windows open with the translation beside the text; narrow ones keep the
-// text compact. The reader's own choice wins and lasts for the session.
-const FACING = "(min-width: 900px)", ENGLISH = "atlas-scroll-english";
+// Wide windows open with the translation and give the chosen entry its page;
+// narrow ones keep the text compact. Paper counts as wide. The reader's own choice
+// of English wins and lasts for the session.
+const FACING = "(min-width: 900px), print", ENGLISH = "atlas-scroll-english";
 const watchFacing = (changed: () => void) => {
   const query = window.matchMedia(FACING);
   query.addEventListener("change", changed);
   return () => query.removeEventListener("change", changed);
 };
-function useEnglish(): [boolean, () => void] {
-  const facing = useSyncExternalStore(watchFacing, () => window.matchMedia(FACING).matches, () => false);
+const useFacing = () => useSyncExternalStore(watchFacing, () => window.matchMedia(FACING).matches, () => false);
+function useEnglish(facing: boolean): [boolean, () => void] {
   const [choice, setChoice] = useState<boolean | null>(() => {
     try { const kept = sessionStorage.getItem(ENGLISH); return kept === null ? null : kept === "shown"; } catch { return null; }
   });
@@ -67,7 +71,13 @@ function entryHeads(rows: Row[], carried: string | undefined) {
   return heads;
 }
 
-export default function ScrollView({ entry, entries, onEntry, photograph: photoOpen, onPhotograph, column: externalColumn, onColumn, object3d, onObject3d, onInspect }: Props) {
+// Whether the reader last pressed a key or pointed. The key that opened a view
+// can leave with the old one, and a reader on the keyboard must not end up nowhere.
+let byKeyboard = false;
+if (typeof window !== "undefined") for (const press of ["keydown", "pointerdown"])
+  window.addEventListener(press, () => { byKeyboard = press === "keydown"; }, true);
+
+export default function ScrollView({ entry, entries, onEntry, photograph: photoOpen, onPhotograph, column: externalColumn, onColumn, onView, again, object3d, onObject3d, onInspect }: Props) {
   const siloam=useSiloamNavigation();
   const { data, failed, lineWords, notesFor } = useScrollText();
   const [localPhoto, setPhotograph] = useState(() => typeof window !== "undefined" && isPhotographHash(window.location.hash));
@@ -85,7 +95,8 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
   // A column chosen on the strip holds until another entry is selected.
   const [chosen, setChosen] = useState<{ entry: string; col: number } | null>(null);
   const [sel, setSel] = useState<Selection>(null);
-  const [english, toggleEnglish] = useEnglish();
+  const wide = useFacing();
+  const [english, toggleEnglish] = useEnglish(wide);
   const [teaching] = useState(() => !instructed);
   const [sources, setSources] = useState(false);
   const [stripFailed, setStripFailed] = useState(false);
@@ -94,7 +105,8 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
   const opener = useRef<HTMLElement | null>(null);
   const sourcePanel = useRef<HTMLElement>(null);
   const passageOffset = useRef(0);
-  const anchor = useRef<{ element: HTMLElement; top: number } | null>(null);
+  const anchor = useRef<{ element: HTMLElement; top: number; place?: string; focused?: boolean } | null>(null);
+  const turned = useRef(false);
 
   // A translation can double the height of all the preceding lines on a phone.
   // Keep the first visible line or heading in place as the text reflows.
@@ -109,12 +121,11 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
       break;
     }
   }
-  useLayoutEffect(() => {
-    const saved = anchor.current;
-    if (!saved) return;
-    anchor.current = null;
-    textPane()?.scrollBy({ top: saved.element.getBoundingClientRect().top - saved.top });
-  }, [english, sources]);
+  // What was pressed is set anew when its entry opens as a page. The same word or
+  // title there takes its place, on the screen and for the keyboard.
+  function keep(element: HTMLElement, place?: string) {
+    anchor.current = { element, place, top: element.getBoundingClientRect().top, focused: element === document.activeElement };
+  }
   function toggleSources() {
     // On narrow screens the source panel shares the passage's scroll container.
     const pane = textPane();
@@ -154,7 +165,12 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
     const pane = body.current;
     return pane && window.getComputedStyle(pane).overflowY === "visible" ? pane.parentElement : pane;
   }
-  function resetTextScroll() { textPane()?.scrollTo({ top: 0 }); }
+  // On a phone the sources stand above the text in the same pane: a new column
+  // opens at its own first line, not at the sources.
+  function resetTextScroll() {
+    const pane = textPane(), text = body.current;
+    if (pane && text) pane.scrollTo({ top: pane === text ? 0 : pane.scrollTop + text.getBoundingClientRect().top - pane.getBoundingClientRect().top });
+  }
 
   const columns = useMemo(() => {
     if (!data) return null;
@@ -170,34 +186,71 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
 
   const entryCol = data?.entries[entry.id]?.[0] ? ROMAN.indexOf(data.entries[entry.id][0].ref.split(" ")[0]) : 0;
   const col = externalColumn ?? (chosen && chosen.entry === entry.id ? chosen.col : entryCol);
+  // The strip beside the page can turn it too, and marks the column in view.
+  const lastCol = useRef(col);
+  useEffect(() => { if (columns) onView?.(col); }, [col, columns, onView]);
+  // The strip keeps the keyboard when it turns the page, so what opened is spoken.
+  const [said, setSaid] = useState("");
+  const told = useRef({ id: entry.id, col });
+  useEffect(() => {
+    const last = told.current;
+    told.current = { id: entry.id, col };
+    if (last.id === entry.id && last.col === col) return;
+    setSaid(!document.activeElement?.closest(".scroll-road") ? "" : last.id === entry.id ? `Column ${ROMAN[col]} is open.` : `Entry ${entry.id}, ${entry.title}, is open.`);
+  }, [entry.id, entry.title, col]);
+  useLayoutEffect(() => {
+    if (lastCol.current === col) return;
+    lastCol.current = col;
+    passageOffset.current = 0;
+    if (!anchor.current) resetTextScroll();
+    if (!turned.current) return;
+    turned.current = false;
+    const chooser = columnChoice.current;
+    (chooser?.offsetParent ? chooser : body.current?.querySelector<HTMLElement>(".entry-page h2, .scroll-entry"))?.focus({ preventScroll: true });
+  }, [col]);
   function chooseColumn(next: number) {
     setChosen({ entry: entry.id, col: next });
     setSel(null);
-    passageOffset.current = 0;
-    resetTextScroll();
     onColumn?.(next);
   }
   // From the foot of one column to the head of the next: focus goes there too.
   function turnTo(next: number) {
+    turned.current = true;
     chooseColumn(next);
-    columnChoice.current?.focus({ preventScroll: true });
   }
   function select(next: Selection, from: HTMLElement) {
     opener.current = from;
     instructed = true;
+    // The note that closes may stand above this word. Hold the word in place.
+    keep(from, next?.word === undefined ? ".entry-page .st-nt.on" : `[data-word="${next.line}#${next.word}"]`);
     setSel(next);
   }
   function closeNote() {
+    if (opener.current?.isConnected) keep(opener.current);
     setSel(null);
     opener.current?.focus({ preventScroll: true });
   }
+  useLayoutEffect(() => {
+    const saved = anchor.current;
+    if (!saved) return;
+    anchor.current = null;
+    const now = saved.element.isConnected ? saved.element : saved.place ? body.current?.querySelector<HTMLElement>(saved.place) : null;
+    if (!now) return;
+    textPane()?.scrollBy({ top: now.getBoundingClientRect().top - saved.top });
+    if (now === saved.element) return;
+    if (opener.current === saved.element) opener.current = now;
+    if (saved.focused) (now.matches("article") ? now.querySelector<HTMLElement>("h2") : now)?.focus({ preventScroll: true });
+  }, [english, sources, sel, entry.id, col]);
   function leaveNote(event: ReactKeyboardEvent) {
     if (event.key !== "Escape" || !sel || event.defaultPrevented) return;
     event.preventDefault();
     closeNote();
   }
 
-  // Bring the selected entry into view when it changes, here or in the register.
+  const view = object3d ? "object" : photograph ? "photograph" : "text";
+  const lastView = useRef(view), lastAgain = useRef(again);
+  // Bring the selected entry into view when it changes, here or in the register,
+  // and when it is chosen again.
   // Only the text pane scrolls; the atlas frame around it stays put.
   useEffect(() => {
     const pane = textPane();
@@ -205,26 +258,22 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
     const local = fromScroll.current;
     fromScroll.current = false;
     if (!pane || !target || local) return;
+    const called = lastAgain.current !== again;
+    lastAgain.current = again;
+    // The keyboard goes to the entry too, from the strip and when its key has gone.
+    if (byKeyboard && lastView.current === view && (called || document.activeElement === document.body))
+      (target.querySelector<HTMLElement>("h2") ?? target).focus({ preventScroll: true });
     const top = pane.scrollTop + target.getBoundingClientRect().top - pane.getBoundingClientRect().top;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     pane.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
-  }, [entry.id, col, columns, photograph, object3d]);
+  }, [entry.id, col, columns, photograph, object3d, again, view]);
 
   // The key that was pressed leaves with its view. For a reader on the keyboard
   // the focus goes to the key that leads back, once the new view stands.
-  const byKeyboard = useRef(false);
-  useEffect(() => {
-    const note = (event: Event) => { byKeyboard.current = event.type === "keydown"; };
-    window.addEventListener("keydown", note, true);
-    window.addEventListener("pointerdown", note, true);
-    return () => { window.removeEventListener("keydown", note, true); window.removeEventListener("pointerdown", note, true); };
-  }, []);
-  const view = object3d ? "object" : photograph ? "photograph" : "text";
-  const lastView = useRef(view);
   useEffect(() => {
     if (lastView.current === view) return;
     lastView.current = view;
-    if (!byKeyboard.current) return;
+    if (!byKeyboard) return;
     let timer = 0, tries = 0;
     const carry = () => {
       if (document.activeElement && document.activeElement !== document.body) return;
@@ -236,30 +285,15 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
     return () => clearTimeout(timer);
   }, [view]);
 
-  // A word near the bottom of the page can open a long note below the fold. In
-  // the margin the note is raised to fit, so the text stays where it is. Under
-  // the line, the page moves just enough to show the note's first lines.
+  // A word near the bottom of the page can open a long note below the fold. The
+  // page then moves just enough to show the note's first lines.
   useLayoutEffect(() => {
-    if (!sel) return;
-    function show(opening: boolean) {
-      const pane = textPane();
-      const card = body.current?.querySelector<HTMLElement>(".scroll-row.active .st-card");
-      if (!pane || !card) return;
-      card.style.removeProperty("--raise");
-      const frame = pane.getBoundingClientRect(), note = card.getBoundingClientRect();
-      if (window.getComputedStyle(card).position === "absolute") {
-        const raise = Math.min(note.bottom + 20 - frame.bottom, note.top - frame.top - 12);
-        if (raise > 0) card.style.setProperty("--raise", `${Math.round(raise)}px`);
-      } else if (opening) {
-        const overflow = note.top + Math.min(note.height, 200, frame.height / 2) - frame.bottom;
-        if (overflow > 0) pane.scrollBy({ top: overflow + 12 });
-      }
-    }
-    show(true);
-    const refit = () => show(false);
-    window.addEventListener("resize", refit);
-    return () => window.removeEventListener("resize", refit);
-  }, [sel, english, sources]);
+    const pane = textPane(), card = sel && body.current?.querySelector<HTMLElement>(".st-card");
+    if (!pane || !card) return;
+    const frame = pane.getBoundingClientRect(), note = card.getBoundingClientRect();
+    const overflow = note.top + Math.min(note.height, 200, frame.height / 2) - frame.bottom;
+    if (overflow > 0) pane.scrollBy({ top: overflow + 12 });
+  }, [sel]);
 
   if (failed) return <div className="scroll-view"><p className="scroll-status" role="alert"><Reload>The text of the scroll could not load.</Reload></p></div>;
   if (!data || !columns) return <div className="scroll-view"><p className="scroll-status" role="status">Loading the text of the scroll…</p></div>;
@@ -278,28 +312,58 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
   // The note a selected word opens also belongs to a phrase in the translation.
   const open = new Set(!sel ? [] : sel.note ? [sel.note] : notesFor(sel.line, sel.word!));
 
-  function pick(id: string) {
-    // An entry can start in the previous column. Stay on the line that was picked.
-    setChosen({ entry: id, col });
+  // On a wide window the chosen entry is set as a page, in the column it begins in.
+  const paged = wide && col === entryCol;
+  function pick(id: string, from: HTMLElement, word = false) {
+    // An entry can start in the previous column. A page holds all of its lines;
+    // without one, stay on the line that was picked. A picked word leads there itself.
+    const start = ROMAN.indexOf(data!.entries[id][0].ref.split(" ")[0]), to = wide ? start : col;
+    setChosen({ entry: id, col: to });
     setSel(null);
-    fromScroll.current = id !== entry.id;
+    fromScroll.current = (id !== entry.id || to !== col) && (word || to === col);
+    if (to === col) keep(from, `[data-starts="${id}"]`);
     onEntry(id);
   }
+  const branches = col === entryCol && ["31", "49"].includes(entry.id) && <ReaderBranches key={entry.id} entryId={entry.id} open={entry.id === "49" && siloam?.reading ? true : undefined}/>;
   function heading({ id, continued, midLine }: Head) {
     const e = byId[id]; if (!e) return null;
     const here = id === entry.id;
-    const teach = teaching && id === (owners.has(entry.id) ? entry.id : rows[0].owner.find(Boolean));
+    const teach = teaching && !paged && id === (owners.has(entry.id) ? entry.id : rows[0].owner.find(Boolean));
     return <Fragment key={`h-${id}`}>
       <div className="scroll-head">
-        <h2><button type="button" data-starts={continued ? undefined : id} className={`scroll-entry ${here ? "selected" : ""}`} aria-current={here ? "true" : undefined} title={continued ? `Continued from ${e.lines.split("-")[0]}` : midLine ? "Begins in the middle of this line" : undefined} onClick={() => pick(id)}>
+        <h2><button type="button" data-starts={continued ? undefined : id} className={`scroll-entry ${here ? "selected" : ""}`} aria-current={here ? "true" : undefined} title={continued ? `Continued from ${e.lines.split("-")[0]}` : midLine ? "Begins in the middle of this line" : undefined} onClick={event => pick(id, event.currentTarget)}>
           <span className="reader-entry-label">Entry <span className="entry-number">{id}</span>{continued && <> continued</>}</span>
           <span className="entry-text"><strong>{e.title}</strong></span>
           <span className="reader-entry-lines">{e.lines.replace(/\s*-\s*/g, "–")}</span>
         </button></h2>
         {teach && <p className={`reader-hint ${sel || instructed ? "read" : ""}`}>Select a Hebrew word for its parts and the editions’ readings. A dotted line marks a word with a note.</p>}
       </div>
-      {here && col === entryCol && ["31", "49"].includes(id) && <ReaderBranches key={id} entryId={id} open={id === "49" && siloam?.reading ? true : undefined}/>}
+      {here && branches}
     </Fragment>;
+  }
+
+  function row(r: Row, from = 0, to = r.w.length) {
+    return <div className={`scroll-row ${r.owner.includes(entry.id) && !paged ? "in-entry" : ""} ${sel?.line === r.ref && !paged ? "active" : ""}`}>
+      <span className="scroll-no"><span className="sr-only">Line {r.ref.split(" ")[0]} </span>{r.no}</span>
+      <p className="scroll-he" lang="he" dir="rtl">{r.w.map((w, i) => {
+        if (i < from || i >= to) return null;
+        const key = `${r.ref}#${i}`;
+        const cls = ["st-w", w.n != null ? "st-num" : "", w.greek ? "st-greek" : "", notesFor(r.ref, i).length ? "has-note" : "", marked.has(key) ? "on" : ""].filter(Boolean).join(" ");
+        const mid = i > from && r.owner[i] !== r.owner[i - 1];
+        return <Fragment key={i}>{i > from && " "}{mid && <><span className="scroll-mid" title={`Entry ${r.owner[i]} begins here`}>Entry {r.owner[i]}</span>{" "}</>}<button type="button" data-word={key} className={cls} aria-label={w.n != null ? `numeral ${w.n}` : plain(w)} aria-pressed={marked.has(key) || undefined} onClick={event => {
+          if (sel?.line === r.ref && sel.word === i) return setSel(null);
+          if (wide || r.owner[i] && r.owner[i] !== entry.id) pick(r.owner[i], event.currentTarget, true);
+          select({ line: r.ref, word: i }, event.currentTarget);
+        }}>{w.n != null ? <>{w.n}{w.h.length > 0 && <> <Segments w={w}/></>}</> : <Segments w={w}/>}</button></Fragment>;
+      })}</p>
+      <p className="scroll-en" hidden={!english}><Translation tr={ownLine({ ...r, from, to }).tr} on={note => sel?.line === r.ref && open.has(note)} onPhrase={(note, phrase) => {
+        if (sel?.note === note) return setSel(null);
+        const owner = data!.notes[note].entry || r.owner[from];
+        if (wide) pick(owner, phrase, true);
+        select({ line: r.ref, note }, phrase);
+      }}/></p>
+      {sel?.line === r.ref && !wide && <ReadingCard data={data!} line={r} sel={sel} notesFor={notesFor} lineWords={lineWords} onClose={closeNote}/>}
+    </div>;
   }
 
   const owners = new Set(rows.flatMap(r => r.owner));
@@ -312,7 +376,8 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
     <button type="button" className="at-link" onClick={() => onInspect("sources")}>Passage sources</button>
     <button type="button" className="at-link" onClick={() => onInspect("compare")}>View proposed locations</button>
   </nav>;
-  return <div className={`scroll-view reading-desk ${english ? "with-english" : ""} ${sources ? "with-sources" : ""}`}>
+  return <div className={`scroll-view reading-desk ${english ? "with-english" : ""} ${sources ? "with-sources" : ""} ${paged ? "with-page" : ""}`}>
+    <p className="sr-only" role="status">{said}</p>
     <header className="scroll-heading reader-bar" aria-label="Scroll reader tools">
       <div className="reader-columns">
         <button type="button" className="reader-step" aria-label="Previous column" title={col > 0 ? `Column ${ROMAN[col - 1]}` : undefined} aria-disabled={col === 0} onClick={() => { if (col > 0) chooseColumn(col - 1); }}><ChevronLeft size={20} aria-hidden="true"/></button>
@@ -337,7 +402,7 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
     </header>
     <div className="reader-desk-body">
       <aside ref={sourcePanel} id="reader-image-sources" className="reader-desk-image" hidden={!sources} aria-label="Original image and coverage">
-        <p className="reader-transcription-source">3Q15 · Edition-based transcription in modern Hebrew type. Select a word for its parts and readings.</p>
+        <p className="reader-transcription-source">3Q15 · Edition-based transcription in modern Hebrew type.</p>
         {/* Lead with what exists: the photograph for entries 29–31, the research links for the rest. */}
         {!hasPhotograph && research}
         {hasPhotograph ? <section className="reader-desk-photograph">
@@ -364,24 +429,17 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
       </aside>
       <div className="scroll-body" ref={body} onKeyDown={leaveNote}>
         <div className="copper-sheet">
-          {rows.map(r => <Fragment key={r.ref}>
-            {heads[r.ref].map(heading)}
-            <div className={`scroll-row ${r.owner.includes(entry.id) ? "in-entry" : ""} ${sel?.line === r.ref ? "active" : ""}`}>
-              <span className="scroll-no"><span className="sr-only">Line {r.ref.split(" ")[0]} </span>{r.no}</span>
-              <p className="scroll-he" lang="he" dir="rtl">{r.w.map((w, i) => {
-                const key = `${r.ref}#${i}`;
-                const cls = ["st-w", w.n != null ? "st-num" : "", w.greek ? "st-greek" : "", notesFor(r.ref, i).length ? "has-note" : "", marked.has(key) ? "on" : ""].filter(Boolean).join(" ");
-                const mid = i > 0 && r.owner[i] !== r.owner[i - 1];
-                return <Fragment key={i}>{i > 0 && " "}{mid && <><span className="scroll-mid" title={`Entry ${r.owner[i]} begins here`}>Entry {r.owner[i]}</span>{" "}</>}<button type="button" className={cls} aria-label={w.n != null ? `numeral ${w.n}` : plain(w)} aria-pressed={marked.has(key) || undefined} onClick={event => {
-                  if (sel?.line === r.ref && sel.word === i) return setSel(null);
-                  if (r.owner[i] && r.owner[i] !== entry.id) pick(r.owner[i]);
-                  select({ line: r.ref, word: i }, event.currentTarget);
-                }}>{w.n != null ? <>{w.n}{w.h.length > 0 && <> <Segments w={w}/></>}</> : <Segments w={w}/>}</button></Fragment>;
-              })}</p>
-              <p className="scroll-en" hidden={!english}><Translation tr={r.tr} on={note => sel?.line === r.ref && open.has(note)} onPhrase={(note, from) => sel?.note === note ? setSel(null) : select({ line: r.ref, note }, from)}/></p>
-              {sel?.line === r.ref && <ReadingCard data={data} line={r} sel={sel} notesFor={notesFor} lineWords={lineWords} onClose={closeNote}/>}
-            </div>
-          </Fragment>)}
+          {rows.map(r => {
+            const from = paged ? r.owner.indexOf(entry.id) : -1, to = r.owner.lastIndexOf(entry.id) + 1;
+            if (from < 0) return <Fragment key={r.ref}>{heads[r.ref].map(heading)}{row(r)}</Fragment>;
+            // The page takes the entry's own words. What else the line holds stays with its own entry.
+            return <Fragment key={r.ref}>
+              {from > 0 && row(r, 0, from)}
+              {r === rows.find(x => x.owner.includes(entry.id)) && <EntryPage key={entry.id} data={data} entry={entry} english={english} sel={sel} teach={teaching && !instructed}
+                onSelect={select} onClose={closeNote} notesFor={notesFor} lineWords={lineWords}>{branches}</EntryPage>}
+              {to < r.w.length && <>{heads[r.ref].filter(h => h.id !== entry.id).map(heading)}{row(r, to)}</>}
+            </Fragment>;
+          })}
           <footer className="reader-foot">
             <div className="reader-turn">
               {col > 0 && <button type="button" className="at-key" onClick={() => turnTo(col - 1)}><ChevronLeft size={16} aria-hidden="true"/>Column {ROMAN[col - 1]}</button>}
