@@ -178,7 +178,7 @@ for(const [name,list] of Object.entries(styles)){
   const css=list.map(file=>`/* ${file} */\n`+read(join(app,file)).replace(/url\((['"]?)\.\/(fonts|textures)\/([^'")]+)\1\)/g,(_,q,dir,file)=>{
    // As in the Vite build, the smallest pictures travel inside the stylesheet.
    const bytes=readFileSync(join(app,dir,file));
-   if(dir==='textures'&&bytes.length<=4096)return `url("data:image/webp;base64,${bytes.toString('base64')}")`;
+   if(dir==='textures'&&bytes.length<=4096)return `url("data:image/${file.endsWith('.svg')?'svg+xml':'webp'};base64,${bytes.toString('base64')}")`;
    media.add(dir+'/'+file);return `url("${UI}${dir}/${file}")`;
   })).join('\n');
   // Expand nesting and check the syntax, but keep the rules readable for review.
