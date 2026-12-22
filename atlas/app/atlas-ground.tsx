@@ -42,7 +42,8 @@ export default function GroundView({place,entry,places,onPlace}:Props){
   // Everything the photograph holds is in the frame, so a drag or wheel may scroll the sheet instead.
   // The frame's own rules take a pixel at each edge.
   const whole=maxX<=2&&maxY<=2;
-  const streetUrl=place?.lat!=null&&place.lon!=null?`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${place.lat}%2C${place.lon}`:null;
+  // An area has no spot to stand on in Street View.
+  const streetUrl=place?.lat!=null&&place.lon!=null&&place.locationStatus!=="regional"?`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${place.lat}%2C${place.lon}`:null;
   const image=(s:Scene,thumb=false)=>{const src=thumb?s.thumb??s.src:s.src;return /^https?:/.test(src)?src:`${base}${src}`;};
 
   useEffect(()=>{
@@ -50,7 +51,8 @@ export default function GroundView({place,entry,places,onPlace}:Props){
     const observer=new ResizeObserver(([r])=>setSize({width:r.contentRect.width,height:r.contentRect.height}));
     observer.observe(element);return()=>observer.disconnect();
   },[scene]);
-  function choosePhoto(index:number){setPhotoIndex(index);setZoom(1);setOffset({x:0,y:0});setActive(placeScenes[index]?.highlights[0]?.id??"");setImageState("loading")}
+  // The photograph on show does not load a second time.
+  function choosePhoto(index:number){setPhotoIndex(index);setZoom(1);setOffset({x:0,y:0});setActive(placeScenes[index]?.highlights[0]?.id??"");if(placeScenes[index]!==scene)setImageState("loading")}
   // Zoom about a point given from the middle of the frame, or about the middle.
   function changeZoom(value:number,at:Point={x:0,y:0}){const next=clamp(value,minimumZoom,4),k=next/zoom;setZoom(next);setOffset({x:(panX-at.x)*k+at.x,y:(panY-at.y)*k+at.y})}
   function reset(){setZoom(1);setOffset({x:0,y:0})}
@@ -123,7 +125,7 @@ export default function GroundView({place,entry,places,onPlace}:Props){
         <button aria-pressed={open} onClick={()=>selectFeature(h)}><span>{index+1}</span>{h.label}</button>
         {open&&<p className="feature-reading" aria-live="polite"><b>{h.entryIds.includes(entry.id)?`Compare with entry ${entry.id}`:"Visible landscape context"}</b> {h.note}</p>}
       </div>;})}</div>}
-    </>:<div className="ground-empty"><p>This candidate has no photograph in the atlas yet.</p>{place?.lat==null&&<p>This proposal has no defensible coordinate for a Street View search.</p>}</div>}
+    </>:<div className="ground-empty"><p>This candidate has no photograph in the atlas yet.</p>{place?.lat==null&&<p>{place?.locationStatus==="withheld"?"The Atlas does not show where this place is.":"This proposal has no defensible coordinate for a Street View search."}</p>}</div>}
     {streetUrl&&<p className="street-view-link"><a className="at-link" href={streetUrl} target="_blank" rel="noreferrer">Open nearby Google Street View <ExternalLink size={13}/></a> <span>Coverage may be absent or some distance from the site.</span></p>}
     {!scene&&<div className="scene-shortcuts" role="group" aria-label="Places with photographs"><h3>Places with photographs</h3>{photographedPlaces.filter(id=>places.some(p=>p.id===id)).map(id=><button key={id} onClick={()=>onPlace(id)}>{places.find(p=>p.id===id)?.shortName}</button>)}</div>}
   </section>;

@@ -56,9 +56,10 @@ assert(map.includes('window.addEventListener("keydown",close)'));
 assert(map.includes('window.removeEventListener("keydown",close)'));
 assert(map.includes('event.key!=="Escape"'));
 // Focus returns to the control that opened a sheet.
-assert(map.includes('opener.current=openPanel==="layers"||openPanel==="history"?[".flow-layers"]:[`[data-tab=${openPanel}]`];'));
+assert(map.includes('opener.current=openPanel==="layers"||spread?[".flow-layers"]:[`[data-tab=${openPanel}]`];'));
 assert(map.includes('if(handBack.current||lost)focusFirst(opener.current);'));
-for(const label of ['Zoom in','Zoom out','Return to map overview','Reset north','Map layers'])assert(map.includes(`aria-label="${label}"`),label);
+for(const label of ['Zoom in','Zoom out','Return to map overview','Map layers'])assert(map.includes(`aria-label="${label}"`),label);
+assert(readFileSync(new URL('../app/atlas-light.tsx',import.meta.url),'utf8').includes('aria-label="Reset north"'),'Reset north');
 // The map has one main stylesheet.
 assert(map.includes('import "./atlas-map-surface.css";'));
 for(const name of ['mobile','clean','workflow','revamp','unified','map-cartography','map-unified','terrain','explore'])

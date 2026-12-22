@@ -118,6 +118,14 @@
   margin-top: -4px;
   transform: rotate(225deg);
 }
+/* Beside open photographs the list starts at the left end of the strip and stops short of them. */
+.map-surface:has(.walk-references) .flow-walk-help {
+  position: static;
+}
+.map-surface:has(.walk-references) .walk-keyboard-help {
+  left: 0;
+  max-width: max(15rem, 50vw - 66px);
+}
 .walk-keyboard-help {
   position: absolute;
   bottom: calc(100% + 10px);

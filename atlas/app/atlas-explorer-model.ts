@@ -23,6 +23,8 @@ export type ExplorerState = {
  explicitPlace?: boolean;
  siloamReading?: SiloamReading; siloamSubject?: SiloamSubject;
  inspection?:InspectionView|null;
+ /** The 3D view, seen from the air. */
+ air?: boolean;
  camera?: Camera; viewport?: Viewport; photoViewport?: Viewport; scrollTop?: number; scrollColumn?: number;
 };
 export const initialExplorer: ExplorerState = { entryId: "21", placeId: "kh_qumran", mode: "site", planId: "qumran-settlement", featureId: null, siteView: "plan", scrollPhoto: false, workbench: null, recordId: null };
@@ -40,6 +42,7 @@ export function explorerHash(s: ExplorerState) {
   if(s.siloamSubject)params.set("subject",s.siloamSubject);
   if(s.mode==="scroll" && s.featureId && sitePlans.find(p=>p.id==="siloam-receiver")?.features.some(f=>f.id===s.featureId)) params.set("feature",s.featureId);
  }
+ if(s.mode==="3d"&&s.air)params.set("view","air");
  if(s.inspection){params.set('inspect',s.inspection);if(s.recordId)params.set('record',s.recordId);}
  const query=params.toString();
  return base+(query&&'?'+query);
@@ -51,12 +54,13 @@ export function explorerFromHash(hash: string, primaryPlace: (id: string) => str
   const parts=hash.split("?");if(parts.length!==2)return null;
   const params=new URLSearchParams(parts[1]);
   const keys=[...params.keys()],placeId=params.get("place"),inspection=params.get('inspect'),record=params.get('record');
-  if(!keys.length||new Set(keys).size!==keys.length||keys.some(key=>!['place','inspect','record','reading','subject','feature'].includes(key)))return null;
+  if(!keys.length||new Set(keys).size!==keys.length||keys.some(key=>!['place','inspect','record','reading','subject','feature','view'].includes(key)))return null;
   if(params.has('place')&&(!placeId||!atlasData.places.some((place:{id:string})=>place.id===placeId)))return null;
   if(params.has('inspect')&&!isInspectionView(inspection))return null;
   if(params.has('record')&&(!inspection||!record))return null;
   const parsed=explorerFromHash(parts[0],primaryPlace);
   if(!parsed)return null;
+  if(params.has("view")&&(params.get("view")!=="air"||parsed.mode!=="3d"))return null;
   const reading=params.get("reading"),subject=params.get("subject"),feature=params.get("feature");
   if(params.has("reading") && (!isSiloamReading(reading) || parsed.entryId!=="49" || (placeId && placeId!=="jer_siloam") || !(parsed.mode==="scroll" || (parsed.mode==="site" && parsed.planId==="siloam-receiver")))) return null;
   if(params.has("subject") && (!reading || !isSiloamSubject(subject)))return null;
@@ -68,7 +72,7 @@ export function explorerFromHash(hash: string, primaryPlace: (id: string) => str
     atlasData.entries.some(e=>e.id===parsed.entryId&&e.candidates.some(c=>c.placeId===placeId&&c.status!=="eliminated"));
   if(!reading&&!inspection&&!alternateModel&&!["2d","3d","landscape","dossier","ground","scroll"].includes(parsed.mode))return null;
   if(placeId&&parsed.mode==='site'&&!sitePlans.find(plan=>plan.id===parsed.planId)?.placeIds.includes(placeId))return null;
-  return {...parsed,...(isSiloamReading(reading)?{siloamReading:reading}:{}),...(isSiloamSubject(subject)?{siloamSubject:subject}:{}),...(feature?{featureId:feature}:{}),...(placeId?{placeId,explicitPlace:true,planId:parsed.mode==='site'?parsed.planId:plansForPlace(placeId)[0]?.id??null}:{}),inspection:isInspectionView(inspection)?inspection:null,recordId:record};
+  return {...parsed,...(isSiloamReading(reading)?{siloamReading:reading}:{}),...(isSiloamSubject(subject)?{siloamSubject:subject}:{}),...(feature?{featureId:feature}:{}),...(params.has("view")?{air:true}:{}),...(placeId?{placeId,explicitPlace:true,planId:parsed.mode==='site'?parsed.planId:plansForPlace(placeId)[0]?.id??null}:{}),inspection:isInspectionView(inspection)?inspection:null,recordId:record};
  }
  const overview=hash.match(/^#entry-((?:[1-9]|[1-5]\d|60|12a))\/site$/);
  if(overview)return archaeologyForPlace(overview[1],primaryPlace(overview[1]));
