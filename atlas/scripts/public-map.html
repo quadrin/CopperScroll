@@ -60,7 +60,7 @@ function render(){
   get('name').textContent=p?.label??'Unplaced entry';
   get('location').textContent=(p?{public:'Published site anchor',regional:'Regional locator',withheld:'Location withheld',unresolved:'Location unresolved'}[p.state]:'Location unresolved')+(p?.reason?' · '+p.reason:'');
   get('rating').textContent=c?[c.label,c.components+' (reading/place/feature/date)',c.decision?'Eliminated for this entry · '+c.decision:''].filter(Boolean).join(' · '):'No adopted candidate.';
-  get('note').textContent=[row.note,row.dispute].filter(Boolean).join(' ');
+  get('note').textContent=row.note;
   get('survey').textContent=(p?.extent==null?'No historical anchor audited for this comparison.':p.extent?'Historical anchor intersects a source extent.':'Historical anchor falls outside the indexed extents.')+' The 19 November ASI screen tagged '+row.tags+' of 210 descriptions for E'+row.entry+'. Tags can overlap and supply no site identification.';
   const panel=get('model');panel.replaceChildren();panel.dataset.model=c?.model?.id??'';
   if(!c?.model){panel.textContent='3D site view unavailable for this comparison.';return;}
