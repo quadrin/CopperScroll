@@ -152,7 +152,7 @@
   cursor: pointer;
 }
 .scroll-3d-viewer button:focus-visible, .scroll-3d-viewer a:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
-.scroll-3d-viewer button:disabled { opacity: .4; cursor: default; }
+.scroll-3d-viewer button[aria-disabled=true] { opacity: .4; cursor: default; }
 .scroll-3d-viewer-close { top: 12px; right: 12px; }
 .scroll-3d-viewer-prev { top: 50%; left: 12px; }
 .scroll-3d-viewer-next { top: 50%; right: 12px; }

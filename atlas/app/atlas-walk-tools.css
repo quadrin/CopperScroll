@@ -457,6 +457,20 @@
 .walk-reference-toggle:hover {
   background: linear-gradient(#387363, #225145);
 }
+/* A narrow window: the photographs show only their number, as on a touch screen. */
+@media (max-width: 640px) {
+  .walk-reference-toggle > span {
+    display: none;
+  }
+  .map-surface:has(.walk-reference-toggle) .walk-head {
+    max-width: calc(100% - 106px);
+  }
+  .walk-head .map-site-caption {
+    gap: 0;
+    padding: 0 .8rem;
+    line-height: 1.25;
+  }
+}
 .walk-references,
 .photo-view-panel {
   top: 14px;

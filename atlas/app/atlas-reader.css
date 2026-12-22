@@ -50,8 +50,8 @@
   height: 44px;
   color: var(--ink-2);
 }
-.reading-desk .reader-step:hover:not(:disabled) { color: var(--ink); background: var(--sheet-2); }
-.reading-desk .reader-step:disabled { opacity: .35; }
+.reading-desk .reader-step:hover:not([aria-disabled=true]) { color: var(--ink); background: var(--sheet-2); }
+.reading-desk .reader-step[aria-disabled=true] { opacity: .35; }
 .reading-desk .reader-column {
   position: relative;
   display: flex;
