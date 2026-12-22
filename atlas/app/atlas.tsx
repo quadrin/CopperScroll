@@ -2,7 +2,6 @@
 import { defaultCandidate } from "./atlas-selection";
 import SiloamNavigation from "./atlas-siloam-navigation";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import "./atlas-workflow.css";
 import AtlasMap from "./atlas-map";
 import AtlasSiteNav, { type SearchTarget } from "./atlas-site-nav";
 import ContextSheet from './atlas-context-sheet';
@@ -10,10 +9,6 @@ import {contextHash,type InspectionView} from './atlas-context-routes';
 import data from "./atlas-data.json";
 import { explorerFromHash, explorerHash, initialExplorer, archaeologyForPlace, plansForPlace, sitePlans, type ExplorerState, type Camera } from "./atlas-explorer-model";
 import type { Entry, Place } from "./atlas-types";
-import "./atlas-revamp.css";
-import "./atlas-unified.css";
-import "./atlas-clean.css";
-import "./atlas-map-cartography.css";
 const entries = data.entries as Entry[];
 const places = data.places as Place[];
 const visibleIds = places.map(p=>p.id);
@@ -38,7 +33,7 @@ export function AtlasRoute({hash}:{hash:string}){
   window.location.replace(contextHash(entryId,routeInspection??'dossier',placeId,routeRecord));
  },[legacyDossier,entryId,routePlace,explicitPlace,routeInspection,routeRecord]);
  if(legacyDossier)return <main className="atlas-startup" aria-live="polite">Opening site evidence…</main>;
- if(!route)return <main><AtlasSiteNav entry="25" active="map"/><section className="atlas-route-error"><h1>This atlas view is unavailable.</h1><p>The link does not match an entry, site plan or saved view. Choose a section above to continue.</p><a href="#entry-21/2d">Open map</a><a href="#entry-25/scroll">Open scroll</a></section></main>;
+ if(!route)return <main><AtlasSiteNav entry="25" active="map" missing/><section className="atlas-route-error"><h1>This atlas view is unavailable.</h1><p>The link does not match an entry, site plan or saved view. Choose a section above to continue.</p><a href="#entry-21/2d">Open map</a><a href="#entry-25/scroll">Open scroll</a></section></main>;
  return <Atlas/>;
 }
 
@@ -51,6 +46,7 @@ export default function Atlas(){
  const [state,setState] = useState<HistoryState>(()=>{if(typeof window==="undefined")return initialExplorer;const saved=window.history.state?.atlas;if(saved&&window.history.state.atlasVersion!==2&&["2d","3d"].includes(saved.mode))return automaticSelection(archaeologyForPlace(saved.entryId,saved.placeId));return saved&&explorerHash(saved)===location.hash?automaticSelection(saved):explorerFromHash(location.hash,primaryPlace)??initialExplorer});
  const current=useRef(state);
  const [depth,setDepth]=useState(()=>typeof window!=="undefined"&&window.history.state?.atlasVersion===2&&explorerHash(state)===location.hash?window.history.state.atlasDepth??0:0);
+ const steps=useRef(depth);
  const [mapRestore,setMapRestore]=useState<{camera?:Camera;nonce:number}>(()=>({camera:state.camera,nonce:0}));
  const [focusNonce,setFocusNonce]=useState(0);
  const entry=entries.find(e=>e.id===state.entryId)??entries[0];
@@ -65,24 +61,33 @@ export default function Atlas(){
  const navigate=useCallback((patch:Partial<HistoryState>,replace=false)=>{
   const prev=current.current;
   const next={...prev,...patch};
+  // A camera belongs to the place it was set for.
+  if(next.placeId!==prev.placeId&&!patch.camera)next.camera=undefined;
   if(explorerHash(next)===explorerHash(prev)&&JSON.stringify(next)===JSON.stringify(prev))return;
   const h=window.history.state;
   window.history.replaceState({...h,atlas:prev,atlasDepth:h?.atlasDepth??0,atlasVersion:2},"",location.href);
   const nextDepth=replace?h?.atlasDepth??0:(h?.atlasDepth??0)+1;
   window.history[replace?"replaceState":"pushState"]({atlas:next,atlasDepth:nextDepth,atlasVersion:2},"",explorerHash(next));
-  current.current=next;setState(next);setDepth(nextDepth);
+  current.current=next;setState(next);steps.current=nextDepth;setDepth(nextDepth);
   if(next.entryId!==prev.entryId||next.placeId!==prev.placeId)setFocusNonce(n=>n+1);
   if(next.mode!==prev.mode||next.scrollPhoto!==prev.scrollPhoto||next.scroll3d!==prev.scroll3d)window.dispatchEvent(new Event("atlas:modechange"));
  },[]);
  useEffect(()=>{
   const existing=window.history.state;
   if(!existing?.atlas||existing.atlasVersion!==2||explorerHash(existing.atlas)!==location.hash)window.history.replaceState({atlas:current.current,atlasDepth:0,atlasVersion:2},"",explorerHash(current.current));
-  function restore(){
+  // One change of address arrives as two events. By the second, the map may have
+  // saved the camera it is about to leave, which must not come back.
+  let handled="";
+  function restore(event:Event){
+   if(event.type==="hashchange"&&handled===location.href){handled="";return;}
+   handled=event.type==="popstate"?location.href:"";
    const h=window.history.state;
    const restored=h?.atlas&&explorerHash(h.atlas)===location.hash?automaticSelection(h.atlas):explorerFromHash(location.hash,primaryPlace);
    if(!restored)return;
-   if(!h?.atlas)window.history.replaceState({atlas:restored,atlasDepth:0,atlasVersion:2},"",location.href);
-   current.current=restored;setState(restored);setDepth(h?.atlasDepth??0);setMapRestore(old=>({camera:restored.camera,nonce:old.nonce+1}));
+   // A link followed inside the atlas is a step like any other: Back returns from it.
+   steps.current=h?.atlas?h.atlasDepth??0:steps.current+1;
+   if(!h?.atlas)window.history.replaceState({atlas:restored,atlasDepth:steps.current,atlasVersion:2},"",location.href);
+   current.current=restored;setState(restored);setDepth(steps.current);setMapRestore(old=>({camera:restored.camera,nonce:old.nonce+1}));
   }
   window.addEventListener("popstate",restore);window.addEventListener("hashchange",restore);
   return()=>{window.removeEventListener("popstate",restore);window.removeEventListener("hashchange",restore)};
@@ -133,6 +138,7 @@ export default function Atlas(){
   <a className="skip-link" href="#explore-surface" onClick={event=>{event.preventDefault();document.getElementById("explore-surface")?.focus();}}>Skip to exploration</a>
   <AtlasSiteNav entry={entry.id} active={['scroll','scene'].includes(state.mode)?'scroll':'map'} record={state.recordId} place={state.placeId} onSelect={openResult}/>
   <div id="explore-surface" tabIndex={-1} className="unified-surface">
+   <h1 className="sr-only">{state.workbench?'Feature workbench':['scroll','scene'].includes(state.mode)?'Scroll':'Map'}, entry {entry.id}</h1>
    {state.workbench?<Suspense fallback={<p>Opening research tools…</p>}><Workbench moduleId={state.workbench} onModule={id=>navigate({workbench:id})} onClose={back}/></Suspense>:<>
     <AtlasMap onChoose={chooseEntry} onBack={canBack?back:undefined} representation={state.representation} planId={plan?.id} featureId={state.featureId} onFeature={id=>navigate({featureId:id})} onPlan={id=>navigate({planId:id,featureId:null})} entry={entry} places={places} entries={entries} focusId={state.placeId} focusNonce={focusNonce} visibleIds={visibleIds} mode={state.mode} onMode={changeMode} onPlace={choosePlace} onEntry={selectScrollEntry} mobileView="map" onText={()=>read()}
      onExploreSite={()=>exploreCandidate()} onCamera={camera=>saveSnapshot({camera})} restoreCamera={mapRestore.camera} restoreNonce={mapRestore.nonce}

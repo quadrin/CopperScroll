@@ -37,7 +37,7 @@ const nav=compile('../app/atlas-navigation.ts');
 const contextRoutes=compile('../app/atlas-context-routes.ts');
 const siloamReading=compile('../app/atlas-siloam-reading.ts');
 const siloamNav=compile('../app/atlas-siloam-navigation.tsx','',{'./atlas-siloam-reading':siloamReading});
-const siteNav=compile('../app/atlas-site-nav.tsx','',{'./atlas-view-options.json':JSON.parse(readFileSync(new URL('../app/atlas-view-options.json',import.meta.url))),'./atlas-navigation':nav,'./atlas-context-routes':contextRoutes,'./atlas-siloam-navigation':siloamNav});
+const siteNav=compile('../app/atlas-site-nav.tsx','',{'./atlas-boundary':compile('../app/atlas-boundary.tsx'),'./atlas-view-options.json':JSON.parse(readFileSync(new URL('../app/atlas-view-options.json',import.meta.url))),'./atlas-navigation':nav,'./atlas-context-routes':contextRoutes,'./atlas-siloam-navigation':siloamNav});
 const components=compile('../app/atlas-kb.tsx','',{'./atlas-kb-model':model,'./atlas-kb-filters-model':filters});
 const render=(c,props)=>renderToStaticMarkup(createElement(c,props));
 const onSelect=()=>{};

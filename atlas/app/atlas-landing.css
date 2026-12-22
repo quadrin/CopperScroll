@@ -1,71 +1,156 @@
-.copper-reader .landing-skip{position:fixed;left:12px;top:-160px;z-index:1000;padding:10px 16px;background:#fff;color:#153b35}
-.copper-reader .landing-skip:focus{top:10px}
-.copper-reader #copper-credit{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap;margin:0}
-.copper-reader{background:#191915;color:#f3ebd8;font:16px/1.5 Georgia,serif;min-height:100vh}
-.copper-reader *{box-sizing:border-box}
-.copper-reader main{max-width:none;width:100%;margin:0;padding:0;--nav-height:64px}
-.copper-reader .atlas-site-nav{position:sticky;top:0;z-index:100}
-
-.copper-reader .atlas-site-nav.landing-header{
-  --atlas-copper:#f5c684;
-  color:#fff3d9;
-  background:linear-gradient(180deg,#4c736a 0,#31554c 7%,#204840 40%,#153b35 88%,#0c2722 100%);
-  box-shadow:inset 0 1px #93ad99,inset 0 -2px #101f1c,0 2px 0 #ad824c,0 7px 16px #180e0a88;
-  border-bottom:1px solid #9b845c;
+/* The home page is one sheet of copper that scrolls out from under the header.
+   Only the window's worth is drawn, on a canvas that stays in place. */
+.copper-reader{
+  min-height:100vh;
+  background:#5d3a26;
+  color:var(--ink);
 }
-.copper-reader .atlas-site-nav .atlas-site-brand{
-  font:740 clamp(1.05rem,1.7vw,1.5rem)/1.1 Newsreader,Georgia,serif;
-  letter-spacing:.026em;font-variant:small-caps;text-shadow:0 2px 1px #081d18;
+.landing-skip{
+  position:fixed;left:12px;top:-160px;z-index:1000;
+  padding:12px 16px;background:var(--sheet);color:var(--ink);
 }
-.copper-reader .atlas-site-brand svg{color:#edc287;filter:drop-shadow(0 2px 1px #102f27)}
-.copper-reader .atlas-site-nav>nav a,.copper-reader .atlas-site-nav summary,.copper-reader .atlas-search-trigger{color:#fff3d9}
-.copper-reader .atlas-site-nav>nav a:hover,.copper-reader .atlas-site-nav summary:hover,.copper-reader .atlas-search-trigger:hover{color:#ffd08b}
-.copper-reader .atlas-research-menu>div{color:#29251f;--atlas-copper:#844720}
-.copper-reader .atlas-search-trigger kbd{background:#143832;color:#fff3d9;border-color:#85a096}
-
-/* Scroll one continuous document underneath the sticky navigation. Only the
-   current viewport needs a drawing buffer, even on the longest phone layout. */
-.copper-reader .manuscript{position:relative;min-height:100vh;background:#5f3822}
+.landing-skip:focus{top:10px}
+.copper-reader .atlas-site-nav{position:fixed;inset:0 0 auto}
+.copper-reader .manuscript{
+  position:relative;
+  min-height:100vh;
+  /* The same metal as a still picture: shown while the canvas starts, and
+     under the letters where WebGL is missing. */
+  background:#8a5a3c url('./textures/sheet.webp') 50% 0/1024px;
+}
 .manuscript .metal{
-  display:block;position:sticky;top:var(--nav-height);width:100%;max-width:none;
-  height:calc(100vh - var(--nav-height));height:calc(100dvh - var(--nav-height));
+  display:block;position:sticky;top:0;
+  width:100%;height:100vh;
+  opacity:0;transition:opacity .5s var(--ease);
   touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
   -webkit-tap-highlight-color:transparent;
 }
+.manuscript .metal[data-ready]{opacity:1}
+.manuscript .metal.flat{margin-top:-100vh;opacity:1;pointer-events:none}
+.manuscript .metal.failed{opacity:0}
 .manuscript .metal:focus{outline:none}
-.manuscript .metal:focus-visible{outline:2px solid #ffecb8;outline-offset:-3px}
-@media(max-width:760px){
-  .copper-reader .atlas-site-nav .atlas-site-brand{font-size:1.05rem;gap:5px;letter-spacing:0}
-}
-@media(max-width:359px){
-  .copper-reader .atlas-site-nav .atlas-site-brand{font-size:.96rem}
-}
+.manuscript .metal:focus-visible,.manuscript .metal.failed:focus-visible+.flat{outline:3px solid var(--lamp);outline-offset:-5px}
+@media(prefers-reduced-motion:reduce){.manuscript .metal{transition:none}}
 
-/* The only foreground content on the copper appears on activation. */
+/* A reading is a slip of the same sheet every other page is printed on. */
 .manuscript .translation{
-  position:fixed;z-index:12;display:flex;flex-wrap:wrap;align-items:center;gap:0 .8rem;
-  width:max-content;max-width:min(92vw,34rem);padding:.32rem .4rem .2rem .8rem;
+  position:fixed;z-index:12;left:0;top:0;
+  --slip:36rem;width:max-content;max-width:min(var(--slip),calc(100vw - 110px));
   overflow:auto;overscroll-behavior:contain;
-  border:1px solid #dbba84b3;border-radius:5px;
-  background:#132e29;color:#fff6df;box-shadow:0 3px 13px #150a045c;
+  padding:6px 6px 6px 18px;
+  border-radius:var(--corner);
+  background:var(--sheet);color:var(--ink);
+  box-shadow:0 1px 0 #fff8 inset,0 2px 3px #1a0a0459,0 14px 34px #1a0a0473;
   user-select:text;-webkit-user-select:text;
 }
-.manuscript .translation .english{min-width:0;overflow-wrap:anywhere;font:500 clamp(1.08rem,1.4vw,1.25rem)/1.35 Newsreader,Georgia,serif;padding:.18rem .2rem 0 0}
-.manuscript .translation .translation-actions{display:flex;align-items:center;margin-left:auto;gap:.12rem;flex-shrink:0}
-.manuscript .translation button{
-  display:inline-flex;align-items:center;justify-content:center;
-  color:#ffda9e;font:600 .875rem/1.2 'DM Sans',Arial,sans-serif;
-  min-height:38px;padding:.38rem .45rem;border:0;border-radius:3px;
-  background:none;cursor:pointer;
+.manuscript .translation[data-point]{overflow:visible}
+.manuscript .translation[data-point]::before{
+  content:'';position:absolute;left:var(--point);width:15px;height:15px;
+  margin-left:-7.5px;background:inherit;transform:rotate(45deg);
 }
-.manuscript .translation button:hover{background:#ffffff17}
-.manuscript .translation button:focus-visible{outline:2px solid #fff1c5;outline-offset:-2px}
-.manuscript .translation .dismiss{min-width:38px;color:#f8e9d0}
-.manuscript .translation.complete{display:block;padding:.8rem .94rem .15rem}
-.manuscript .translation.complete .translation-actions{justify-content:flex-end;margin-right:-.4rem}
-@media(max-width:640px){
-  .manuscript .translation{gap:0 .5rem;padding:.25rem .2rem .12rem .5rem}
-  .manuscript .translation .translation-actions{gap:0}
-  .manuscript .translation button{min-height:40px;padding-inline:.28rem}
-  .manuscript .translation .dismiss{min-width:40px}
+.manuscript .translation[data-at=under]::before{top:-6px}
+.manuscript .translation[data-at=above]::before{bottom:-6px}
+/* On phones the close key takes the corner, and the first line makes room for it. */
+.translation:is([data-at=beside],[data-at=edge]) .translation-actions{position:static}
+.translation:is([data-at=beside],[data-at=edge]) .dismiss{position:absolute;top:2px;right:2px}
+.translation:is([data-at=beside],[data-at=edge]) .english::before{content:'';float:right;width:32px;height:1.2em}
+/* One word and its actions share a line, so the row below stays readable. A long
+   dictionary entry goes above its actions, in a slip as wide as its text. */
+.manuscript .translation:not(.complete){--slip:52rem;display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
+.manuscript .translation.stacked{--slip:36rem;display:block}
+.translation .english{margin:0;font-size:1.4375rem;line-height:1.28;font-weight:500;text-wrap:pretty}
+.manuscript .translation.complete{padding:14px 8px 4px 20px}
+.translation.complete .english{padding-right:12px;font-size:1.375rem;line-height:1.42;font-weight:400}
+.translation.complete[data-at=beside] .english{font-size:1.25rem}
+.translation .english em{color:var(--ink-2)}
+.translation-note{margin:8px 0 0;color:var(--ink-2);font-size:var(--t-note);line-height:1.4}
+.translation-actions{display:flex;flex-wrap:wrap;align-items:center;flex:1 1 auto;gap:0 18px;position:relative}
+.translation-actions :is(a,button){
+  display:inline-flex;align-items:center;min-height:40px;padding:0;
+  border:0;background:none;color:var(--copper);cursor:pointer;
+  font:inherit;font-size:var(--t-ui);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;
+}
+.translation-actions .mode{font-weight:600}
+.translation-actions a{color:var(--ink-2)}
+@media(hover:hover){.translation-actions :is(a,button):hover{color:var(--ink);text-decoration-thickness:2px}}
+.translation-actions .dismiss{
+  justify-content:center;min-width:40px;margin-left:auto;color:var(--ink-2);text-decoration:none;
+}
+
+/* Twelve columns, top to bottom, in the empty margin left of the text. */
+.copper-columns{
+  /* Between the header and the label, which a docked reading lifts. */
+  position:fixed;z-index:8;left:0;top:calc((100svh + var(--nav-h) - var(--dock,0px) - 46px)/2);transform:translateY(-50%);
+  max-height:calc(100svh - var(--nav-h) - var(--dock,0px) - 52px);overflow-y:auto;scrollbar-width:none;
+  display:grid;
+  padding:7px 0;
+  background:linear-gradient(90deg,#0d231de8,#12302ae0);
+  box-shadow:0 1px 0 #ffffff24 inset,0 8px 22px #1a0a0480;
+  border-radius:0 var(--corner) var(--corner) 0;
+}
+.copper-columns button{
+  width:44px;height:min(32px,(100svh - var(--nav-h) - var(--dock,0px) - 74px)/12);min-height:24px;padding:0;
+  border:0;background:none;color:var(--on-patina);cursor:pointer;
+  font:inherit;font-size:.9375rem;font-weight:500;
+}
+@media(hover:hover){.copper-columns button:hover{background:#ffffff1c}}
+.copper-columns button[aria-current]{
+  color:var(--on-copper);font-weight:700;
+  background:var(--key-copper);box-shadow:var(--key-copper-edge);
+}
+.copper-columns button:focus-visible{outline:2px solid var(--lamp);outline-offset:-2px}
+
+/* Said plainly from the first screen: this is a drawing, not the object. A
+   reading docked at the bottom of a phone lifts it instead of hiding it. */
+.copper-credit{
+  position:fixed;z-index:7;left:0;bottom:var(--dock,0px);
+  max-width:min(30rem,100vw);
+  background:#0f2923e8;color:var(--on-patina);
+  font-size:var(--t-note);line-height:1.5;
+  border-radius:0 var(--corner) 0 0;
+}
+/* Opened, it is long enough to reach the columns. */
+.copper-credit[open]{z-index:9;background:#0f2923}
+.copper-credit summary{display:flex;align-items:center;gap:.8em;padding:7px 14px 8px;list-style:none;cursor:pointer}
+.copper-credit summary::-webkit-details-marker{display:none}
+.copper-credit summary::after{
+  content:'';flex:none;width:7px;height:7px;margin-top:4px;
+  border:solid;border-width:1.5px 0 0 1.5px;opacity:.75;transform:rotate(45deg);transition:transform .18s var(--ease)
+}
+.copper-credit[open] summary::after{transform:translateY(-4px) rotate(225deg)}
+@media(hover:hover){.copper-credit summary:hover{color:var(--lamp)}}
+.copper-credit summary:focus-visible{outline:2px solid var(--lamp);outline-offset:-4px}
+.copper-credit p{margin:0;padding:0 16px 14px}
+
+@media(pointer:coarse){
+  .copper-columns button{height:min(44px,(100svh - var(--nav-h) - var(--dock,0px) - 74px)/12)}
+  .translation-actions :is(a,button){min-height:44px}
+  .translation-actions .dismiss{min-width:44px}
+  .copper-credit summary{padding-block:12px}
+}
+/* A phone held upright. The script lays the text out by the same rule. */
+@media(max-width:699.98px) and (max-aspect-ratio:115/100){
+  .copper-columns button{font-size:var(--t-note)}
+  .manuscript .translation{
+    left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:min(58vh,24rem);
+    padding:14px 10px calc(4px + env(safe-area-inset-bottom)) 20px;border-radius:0;
+    box-shadow:0 -1px 0 #1a0a0440,0 -14px 34px #1a0a0466;
+  }
+  /* A phone has no margin to spare, so the label shows at both ends of the scroll. */
+  .copper-credit{transition:opacity .2s,visibility .2s}
+  /* An open sentence needs the height. The label returns when it closes. */
+  .manuscript:is([data-midway],:has(.translation.complete)) .copper-credit:not([open]){opacity:0;visibility:hidden}
+}
+/* A phone on its side: two short runs of six keep the targets large. */
+@media(max-height:480px){
+  .copper-columns{top:calc(50svh + var(--nav-h)/2);max-height:none;grid-auto-flow:column;grid-template-rows:repeat(6,auto)}
+  .copper-columns button{width:44px;height:min(44px,(100svh - var(--nav-h) - 60px)/6)}
+  .copper-credit{left:88px;border-radius:var(--corner) var(--corner) 0 0}
+  /* No height for both: the label returns when the reading closes. */
+  .manuscript:has(.translation:is([data-at=beside],[data-at=edge])) .copper-credit:not([open]){visibility:hidden}
+}
+@media(max-width:699.98px) and (max-aspect-ratio:115/100) and (prefers-reduced-motion:no-preference){
+  .manuscript .translation{animation:reading-rise .2s var(--ease)}
+  @keyframes reading-rise{from{transform:translateY(24px);opacity:0}}
 }

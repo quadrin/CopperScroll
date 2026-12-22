@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { ChevronLeft, ChevronRight, Focus, Minus, Plus, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { Fragment, useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, Focus, Minus, Plus, RotateCcw } from "lucide-react";
 import photo from "./atlas-photo-data.json";
+import { Reload } from "./atlas-boundary";
 import { plain, ReadingCard, Segments, useScrollText } from "./atlas-text";
 import ReaderBranches from "./atlas-reader-branches";
 import { photoTarget, wordOwner } from "./atlas-reader-model";
@@ -143,50 +144,85 @@ export default function PhotoReader({ entryId, onEntry, onText, onUnavailable }:
 
   if (data && photoTarget(data, entryId).entryId !== entryId) return <div className="reader-reader reader-original-desk"><p className="scroll-status" role="status">Entry {entryId} has no aligned photograph. Opening its full text…</p></div>;
 
+  const legend = <p className="reader-legend"><span><i/>visible groove</span> <span><i className="legend-dashed"/>radiograph-supported</span></p>;
+  const version = layer.id === "photo" ? "Original photograph" : `${layer.label} · computed`;
   return <div className="reader-reader reader-original-desk">
-    <header className="reader-head"><div><span className="small-caps">{layer.id === "photo" ? "Original photograph" : `${layer.label} · computed`} · Jordan Museum</span><h2>{photo.title}</h2><span className="reader-context">Entry {owner ?? "…"} · {item.line}</span></div><div className="reader-head-actions"><button className="reader-text-button" onClick={onText}>Full text</button><details className="reader-image-tools"><summary><SlidersHorizontal size={14}/>Image tools</summary><div className="reader-tools-panel">
-        <div className="reader-controls" aria-label="Photograph controls">
-          <button onClick={() => zoom(1.3)} aria-label="Zoom out"><Minus size={17}/></button><button onClick={() => zoom(1 / 1.3)} aria-label="Zoom in"><Plus size={17}/></button><button onClick={() => setView(START)} aria-label="Reset photograph view"><RotateCcw size={16}/></button><button onClick={() => focus()} aria-label="Focus selected word"><Focus size={17}/></button>
-          <span>{Math.round(START.width / view.width * 100)}%</span>
-        </div>
-        <label className="reader-view-choice">Image version<select aria-label="Image version" value={layer.id} onChange={e => chooseView(e.target.value)}>{[...photo.views].sort((a, b) => Number(b.id === "photo") - Number(a.id === "photo")).map(v => <option key={v.id} value={v.id}>{v.id === "photo" ? "Original photograph" : `${v.label} · computed`}</option>)}</select></label>
-        <p className="reader-view-description">{viewDescriptions[layer.id]}</p>
-        <div className="reader-options"><label><input type="checkbox" checked={tracing} onChange={e => setTracing(e.target.checked)}/>Provisional tracing</label><label className="reader-opacity">Trace opacity<input type="range" min=".15" max="1" step=".05" value={opacity} onChange={e => setOpacity(+e.target.value)}/></label></div>
-        <button className="reader-hold-photo" aria-pressed={original} onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); setOriginal(true); }} onPointerUp={() => setOriginal(false)} onPointerCancel={() => setOriginal(false)} onLostPointerCapture={() => setOriginal(false)} onKeyDown={e => { if (e.key === " " || e.key === "Enter") setOriginal(true); }} onKeyUp={() => setOriginal(false)} onBlur={() => setOriginal(false)}>Hold for original photo</button>
-        <p className="reader-tool-hint">Drag to pan · scroll or pinch to zoom. Use the arrow keys to move between words.</p>
-      </div></details></div></header>
+    <header className="reader-bar">
+      <h2>{photo.title}</h2>
+      <button type="button" className="reader-leave" aria-label="Full text" onClick={onText}>Full text<ArrowRight size={16} aria-hidden="true"/></button>
+    </header>
     <div className="reader-workspace">
-      <section className="reader-stage" aria-label="Photograph with word tracings">
-        <svg ref={svg} className="reader-canvas" data-view={layer.id} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} preserveAspectRatio="xMidYMid meet" aria-label={`Copper Scroll strip 13, ${layer.label.toLowerCase()} view. Select an outlined word; drag to pan or scroll to zoom.`} tabIndex={0}
-          onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end}
-          onDoubleClick={() => zoom(.65)} onKeyDown={e => {
-            if (["ArrowRight", "ArrowLeft", "+", "=", "-", "0", " "].includes(e.key)) e.preventDefault();
-            if (e.key === "ArrowRight") next(-1); if (e.key === "ArrowLeft") next(1);
-            if (e.key === "+" || e.key === "=") zoom(.8); if (e.key === "-") zoom(1.25); if (e.key === "0") setView(START); if (e.key === " ") setOriginal(true);
-          }} onKeyUp={e => { if (e.key === " ") setOriginal(false); }} onBlur={() => setOriginal(false)}>
-          <image key={`${layer.id}-${retry}`} href={`${base}${layer.image}`} x={0} y={0} width={photo.width} height={photo.height} onLoad={() => setImageState("loaded")} onError={() => setImageState("failed")}/>
-          {original && layer.image !== photo.image && <image href={`${base}${photo.image}`} x={0} y={0} width={photo.width} height={photo.height}/>}
-          {!original && imageState === "loaded" && photo.words.map((w, i) => <g key={w.id} className={`reader-word ${i === selected ? "selected" : ""}`} data-word-id={w.id}>
-            <rect x={w.box[0]} y={w.box[1]} width={w.box[2]} height={w.box[3]} rx={9} className="reader-hit" vectorEffect="non-scaling-stroke"/>
-            {i === selected && tracing && <g className="reader-trace" opacity={opacity} pointerEvents="none">{w.paths.map((d, j) => <g key={`${w.id}-${j}`}><path d={d} className="trace-shadow"/><path d={d} className="trace-line" pathLength={1}/></g>)}{w.inferred.map((d, j) => <g key={`${w.id}-i${j}`}><path d={d} className="trace-shadow trace-inferred"/><path d={d} className="trace-line trace-inferred"/></g>)}</g>}
-          </g>)}
-        </svg>
-        {imageState === "loading" && <div className="reader-loading" role="status">Loading the {layer.id === "photo" ? "photograph" : `${layer.label.toLowerCase()} image`}…</div>}
-        {imageState === "failed" && <div className="reader-loading" role="alert">The image could not load.<button onClick={() => { setImageState("loading"); setRetry(v => v + 1); }}>Retry</button></div>}
-      </section>
-      <aside className="reader-reading" aria-label="Selected word interpretation">
-        <div className="reader-word-nav"><button onClick={() => next(-1)} aria-label="Previous mapped word"><ChevronLeft size={16}/></button><select aria-label="Choose a mapped word" value={selected} onChange={e => pick(+e.target.value, true)}>{photo.words.map((w, i) => <option key={w.id} value={i}>{lineWords[w.line]?.[w.word] ? plain(lineWords[w.line][w.word]) : "…"} · {w.line}</option>)}</select><button onClick={() => next(1)} aria-label="Next mapped word"><ChevronRight size={16}/></button></div>
-        {failed ? <p>The text could not load. Reload to retry.</p> : !data || !word || !line ? <p role="status">Loading the reading…</p> : <>
-          <div className="reader-modern" lang="he" dir="rtl"><Segments w={word}/></div>
-          <p className="reader-gloss">{word.m?.map(m => data.gloss[m[1]]).filter(Boolean).join(" · ") || plain(word)}</p>
-          <div className="reader-line-context"><span className="reader-label">{item.line}</span><p className="reader-line-he" dir="rtl" lang="he">{line.w.map((w, i) => <span key={i} className={i === item.word ? "active" : ""}>{w.n ?? plain(w)} </span>)}</p>
-          <p className="reader-translation">{line.tr.map(s => typeof s === "string" ? s : s[0]).join("")}</p>
+      <div className="reader-plate">
+        <section className="reader-stage" aria-label="Photograph with word tracings">
+          <svg ref={svg} className="reader-canvas" data-view={layer.id} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} preserveAspectRatio="xMidYMid meet" aria-label={`Copper Scroll strip 13, ${layer.label.toLowerCase()} view. Select an outlined word; drag to pan or scroll to zoom.`} tabIndex={0}
+            onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end}
+            onDoubleClick={() => zoom(.65)} onKeyDown={e => {
+              if (["ArrowRight", "ArrowLeft", "+", "=", "-", "0", " "].includes(e.key)) e.preventDefault();
+              if (e.key === "ArrowRight") next(-1); if (e.key === "ArrowLeft") next(1);
+              if (e.key === "+" || e.key === "=") zoom(.8); if (e.key === "-") zoom(1.25); if (e.key === "0") setView(START); if (e.key === " ") setOriginal(true);
+            }} onKeyUp={e => { if (e.key === " ") setOriginal(false); }} onBlur={() => setOriginal(false)}>
+            {imageState !== "failed" && <image key={`${layer.id}-${retry}`} href={`${base}${layer.image}`} x={0} y={0} width={photo.width} height={photo.height} onLoad={() => setImageState("loaded")} onError={() => setImageState("failed")}/>}
+            {original && layer.image !== photo.image && <image href={`${base}${photo.image}`} x={0} y={0} width={photo.width} height={photo.height}/>}
+            {!original && imageState === "loaded" && photo.words.map((w, i) => <g key={w.id} className={`reader-word ${i === selected ? "selected" : ""}`} data-word-id={w.id}>
+              <rect x={w.box[0]} y={w.box[1]} width={w.box[2]} height={w.box[3]} rx={2} className="reader-hit" vectorEffect="non-scaling-stroke"/>
+              {i === selected && tracing && <g className="reader-trace" opacity={opacity} pointerEvents="none">{w.paths.map((d, j) => <g key={`${w.id}-${j}`}><path d={d} className="trace-shadow"/><path d={d} className="trace-line" pathLength={1}/></g>)}{w.inferred.map((d, j) => <g key={`${w.id}-i${j}`}><path d={d} className="trace-shadow trace-inferred"/><path d={d} className="trace-line trace-inferred"/></g>)}</g>}
+            </g>)}
+          </svg>
+          {imageState === "loading" && <p className="reader-loading" role="status">Loading the {layer.id === "photo" ? "photograph" : `${layer.label.toLowerCase()} image`}…</p>}
+          {imageState === "failed" && <p className="reader-loading" role="alert">The image could not load. <button type="button" className="at-key" onClick={() => { setImageState("loading"); setRetry(v => v + 1); }}>Retry</button></p>}
+          <div className="reader-controls" role="group" aria-label="Photograph controls">
+            <button type="button" onClick={() => zoom(1.3)} aria-label="Zoom out"><Minus size={18} aria-hidden="true"/></button>
+            <button type="button" onClick={() => zoom(1 / 1.3)} aria-label="Zoom in"><Plus size={18} aria-hidden="true"/></button>
+            <button type="button" onClick={() => setView(START)} aria-label="Reset photograph view"><RotateCcw size={17} aria-hidden="true"/></button>
+            <button type="button" onClick={() => focus()} aria-label="Focus selected word"><Focus size={18} aria-hidden="true"/></button>
+            <span>{Math.round(START.width / view.width * 100)}%</span>
           </div>
-          {owner && ["31", "49"].includes(owner) && <details className="reader-disclosure" key={owner}><summary>Compare readings</summary><ReaderBranches entryId={owner}/></details>}
-          <details className="reader-disclosure"><summary>Lettering &amp; tracing</summary><p className="reader-provisional">Provisional tracing</p><p className="reader-legend"><span className="legend-solid"/>visible groove <span className="legend-dashed"/>radiograph-supported</p><p className="reader-note">{item.note}</p><ReadingCard data={data} line={line} sel={{ line: item.line, word: item.word }} notesFor={notesFor} lineWords={lineWords} onClose={() => {}}/></details>
+        </section>
+        <p className="reader-plate-caption"><strong>{version}</strong> · Jordan Museum. <a href={photo.source} target="_blank" rel="noreferrer">{photo.author}</a>, 2020 · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a></p>
+        <details className="at-group reader-image-tools">
+          <summary>Image tools{tracing && <span className="at-value">Provisional tracing on</span>}</summary>
+          <div className="reader-tools">
+            <div className="reader-view-choice">
+              <label>Image version<select className="at-field" aria-label="Image version" value={layer.id} onChange={e => chooseView(e.target.value)}>{[...photo.views].sort((a, b) => Number(b.id === "photo") - Number(a.id === "photo")).map(v => <option key={v.id} value={v.id}>{v.id === "photo" ? "Original photograph" : `${v.label} · computed`}</option>)}</select></label>
+              <p className="at-note">{viewDescriptions[layer.id]}</p>
+              <button type="button" className="at-key reader-hold-photo" aria-pressed={original} onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); setOriginal(true); }} onPointerUp={() => setOriginal(false)} onPointerCancel={() => setOriginal(false)} onLostPointerCapture={() => setOriginal(false)} onKeyDown={e => { if (e.key === " " || e.key === "Enter") setOriginal(true); }} onKeyUp={() => setOriginal(false)} onBlur={() => setOriginal(false)}>Hold for original photo</button>
+            </div>
+            <div className="reader-trace-choice">
+              <label className="at-check"><input type="checkbox" checked={tracing} onChange={e => setTracing(e.target.checked)}/>Provisional tracing</label>
+              <label className="reader-opacity">Trace opacity<input type="range" min=".15" max="1" step=".05" value={opacity} onChange={e => setOpacity(+e.target.value)}/></label>
+              {legend}
+            </div>
+            <p className="at-note">Drag to pan · scroll or pinch to zoom. Use the arrow keys to move between words.</p>
+          </div>
+        </details>
+      </div>
+      <aside className="reader-reading" aria-label="Selected word interpretation">
+        <div className="reader-word-nav">
+          <button type="button" className="at-key" onClick={() => next(-1)} aria-label="Previous mapped word"><ChevronLeft size={18} aria-hidden="true"/></button>
+          <select className="at-field" aria-label="Choose a mapped word" value={selected} onChange={e => pick(+e.target.value, true)}>{photo.words.map((w, i) => <option key={w.id} value={i}>{lineWords[w.line]?.[w.word] ? plain(lineWords[w.line][w.word]) : "…"} · {w.line}</option>)}</select>
+          <button type="button" className="at-key" onClick={() => next(1)} aria-label="Next mapped word"><ChevronRight size={18} aria-hidden="true"/></button>
+        </div>
+        {failed ? <p role="alert"><Reload>The text could not load.</Reload></p> : !data || !word || !line ? <p role="status">Loading the reading…</p> : <>
+          <ReadingCard data={data} line={line} sel={{ line: item.line, word: item.word }} notesFor={notesFor} lineWords={lineWords}>
+            <div className="reader-line-context">
+              <p className="reader-context">Entry {owner ?? "…"} · {item.line}</p>
+              <p className="reader-line-he" dir="rtl" lang="he">{line.w.map((w, i) => <Fragment key={i}>{i > 0 && " "}<span className={i === item.word ? "active" : undefined}>{w.n ?? <Segments w={w}/>}</span></Fragment>)}</p>
+              <p className="reader-translation">{line.tr.map(s => typeof s === "string" ? s : s[0]).join("")}</p>
+            </div>
+          </ReadingCard>
+          {owner && ["31", "49"].includes(owner) && <ReaderBranches key={owner} entryId={owner}/>}
+          <details className="at-group"><summary>Lettering &amp; tracing</summary>
+            <p><strong>Provisional tracing.</strong> {item.note}</p>
+            {legend}
+          </details>
         </>}
+        <details className="at-group"><summary>Sources &amp; coverage</summary>
+          <p><strong>{layer.id === "photo" ? "Original photograph." : "Computed photograph transform."}</strong> {viewDescriptions[layer.id]} Eight mapped words in VII 7–11; the rest of the surface is unaligned. Solid strokes follow grooves visible in the photograph; dashed strokes are supported by the separately published radiograph.</p>
+          <p>The Grooves and Relief images and the tracings are derived from the photograph and use the same licence.</p>
+          <p>{photo.alignmentReference} A facsimile photographs a copy; it is not the original metal. Grooves and Relief are computed transforms of the museum photograph, not X-rays or infrared images. {photo.imageProcessing}</p>
+          <p>Hebrew: Abegg / ETCBC, CC BY-NC 4.0. Translation and edition summaries: this project. Tracings are provisional, not a diplomatic transcription.</p>
+        </details>
       </aside>
     </div>
-    <footer className="reader-credit"><p><a href={photo.source} target="_blank" rel="noreferrer">{photo.author}</a>, 2020 · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a></p><details className="reader-source-details"><summary>Sources &amp; coverage</summary><div className="reader-source-content"><p><strong>{layer.id === "photo" ? "Original photograph." : "Computed photograph transform."}</strong> {viewDescriptions[layer.id]} Eight mapped words in VII 7–11; the rest of the surface is unaligned. Solid strokes follow grooves visible in the photograph; dashed strokes are supported by the separately published radiograph.</p><p>The Grooves and Relief images and the tracings are derived from the photograph and use the same licence.</p><p>{photo.alignmentReference} A facsimile photographs a copy; it is not the original metal. Grooves and Relief are computed transforms of the museum photograph, not X-rays or infrared images. {photo.imageProcessing}</p><p>Hebrew: Abegg / ETCBC, CC BY-NC 4.0. Translation and edition summaries: this project. Tracings are provisional, not a diplomatic transcription.</p></div></details></footer>
   </div>;
 }

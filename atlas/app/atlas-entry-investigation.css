@@ -1,186 +1,474 @@
-/* One continuous stage; artwork and reading occupy separate, stable rows. */
-.entry-investigation {
-  position: relative;
+/* Following Entry 25: one stage, its picture and its sentence in fixed rows. */
+.entry-investigation{
+  position:relative;
   /* Chapter links and reverse navigation both use this uniform distance. */
-  height: calc((var(--investigation-beats) * .58 + 1) * 100svh);
-  background: var(--story-paper);
+  height:calc((var(--investigation-beats)*.58 + 1)*100svh);
+  background:var(--sheet);
 }
-.investigation-sticky {
-  --reading-height: clamp(124px, 16svh, 154px);
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  display: grid;
-  grid-template-rows: minmax(0,1fr) var(--reading-height);
-  gap: clamp(16px, 2.5svh, 28px);
-  padding: 54px max(28px,5vw) max(30px, env(safe-area-inset-bottom));
-  overflow: hidden;
+.investigation-sticky{
+  position:sticky;
+  top:0;
+  display:grid;
+  grid-template-rows:minmax(0,1fr) var(--reading);
+  gap:var(--reading-gap);
+  height:100svh;
+  padding:var(--plate-top) var(--plate-side) var(--reading-foot);
+  overflow:hidden;
 }
-.entry-investigation[data-reflection=true] .investigation-sticky { --reading-height: 162px; }
-.investigation-art{position:relative;min-height:0;width:100%;max-width:1500px;justify-self:center;container-type:size;overflow:hidden}
+.investigation-art{
+  position:relative;
+  justify-self:center;
+  width:100%;
+  max-width:1500px;
+  min-height:0;
+  overflow:hidden;
+  container-type:size;
+}
 .investigation-art-layer{position:absolute;inset:0;display:grid;place-items:center;min-height:0}
-.investigation-art-layer>*{height:100%;width:100%;min-height:0;max-height:100%}
-.investigation-reading {
-  width: min(1020px,100%);
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-}
-.investigation-phrase{margin-bottom:10px}
-.investigation-hebrew{font:normal clamp(23px,2.6vw,36px)/1.25 'Times New Roman',serif;color:#99613b;margin:0}
-.investigation-caption, .investigation-static-caption {
-  margin: 0;
-  color: var(--story-ink);
-  font: normal clamp(23px,2.75vw,38px)/1.32 var(--story-serif,Georgia,serif);
-  letter-spacing: -.018em;
-  text-wrap: balance;
-}
-.entry-investigation[data-reflection=true] .investigation-caption,
-.entry-investigation-static [data-reflection=true] .investigation-static-caption {
-  font-size: clamp(21px,2.4vw,33px);
-  line-height: 1.4;
-}
-.investigation-passage{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;text-align:center}
-.investigation-column-locator{width:100%;height:100%;max-width:1060px}
-.investigation-radiographs{height:100%;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:0}
-.investigation-radiographs img{height:100%;width:auto;max-width:calc((100% - 24px)/3);min-width:0;object-fit:contain}
-.investigation-passage-text{width:min(900px,100%)}
-.investigation-source-label{display:block;color:#82725b;font:normal clamp(14px,1.4vw,19px)/1.5 Georgia,serif;margin-bottom:22px}
-.investigation-passage-text p{margin:0;font:normal min(4.8cqw,8.6cqh,40px)/1.35 'Times New Roman',serif;color:#523b26;white-space:nowrap}
-.investigation-translation .investigation-passage-text p{font-family:Georgia,serif;font-size:clamp(22px,2.8vw,38px);line-height:1.5;color:var(--story-ink)}
-.investigation-cave-wrap{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
-.investigation-cave{width:100%;height:100%;max-width:1060px;overflow:visible}
-.investigation-svg-label{font:21px Georgia,serif;fill:#815c39;paint-order:stroke;stroke:var(--story-paper);stroke-width:3px;stroke-linejoin:round}
-.investigation-svg-note{font:17px Georgia,serif;fill:#7a796b;paint-order:stroke;stroke:var(--story-paper);stroke-width:3px;stroke-linejoin:round}
-.investigation-map{position:relative;min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
-.investigation-map .story-regional-map{width:100%;height:100%}
-/* The offline drawing has no WebGL resize observer. Keep its regional anchors
-   proportional when a static reader rotates the screen. */
-.investigation-map .story-regional-map:has(.story-regional-fallback) {
-  place-self: center;
-  width: min(100%, 200cqh);
-  height: min(100%, max(288px,50cqw));
-}
-.story-regional-fallback~.story-regional-pin { left: 48% !important; top: 30% !important; }
-.story-regional-fallback~[data-site="Twin Cave"] { left: 63% !important; top: 67% !important; }
-@container (max-width:460px) {
-  .investigation-map .story-regional-fallback { scale: 1.2; }
-}
-@container (max-height:268px) {
-  .investigation-map .story-pin-content { top: -20px; }
-  .investigation-map .story-pin-content>svg { width: 15px; height: 20px; }
-  /* Put this northern label above its marker to clear the Qumran label. */
-  .story-regional-fallback~[data-site="IV/11"] .story-pin-content { top: auto; bottom: 0; }
-  .story-regional-fallback~[data-site="IV/11"] .story-pin-content>svg { order: 1; }
-}
-.investigation-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px);align-items:stretch;width:100%;max-width:1350px;min-height:0}
-.investigation-comparison figure{display:grid;grid-template-rows:minmax(0,1fr) 55px;min-height:0;margin:0;gap:12px;min-width:0}
-.investigation-evidence-image{display:grid;place-items:center;min-height:0;min-width:0;color:inherit}
-.investigation-evidence-image>svg{width:100%;height:100%;max-height:100%;object-fit:contain}
-.investigation-comparison figcaption{text-align:center;display:flex;flex-direction:column;justify-content:center;font:normal clamp(18px,2vw,26px)/1.3 Georgia,serif}
-.investigation-comparison figcaption strong{font-weight:normal}
-.investigation-comparison figcaption>span{color:#82725b;font-size:14px;margin-top:2px}
-.investigation-public-locator{display:grid;place-items:center;height:100%;min-height:0;text-align:center}
-.investigation-public-locator svg{width:100%;height:100%;min-height:0}
-.investigation-public-locator text{font:22px Georgia,serif;fill:#68452d}
-.investigation-public-locator span{font:13px Georgia,serif;color:#7a796b}
-.investigation-further{max-width:820px;margin:12px auto 24px;padding:22px 28px;color:#505e4f;font:17px/1.65 var(--story-serif,Georgia,serif)}
-.investigation-further summary{cursor:pointer;color:var(--story-ink);padding:12px 0}
-.investigation-further p{margin:20px 0}.investigation-further a{color:inherit}
-.entry-investigation-static>article{max-width:1400px;margin:0 auto;padding:36px 6vw;text-align:center;scroll-margin-top:54px}
-.investigation-static-art{height:52svh;min-height:300px;max-height:560px;margin-bottom:22px;display:grid;place-items:center;container-type:size}
-.investigation-static-art>*{width:100%;height:100%;min-height:0}
-.entry-investigation-static .investigation-hebrew{margin:15px 0}
-.investigation-static-caption{max-width:1000px;margin:auto}
-@media (max-width:700px) {
-  .investigation-sticky {
-    --reading-height: 142px;
-    padding: 52px 18px max(24px,env(safe-area-inset-bottom));
-    gap: 16px;
-  }
-  .entry-investigation[data-reflection=true] .investigation-sticky { --reading-height: 188px; }
-  .investigation-phrase { margin-bottom: 8px; }
-  .investigation-hebrew { font-size: clamp(21px,6.2vw,26px); line-height: 1.2; }
-  .investigation-caption,.investigation-static-caption { font-size: clamp(21px,6.1vw,26px); }
-  .entry-investigation[data-reflection=true] .investigation-caption,
-  .entry-investigation-static [data-reflection=true] .investigation-static-caption {
-    font-size: clamp(19px,5.55vw,23px);
-    line-height: 1.35;
-  }
-  .investigation-source-label { font-size: 14px; margin-bottom: 18px; }
-  .investigation-passage-text p { font-size: min(6.5cqw,8.6cqh,30px); line-height: 1.45; }
-  .investigation-radiographs { gap: 5px; }
-  .investigation-radiographs img { max-width: calc((100% - 10px)/3); }
-  .entry-investigation-static>article { padding: 26px 18px; }
-  .investigation-static-art { height: 44svh; }
-}
-@media (max-width:700px) and (min-height:501px) {
-  .investigation-cave { width: 155%; max-width: none; transform: scale(var(--cave-zoom)) translateX(var(--cave-pan)); }
-  .investigation-svg-label { font-size: 31px; stroke-width: 5px; }
-  .investigation-column-locator text { font-size: 28px; }
-  .investigation-comparison { grid-template-columns: 1fr; grid-template-rows: repeat(3,minmax(0,1fr)); gap: 12px; max-width: 560px; }
-  .investigation-comparison figure { grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); grid-template-rows: minmax(0,1fr); gap: 16px; }
-  .investigation-comparison figcaption { text-align: left; font-size: clamp(18px,5.2vw,22px); }
-  .investigation-comparison figcaption>span { font-size: 13px; }
-  .investigation-public-locator text { font-size: 40px; }
-}
-@media (max-height:650px) {
-  .investigation-sticky { --reading-height: 108px; gap: 12px; padding-inline: 16px; padding-bottom: 16px; }
-  .investigation-caption { font-size: 21px; line-height: 1.3; }
-  .investigation-phrase { margin-bottom: 5px; }
-  .investigation-hebrew { font-size: 22px; }
-  .investigation-source-label { font-size: 12px; margin-bottom: 10px; }
-  .investigation-passage-text p { font-size: min(6.1cqw,8.6cqh,28px); line-height: 1.3; }
-}
-@media (max-height:650px) and (min-width:701px),
-       (max-height:500px) and (min-width:460px) {
-  .investigation-sticky { --reading-height: 92px; }
-  .entry-investigation[data-reflection=true] .investigation-sticky { --reading-height: 105px; }
-  .entry-investigation[data-reflection=true] .investigation-caption { font-size: clamp(16px,2.6vw,21px); line-height: 1.3; }
-  .investigation-comparison figure { grid-template-rows: minmax(0,1fr) 35px; gap: 6px; }
-  .investigation-comparison figcaption { font-size: 16px; line-height: 1.1; }
-  .investigation-comparison figcaption>span { font-size: 11px; }
-}
-@media (max-height:440px) {
-  .investigation-sticky { gap: 10px; padding: 44px 14px 10px; }
-  .investigation-phrase { margin-bottom: 2px; }
-  .investigation-hebrew, .investigation-caption { font-size: 18px; }
-  .investigation-svg-label { font-size: 37px; stroke-width: 6px; }
-  .investigation-column-locator text { font-size: 24px; }
-  .investigation-public-locator text { font-size: 38px; }
-}
-@media (max-height:500px) and (min-width:460px) {
-  .entry-investigation-static>article { padding-block: 14px 14svh; }
-  .investigation-static-art { height: 46svh; min-height: 140px; margin-bottom: 14px; }
-  .entry-investigation-static .investigation-hebrew { margin-block: 8px; }
-  .investigation-static-caption, .entry-investigation-static [data-reflection=true] .investigation-static-caption {
-    font-size: 18px;
-    line-height: 1.35;
-  }
+.investigation-art-layer>*{width:100%;height:100%;min-height:0;max-height:100%}
+.investigation-reading{width:var(--measure);margin-inline:auto;text-align:center}
+.investigation-phrase{margin-bottom:.35rem}
+.investigation-hebrew{
+  margin:0;
+  color:var(--copper);
+  font:500 var(--phrase)/1.15 var(--atlas-text);
+  word-spacing:0;
 }
 
-.intro-reflection-art{width:100%;height:100%;max-width:1100px}
-.intro-atlas-overview{position:relative;display:grid;grid-template-rows:minmax(0,1fr) 50px;min-height:0;overflow:hidden}
-.intro-atlas-geography{position:relative;min-height:0;overflow:hidden;transform-origin:60% 60%}
-.intro-atlas-map,.intro-atlas-locator{position:absolute;inset:0;width:100%;height:100%}
-.intro-atlas-geography>.intro-atlas-map{position:absolute;inset:0;width:100%;height:100%}
-.intro-atlas-locator{object-fit:contain}
-.intro-atlas-svg-pin{cursor:pointer;outline:none}.intro-atlas-svg-pin:focus-visible circle:last-child{stroke:#2b3d32;stroke-width:4px}
-.intro-atlas-pin{width:12px;height:12px;border:2px solid #f7f5ef;border-radius:50%;background:#92603b;box-shadow:0 1px 4px #60442844;cursor:pointer;padding:0}
-.intro-atlas-overview[data-interactive=false] .intro-atlas-pin{pointer-events:none}
-.intro-atlas-choose{display:flex;align-items:center;justify-content:center;gap:24px;padding:10px 0 0;font:16px Georgia,serif}
-.intro-atlas-choose select{font:inherit;max-width:250px;background:transparent;border:0;border-bottom:1px solid #b8aa91;padding:7px 28px 7px 0;color:var(--story-ink)}
-.intro-atlas-choose a{color:var(--story-ink);white-space:nowrap}
-.intro-atlas-place{position:absolute;top:16px;right:16px;width:min(310px,calc(100% - 32px));padding:20px;background:#f7f5eff5;box-shadow:0 2px 20px #49392325;font:15px/1.5 Georgia,serif;max-height:calc(100% - 80px);overflow:auto}
-.intro-atlas-place>button{float:right;border:0;background:transparent;font:24px Georgia,serif;color:inherit;cursor:pointer}
-.intro-atlas-place p{margin:0 25px 12px 0;font-size:19px}.intro-atlas-place a{display:block;margin:8px 0;color:inherit}
-.intro-atlas-loading{background:linear-gradient(120deg,#e7dfce,#f7f5ef)}
-@media(max-width:700px){
- .intro-atlas-choose{gap:14px;font-size:14px}
- .intro-atlas-choose select{max-width:190px}
- .intro-atlas-overview{grid-template-rows:minmax(0,1fr) 54px}
+/* The passage. */
+.investigation-passage{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;text-align:center}
+.investigation-passage-text{width:min(60rem,100%)}
+.investigation-source-label{
+  display:block;
+  margin-bottom:.9em;
+  color:var(--ink-2);
+  font:400 var(--t-body)/1.4 var(--atlas-text);
+  font-variant-numeric:tabular-nums;
 }
+.investigation-passage-text p{
+  margin:0;
+  color:var(--ink)!important;
+  font:500 clamp(1.75rem,min(5cqw,9cqh),3.25rem)/1.34 var(--atlas-text);
+  white-space:nowrap;
+}
+/* The phrase turns copper as it is lifted out of the passage. */
+.story-phrase-anchor{color:var(--ink);transition:color .5s linear}
+.story-passage[data-passage-position^="1."]:not([data-passage-position="1.000"]) .story-phrase-anchor,
+.story-passage[data-passage-position^="2"] .story-phrase-anchor{color:var(--copper)}
+.investigation-radiographs{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;min-height:0}
+.investigation-radiographs img{width:auto;height:100%;min-width:0;max-width:calc((100% - 24px)/3);object-fit:contain}
+
+/* The cave. */
+.investigation-cave-wrap{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
+.investigation-cave-wrap text{font-family:var(--atlas-text);font-weight:600;stroke-linejoin:round}
+/* The depth label keeps its size, and stays inside the picture, as the camera
+   moves in from the cave to the silver. */
+[data-cue="measure"]{--depth-label:34px}
+[data-cue="jar"]{--depth-label:27px}
+[data-cue="manuscript"]{--depth-label:25px}
+[data-cue="silver"]{--depth-label:23px}
+.investigation-cave-wrap [font-size="27"]{
+  stroke:#4a2817;
+  stroke-width:6px;
+  font-size:var(--depth-label,27px);
+  transform:translateX(4px);
+  transition:font-size .7s var(--ease);
+}
+.investigation-cave-wrap [font-size="43"] text{fill:var(--on-copper)}
+/* Ground levels on a small stage: larger labels, and the lower measure is
+   named near its foot, clear of the words beside it. */
+@container (max-width:700px) or (max-height:300px){
+  .investigation-cave-wrap [font-size="43"]{font-size:49px}
+  .investigation-cave-wrap [font-size="43"]>g:last-of-type>text{transform:translateY(66px)}
+}
+@container (max-width:340px){
+  .investigation-cave-wrap [font-size="43"]{font-size:60px}
+  .investigation-cave-wrap [font-size="27"]{font-size:calc(var(--depth-label)*1.1)}
+}
+@container (max-height:300px){
+  .investigation-cave-wrap [font-size="43"]{font-size:53px}
+  .investigation-cave-wrap [font-size="27"]{font-size:calc(var(--depth-label)*1.16)}
+}
+
+/* The returning relief. A dashed ring is the region a cave is proposed in. */
+.investigation-map{position:relative;display:grid;grid-template-rows:minmax(0,1fr);min-height:0}
+.story-regional-map{position:relative;display:block;width:100%;height:100%;min-height:0;max-width:1200px;justify-self:center}
+.story-regional-canvas,
+.story-regional-fallback{position:absolute;inset:0;width:100%;height:100%}
+/* The land runs out into the sheet, as it does in the opening. */
+.story-regional-canvas{
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 82%,transparent);
+  mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 82%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+.story-regional-canvas canvas{display:block;width:100%;height:100%}
+.story-regional-pin{position:absolute;pointer-events:none}
+/* Before the land has loaded the script has no true place for a cave yet. */
+:where(.story-regional-map[data-ready=false]) .story-regional-pin{visibility:hidden}
+.story-regional-area{
+  position:absolute;
+  left:-24px;
+  top:-12px;
+  width:48px;
+  height:24px;
+  border:1.5px dashed var(--ink-2);
+  border-radius:50%;
+}
+.story-pin-leader{position:absolute;left:-90px;top:-70px;overflow:visible}
+.story-pin-leader path{stroke:var(--ink-2)}
+.story-pin-content{
+  position:absolute;
+  left:-40px;
+  top:-35px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:80px;
+  color:var(--ink);
+  text-align:center;
+  text-shadow:0 0 3px var(--sheet),0 0 3px var(--sheet),0 0 8px var(--sheet);
+  white-space:nowrap;
+}
+.story-pin-content>svg{flex:none}
+.story-pin-content>svg path{fill:var(--patina)}
+.story-pin-content>svg circle{fill:var(--on-patina)}
+.story-pin-name{font:600 var(--t-lead)/1.15 var(--atlas-text)}
+.story-pin-area{font:400 var(--t-ui)/1.2 var(--atlas-text)}
+/* The offline drawing has no WebGL resize observer. Keep its regional anchors
+   proportional when a static reader rotates the screen. */
+.investigation-map .story-regional-map:has(.story-regional-fallback){
+  place-self:center;
+  width:min(100%,200cqh);
+  height:min(100%,max(288px,50cqw));
+}
+.story-regional-fallback~.story-regional-pin{visibility:visible;left:48%!important;top:30%!important}
+.story-regional-fallback~[data-site="Twin Cave"]{left:63%!important;top:67%!important}
+@container (max-width:460px){
+  .investigation-map .story-regional-fallback{scale:1.2}
+}
+@container (max-height:268px){
+  .story-pin-name{font-size:var(--t-ui)}
+  .story-pin-area{font-size:var(--t-note)}
+  .story-pin-content{top:-20px}
+  .story-pin-content>svg{width:15px;height:20px}
+  /* Put this northern label above its marker to clear the Qumran label. */
+  .story-regional-fallback~[data-site="IV/11"] .story-pin-content{top:auto;bottom:0}
+  .story-regional-fallback~[data-site="IV/11"] .story-pin-content>svg{order:1}
+}
+
+/* Three caves side by side, each named directly under its plan. The scans are
+   printed on the sheet: multiplying drops their white paper out. */
+.investigation-comparison{
+  --names:4.5rem;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-content:center;
+  gap:clamp(18px,3vw,48px);
+  isolation:isolate;
+  background:var(--sheet);
+}
+.investigation-comparison figure{min-width:0;margin:0}
+.investigation-evidence-image{
+  display:grid;
+  place-items:center;
+  aspect-ratio:660/615;
+  max-height:calc(100cqh - var(--names));
+  width:100%;
+  color:inherit;
+}
+.investigation-evidence-image:focus-visible{outline-offset:-2px}
+.investigation-evidence-image svg{width:100%;height:100%;min-height:0;mix-blend-mode:multiply}
+/* The first rows of this scan catch the foot of the line printed above it. */
+.investigation-comparison figure:nth-child(3) image{clip-path:inset(1% 0 0)}
+.investigation-public-locator{width:100%;height:100%;min-height:0}
+.investigation-public-locator circle{fill:var(--patina)}
+/* Named on the land, above its dot, clear of the sea and the edge. */
+.investigation-public-locator text{fill:var(--ink);font:500 34px var(--atlas-text);transform:translateY(-66px)}
+.investigation-comparison figcaption{
+  display:flex;
+  flex-direction:column;
+  padding-top:.6rem;
+  text-align:center;
+}
+.investigation-comparison strong{font:600 var(--t-title)/1.15 var(--atlas-text)}
+.investigation-comparison figcaption span{color:var(--ink-2);font:400 var(--t-body)/1.25 var(--atlas-text)}
+/* On an upright stage the plans stack, each with its name beside it. */
+@container (max-aspect-ratio:1/1) or ((max-width:600px) and (min-height:280px)){
+  .investigation-comparison{
+    grid-template-columns:1fr;
+    grid-template-rows:repeat(3,minmax(0,1fr));
+    align-content:stretch;
+    gap:14px;
+    max-width:38rem;
+  }
+  .investigation-comparison figure{
+    display:grid;
+    grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+    align-items:center;
+    gap:18px;
+    min-height:0;
+  }
+  .investigation-evidence-image{aspect-ratio:auto;height:100%;max-height:none;min-height:0}
+  .investigation-comparison figcaption{padding:0;text-align:left}
+}
+@container (max-width:460px) and (min-height:280px){
+  .investigation-comparison strong{font-size:var(--t-lead)}
+  .investigation-comparison figcaption span{font-size:var(--t-ui)}
+  .investigation-public-locator text{font-size:52px;transform:translate(-4px,-70px)}
+}
+@container (max-width:300px) and (min-height:280px){
+  .investigation-public-locator text{font-size:60px;transform:translate(-22px,-70px)}
+}
+
+/* The drawing is wide. On a narrow stage move in until the photograph fills it. */
+.intro-reflection-art{width:100%;height:100%;max-width:1100px}
+[data-mystery-action]{transition:scale .35s var(--ease)}
+@container (max-aspect-ratio:1/1){
+  [data-mystery-action]{scale:1.65}
+  [data-mystery-action="3"]{scale:1.22}
+  [data-mystery-action="4"]{scale:1.13}
+}
+@container (max-aspect-ratio:3/4){
+  [data-mystery-action]:not([data-mystery-action="3"],[data-mystery-action="4"]){scale:2.2}
+}
+
+/* The last scene is the Atlas itself. */
+.intro-atlas-overview{
+  position:relative;
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
+  gap:12px;
+  min-height:0;
+  overflow:hidden;
+}
+.intro-atlas-geography{position:relative;isolation:isolate;min-height:0;overflow:hidden;transform-origin:60% 60%}
+.intro-atlas-geography>:is(.intro-atlas-map,.intro-atlas-locator){position:absolute;inset:0;width:100%;height:100%}
+/* The drawn map stands in while the live one loads, and offline. Its pins fill
+   a tall narrow strip of a wide drawing, so an upright stage moves in on them. */
+.intro-atlas-locator{--label:18px;--pin:6px;background:var(--sheet-2)}
+.intro-atlas-locator>rect{fill:none}
+.intro-atlas-locator text{fill:var(--ink-2);font:500 var(--label) var(--atlas-text)}
+.intro-atlas-locator>text{transform:translateX(5px)}
+.intro-atlas-locator>text:nth-last-of-type(2){text-anchor:end;transform:translate(-30px,15px)}
+.intro-atlas-svg-pin{cursor:pointer;outline:none}
+.intro-atlas-svg-pin circle{r:16px}
+.intro-atlas-svg-pin circle:last-child{r:var(--pin);fill:var(--patina);stroke:var(--sheet)}
+.intro-atlas-svg-pin:focus-visible circle:last-child{stroke:var(--copper);stroke-width:5px}
+@container (max-aspect-ratio:1/1){
+  .intro-atlas-locator{--label:16px;scale:1.5}
+  .intro-atlas-locator g:not([role])>text{transform:translateX(165px)}
+}
+@container (max-aspect-ratio:1/1) and (max-width:460px){
+  .intro-atlas-locator{--label:33px;--pin:10px}
+}
+@container (max-aspect-ratio:3/4){
+  .intro-atlas-locator{--label:20px;--pin:8px;scale:2.1}
+  .intro-atlas-locator g:not([role])>text{transform:translateX(258px)}
+}
+@container (max-height:300px){
+  .intro-atlas-locator{--label:47px;--pin:13px}
+  .intro-atlas-locator>text{transform:translate(10px,10px)}
+  .intro-atlas-locator>text:nth-last-of-type(2){transform:translate(-42px,18px)}
+}
+.intro-atlas-pin{
+  width:14px;
+  height:14px;
+  padding:0;
+  border:2px solid var(--sheet);
+  border-radius:50%;
+  background:var(--patina);
+  box-shadow:0 1px 3px #0f1f1a80;
+  cursor:pointer;
+}
+/* Pins stand close together: a larger target would cover the next one. */
+.intro-atlas-pin::before{content:"";position:absolute;inset:-7px}
+.intro-atlas-pin:focus-visible{background:var(--copper);z-index:1}
+.intro-atlas-overview[data-interactive=false] .intro-atlas-pin{pointer-events:none}
 /* Keep the offline map clickable until the live map has finished loading. */
-.intro-atlas-overview[data-map-ready=false] .intro-atlas-map{visibility:hidden;pointer-events:none}
+.intro-atlas-overview[data-map-ready=false] .intro-atlas-map{opacity:0;visibility:hidden;pointer-events:none}
+.intro-atlas-loading{background:var(--sheet-2)}
+
+.intro-atlas-map .maplibregl-ctrl.maplibregl-ctrl-attrib{margin:8px;border-radius:var(--corner)}
+@container (max-width:700px){
+  .intro-atlas-overview{--credit:46px}
+}
+@container (max-width:345px){
+  .intro-atlas-overview{--credit:66px}
+}
+/* On a middling map the credit wraps, clear of the names along the foot. */
+@container (min-width:600px) and (max-width:1100px){
+  .intro-atlas-map .maplibregl-ctrl.maplibregl-ctrl-attrib{box-sizing:border-box;max-width:300px}
+}
+/* The map cannot frame its pins at exactly 76 or 130px high, twice its own
+   padding. In steps of 8px a short map is never either. */
+@container (max-height:300px){
+  .intro-atlas-geography>.intro-atlas-map{height:round(down,100%,8px)}
+}
+/* On an upright phone the credit runs under the map, where it covers no pins. */
+@container (max-width:439px) or ((max-width:599px) and (min-height:206px)){
+  .intro-atlas-geography>:is(.intro-atlas-map,.intro-atlas-locator){height:calc(100% - var(--credit))}
+  .intro-atlas-geography>.intro-atlas-map{overflow:visible}
+  .intro-atlas-map .maplibregl-ctrl-bottom-right{left:0;bottom:calc(-1*var(--credit));height:var(--credit)}
+  .intro-atlas-map .maplibregl-ctrl.maplibregl-ctrl-attrib{float:none;margin:4px 0 0}
+}
+/* On its side the map needs that height, so the credit folds in beside them. */
+@container (min-width:440px) and (max-width:599px) and (max-height:205px){
+  .intro-atlas-map .maplibregl-ctrl.maplibregl-ctrl-attrib{box-sizing:border-box;max-width:calc(50cqw - 34px);margin:4px}
+}
+/* The published sheet sets these with !important inside a cascade layer, and
+   only a layer that was declared before it can answer. */
+@layer maplibre{
+  .intro-atlas-map .maplibregl-ctrl-attrib{
+    background:#fafaf6eb!important;
+    color:var(--ink-2)!important;
+    font:400 var(--t-note)/1.4 var(--atlas-text)!important;
+  }
+}
+.intro-atlas-map .maplibregl-ctrl-attrib a{color:var(--ink-2);text-decoration:underline;text-underline-offset:.16em}
+.intro-atlas-map .maplibregl-ctrl-attrib a:hover{color:var(--ink)}
+
+.intro-atlas-choose{display:flex;align-items:stretch;justify-content:center;gap:12px;padding:2px}
+.intro-atlas-choose :focus-visible{outline-offset:-2px}
+.intro-atlas-choose label{flex:0 1 20rem;min-width:0}
+.intro-atlas-choose select{
+  width:100%;
+  min-height:44px;
+  padding:.3em 2em .3em .8em;
+  border:1px solid var(--rule-2);
+  border-radius:var(--corner);
+  appearance:none;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2346534d' stroke-width='1.6'%3E%3Cpath d='m1 1.2 5 5 5-5'/%3E%3C/svg%3E") right .8em center no-repeat;
+  box-shadow:inset 0 1px 2px #17302a1a;
+  color:var(--ink);
+  font:500 var(--t-ui)/1.3 var(--atlas-text);
+  text-overflow:ellipsis;
+  cursor:pointer;
+}
+.intro-atlas-choose a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:.35em .5em;
+  color:var(--copper);
+  font:500 var(--t-ui)/1.2 var(--atlas-text);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.18em;
+  white-space:nowrap;
+}
+@container (max-width:335px){
+  .intro-atlas-choose a{max-width:6.25rem;padding-block:0;line-height:1.1;text-align:center;white-space:normal}
+}
+
+.intro-atlas-place{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:min(21rem,100% - 24px);
+  /* Never over the map credit: a long list of entries scrolls inside. */
+  max-height:calc(100% - 84px - var(--credit,28px));
+  padding:1rem 1.25rem .75rem;
+  overflow:auto;
+  overscroll-behavior:contain;
+  border-radius:var(--corner);
+  background:var(--sheet);
+  box-shadow:0 0 0 1px var(--rule),var(--sheet-shadow);
+  font:400 var(--t-body)/1.35 var(--atlas-text);
+}
+.intro-atlas-place>button{
+  float:right;
+  width:44px;
+  height:44px;
+  margin:-.6rem -.85rem 0 .25rem;
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--ink-2);
+  font:400 var(--t-title)/1 var(--atlas-text);
+  cursor:pointer;
+}
+.intro-atlas-place p{margin:0 0 .4rem;font-size:var(--t-lead);font-weight:600;line-height:1.25}
+.intro-atlas-place a{display:block;padding:.6em 0;border-top:1px solid var(--rule);color:var(--copper);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+@container (max-height:300px){
+  .intro-atlas-place{top:8px;padding:.6rem 1rem .25rem}
+}
+/* A small phone on its side has no room for both, so an open card may cover it. */
+@container (max-width:700px) and (max-height:300px){
+  .intro-atlas-place{max-height:calc(100% - 16px)}
+}
+@media(hover:hover){
+  .intro-atlas-pin:hover{background:var(--copper);z-index:1}
+  .intro-atlas-choose a:hover{text-decoration-thickness:2px}
+  .intro-atlas-place>button:hover{color:var(--ink)}
+  .intro-atlas-place a:hover{text-decoration-thickness:2px}
+}
+
+/* Read without animation. */
+.entry-investigation-static>article{
+  padding:clamp(3rem,9svh,5.5rem) var(--plate-side) var(--step-gap);
+  scroll-margin-top:54px;
+}
+.investigation-static-art{
+  display:grid;
+  place-items:center;
+  height:52svh;
+  min-height:300px;
+  max-height:560px;
+  max-width:1400px;
+  margin:0 auto 1.5rem;
+  overflow:hidden;
+  container-type:size;
+}
+.investigation-static-art>*{width:100%;height:100%;min-height:0}
+/* No taller than the drawing, whose lower edge would show as a line. */
+.investigation-static-art>.investigation-cave-wrap>svg{height:auto}
+.entry-investigation-static .investigation-hebrew{margin-bottom:.35rem;text-align:center}
+.investigation-static-caption{max-width:40rem}
+
+@media(max-width:700px) and (min-height:651px){
+  .entry-investigation[data-reflection=true]{--caption:1.375rem}
+}
+@media(max-width:700px){
+  .investigation-passage-text p{font-size:clamp(1.75rem,min(8.7cqw,8.6cqh),2.5rem)}
+  .investigation-source-label{font-size:var(--t-ui)}
+  .story-pin-name{font-size:var(--t-body)}
+  .story-pin-area{font-size:var(--t-note)}
+  .story-regional-area{left:-16px;top:-8px;width:32px;height:16px}
+  .investigation-static-art{height:44svh}
+  article:is([data-cue="look"],[data-cue="features"],[data-cue^="compare"],[data-cue="result"],[data-cue="where-start"])>.investigation-static-art{height:64svh}
+  .intro-atlas-choose{gap:8px}
+}
+@media(max-height:650px){
+  .investigation-phrase{margin-bottom:.1rem}
+  .investigation-source-label{margin-bottom:.4em;font-size:var(--t-note)}
+  .investigation-passage-text p{line-height:1.2}
+  .entry-investigation[data-reflection=true] .investigation-sticky{--reading:138px}
+}
+@media(max-height:650px) and (min-width:701px),(max-height:500px) and (min-width:460px){
+  .entry-investigation[data-reflection=true] .investigation-sticky{--reading:92px}
+  .investigation-comparison{--names:3rem}
+  .investigation-comparison figcaption{flex-direction:row;align-items:baseline;justify-content:center;gap:.5em;padding-top:.35rem}
+  .investigation-comparison strong{font-size:var(--t-body)}
+  .investigation-comparison figcaption span{font-size:var(--t-note)}
+  .investigation-public-locator text{font-size:45px;transform:translate(-76px,14px)}
+}
+/* A scene fills a short window below the strip. Its picture takes the height
+   that its words do not need. */
+@media(max-height:700px){
+  .entry-investigation-static>article{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    height:calc(100svh - var(--step));
+    min-height:fit-content;
+    padding-top:14px;
+  }
+  .entry-investigation-static>article>.investigation-static-art{flex:1 0 140px;width:100%;height:auto;min-height:0;max-height:none;margin-bottom:14px}
+}
+@media(max-height:440px){
+  .entry-investigation[data-reflection=true] .investigation-sticky{--reading:70px}
+  .investigation-hebrew{line-height:1.05}
+  .investigation-passage-text p{line-height:1.12}
+  .investigation-source-label{margin-bottom:.1em;line-height:1.3}
+}

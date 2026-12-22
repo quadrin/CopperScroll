@@ -1,12 +1,307 @@
-.site-reference{color:#344e3d;background:#fffdf6;font:12px/1.55 Arial,sans-serif;overflow-wrap:anywhere}
-.reference-plan-heading{padding:10px 14px;background:#f6f5eb;border-bottom:1px solid #d8dbcd}.reference-plan-heading label{display:flex;align-items:center;gap:10px}.reference-plan-heading select{min-width:0;flex:1;min-height:44px;padding:8px;font:14px Arial,sans-serif;color:#42613f;border:1px solid #c6d0bd;border-radius:4px;background:#fff}
-.reference-location-note{padding:10px 14px;margin:0;background:#f4eedc;color:#6e654c;font-size:11px}
-.site-reference .site-stage{position:relative;height:320px;overflow:hidden;touch-action:none;cursor:grab;background:#e5deca;outline-offset:-3px}.site-reference .site-stage:active{cursor:grabbing}.site-reference .site-stage>svg{display:block;width:100%;height:100%;user-select:none}
-.site-reference .site-zoom-controls{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;box-shadow:0 2px 8px #273d2a25;border:1px solid #bbc9af;border-radius:5px;overflow:hidden}.site-reference .site-zoom-controls button{display:grid;place-items:center;width:44px;height:44px;border:0;border-bottom:1px solid #d7e0ce;background:#fffff7;color:#44643f;cursor:pointer}.site-reference .site-zoom-controls button:last-child{border-bottom:0}.site-reference button:disabled{opacity:.45}
-.site-reference .site-shape{stroke-linejoin:round;stroke-linecap:round;stroke:#6c7f60;fill:none;stroke-width:3}.site-reference .site-shape-basin{fill:#acbeb1;stroke:#647d6a;stroke-width:2}.site-reference .site-shape-tunnel{stroke:#344c3b;stroke-width:9}.site-reference .site-shape-reconstruction{stroke:#a88755;stroke-dasharray:7 5;stroke-width:3}.site-reference .site-shape-dam{stroke:#a88755;stroke-dasharray:7 5;stroke-width:7}.site-reference .site-shape-wall{fill:#b9ab8a;stroke:#897953;stroke-width:2}.site-reference .site-shape-rock{fill:#b0a086;stroke:#786e57}
-.site-reference .site-object{cursor:pointer;outline:none}.site-reference .site-touch-target{fill:transparent;stroke:none;pointer-events:all}.site-reference .site-feature-outline{stroke:#ab6437;fill:#cc854227;stroke-width:2.5;pointer-events:all}.site-reference .site-object-halo{fill:#fff9dc66;stroke:#ba794455;stroke-width:1}.site-reference .site-object-dot{fill:#fff9db;stroke:#91522c;stroke-width:1.2}.site-reference .site-object text{fill:#774623;font-family:Arial,sans-serif;font-weight:600;pointer-events:none}.site-reference .site-object.active .site-object-dot{fill:#9b552c;stroke:#fff9db}.site-reference .site-object.active text{fill:#fff9db}.site-reference .site-object.active .site-feature-outline{fill:#e39b4266;stroke:#713e1e;stroke-width:4}.site-reference .site-object:focus-visible .site-object-halo{stroke:#2b503b;stroke-width:3}.site-reference .site-object .site-object-label{fill:#3d4d30;paint-order:stroke;stroke:#f5edd1;stroke-width:3px;stroke-linejoin:round;font-weight:500}
-.site-reference .site-plan-annotations{fill:#526349;font:14px Arial,sans-serif;pointer-events:none}.site-reference .site-plan-annotations path{stroke:#526349;fill:none;stroke-width:2}.site-reference .site-plan-annotations text{paint-order:stroke;stroke:#e8dec2;stroke-width:4px;stroke-linejoin:round}
-.reference-plan-source{padding:12px 14px;border-bottom:1px solid #d5dccb;font-size:11px;color:#718069}.reference-plan-source>strong{color:#4c6544;font-weight:500}.reference-plan-source p{margin:5px 0}.reference-plan-source a{text-decoration:underline}.reference-plan-source details{margin-top:8px}.site-reference summary{min-height:36px;align-content:center;cursor:pointer}.reference-image-error{position:absolute;bottom:0;padding:10px;background:#fff6df;color:#725329}
-.reference-features{padding:14px 16px 22px}.reference-features>h3{font:22px Georgia,serif;margin:0 0 10px}.site-reference .site-feature-list{display:flex;flex-direction:column;margin:0 0 16px}.site-reference .site-feature-list button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:12px 6px;border:0;border-bottom:1px solid #e0e5d7;background:none;color:#526847;text-align:left;cursor:pointer}.site-reference .site-feature-list button>span{display:grid;place-items:center;width:27px;height:27px;flex:none;border:1px solid #ccae81;border-radius:50%;font-size:11px;color:#986537}.site-reference .site-feature-list strong{display:block;font:16px/1.35 Georgia,serif}.site-reference .site-feature-list small{display:block;font-size:11px;color:#79836d;margin-top:4px}.site-reference .site-feature-list button[aria-pressed=true]{background:#edf3e5}.site-reference .site-feature-list button[aria-pressed=true]>span{background:#99612f;color:#fff3dd}
-.reference-clear-feature{display:flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;color:#647a58;cursor:pointer}.reference-kind{display:block;color:#946032;font-size:11px}.reference-feature-note h3{font:24px/1.3 Georgia,serif;margin:7px 0 14px}.reference-feature-note>p{font:16px/1.6 Georgia,serif;color:#526349}.reference-feature-note details{margin-top:14px;border-top:1px solid #d8dfce;padding-top:8px}.reference-feature-note li{margin:6px 0}.reference-feature-note a{text-decoration:underline}.reference-feature-note .scroll-text{margin-top:8px}.reference-feature-note .st-he{font-size:22px}.reference-feature-note .st-en{font-size:15px}
-@media(max-width:700px){.site-reference .site-stage{height:270px}.reference-plan-heading select{font-size:16px}.reference-features{padding:12px 14px 20px}}
+/* What the site sheet holds: plan, photographs, videos and models, sources,
+   3D display settings, and the plain page behind a scene link. The sheet above
+   already names the entry, the place and its certainty. */
+.site-reference,
+.ground-view,
+.map-media-references,
+.map-model-settings,
+.scene-view{
+  --pad:18px;
+  color:var(--ink);
+  background:none;
+  font:400 var(--t-ui)/1.5 var(--atlas-text);
+  overflow-wrap:break-word;
+}
+:is(.site-reference,.ground-view,.map-media-references,.map-model-settings) p{margin:0 0 10px;text-wrap:pretty}
+:is(.site-reference,.ground-view,.map-media-references) .at-group{margin:0}
+:is(.site-reference,.ground-view,.map-media-references) .at-group>summary~*{color:var(--ink-2)}
+:is(.site-reference,.ground-view,.map-media-references) .at-group>p:last-child{margin-bottom:16px}
+
+/* An index: number, name, hairline. The open line is copper and closes itself. */
+:is(.site-feature-group,.feature-tabs>div,.media-item,.scene-shortcuts)>button{
+  display:flex;
+  align-items:baseline;
+  gap:.6rem;
+  width:100%;
+  min-height:40px;
+  padding:9px var(--pad);
+  border:0;
+  border-bottom:1px solid var(--rule);
+  border-radius:0;
+  background:none;
+  color:var(--ink);
+  font:400 var(--t-ui)/1.3 var(--atlas-text);
+  text-align:left;
+  cursor:pointer;
+}
+:is(.site-feature-group,.feature-tabs>div)>button>span{
+  flex:none;
+  width:1.25rem;
+  color:var(--ink-3);
+  font:inherit;
+  font-variant-numeric:tabular-nums;
+  text-align:right;
+}
+:is(.site-feature-group,.feature-tabs>div)>button>svg{flex:none;align-self:center;margin-left:auto}
+:is(.site-feature-group,.feature-tabs>div,.media-item,.scene-shortcuts)>button:hover{background:var(--sheet-2)}
+:is(.site-feature-group,.feature-tabs>div,.media-item)>button[aria-pressed=true]{
+  border-bottom-color:transparent;
+  background:var(--key-copper);
+  box-shadow:var(--key-copper-edge);
+  color:var(--on-copper);
+  font-weight:500;
+}
+:is(.site-feature-group,.feature-tabs>div,.media-item)>button[aria-pressed=true]>*{color:inherit}
+:is(.site-feature-group,.feature-tabs>div,.media-item,.scene-shortcuts)>button:focus-visible{outline-offset:-3px}
+:is(.site-feature-group,.map-media-references,.scene-shortcuts) h3{
+  margin:0;
+  color:var(--ink);
+  font:700 var(--t-ui)/1.3 var(--atlas-text);
+}
+
+/* Plan. The drawing is set like a figure in an excavation report: ink on white,
+   water in blue grey, restored or proposed lines broken. */
+.reference-location-note{padding:0 var(--pad) 12px;color:var(--ink-2)}
+.site-stage{
+  --water:#d3e1e4;
+  --water-edge:#48707a;
+  --wall:#c9cec8;
+  --rock:#e6e6de;
+  position:relative;
+  width:100%;
+  min-height:230px;
+  max-height:min(44vh,440px);
+  overflow:hidden;
+  padding:10px;
+  border-block:1px solid var(--rule);
+  background:#fff;
+  cursor:grab;
+}
+.site-stage:active{cursor:grabbing}
+.site-stage:focus-visible{outline-offset:-3px}
+.site-stage>svg{display:block;width:100%;height:100%;overflow:visible;user-select:none;-webkit-user-select:none}
+.site-zoom-controls{position:absolute;right:10px;bottom:10px}
+:is(.site-zoom-controls,.photo-controls)>button{flex:none;width:38px;min-height:36px;padding:0}
+:is(.site-zoom-controls,.photo-controls)>button:disabled{color:var(--rule-2);cursor:default}
+.site-shape{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.site-shape-wall{fill:var(--wall)}
+.site-shape-rock{fill:var(--rock);stroke:var(--ink-3)}
+.site-shape-basin{fill:var(--water);stroke:var(--water-edge)}
+.site-shape-channel{stroke:var(--water-edge);stroke-width:2.5}
+.site-shape-tunnel{stroke:var(--ink);stroke-width:5}
+.site-shape-reconstruction{stroke:var(--ink-3);stroke-dasharray:6 5;stroke-linecap:butt}
+.site-shape-dam{stroke:var(--ink-2);stroke-width:4;stroke-dasharray:6 4;stroke-linecap:butt}
+.site-plan-annotations{fill:var(--ink-2);pointer-events:none}
+.site-plan-annotations path{fill:none;stroke:var(--ink-2);stroke-width:1.5}
+.site-plan-annotations .site-north-head{fill:var(--ink-2);stroke:none}
+.site-stage text{
+  font-family:var(--atlas-text);
+  paint-order:stroke;
+  stroke:#fff;
+  stroke-width:.22em;
+  stroke-linejoin:round;
+}
+.site-object{outline:none;cursor:pointer}
+.site-touch-target{fill:transparent;stroke:none;pointer-events:all}
+.site-feature-outline{fill:#1f4c411f;stroke:var(--patina);stroke-width:1.5;pointer-events:all}
+.site-object-halo{fill:none;stroke:none}
+.site-object-dot{fill:var(--patina);stroke:#fff;stroke-width:1.5}
+.site-object>text{fill:var(--on-patina);stroke:none;font-weight:500;font-variant-numeric:tabular-nums;pointer-events:none}
+.site-object:hover .site-object-dot{fill:var(--patina-lift)}
+.site-object.active .site-object-dot{fill:var(--copper-worn);stroke:var(--copper)}
+.site-object.active>text{fill:var(--on-copper);font-weight:700}
+.site-object.active .site-feature-outline{fill:#dfa16f66;stroke:var(--copper);stroke-width:2.5}
+.site-object:focus-visible .site-object-halo{stroke:var(--copper);stroke-width:2.5}
+.site-object-label{fill:var(--ink);font-weight:500;pointer-events:none}
+.reference-image-error{position:absolute;inset:auto 0 0;margin:0;padding:12px var(--pad);background:var(--sheet)}
+
+.reference-plan-source{padding:12px var(--pad) 0;font-size:var(--t-note);line-height:1.45;color:var(--ink-2)}
+.reference-plan-source strong{color:var(--ink);font-weight:500}
+.reference-plan-source p>.at-link+.at-link,
+.flow-sources p>.at-link+.at-link{margin-left:.45em}
+.reference-plan-source :is(select,.map-plan-overlay-button){margin:0 0 12px}
+.reference-plan-source .at-group>summary{column-gap:.5em}
+.reference-plan-source summary>span:first-child{flex:none}
+.reference-plan-source .at-group>summary>.at-value{font-size:var(--t-note);white-space:normal}
+.reference-plan-source .at-group p{font-size:var(--t-ui);line-height:1.5}
+
+.site-feature-list{padding-bottom:26px;border-top:1px solid var(--rule)}
+.site-feature-group{display:grid;grid-template-columns:minmax(0,1fr)}
+.site-feature-group>h3{grid-column:1/-1;padding:20px var(--pad) 8px;border-bottom:1px solid var(--rule-2)}
+.site-feature-pairs .site-feature-group{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense}
+.reference-selected{grid-column:1/-1}
+.reference-feature-note{padding:14px var(--pad) 6px;border-bottom:1px solid var(--rule-2)}
+:is(.reference-kind,.ground-notes b,.feature-reading b,.siloam-comparison b){color:var(--ink);font-weight:700}
+:is(.reference-kind,.ground-notes b,.feature-reading b,.siloam-comparison b)::after{content:"."}
+.reference-feature-note>details>ul,
+.flow-sources ul{margin:0 0 12px;padding:0;list-style:none}
+.reference-feature-note>details>ul>li{margin:0 0 5px;padding-left:1.25em;text-indent:-1.25em}
+.reference-passage{padding-bottom:12px}
+.reference-feature-note .at-group>.at-link{display:inline-flex;align-items:center;gap:.35em;min-height:32px;margin-bottom:10px}
+
+/* Photographs. The print fills the sheet; its marks repeat the index below.
+   The legacy sheet still lays this out as a full screen of its own. */
+.ground-view{position:static;display:block;min-height:0;padding:0}
+.photo-viewport{
+  position:relative;
+  width:100%;
+  height:auto;
+  min-height:220px;
+  max-height:min(54vh,520px);
+  overflow:hidden;
+  border-block:1px solid var(--rule);
+  background:var(--sheet-3);
+  cursor:grab;
+}
+.photo-viewport.dragging{cursor:grabbing}
+.photo-viewport:focus-visible{outline-offset:-3px}
+.photo-sheet{position:absolute}
+.photo-sheet>img{display:block;width:100%;height:100%;max-width:none;user-select:none;-webkit-user-select:none}
+.photo-regions{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.photo-regions polygon{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:5 4;filter:drop-shadow(0 0 1px #000)}
+.photo-regions polygon.active{fill:#dfa16f33;stroke:var(--copper-worn);stroke-width:2.5;stroke-dasharray:none}
+.photo-hotspot{
+  position:absolute;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;
+  border:0;outline:0;background:none;box-shadow:none;transform:none;cursor:pointer;
+}
+.photo-hotspot>span{
+  display:grid;place-items:center;width:24px;height:24px;border:1.5px solid #fff;border-radius:50%;
+  background:var(--patina);color:var(--on-patina);font:500 var(--t-note)/1 var(--atlas-text);
+}
+.photo-hotspot.active>span{border-color:var(--copper);background:var(--copper-worn);color:var(--on-copper);font-weight:700}
+.photo-hotspot:focus-visible{outline:none}
+.photo-hotspot:focus-visible>span{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--copper)}
+.ground-view .photo-view-label{
+  position:absolute;inset:auto auto 0 0;display:block;max-width:none;margin:0;padding:4px 10px 2px var(--pad);border:0;background:var(--sheet);
+  color:var(--ink-2);font:400 var(--t-note)/1.3 var(--atlas-text);pointer-events:none;
+}
+.photo-controls{position:absolute;inset:10px 10px auto auto;overflow:visible}
+.photo-status{
+  position:absolute;inset:0;display:grid;place-content:center;padding:var(--pad);border:0;background:var(--sheet-2);box-shadow:none;
+  color:var(--ink-2);font:inherit;text-align:center;
+}
+
+/* The other photographs, as a contact strip. */
+.photo-gallery-strip{
+  display:flex;gap:8px;padding:10px var(--pad) 6px;border-bottom:1px solid var(--rule);background:none;
+  overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--rule-2) transparent;
+}
+.photo-gallery-strip>button{position:relative;flex:none;width:72px;height:56px;padding:0 0 8px;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;cursor:pointer}
+.photo-gallery-strip img{display:block;width:72px;height:48px;object-fit:cover}
+.photo-gallery-strip>button:hover::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--rule-2)}
+.photo-gallery-strip>button[aria-selected=true]::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--key-copper);box-shadow:var(--key-copper-edge)}
+
+.ground-notes{min-height:0;padding:14px var(--pad) 4px;border:0;background:none;overflow:visible}
+.ground-notes p{color:var(--ink-2);font:inherit}
+.ground-notes .scene-caption{color:var(--ink)}
+.scene-caption b{display:inline-block}
+.scene-caption b::first-letter{text-transform:uppercase}
+.ground-notes .photo-credit{padding:0;border:0;font-size:var(--t-note);line-height:1.45}
+.scroll-comparison{margin:0;padding:0;border:0}
+.feature-tabs{display:block;margin:8px 0 0;padding:0;border-top:1px solid var(--rule-2)}
+.ground-view .feature-reading{margin:0;padding:12px var(--pad) 14px;border-bottom:1px solid var(--rule)}
+.ground-empty{display:block;min-height:0;padding:16px var(--pad) 0;border:0;background:none;color:var(--ink);text-align:left}
+.ground-empty p{max-width:none;color:inherit;font:inherit}
+.ground-view .street-view-link{display:block;margin:0;padding:14px var(--pad);border:0;background:none;color:var(--ink-2);font-size:var(--t-note);line-height:1.45}
+.street-view-link .at-link{display:inline-flex;align-items:center;gap:.35em;min-height:28px;font-size:var(--t-ui)}
+.street-view-link span{display:block;margin:2px 0 0;color:inherit;font-size:inherit}
+.scene-shortcuts{display:block;max-width:none;margin:6px 0 20px;padding:0}
+.scene-shortcuts h3{padding:14px var(--pad) 8px;border-bottom:1px solid var(--rule-2)}
+
+/* Videos, third-party models and sources. */
+.map-media-references{padding:20px 0;border-top:1px solid var(--rule)}
+.map-media-references>:is(h3,p,form,.at-group){margin-inline:var(--pad)}
+.map-media-references>h3{padding-bottom:6px}
+.map-media-references>p{color:var(--ink-2)}
+.map-media-references h3+p+.media-item>button{border-top:1px solid var(--rule-2)}
+.map-media-references .media-item>button{display:block;padding-block:11px}
+.media-item strong{display:block;font-weight:500}
+.media-item span{display:block;color:var(--ink-2)}
+.media-item small{display:block;margin-top:2px;color:var(--ink-2);font-size:var(--t-note);line-height:1.4}
+.map-media-references iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;background:var(--patina-deep)}
+.map-media-references iframe:is(.map-model-embed,.map-drive-scan){aspect-ratio:4/3;min-height:320px}
+.map-media-references .map-media-limit{padding:10px var(--pad) 12px;margin:0;border-bottom:1px solid var(--rule);color:var(--ink-2);font-size:var(--t-note);line-height:1.45}
+.media-add{display:flex;flex-wrap:wrap;align-items:end;gap:8px;padding-top:16px}
+.media-add label{flex:1 1 8.5rem;min-width:0;color:var(--ink-2)}
+.media-add input{display:block;width:100%;margin-top:4px}
+.media-add [role=alert]{flex-basis:100%;margin:0;color:var(--alert)}
+
+.flow-sources{padding-top:18px;border-top:0}
+.flow-sources>section:not(.library-references),
+.flow-sources>.flow-survey{padding:0 var(--pad)}
+.flow-sources>.flow-survey{padding-top:24px}
+.flow-sources h3{padding:0 0 8px}
+.flow-sources>section:not(.library-references)>h3+p{padding-left:1.25em;text-indent:-1.25em}
+.flow-sources .map-drive-scan+p{padding:8px 0}
+.flow-sources strong{font-weight:500}
+.flow-sources section .at-key{margin:0 0 12px}
+.flow-sources ul>li{margin:0 0 8px;padding-left:1.25em;text-indent:-1.25em;color:var(--ink-2)}
+/* The survey record is older markup with plain disclosures; it takes the .at-group form. */
+.flow-survey details{border-top:1px solid var(--rule)}
+.flow-survey summary{
+  display:flex;align-items:baseline;gap:.75em;min-height:48px;padding:.75em 0;list-style:none;cursor:pointer;
+  font:500 var(--t-ui)/1.3 var(--atlas-text);color:var(--ink);
+}
+:is(.flow-survey,.map-model-settings) summary::-webkit-details-marker{display:none}
+:is(.flow-survey,.map-model-settings) summary::after{
+  content:"";flex:none;align-self:center;width:8px;height:8px;margin:-3px 3px 0 0;border:solid var(--ink-2);border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg);transition:transform .18s var(--ease);
+}
+:is(.flow-survey details,.map-model-settings)[open]>summary::after{transform:translateY(3px) rotate(225deg)}
+.flow-survey details p{color:var(--ink-2)}
+
+/* 3D display settings: two or three small sets, one key down in each. */
+.map-model-settings{margin:0;border-top:1px solid var(--rule)}
+.map-model-settings>summary{
+  display:flex;align-items:baseline;gap:.75em;min-height:48px;padding:.75em 0;list-style:none;cursor:pointer;
+  color:var(--ink);font:500 var(--t-ui)/1.3 var(--atlas-text);
+}
+.map-model-settings>:is(p,.map-layer-note){margin:0 0 10px;color:var(--ink-2)}
+.map-model-style{
+  display:flex;margin:0 0 10px;border:1px solid var(--rule-2);border-radius:var(--corner);
+  background:var(--key-face);box-shadow:var(--key-edge);
+}
+.map-model-style>button{
+  flex:1 1 auto;min-height:44px;margin:0;padding:.35em .7em;border:0;border-left:1px solid var(--rule);border-radius:0;background:none;
+  color:var(--ink);font:500 var(--t-ui)/1.2 var(--atlas-text);cursor:pointer;
+}
+.map-model-style>button:first-child{border-left:0}
+.map-model-style>button:hover{background:#fff}
+.map-model-style>button[aria-pressed=true]{background:var(--key-copper);box-shadow:var(--key-copper-edge);color:var(--on-copper)}
+.map-layer-note{display:block;font-size:var(--t-note);line-height:1.45}
+
+/* The page behind a scene link. */
+.scene-view{
+  position:absolute;inset:0;z-index:3;overflow-y:auto;
+  padding:clamp(40px,14vh,144px) max(24px,calc(50% - 20rem)) 32px;
+  background:var(--sheet);
+}
+.scene-view h2{margin:0 0 10px;font:700 var(--t-head)/1.1 var(--atlas-text)}
+.scene-view p{margin:0 0 20px;color:var(--ink-2);font-size:var(--t-body)}
+.scene-view>:is(a,button){margin:0 10px 10px 0}
+
+/* With height to spare, the drawing stays in view while its index scrolls; its top
+   slips under the tabs first, to leave more room to read. An open passage needs
+   the sheet to itself. */
+@media(min-width:801px) and (min-height:760px){
+  .site-reference{--stage:min(40vh,440px);--tuck:10vh}
+  .site-stage{max-height:var(--stage)}
+  .site-reference:not(:has(.reference-passage[open])) .site-stage{position:sticky;top:calc(0px - var(--tuck));z-index:2}
+  .site-feature-group>button,
+  .reference-selected{scroll-margin-top:calc(var(--stage) - var(--tuck))}
+}
+/* The wider sheet has room for a larger drawing, more of which goes as the index comes. */
+@media(min-width:1200px) and (min-height:760px){.site-reference{--stage:min(50vh,560px);--tuck:18vh}}
+/* Where the whole sheet scrolls, its tabs and actions cover its edges. */
+@container map (width<=760px) or (height<=420px){
+  .site-feature-group>button,
+  .reference-selected,
+  .reference-passage{scroll-margin:52px 0 72px}
+}
+@media(pointer:coarse){
+  :is(.site-feature-group,.feature-tabs>div,.media-item,.scene-shortcuts)>button{min-height:46px;padding-block:12px}
+  :is(.site-zoom-controls,.photo-controls)>button{width:44px;min-height:44px}
+  .reference-feature-note .at-group>.at-link,
+  .street-view-link .at-link{min-height:44px;min-width:44px}
+}
+@media(prefers-reduced-motion:reduce){:is(.flow-survey,.map-model-settings) summary::after{transition:none}}
