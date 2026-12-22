@@ -1,19 +1,28 @@
-/* The header is the rolled top of the copper sheet, seen from the back: grown
-   over green, rubbed bare along its crest. On the home page the roll is drawn
-   with the sheet and turns as it scrolls. Everywhere else it is this picture. */
+/* The header is missing metal: the dark of the holes in the scroll, with the
+   uneven edge of a break. Its gold is the gold of a word under the lamp. */
 .atlas-site-nav{
   position:relative;z-index:70;flex:none;box-sizing:border-box;
   display:flex;align-items:center;
   height:var(--nav-h);
   padding:0 clamp(16px,2.6vw,48px);
-  background:#15302a url('./textures/roll.webp') 0 0/auto 100%;
-  box-shadow:0 1px 0 #08130f,0 5px 12px -3px #0b1c17b3;
-  color:var(--on-patina);
+  background:var(--loss);
+  color:var(--on-loss);
   font:460 1.0625rem/1.2 var(--atlas-text);
 }
-.live-roll .landing-header{background:none;box-shadow:none}
+/* The broken edge hangs just below the header and lets clicks through. It is
+   laid from the right, so that the search sheet can carry it on. */
+.atlas-site-nav::after,.finder-inner::before{
+  content:'';position:absolute;top:calc(100% - 1px);left:0;right:0;height:10px;
+  background:url('./textures/loss-edge.svg') 100% 0/1600px 10px;
+  filter:drop-shadow(0 2px 2px #3c190559);pointer-events:none;
+}
+.finder-inner::before{top:-1px;z-index:1}
+/* There is room on the home page for the edge to run deeper. */
+@media(min-width:47.5625em){
+  .landing-header::after{height:26px;background:url('./textures/loss-edge-deep.svg') 100% 0/1600px 26px}
+}
 .atlas-site-nav a{color:inherit;text-decoration:none}
-.atlas-site-nav :focus-visible{outline:2px solid var(--lamp);outline-offset:-3px}
+.atlas-site-nav :focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 .atlas-site-nav .atlas-finder :focus-visible{outline-color:var(--copper)}
 
 /* When the reader's own text size leaves no room, the name drops to a second
@@ -21,11 +30,10 @@
 .atlas-site-nav .atlas-site-brand{
   display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:11px;flex:0 1 auto;
   box-sizing:border-box;min-width:24px;height:100%;margin-right:auto;padding-top:4px;overflow:hidden;
-  color:var(--copper-worn);white-space:nowrap;line-height:calc(var(--nav-h) - 4px);
+  color:var(--gold);white-space:nowrap;line-height:calc(var(--nav-h) - 4px);
   font-size:1.5rem;font-weight:800;letter-spacing:.005em;
-  text-shadow:0 -1px 0 #0009,0 1px 0 #ffffff1f;
 }
-.atlas-site-brand>svg{flex:none;width:32px;height:calc(var(--nav-h) - 8px);filter:drop-shadow(0 -1px 0 #0009)}
+.atlas-site-brand>svg{flex:none;width:32px;height:calc(var(--nav-h) - 8px)}
 .atlas-site-brand>span>span{font-weight:400}
 @media(hover:hover){.atlas-site-nav .atlas-site-brand:hover{color:var(--lamp)}}
 
@@ -33,27 +41,25 @@
 .atlas-site-nav>nav a,.atlas-research-menu>summary,.atlas-search-trigger{
   position:relative;z-index:0;
   display:flex;align-items:center;gap:5px;
-  height:100%;padding:4px 16px 0;
+  --pad:16px;height:100%;padding:4px var(--pad) 0;
   color:inherit;white-space:nowrap;cursor:pointer;
-  text-shadow:0 1px 1px #0008;
 }
-/* Your page is where the green has been rubbed off. A hover starts to rub. */
+/* Your page is lit, like a chosen word, and underlined. */
 .atlas-site-nav>nav a::before,.atlas-research-menu>summary::before{
-  content:'';position:absolute;z-index:-1;inset:12px 2px 8px;
-  background:linear-gradient(#efbd90b3,#dc9c69b3),url('./textures/worn.webp') 30% 50%/512px;
-  -webkit-mask:url('./textures/rub.webp') 50%/100% 100%;mask:url('./textures/rub.webp') 50%/100% 100%;
+  content:'';position:absolute;bottom:14px;left:var(--pad);right:var(--pad);height:3px;
+  border-radius:2px;background:currentColor;
   opacity:0;transition:opacity .18s var(--ease);
 }
-.atlas-research-menu[open]>summary::before{opacity:.26}
-@media(hover:hover){.atlas-site-nav>nav a:hover::before,.atlas-research-menu>summary:hover::before{opacity:.26}}
+.atlas-research-menu[open]>summary,body:has(dialog.atlas-finder[open]) .atlas-search-trigger{color:var(--gold)}
+@media(hover:hover){.atlas-site-nav>nav a:hover,.atlas-research-menu>summary:hover,.atlas-search-trigger:hover{color:var(--gold)}}
 .atlas-site-nav>nav a[aria-current]::before,.atlas-research-menu>summary[aria-current]::before{opacity:1}
-.atlas-site-nav>nav a[aria-current],.atlas-research-menu>summary[aria-current]{color:var(--on-copper);font-weight:700;text-shadow:0 1px 0 #ffffff59}
+.atlas-site-nav>nav a[aria-current],.atlas-research-menu>summary[aria-current]{color:var(--gold);font-weight:700}
 
 .atlas-search-failed{
   position:absolute;top:calc(100% + 10px);right:16px;
   display:flex;align-items:center;gap:14px;margin:0;padding:10px 14px;
   border-radius:var(--corner);background:var(--sheet);color:var(--ink);box-shadow:var(--sheet-shadow);
-  font:var(--t-ui)/1.4 var(--atlas-text);text-shadow:none
+  font:var(--t-ui)/1.4 var(--atlas-text)
 }
 
 .atlas-research-menu{position:relative;height:100%}
@@ -61,40 +67,36 @@
 .atlas-research-menu>summary::-webkit-details-marker{display:none}
 .atlas-research-menu[open]>summary svg:last-child{transform:rotate(180deg)}
 .atlas-research-menu>summary svg:first-child,.atlas-menu-pages{display:none}
-/* The list is drawn out from under the roll. */
+/* The list opens as a hole that grows down from the header. */
 .atlas-research-menu>div{
-  position:absolute;top:calc(100% + 1px);right:0;
+  position:absolute;z-index:1;top:100%;right:-20px;
   box-sizing:border-box;width:min(17rem,100vw);max-height:calc(100dvh - var(--nav-h) - 12px);
-  overflow:auto;overscroll-behavior:contain;
-  padding:14px 0 8px;
-  background:linear-gradient(#0b1c1759,#0b1c1700 13px),var(--sheet);
-  box-shadow:0 16px 36px -10px #0b1c178c,0 1px 2px #0b1c1759;
-  color:var(--ink);font-size:var(--t-body);font-weight:400;
+  overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--loss-rule) transparent;
+  padding:12px 0 18px;
+  border:0 solid transparent;border-image:url('./textures/loss-menu.svg') 48 fill/48px/0 30px 7px;
+  filter:drop-shadow(0 3px 5px #3c190559);
+  color:var(--on-loss);font-size:var(--t-body);font-weight:460;
 }
 .atlas-research-menu>div a,#paper-sound{
   box-sizing:border-box;width:100%;min-height:44px;padding:8px 20px;
   display:flex;align-items:center;gap:6px;
 }
-@media(hover:hover){.atlas-research-menu>div a:hover,#paper-sound:hover{background:var(--sheet-2)}}
-.atlas-research-menu>div a[aria-current]{background:var(--key-copper);box-shadow:var(--key-copper-edge);color:var(--on-copper);font-weight:600}
-.atlas-research-menu>div :focus-visible{outline-color:var(--copper)}
-.atlas-research-menu>div>a[href^='#workbench'],#paper-sound{border-top:1px solid var(--rule)}
-.atlas-menu-pages strong{display:block;padding:14px 20px 4px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:var(--t-ui);font-weight:500}
-#paper-sound{
-  justify-content:space-between;border:solid var(--rule);border-width:1px 0 0;
-  background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
+@media(hover:hover){.atlas-research-menu>div a:hover,#paper-sound:hover{color:var(--gold)}}
+.atlas-research-menu>div a[aria-current]{color:var(--gold);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.atlas-research-menu>div>a[href^='#workbench'],#paper-sound,.atlas-menu-pages strong{
+  background:linear-gradient(var(--loss-rule) 0 0) 50% 0/calc(100% - 40px) 1px no-repeat;
 }
-#paper-sound span{color:var(--ink-2)}
-#paper-sound[aria-pressed=true] span{color:var(--patina);font-weight:600}
+.atlas-menu-pages strong{display:block;padding:14px 20px 4px;color:var(--on-loss-2);font-size:var(--t-ui);font-weight:500}
+#paper-sound{
+  justify-content:space-between;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;
+}
+#paper-sound span{color:var(--on-loss-2)}
+#paper-sound[aria-pressed=true] span{color:var(--gold);font-weight:600}
 
-/* Search is a slot pressed into the metal. */
 .atlas-search-trigger{
   flex:none;height:40px;margin:3px 0 0 14px;padding:2px 9px 0 12px;gap:9px;border:0;
-  background:#091b1680;border-radius:var(--corner);
-  box-shadow:inset 0 2px 4px #0009,0 1px 0 #ffffff24;
-  font:inherit;
+  background:none;font:inherit;
 }
-@media(hover:hover){.atlas-search-trigger:hover{background:#091b16b3;color:var(--lamp)}}
 .atlas-search-trigger>svg{margin-top:-2px}
 .atlas-search-trigger kbd{
   margin-left:16px;min-width:20px;padding:1px 0 0;border:1px solid #ffffff40;border-radius:var(--corner);
@@ -102,7 +104,7 @@
 }
 
 @media(max-width:73.75em){
-  .atlas-site-nav>nav a,.atlas-research-menu>summary{padding-inline:12px}
+  .atlas-site-nav>nav a,.atlas-research-menu>summary{--pad:12px}
   .atlas-search-trigger kbd{display:none}
 }
 @media(max-width:67.5em){
@@ -127,16 +129,20 @@
   .atlas-site-nav{padding:0 6px 0 14px}
   .atlas-site-nav .atlas-site-brand{column-gap:8px;font-size:1.25rem}
   .atlas-site-brand>svg{width:27px}
-  .atlas-site-nav>nav a{padding-inline:11px}
-  .atlas-research-menu>div{width:100vw;box-shadow:0 18px 40px -10px #0b1c17b3}
-  .atlas-search-trigger{margin-left:2px;background:none;box-shadow:none}
+  .atlas-site-nav>nav a{--pad:11px}
+  /* From edge to edge, so only the foot is broken. */
+  .atlas-research-menu>div{
+    right:0;width:100vw;padding:10px 0 20px;border-image:none;
+    background:url('./textures/loss-edge.svg') 0 100%/1600px 10px repeat-x,linear-gradient(var(--loss) 0 0) 0 0/100% calc(100% - 9px) no-repeat;
+  }
+  .atlas-search-trigger{margin-left:2px}
 }
 @media(max-width:30em){.atlas-site-brand>span>span{display:none}}
 @media(max-width:26.25em){
   .atlas-site-nav{padding:0 4px 0 10px}
   .atlas-site-nav .atlas-site-brand{column-gap:6px;font-size:1.0625rem}
   .atlas-site-brand>svg{width:24px}
-  .atlas-site-nav>nav a{padding-inline:8px}
+  .atlas-site-nav>nav a{--pad:8px}
   .atlas-research-menu>summary{width:44px}
   .atlas-search-trigger{margin-left:0}
 }
