@@ -1,64 +1,653 @@
-/* Eye-level tools: the measuring tool (atlas-walk-measure.ts, atlas-walk-measure-card.tsx) and photo
-   viewpoints (atlas-photo-view.tsx). The measurement and the photo are drawn over the map canvas, inside
-   its container; their cards sit beside the walk controls. */
-.walk-measure{position:absolute;left:0;top:0;z-index:4;overflow:visible;pointer-events:none}
-.walk-measure-line{stroke:#ffd23f;stroke-width:3;stroke-linecap:round}
-.walk-measure-halo{stroke:#1d1a12;stroke-opacity:.75;stroke-width:6;stroke-linecap:round}
-.walk-measure-leg{stroke:#fffbe8;stroke-width:1.6;stroke-dasharray:6 5;stroke-opacity:.9}
-.walk-measure-dot{fill:#ffd23f;stroke:#1d1a12;stroke-width:2}
-.walk-measure-label{fill:#fffbe8;stroke:#1d1a12;stroke-width:3;paint-order:stroke;font:bold 13px Arial,sans-serif}
-.walk-measure-crosshair{position:absolute;z-index:22;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;
- background:linear-gradient(#ffd23f,#ffd23f) center/2px 100% no-repeat,linear-gradient(#ffd23f,#ffd23f) center/100% 2px no-repeat;filter:drop-shadow(0 0 1px #000)}
-.walk-measure-card{position:absolute;z-index:22;left:14px;bottom:18px;width:min(300px,calc(100% - 28px));max-height:calc(100% - 150px);overflow:auto;display:flex;flex-direction:column;gap:5px;padding:10px 12px;background:#fffdf5f4;border:1px solid #c8b98f;border-radius:7px;box-shadow:0 4px 18px #192a2030;color:#2f4636;font:12px/1.4 Arial,sans-serif}
-.walk-measure-card header{display:flex;justify-content:space-between;align-items:center}.walk-measure-card header strong{font-size:13px}
-.walk-measure-card header button{min-height:30px;padding:4px 10px;background:#f3f5e9;border:1px solid #bcc9af;border-radius:5px;color:#34543d;cursor:pointer}
-.walk-measure-warning{margin:0;padding:4px 7px;border:1px dashed #9a7a3a;border-radius:5px;background:#fff6dc;color:#6b4a14;font-weight:600}
-.walk-measure-card dl{margin:2px 0;display:grid;gap:3px}.walk-measure-card dl>div{display:flex;justify-content:space-between;gap:10px}
-.walk-measure-card dt{color:#55624f}.walk-measure-card dd{margin:0;display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums}
-.walk-measure-card dd span:first-child{font-weight:700;color:#1f3527}.walk-measure-card dd span+span{color:#5c5a48;font-size:11px}
-.walk-measure-cubit{display:flex;align-items:center;gap:7px}.walk-measure-cubit select{flex:1;min-width:0;min-height:32px;font:12px Arial,sans-serif}
-.walk-measure-source,.walk-measure-caveat,.walk-measure-hint,.walk-measure-help{color:#6a5f49;font-size:10.5px}
-.walk-measure-limit{margin:0;color:#5b3c16;font-size:11px;font-style:italic}
-.walk-measure-hint,.walk-measure-help{margin:0}
-/* Phones: a compact card at the top, where the sky usually is, so that taps reach the ground below it. The site
-   caption steps aside while measuring (turn Measure off to change Blocks/Smooth); the source and the general caveats
-   are left out, the relative-units caveat and the "not a test" lines stay. */
-@media(max-width:700px){
- .walk-measure-card{left:8px;right:68px;top:8px;bottom:auto;width:auto;max-height:42%;font-size:11px;padding:7px 9px;gap:3px}
- .map-surface:has(.walk-measure-card) .map-site-caption{display:none}
- .walk-measure-source,.walk-measure-caveat:not(.walk-measure-units),.walk-measure-help{display:none}
- .walk-measure-warning{padding:2px 6px}
- .walk-measure-card dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- .walk-measure-card dl>div{flex-direction:column;gap:0}.walk-measure-card dd{align-items:flex-start}
- .walk-measure-limit{font-size:10px}
+/* Eye level. What you operate is a patina plate over the scene; what you read is a
+   sheet. Layout for touch screens is in atlas-walk-touch.css. */
+
+/* The way out, how the model is aligned, and its sources. */
+.walk-head,
+.walk-reference-toggle,
+.map-walk-controls {
+  position: absolute;
+  z-index: 23;
+  border: 1px solid var(--patina-deep);
+  border-radius: var(--corner);
+  background: rgb(18 48 42 / .92);
+  box-shadow: inset 0 1px rgb(132 170 156 / .5), 0 1px 3px rgb(11 32 26 / .4);
+  color: var(--on-patina);
+  font: 400 var(--t-note)/1.35 var(--atlas-text);
+}
+:is(.walk-head, .walk-reference-toggle, .map-walk-controls):focus-visible,
+:is(.walk-head, .map-walk-controls) :is(button, summary):focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: -4px;
+}
+.walk-head {
+  top: 14px;
+  left: 14px;
+  display: flex;
+  max-width: calc(100% - 28px);
+}
+.map-surface:has(.walk-reference-toggle) .walk-head {
+  max-width: calc(100% - 240px);
+}
+.walk-exit {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  padding: .35em 1.1em .35em .8em;
+  border: 0;
+  background: var(--key-patina);
+  box-shadow: inset 0 1px #84aa9c, 1px 0 rgb(11 32 26 / .8);
+  color: inherit;
+  font: 500 var(--t-ui)/1.2 var(--atlas-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.walk-exit:hover {
+  background: linear-gradient(#387363, #225145);
+}
+.map-site-caption {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
+  max-width: none;
+  padding: 0 1.1rem;
+}
+.map-site-caption .at-link {
+  min-height: 44px;
+  color: var(--lamp);
+  text-align: left;
 }
 
-/* A photo shown from its viewpoint: drawn over the canvas at the camera's scale. */
-.photo-view-overlay{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-.photo-view-overlay[data-editing=true]{pointer-events:auto;cursor:grab;touch-action:none}
-.photo-view-overlay img{position:absolute;display:block;max-width:none;transform-origin:50% 50%;user-select:none;-webkit-user-select:none}
-.photo-view-panel{position:absolute;z-index:21;top:14px;right:14px;width:min(340px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;display:flex;flex-direction:column;gap:6px;padding:10px;background:#fffdf5f4;border:1px solid #c8d1be;border-radius:7px;box-shadow:0 4px 18px #192a2030;color:#34543d;font:12px/1.4 Arial,sans-serif}
-.photo-view-panel header{display:flex;justify-content:space-between;align-items:center}
-.photo-view-panel header button{width:32px;height:32px;display:grid;place-items:center;background:none;border:0;color:#315e49;cursor:pointer}
-.photo-view-panel p{margin:0}.photo-view-title{font-weight:600;color:#24392b}
-.photo-view-status{padding:4px 7px;border-radius:5px;background:#e9efe2;color:#254c37}
-.photo-view-note,.photo-view-limit{color:#6a5f49;font-size:11px}.photo-view-limit{font-style:italic}
-.photo-view-credit{font-size:11px}.photo-view-credit a{text-decoration:underline}
-.photo-view-opacity{display:flex;align-items:center;gap:8px;font-size:11px}.photo-view-opacity input{flex:1;min-height:30px}
-.photo-view-edit-toggle,.photo-view-actions button{min-height:32px;padding:5px 10px;background:#f3f5e9;border:1px solid #bcc9af;border-radius:5px;color:#34543d;cursor:pointer;font:11px Arial,sans-serif;align-self:flex-start}
-.photo-view-edit-toggle[aria-pressed=true]{background:#315e49;color:#fff}
-.photo-view-editor{display:flex;flex-direction:column;gap:6px;padding-top:4px;border-top:1px solid #d8dccb}
-.photo-view-editor small{color:#6a5f49;font-size:10.5px}
-.photo-view-fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
-.photo-view-fields label,.photo-view-wide{display:flex;align-items:center;gap:4px;font-size:11px}
-.photo-view-fields label{justify-content:space-between}.photo-view-fields input{width:74px;min-height:26px;font:12px Arial,sans-serif}
-.photo-view-wide{flex-direction:column;align-items:stretch}.photo-view-wide textarea,.photo-view-wide input,.photo-view-wide select{font:12px Arial,sans-serif}
-.photo-view-actions{display:flex;gap:6px}
-.photo-view-json{width:100%;font:11px/1.35 ui-monospace,Menlo,monospace}
-.walk-reference-viewpoint{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.walk-reference-viewpoint button{min-height:32px;padding:5px 10px;border:1px solid #315e49;border-radius:5px;background:#315e49;color:#fff;cursor:pointer;font:12px Arial,sans-serif}
-.walk-reference-viewpoint button.walk-reference-align{background:#f3f5e9;color:#34543d;border-color:#bcc9af;font-size:11px}
-.walk-reference-viewpoint small{color:#6a5f49;font-size:10.5px}
-/* Walking is paused in a photo view: the walk controls keep only their options (Signs, Measure). */
-.map-surface:has(.photo-view-panel) .map-walk-controls>:not(.walk-options){display:none}
-@media(max-width:600px){.photo-view-panel{top:auto;bottom:210px;right:8px;width:calc(100% - 16px);max-height:40%}}
+/* The instrument strip along the foot. */
+.map-walk-controls {
+  bottom: 14px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  transform: translateX(-50%);
+}
+.walk-options.at-set {
+  flex: none;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.walk-options > button {
+  border-color: rgb(244 235 218 / .28);
+  color: inherit;
+}
+.walk-options > button:hover {
+  background: rgb(255 220 166 / .12);
+}
+/* A pressed key stays copper under the pointer. */
+.walk-options > [aria-pressed=true]:hover {
+  background: var(--key-copper);
+}
+.flow-walk-help {
+  position: relative;
+  flex: 1;
+  border-left: 1px solid rgb(244 235 218 / .28);
+}
+.flow-walk-help > summary {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  min-height: 44px;
+  padding: .25rem 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+.flow-walk-help > summary::-webkit-details-marker {
+  display: none;
+}
+.flow-walk-help > summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 4px;
+  border: solid currentColor;
+  border-width: 1.5px 0 0 1.5px;
+  transform: rotate(45deg);
+}
+.flow-walk-help[open] > summary::after {
+  margin-top: -4px;
+  transform: rotate(225deg);
+}
+.walk-keyboard-help {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: -1px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .45rem 1.25rem;
+  width: 26rem;
+  max-width: calc(100vw - 28px);
+  margin: 0;
+  padding: 14px 18px 16px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--corner);
+  background: var(--sheet);
+  box-shadow: var(--sheet-shadow);
+  color: var(--ink-2);
+}
+.walk-keyboard-help dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+.walk-keyboard-help dd {
+  margin: 0;
+}
+.walk-readout {
+  display: flex;
+  flex: none;
+  box-sizing: border-box;
+  align-items: center;
+  /* Room for "On ground · Sprinting", so that the strip keeps its width. */
+  min-width: 12rem;
+  margin: 0;
+  padding: .25rem 1rem;
+  border-left: 1px solid rgb(244 235 218 / .28);
+  white-space: nowrap;
+}
+.walk-readout small {
+  font-size: inherit;
+}
+/* The walker's position from the origin of the model, for screen readers and tests. */
+.walk-readout output {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* A scale bar and the map's own marks say nothing true in perspective. */
+.map-surface[data-walking=true] :is(.site-marker, .maplibregl-ctrl-scale) {
+  display: none;
+}
+.map-surface[data-walking=true] > .map-status {
+  top: 74px;
+}
+/* Where the strip would reach the map's credit, the credit stands above it. */
+@media (max-width: 1260px) {
+  .map-surface[data-walking=true] .maplibregl-ctrl-bottom-right {
+    bottom: 64px;
+  }
+}
+@media (max-width: 720px) {
+  .map-site-caption {
+    display: grid;
+    align-content: center;
+    padding-block: 2px;
+  }
+  .map-site-caption .at-link {
+    min-height: 24px;
+  }
+  .walk-readout {
+    position: absolute;
+    width: 1px;
+    min-width: 0;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Feature signs (atlas-walk-signs.ts) are placed on every frame and never take a click.
+   Their top edge follows the convention of a plan: solid where observed, broken where
+   reconstructed, dotted where proposed. */
+.walk-signs {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+.walk-signs[hidden],
+.walk-sign[hidden] {
+  display: none;
+}
+.walk-sign {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.walk-sign-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: max-content;
+  max-width: min(220px, 45vw);
+  padding: 5px 10px 7px;
+  border-top: 3px solid var(--patina);
+  background: var(--sheet);
+  box-shadow: 0 1px 1px rgb(15 31 26 / .3), 0 4px 12px rgb(15 31 26 / .22);
+  color: var(--ink-2);
+  font: 400 var(--t-note)/1.3 var(--atlas-text);
+  text-align: left;
+  transform: translate(-50%, calc(-100% - 9px));
+}
+.walk-sign-card::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 9px;
+  background: var(--patina-deep);
+}
+.walk-sign-card strong {
+  color: var(--ink);
+  font-size: var(--t-ui);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.walk-sign-tag {
+  color: var(--patina);
+  font-weight: 600;
+}
+.walk-sign-note {
+  font-style: italic;
+}
+.walk-sign[data-status=reconstruction] .walk-sign-card {
+  border-top-style: dashed;
+}
+.walk-sign[data-status=proposed] .walk-sign-card {
+  border-top-style: dotted;
+}
+.walk-sign[data-status=survey] .walk-sign-card {
+  border-top: 4px double var(--patina);
+}
+
+/* Measuring, drawn inside the map canvas (atlas-walk-measure-overlay.ts). */
+.walk-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  overflow: visible;
+  pointer-events: none;
+}
+.walk-measure-line {
+  stroke: var(--lamp);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.walk-measure-halo {
+  stroke: var(--patina-deep);
+  stroke-opacity: .85;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.walk-measure-leg {
+  stroke: #fff;
+  stroke-width: 1.75;
+  stroke-dasharray: 6 5;
+}
+.walk-measure-dot {
+  fill: var(--lamp);
+  stroke: var(--patina-deep);
+  stroke-width: 2.5;
+}
+.walk-measure-label {
+  fill: #fff;
+  stroke: var(--patina-deep);
+  stroke-width: 4;
+  paint-order: stroke;
+  font: 700 var(--t-ui)/1 var(--atlas-text);
+}
+.walk-measure-crosshair {
+  position: absolute;
+  z-index: 22;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  background:
+    linear-gradient(var(--lamp), var(--lamp)) center / 2px 100% no-repeat,
+    linear-gradient(var(--lamp), var(--lamp)) center / 100% 2px no-repeat;
+  filter: drop-shadow(0 0 1px #000);
+  pointer-events: none;
+}
+
+/* Sheets beside the view: the measurement, a reference photograph, a photo viewpoint. */
+.walk-measure-card,
+.walk-references,
+.photo-view-panel {
+  position: absolute;
+  z-index: 22;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--corner);
+  background: var(--sheet);
+  box-shadow: var(--sheet-shadow);
+  color: var(--ink-2);
+  font: 400 var(--t-note)/1.42 var(--atlas-text);
+}
+:is(.walk-measure-card, .walk-references, .photo-view-panel) :is(p, small) {
+  display: block;
+  margin: 0;
+  font-size: inherit;
+  overflow-wrap: anywhere;
+}
+:is(.walk-references, .photo-view-panel) p a {
+  color: var(--copper);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.walk-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.walk-close:hover {
+  background: var(--sheet-3);
+}
+
+.walk-measure-card {
+  bottom: 72px;
+  left: 14px;
+  width: min(392px, calc(100% - 28px));
+  max-height: calc(100% - 144px);
+  padding: 12px 16px 14px;
+}
+.walk-measure-card header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.walk-measure-card header strong {
+  color: var(--ink);
+  font-size: var(--t-ui);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.walk-measure-card header button {
+  flex: none;
+}
+.walk-measure-card dl {
+  margin: 8px 0 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.walk-measure-card dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 5px 0;
+  border-top: 1px solid var(--rule);
+}
+.walk-measure-card dt {
+  flex: 1;
+}
+.walk-measure-card dd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 .9em;
+  margin: 0;
+  text-align: right;
+}
+.walk-measure-card dd span:first-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+.walk-measure-card .walk-measure-hint {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: var(--t-ui);
+}
+.walk-measure-card .walk-measure-help {
+  padding-top: 5px;
+  border-top: 1px solid var(--rule);
+}
+.walk-measure-card .walk-measure-limit {
+  margin-top: 8px;
+}
+.walk-measure-cubit {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 6px;
+  color: var(--ink);
+}
+.walk-measure-cubit .at-field {
+  min-width: 0;
+  font-size: var(--t-note);
+}
+.walk-measure-card .walk-measure-caveat {
+  margin-top: 6px;
+}
+
+/* A photograph of the place, for comparison. */
+.walk-reference-toggle {
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  padding: .35em 1em;
+  background: var(--key-patina);
+  box-shadow: var(--key-patina-edge);
+  font: 500 var(--t-ui)/1.2 var(--atlas-text);
+  font-variant-numeric: lining-nums tabular-nums;
+  cursor: pointer;
+}
+.walk-reference-toggle:hover {
+  background: linear-gradient(#387363, #225145);
+}
+.walk-references,
+.photo-view-panel {
+  top: 14px;
+  right: 14px;
+  width: min(360px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+}
+.walk-references {
+  padding-bottom: 14px;
+}
+.walk-references > :not(header, .walk-reference-photo) {
+  margin: 8px 16px 0;
+}
+/* No height of its own, so the photograph starts at the top edge. */
+.walk-references header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+}
+.walk-references .walk-close {
+  background: var(--sheet);
+}
+.walk-reference-photo img {
+  display: block;
+  width: 100%;
+  max-height: 270px;
+  object-fit: contain;
+  background: var(--patina-deep);
+}
+.walk-references .walk-reference-caption {
+  margin-top: 12px;
+  color: var(--ink);
+}
+.walk-reference-viewpoint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.walk-reference-viewpoint .at-link {
+  min-height: 44px;
+}
+.walk-reference-viewpoint small {
+  flex-basis: 100%;
+}
+.walk-reference-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 3px;
+  scrollbar-width: thin;
+}
+.walk-reference-strip button {
+  flex: none;
+  width: 66px;
+  height: 48px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--patina-deep);
+  cursor: pointer;
+}
+.walk-reference-strip button[aria-selected=true] {
+  outline: 3px solid var(--copper-worn);
+  outline-offset: 0;
+}
+.walk-reference-strip button:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 1px;
+}
+.walk-reference-strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A photograph shown from its viewpoint: drawn over the canvas at the camera's scale. */
+.photo-view-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.photo-view-overlay[data-editing=true] {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.photo-view-overlay img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  transform-origin: 50% 50%;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.photo-view-panel {
+  padding: 0 16px 14px;
+}
+.photo-view-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -16px;
+}
+.photo-view-panel header strong {
+  color: var(--ink);
+  font-size: var(--t-ui);
+  font-weight: 600;
+}
+.photo-view-panel > p {
+  margin-top: 6px;
+}
+.photo-view-panel > .photo-view-title {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+.photo-view-status {
+  color: var(--ink);
+}
+.photo-view-opacity {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  color: var(--ink);
+}
+.photo-view-opacity input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+}
+.photo-view-edit-toggle {
+  min-height: 44px;
+}
+.photo-view-editor {
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.photo-view-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+  margin: 10px 0;
+}
+.photo-view-fields label,
+.photo-view-wide {
+  display: grid;
+  gap: 2px;
+}
+.photo-view-fields label {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.photo-view-fields input {
+  grid-row: 2;
+}
+.photo-view-fields label > span {
+  grid-row: 2;
+  min-width: 1.1em;
+  margin-left: 4px;
+}
+.photo-view-wide {
+  margin-bottom: 8px;
+}
+.photo-view-editor :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: .25em .55em;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--corner);
+  background: #fff;
+  color: var(--ink);
+  font: 400 var(--t-note)/1.35 var(--atlas-text);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.photo-view-editor .photo-view-json {
+  margin-top: 8px;
+}
+
+/* Walking is paused in a photo view: only Signs and Measure still act. */
+.map-surface:has(.photo-view-panel) .map-walk-controls > :not(.walk-options) {
+  display: none;
+}
+.map-surface:has(.photo-view-panel) .map-walk-controls {
+  width: auto;
+}

@@ -1,0 +1,52 @@
+/* One voice in two scripts.
+   Frank Ruhl Libre draws Latin and Hebrew as a pair. STIX Two Text has the
+   same height and colour on the page and supplies what Frank Ruhl lacks: the
+   transliteration of ḥ ṣ ṭ ʿ ʾ, Greek, and a true italic. Together they are
+   the family "Atlas"; a browser fetches the companion files only when a page
+   uses those characters. All faces state the same weights, because Chrome joins
+   only those into one family. Hebrew is never slanted. */
+@font-face{
+  font-family:Atlas;font-weight:300 900;font-display:swap;
+  src:url("./fonts/frank-ruhl-libre-latin.woff2") format("woff2");
+  unicode-range:U+0-FF,U+102-103,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-304,U+308,U+2000-200F,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212;
+}
+@font-face{
+  font-family:Atlas;font-weight:300 900;font-display:swap;
+  src:url("./fonts/frank-ruhl-libre-hebrew.woff2") format("woff2");
+  unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F;
+}
+@font-face{
+  font-family:Atlas;font-weight:300 900;font-style:italic;font-display:swap;
+  src:url("./fonts/frank-ruhl-libre-hebrew.woff2") format("woff2");
+  unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F;
+}
+@font-face{
+  font-family:Atlas;font-weight:300 900;font-display:swap;
+  src:url("./fonts/stix-two-text-scholarly.woff2") format("woff2");
+  unicode-range:U+100-101,U+104-130,U+132-151,U+154-24F,U+2B0-2C5,U+2C7-2D9,U+2DB,U+2DD-2FF,U+305-307,U+309-36F,U+1E00-1EFF,U+2010-2012,U+2015-2017,U+201F-2021,U+2025,U+202F-2038,U+203B-2043,U+2045-205E,U+2070-208E,U+2215;
+}
+@font-face{
+  font-family:Atlas;font-weight:300 900;font-display:swap;
+  src:url("./fonts/stix-two-text-greek.woff2") format("woff2");
+  unicode-range:U+370-3FF;
+}
+@font-face{
+  font-family:Atlas;font-weight:300 900;font-style:italic;font-display:swap;
+  src:url("./fonts/stix-two-text-italic.woff2") format("woff2");
+  unicode-range:U+0-58F,U+1E00-20A9,U+20AB-22FF;
+}
+:root{
+  --atlas-text:Atlas,"Times New Roman",Times,serif;
+  /* Names used by older stylesheets. There is no second typeface. */
+  --serif:var(--atlas-text);
+  --sans:var(--atlas-text);
+
+  /* Sizes. Frank Ruhl is small on its body, so nothing goes below 14px. */
+  --t-note:.875rem;
+  --t-ui:1rem;
+  --t-body:1.125rem;
+  --t-lead:1.3125rem;
+  --t-title:1.625rem;
+  --t-head:clamp(2rem,3.4vw,2.875rem);
+  --t-hebrew:1.75rem;
+}

@@ -1,7 +1,7 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
-import { ScrollText, X } from "lucide-react";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import { X } from "lucide-react";
 
 // The entry's lines of 3Q15: Abegg's transcription (ETCBC dss 2.0.1, CC BY-NC 4.0),
 // with the translation, glosses and reading notes written for the project.
@@ -37,8 +37,30 @@ const sigla: Record<string, string> = {
   s: "A raised letter is written above the line on the scroll.",
 };
 
+// Readings are quoted as the editions print them: in Hebrew, transliterated, or in Greek.
+function script(reading: string) {
+  if (/[\u0590-\u05FF]/.test(reading)) return { lang: "he", dir: "rtl" };
+  return { lang: /[\u0370-\u03FF]/.test(reading) ? "grc" : "he-Latn", dir: "ltr" };
+}
 export function plain(w: Word) {
   return w.h.filter(s => s[1] !== "x" && s[1] !== "d").map(s => s[0]).join("");
+}
+/** A line in plain type, with the letters the edition restores or supplies
+    (`false`) kept apart from those it reads on the metal. */
+export function runs(words: Word[]) {
+  const line: [string, boolean][] = [];
+  function add(text: string, read: boolean) {
+    const last = line[line.length - 1];
+    if (last && last[1] === read) last[0] += text; else line.push([text, read]);
+  }
+  for (const w of words) {
+    const letters = w.h.filter(s => s[1] !== "x" && s[1] !== "d");
+    if (w.n == null && !letters.length) continue;
+    if (line.length) add(" ", line[line.length - 1][1]);
+    if (w.n != null) add(`${w.n}${letters.length ? " " : ""}`, true);
+    for (const [text, kind] of letters) add(text, kind !== "r" && kind !== "c");
+  }
+  return line;
 }
 export function Segments({ w }: { w: Word }) {
   return <>{w.h.map((s, i) => {
@@ -47,6 +69,34 @@ export function Segments({ w }: { w: Word }) {
     const wrap = segWrap[k];
     return <span key={i} className={segClass[k]}>{wrap ? wrap[0] + s[0] + wrap[1] : s[0]}</span>;
   })}</>;
+}
+
+/** A line of the translation. A phrase with a note wraps like the sentence it stands
+    in; a button element is a box, and lets the line break before the next comma. */
+export function Translation({ tr, on, onPhrase }: { tr: TrSeg[]; on: (note: string) => boolean; onPhrase: (note: string, from: HTMLElement) => void }) {
+  return <>{tr.map((s, i) => typeof s === "string" ? <Fragment key={i}>{s}</Fragment>
+    : <span key={i} role="button" tabIndex={0} aria-pressed={on(s[1]) || undefined} className={on(s[1]) ? "st-nt on" : "st-nt"} onClick={event => onPhrase(s[1], event.currentTarget)} onKeyDown={event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) onPhrase(s[1], event.currentTarget);
+    }}>{s[0]}</span>)}</>;
+}
+
+/** A key to the signs in the text, drawn as they appear there. */
+export function Signs({ data }: { data: TextData }) {
+  const kinds = useMemo(() => {
+    const used = new Set(Object.values(data.entries).flatMap(lines => lines.flatMap(l => l.w.flatMap(w => w.h.map(s => s[1])))));
+    return Object.keys(sigla).filter(k => used.has(k));
+  }, [data]);
+  const sign = (k: string) => <span lang="he" dir="rtl"><Segments w={{ h: [["א", k]] }}/></span>;
+  return <details className="at-group st-signs">
+    <summary>Signs in the text<span className="at-value" aria-hidden="true">{kinds.map(k => <Fragment key={k}>{sign(k)} </Fragment>)}</span></summary>
+    <dl>
+      {kinds.map(k => <Fragment key={k}><dt>{sign(k)}</dt><dd>{sigla[k]}</dd></Fragment>)}
+      <dt><span className="st-w st-num">42</span></dt><dd>A framed figure is a numeral, written with signs on the scroll.</dd>
+      <dt lang="he" dir="rtl"><span className="st-w has-note">אבג</span></dt><dd>A dotted line marks a word or phrase with a note.</dd>
+    </dl>
+  </details>;
 }
 
 // The text data and its note index, shared by the field note and the scroll view.
@@ -82,7 +132,7 @@ export default function EntryText({ entryId, onOpenScroll }: { entryId: string; 
 
   if (failed) return null;
   const lines = data?.entries[entryId];
-  if (!data || !lines) return <section className="scroll-text" aria-busy="true"><div className="st-head"><span className="small-caps">The text</span></div><p className="st-loading">Loading the lines of the scroll…</p></section>;
+  if (!data || !lines) return <section className="scroll-text" aria-busy="true"><p className="st-loading">Loading the lines of the scroll…</p></section>;
   const marked = new Set<string>();
   if (sel?.note) for (const [line, words] of data.notes[sel.note]?.at ?? []) for (const i of words) marked.add(`${line}#${i}`);
   if (sel?.word !== undefined) marked.add(`${sel.line}#${sel.word}`);
@@ -90,7 +140,7 @@ export default function EntryText({ entryId, onOpenScroll }: { entryId: string; 
   const span = first === last ? first : first.split(" ")[0] === last.split(" ")[0] ? `${first}–${last.split(" ")[1]}` : `${first}–${last}`;
 
   return <section className="scroll-text" aria-label={`The text of entry ${entryId}`}>
-    <div className="st-head"><span className="small-caps">The text · {span}</span><button type="button" onClick={onOpenScroll}><ScrollText size={13}/>Read in context</button></div>
+    <div className="st-head"><span>{span}</span><button type="button" className="at-link" onClick={onOpenScroll}>Read in context</button></div>
     <ol className="st-lines">{lines.map(l => {
       const lineNo = l.ref.split(" ")[1];
       return <li key={l.ref} className={sel?.line === l.ref ? "st-line active" : "st-line"}>
@@ -101,7 +151,7 @@ export default function EntryText({ entryId, onOpenScroll }: { entryId: string; 
           const cls = ["st-w", w.n != null ? "st-num" : "", w.greek ? "st-greek" : "", notesFor(l.ref, i).length ? "has-note" : "", marked.has(key) ? "on" : "", inside ? "" : "outside"].filter(Boolean).join(" ");
           return <Fragment key={i}>{i > 0 && " "}<button type="button" className={cls} aria-label={w.n != null ? `numeral ${w.n}` : plain(w)} title={inside ? undefined : "Part of the neighbouring entry"} onClick={() => setSel(sel?.line === l.ref && sel.word === i ? null : { line: l.ref, word: i })}>{w.n != null ? <>{w.n}{w.h.length > 0 && <> <Segments w={w}/></>}</> : <Segments w={w}/>}</button></Fragment>;
         })}</p>
-        <p className="st-en">{l.tr.map((s, i) => typeof s === "string" ? <Fragment key={i}>{s}</Fragment> : <button key={i} type="button" className={sel?.note === s[1] ? "st-nt on" : "st-nt"} onClick={() => setSel(sel?.note === s[1] ? null : { line: l.ref, note: s[1] })}>{s[0]}</button>)}</p>
+        <p className="st-en"><Translation tr={l.tr} on={note => sel?.note === note} onPhrase={note => setSel(sel?.note === note ? null : { line: l.ref, note })}/></p>
         {sel?.line === l.ref && <ReadingCard data={data} line={l} sel={sel} notesFor={notesFor} lineWords={lineWords} onClose={() => setSel(null)}/>}
       </li>;
     })}</ol>
@@ -109,19 +159,25 @@ export default function EntryText({ entryId, onOpenScroll }: { entryId: string; 
   </section>;
 }
 
-export function ReadingCard({ data, line, sel, notesFor, lineWords, onClose }: { data: TextData; line: Pick<Line, "ref" | "w">; sel: NonNullable<Selection>; notesFor: (line: string, i: number) => string[]; lineWords: Record<string, Word[]>; onClose: () => void }) {
+/** A word's reading: its parts, its line if the text is not beside it, what the editions read, and the project's note. */
+export function ReadingCard({ data, line, sel, notesFor, lineWords, onClose, children }: { data: TextData; line: Pick<Line, "ref" | "w">; sel: NonNullable<Selection>; notesFor: (line: string, i: number) => string[]; lineWords: Record<string, Word[]>; onClose?: () => void; children?: ReactNode }) {
   const w = sel.word !== undefined ? line.w[sel.word] : null;
   const ids = sel.note ? [sel.note] : w ? notesFor(line.ref, sel.word!) : [];
   const kinds = w ? Array.from(new Set(w.h.map(s => s[1]).filter(k => sigla[k]))) : [];
   return <div className="st-card" role="region" aria-label="Word and readings" aria-live="polite">
-    <button type="button" className="st-close" aria-label="Close" onClick={onClose}><X size={14}/></button>
+    {onClose && <button type="button" className="st-close" aria-label="Close" onClick={onClose}><X size={18} aria-hidden="true"/></button>}
     {w && (w.n != null
       ? <><div className="st-card-word st-card-num">{w.n}</div><p>A numeral written with signs. In this transcription: {w.ns?.split("+").join(" + ")} (a stroke is 1; the other signs are 10, 20 and 100).</p></>
       : <><div className="st-card-word" lang={w.greek ? "grc" : "he"} dir={w.greek ? "ltr" : "rtl"}><Segments w={w}/></div>
-        {kinds.map(k => <p key={k} className="st-small">{sigla[k]}</p>)}
+        {kinds.map(k => <p key={k} className="st-sign">{sigla[k]}</p>)}
         {w.greek ? <p>Greek letters engraved at the end of an entry. Seven such groups stand in columns I–IV; their meaning is unknown.</p>
-          : w.m && <dl className="st-parts">{w.m.map((m, i) => <Fragment key={i}><dt lang="he" dir="rtl">{m[0]}</dt><dd><span lang="he" dir="rtl">{m[1].replace(/_\d+$/, "").trim()}</span> {data.gloss[m[1]] ?? ""}</dd></Fragment>)}</dl>}
+          : w.m && <dl className="st-parts">{w.m.map((m, i) => {
+            // The data marks a letter that cannot be read with "#".
+            const form = m[1].replace(/_\d+$|#/g, "").trim();
+            return <Fragment key={i}><dt lang="he" dir="rtl">{m[0] || plain(w)}</dt><dd>{form && <><span lang="he" dir="rtl">{form}</span> </>}{data.gloss[m[1]] ?? ""}</dd></Fragment>;
+          })}</dl>}
       </>)}
+    {children}
     {ids.map(id => {
       const n = data.notes[id]; if (!n) return null;
       const shown = n.at.map(([ln, words]) => words.map(i => { const x = lineWords[ln]?.[i]; return x ? (x.n != null ? String(x.n) : plain(x)) : ""; }).join(" ")).join(" … ");
@@ -129,7 +185,7 @@ export function ReadingCard({ data, line, sel, notesFor, lineWords, onClose }: {
         <h4>{n.label ?? id}</h4>
         <ul className="st-readings">
           {shown && <li className="shown"><span className="who">Text shown <em>Abegg</em></span><span className="rd" lang="he" dir="rtl">{shown}</span></li>}
-          {(n.readings ?? []).map((r, i) => <li key={i}><span className="who">{r.who}{r.ref && <em> {r.ref}</em>}</span>{r.reading && <span className="rd" lang="he" dir="rtl">{r.reading}</span>}{r.meaning && <span className="mn">{r.meaning}</span>}</li>)}
+          {(n.readings ?? []).map((r, i) => <li key={i}><span className="who">{r.who}{r.ref && <em> {r.ref}</em>}</span>{r.reading && <span className="rd" {...script(r.reading)}>{r.reading}</span>}{r.meaning && <span className="mn">{r.meaning}</span>}</li>)}
         </ul>
         {n.note && <p>{n.note}</p>}
         {n.src && n.src.length > 0 && <p className="st-small">Research files: {n.src.map((f, i) => <Fragment key={f}>{i > 0 && ", "}<a href={research + f} target="_blank" rel="noreferrer">{f.split("/").pop()}</a></Fragment>)}</p>}

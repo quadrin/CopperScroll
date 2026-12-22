@@ -14,7 +14,7 @@ for(const plan of sitePlans){
  for(const id of plan.placeIds)patches.set(id,plan.terrain==="wide"||patches.get(id)===true);
 }
 const loaded=new Map<string,Promise<TerrainPatch|null>>();
-type Surface={id:string;size:number;pixels:Uint8ClampedArray};
+type Surface={id:string;size:number;extent:number;pixels:Uint8ClampedArray};
 const surfaces=new Map<string,Promise<Surface|null>>();
 
 // The same approved height samples drive both the plan and the map. Keep
@@ -75,7 +75,7 @@ export function surfacePatch(place:Place){
  if(existing)return existing;
  const task=loadTerrainPatch(id).then(async terrain=>{
    if(!terrain||terrain.lat!==place.lat||terrain.lon!==place.lon)return null;
-   return {id,size,pixels:await paint(terrain)};
+   return {id,size,extent:terrain.extent,pixels:await paint(terrain)};
  }).catch(()=>null).then(result=>{
    if(!result)surfaces.delete(id);
    return result;
@@ -122,6 +122,12 @@ export function installSiteRelief(map:LibreMap,places:Place[],Mercator:typeof im
        const data=ctx.createImageData(patch.size,patch.size);
        data.data.set(patch.pixels);
        ctx.putImageData(data,0,0);
+       // On the map the square melts into the wider relief, so no edge shows.
+       const middle=patch.size/2,reach=middle*patch.extent/span;
+       const melt=ctx.createRadialGradient(middle,middle,reach*.42,middle,middle,reach);
+       for(const [at,alpha] of [[0,1],[.25,.84],[.5,.5],[.75,.16],[1,0]])melt.addColorStop(at,`rgba(0,0,0,${alpha})`);
+       ctx.globalCompositeOperation="destination-in";
+       ctx.fillStyle=melt;ctx.fillRect(0,0,patch.size,patch.size);
        const name="site-relief-"+id;
        map.addSource(name,{type:"canvas",canvas:image,animate:false,
          coordinates:[[nw.lng,nw.lat],[se.lng,nw.lat],[se.lng,se.lat],[nw.lng,se.lat]]});

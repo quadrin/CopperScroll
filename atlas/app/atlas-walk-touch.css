@@ -1,47 +1,297 @@
-/* Touch controls at eye level (atlas-walk-touch.tsx), after Minecraft Pocket Edition: translucent grey keys with white
-   arrows, the D-pad at the bottom left, jump at the bottom right. Shown only on touch screens; there the walk fills the
-   screen (the atlas header and the passage bar step aside) and the site caption folds to one line. */
-.walk-touch,.map-caption-toggle{display:none}
-@media(hover:none),(pointer:coarse){
- .atlas-shell:has(.map-surface[data-walking=true])>.atlas-site-nav,
- .atlas-shell:has(.map-surface[data-walking=true])>.atlas-explorer-bar{display:none}
- .map-surface[data-walking=true]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
- .map-surface[data-walking=true] .maplibregl-canvas{touch-action:none}
- .map-surface[data-walking=true] .walk-touch{display:block}
- .walk-touch button{display:grid;place-items:center;padding:0;margin:0;color:#fff;background:#1e1e1e59;border:2px solid #ffffff73;border-radius:6px;box-shadow:0 1px 3px #0004;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer;font:600 12px Arial,sans-serif;text-shadow:0 1px 2px #000a}
- .walk-touch button[hidden]{display:none}
- .walk-touch button[data-held=true],.walk-touch button[aria-pressed=true]{background:#ffffff70;border-color:#fff;color:#1d2a20;text-shadow:none}
- .walk-touch button:disabled{opacity:.35}
- .walk-touch-pad{position:absolute;z-index:23;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:3px;touch-action:none}
- .walk-touch-pad>button{width:100%;height:100%}
- .walk-touch-forward-left{grid-area:1/1}.walk-touch-forward{grid-area:1/2}.walk-touch-forward-right{grid-area:1/3}
- .walk-touch-left{grid-area:2/1}.walk-touch-right{grid-area:2/3}.walk-touch-back{grid-area:3/2}
- .walk-touch-forward-left,.walk-touch-forward-right{background:#1e1e1e33;border-style:dashed}
- .walk-touch-pad>.walk-touch-centre{grid-area:2/2;width:40px;height:40px;place-self:center;border-radius:50%}
- .walk-touch-centre span{width:12px;height:12px;border-radius:50%;background:currentColor}
- .walk-touch-actions{position:absolute;z-index:23;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,58px);gap:8px;align-items:end;justify-items:end;direction:rtl}
- .walk-touch-actions>*{direction:ltr}
- .walk-touch-small{width:58px;height:40px}
- .walk-touch-big{width:66px;height:66px}
- .walk-touch-actions>.walk-touch-jump{grid-row:2;grid-column:1;border-radius:50%}
- .walk-touch-actions>.walk-touch-down{grid-row:2;grid-column:2;border-radius:50%}
- /* Signs and Measure (the walk controls' options) sit above the jump cluster; the keyboard hints and the stance line step aside. */
- .map-surface[data-walking=true] .map-walk-controls{left:auto;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(140px + env(safe-area-inset-bottom,0px));transform:none;width:auto;max-width:none;padding:0;gap:0;background:none;border:0;box-shadow:none}
- .map-surface[data-walking=true] .map-walk-controls>:not(.walk-options):not(output){display:none}
- .map-surface[data-walking=true] .map-walk-controls .walk-options{gap:8px}
- .map-surface[data-walking=true] .map-walk-controls .walk-options button{min-height:40px;padding:6px 10px;color:#fff;background:#1e1e1e59;border:2px solid #ffffff73;border-radius:6px;font:600 12px Arial,sans-serif;text-shadow:0 1px 2px #000a}
- .map-surface[data-walking=true] .map-walk-controls .walk-options button[aria-pressed=true]{background:#ffffff70;border-color:#fff;color:#1d2a20;text-shadow:none}
- /* The Exit figure at the top right with the photo button under it; the caption folds to its title and a toggle. */
- .map-surface[data-walking=true] .map-person{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;right:calc(10px + env(safe-area-inset-right,0px))}
- .map-surface[data-walking=true] .walk-reference-toggle{top:calc(80px + env(safe-area-inset-top,0px));bottom:auto;right:calc(10px + env(safe-area-inset-right,0px))}
- @media(min-width:601px){.map-surface[data-walking=true] .walk-references,.map-surface[data-walking=true] .photo-view-panel{right:calc(68px + env(safe-area-inset-right,0px))}}
- .map-surface[data-walking=true] .map-site-caption{top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));max-width:min(320px,calc(100% - 200px))}
- .map-surface[data-walking=true] .map-caption-toggle{display:inline-block;position:absolute;top:5px;right:6px;min-height:28px;min-width:28px;padding:0 4px!important;text-decoration:none!important;font-size:14px!important;text-align:center!important}
- .map-surface[data-walking=true] .map-site-caption>strong{padding-right:30px}
- .map-surface[data-walking=true] .map-site-caption[data-open=false]>:not(strong):not(.map-caption-toggle){display:none}
- /* The map's scale bar and its background notices mean little at eye level; notices move under the photo button. */
- .map-surface[data-walking=true] .maplibregl-ctrl-scale{display:none}
- .atlas-shell.unified-atlas .unified-surface .map-surface[data-walking=true][data-site-state]>.map-status{top:calc(130px + env(safe-area-inset-top,0px));bottom:auto;left:calc(10px + env(safe-area-inset-left,0px));right:auto;max-width:min(320px,calc(100% - 20px));transform:none}
- /* A photo view freezes walking: its panel replaces the movement keys. */
- .map-surface:has(.photo-view-panel) .walk-touch{display:none}
+/* Touch controls at eye level (atlas-walk-touch.tsx), after Minecraft Pocket Edition:
+   movement under the left thumb, jump under the right, everything else along the top.
+   The site header steps aside, so the walk has the whole screen. */
+.walk-touch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .atlas-shell:has(.map-surface[data-walking=true]) > .atlas-site-nav {
+    display: none;
+  }
+  .map-surface[data-walking=true] {
+    --walk-top: calc(10px + env(safe-area-inset-top, 0px));
+    --walk-right: calc(10px + env(safe-area-inset-right, 0px));
+    --walk-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    --walk-left: calc(10px + env(safe-area-inset-left, 0px));
+    --walk-cell: clamp(44px, 14.4vw, 56px);
+    --walk-key: clamp(44px, 13.3vw, 56px);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  /* The view holds focus for as long as the walk lasts; a frame round the screen adds nothing under a thumb. */
+  .map-surface[data-walking=true] .maplibregl-canvas {
+    outline: 0;
+    touch-action: none;
+  }
+
+  /* The map's credit opens between the thumbs. */
+  .map-surface[data-walking=true] .maplibregl-ctrl-bottom-right {
+    right: 0;
+    bottom: env(safe-area-inset-bottom, 0px);
+    left: 0;
+    justify-content: center;
+    padding: 4px;
+  }
+
+  /* The keys. The pad's box is divided in thirds by the script, so its cells stay equal. */
+  .map-surface[data-walking=true] .walk-touch {
+    display: block;
+  }
+  .walk-touch-pad,
+  .walk-touch-actions {
+    position: absolute;
+    z-index: 21;
+    bottom: var(--walk-bottom);
+  }
+  .walk-touch-pad {
+    left: var(--walk-left);
+    display: grid;
+    grid-template-columns: repeat(3, var(--walk-cell));
+    grid-template-rows: repeat(3, var(--walk-cell));
+    gap: 3px;
+    touch-action: none;
+  }
+  .walk-touch-actions {
+    right: var(--walk-right);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .walk-touch-modes,
+  .walk-touch-lift {
+    display: flex;
+    gap: 8px;
+  }
+  .walk-touch button {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgb(244 235 218 / .6);
+    border-radius: var(--corner);
+    background: rgb(18 48 42 / .7);
+    color: var(--on-patina);
+    font: 500 var(--t-note)/1 var(--atlas-text);
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+  .walk-touch button[hidden] {
+    display: none;
+  }
+  .walk-touch button:is([data-held=true], [aria-pressed=true]) {
+    border-color: #a7602f;
+    background: var(--key-copper);
+    color: var(--on-copper);
+  }
+  .walk-touch button:disabled {
+    opacity: .45;
+  }
+  .walk-touch button:focus-visible {
+    outline: 2px solid var(--lamp);
+    outline-offset: 2px;
+  }
+  .walk-touch-pad > button {
+    width: 100%;
+    height: 100%;
+  }
+  .walk-touch-forward-left {
+    grid-area: 1 / 1;
+  }
+  .walk-touch-forward {
+    grid-area: 1 / 2;
+  }
+  .walk-touch-forward-right {
+    grid-area: 1 / 3;
+  }
+  .walk-touch-left {
+    grid-area: 2 / 1;
+  }
+  .walk-touch-right {
+    grid-area: 2 / 3;
+  }
+  .walk-touch-back {
+    grid-area: 3 / 2;
+  }
+  .walk-touch-pad > :is(.walk-touch-forward-left, .walk-touch-forward-right) {
+    border-style: dashed;
+  }
+  .walk-touch-pad > .walk-touch-centre {
+    grid-area: 2 / 2;
+    place-self: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  .walk-touch-centre span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .walk-touch-modes > button {
+    min-width: var(--walk-key);
+    height: 44px;
+    padding: 0 5px;
+  }
+  .walk-touch-lift > button {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+  }
+
+  /* The plates along the top. */
+  .map-surface[data-walking=true] .walk-head {
+    top: var(--walk-top);
+    left: var(--walk-left);
+    max-width: calc(100% - var(--walk-left) - var(--walk-right));
+  }
+  .map-surface[data-walking=true]:has(.walk-reference-toggle) .walk-head {
+    max-width: calc(100% - var(--walk-left) - var(--walk-right) - 74px);
+  }
+  .map-surface[data-walking=true] .walk-exit {
+    padding-right: .8em;
+  }
+  /* The whole caption opens the sources. */
+  .map-surface[data-walking=true] .map-site-caption {
+    position: relative;
+    display: grid;
+    align-content: center;
+    padding: 4px .8rem;
+    line-height: 1.2;
+  }
+  .map-surface[data-walking=true] .map-site-caption .at-link {
+    min-height: 0;
+  }
+  .map-surface[data-walking=true] .map-site-caption .at-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .map-surface[data-walking=true] .walk-reference-toggle {
+    top: var(--walk-top);
+    right: var(--walk-right);
+    justify-content: center;
+    min-width: 66px;
+    min-height: 52px;
+    padding: 0 .7em;
+  }
+  .walk-reference-toggle > span {
+    display: none;
+  }
+  .map-surface[data-walking=true] .map-walk-controls {
+    top: calc(var(--walk-top) + 70px);
+    right: var(--walk-right);
+    bottom: auto;
+    left: auto;
+    width: auto;
+    transform: none;
+  }
+  .map-surface[data-walking=true] .flow-walk-help {
+    display: none;
+  }
+  .walk-readout {
+    position: absolute;
+    width: 1px;
+    min-width: 0;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* Sheets open under the plates and leave the ground below them in view. */
+  .map-surface[data-walking=true] .walk-measure-card {
+    top: calc(var(--walk-top) + 124px);
+    bottom: auto;
+    left: var(--walk-left);
+    width: min(380px, calc(100% - 20px));
+    max-height: 34%;
+  }
+  .map-surface[data-walking=true] .walk-references {
+    z-index: 24;
+    top: calc(var(--walk-top) + 70px);
+    right: var(--walk-right);
+    max-height: 46%;
+  }
+  .walk-reference-photo img {
+    max-height: 20vh;
+  }
+  .walk-references .walk-reference-caption {
+    display: none;
+  }
+  .map-surface:has(.photo-view-panel) .walk-touch {
+    display: none;
+  }
+  .map-surface[data-walking=true] .photo-view-panel {
+    top: auto;
+    right: var(--walk-right);
+    bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+    max-height: 31%;
+  }
+  .photo-view-editor :is(input, select, textarea) {
+    min-height: 44px;
+  }
+  .map-surface[data-walking=true] > .map-status {
+    top: calc(var(--walk-top) + 124px);
+  }
+
+  /* The narrowest phones: the photographs and the pool phases take a third row. */
+  @media (max-width: 371px) {
+    .map-surface[data-walking=true]:has(.walk-reference-toggle) .walk-head {
+      max-width: calc(100% - var(--walk-left) - var(--walk-right));
+    }
+    .map-surface[data-walking=true] .walk-reference-toggle {
+      top: calc(var(--walk-top) + 124px);
+    }
+    .map-surface[data-walking=true]:has(.walk-reference-toggle) .walk-measure-card {
+      top: calc(var(--walk-top) + 184px);
+    }
+    .map-surface[data-walking=true] .jericho-walk {
+      top: calc(100% + 66px);
+    }
+    .map-surface[data-walking=true] .jericho-walk-card {
+      max-height: 40vh;
+    }
+    .walk-touch-modes {
+      gap: 4px;
+    }
+  }
+  /* Wide enough for one row of plates. */
+  @media (min-width: 640px) {
+    .map-surface[data-walking=true] .map-walk-controls {
+      top: var(--walk-top);
+    }
+    .map-surface[data-walking=true]:has(.walk-reference-toggle) .map-walk-controls {
+      right: calc(var(--walk-right) + 74px);
+    }
+    .map-surface[data-walking=true] .walk-head,
+    .map-surface[data-walking=true]:has(.walk-reference-toggle) .walk-head {
+      max-width: calc(100% - 270px);
+    }
+    .map-surface[data-walking=true] :is(.walk-measure-card, .walk-references) {
+      top: calc(var(--walk-top) + 60px);
+    }
+  }
+  /* A phone on its side. */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .map-surface[data-walking=true] {
+      --walk-cell: 46px;
+      --walk-key: 52px;
+    }
+    .map-surface[data-walking=true] .walk-measure-card {
+      right: calc(var(--walk-right) + 186px);
+      left: calc(var(--walk-left) + 156px);
+      width: auto;
+      max-height: 42%;
+    }
+    .map-surface[data-walking=true] :is(.walk-references, .photo-view-panel) {
+      top: calc(var(--walk-top) + 60px);
+      bottom: 10px;
+      width: 300px;
+      max-height: none;
+    }
+  }
 }

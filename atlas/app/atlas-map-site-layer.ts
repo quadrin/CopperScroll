@@ -52,6 +52,14 @@ export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(ru
     model=buildModel(plan,{...options,placeId:place.id,blendBench:relief&&!options.terrain?blendBench:undefined});
     if(relief)blendSiteGround(model,relief);
    }
+   // How far each feature reaches, taken before a block build replaces its parts.
+   model.root.updateMatrixWorld(true);
+   const extents=new globalThis.Map<string,T.Box3>(),reaches=new globalThis.Map<string,number>();
+   model.root.traverse(o=>{
+    const id=o.userData.featureId as string|undefined;if(!id)return;
+    extents.set(id,(extents.get(id)??new T.Box3()).expandByObject(o));
+   });
+   for(const [id,box] of extents){const size=box.getSize(new T.Vector3());reaches.set(id,Math.max(size.x,size.z));}
    if(build){
     // The block build's ground was fitted once to this terrain patch when it was exported.
     const patch=(terrainPatches as Record<string,Parameters<typeof elevationAt>[0]>)[place.id];
@@ -83,17 +91,21 @@ export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(ru
     focus(featureId){
      const point=featureId?model?.markers.get(featureId):undefined,frame=model?.framing.getCenter(new T.Vector3());
      const center=point?location(point.x,point.z):frame?location(frame.x,frame.z):anchor;
-     const zoom=featureId?22:Math.max(17,Math.min(21.2,21-Math.log2(Math.max(span,20)/40)));
-     const view={center,zoom,pitch:55,bearing:map.getBearing(),padding:{top:80,bottom:140,left:30,right:30}};
-     if(relief&&!featureId&&model&&frame){
-      // Fit the whole site in the space left by the actual map controls.
-      // Only change the camera. Feature close-ups keep their precise center.
-      const {clientWidth:w,clientHeight:h}=map.getContainer();
-      const padding=map.getPadding(),size=model.framing.getSize(new T.Vector3());
+     // Fit what is asked for in the space left by the actual map controls. Only
+     // the camera changes, and a feature stays at its precise center.
+     const {clientWidth:w,clientHeight:h}=map.getContainer(),padding=map.getPadding();
+     const zoom=Math.max(17,Math.min(21.2,21-Math.log2(Math.max(span,20)/40)));
+     const view={center,zoom,pitch:55,bearing:map.getBearing(),padding};
+     if(point){
+      // Whole, with some ground around it. The tilt takes two fifths of its depth.
+      const reach=Math.max(12,reaches.get(featureId!)??0);
+      const pixels=.6*Math.min((w-padding.left-padding.right)/reach,(h-padding.top-padding.bottom)/(.6*reach));
+      view.zoom=Math.max(15.7,Math.min(22,Math.log2(pixels/(512*scale))));
+     }else if(model&&frame){
+      const size=model.framing.getSize(new T.Vector3());
       const aqueduct=plan.id==='qumran-ilan';
       const fit=Math.min(1,(w-padding.left-padding.right)/(zoom>19?1150:900),aqueduct?1:(h-padding.top-padding.bottom)/655);
       const ratio=Math.min(1,Math.max(.62,size.x/(size.z||1)));
-      view.padding=padding;
       if(plan.traced==='jericho-pools-complex'){
        // The pool court sits off-center in this registered plan.
        view.center=location(frame.x-24,frame.z-24);

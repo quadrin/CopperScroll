@@ -1,4 +1,21 @@
-/* Contextual comparison filters preserve branch/period and retain missing results. */
-.kb-candidate-filters{display:grid;grid-template-columns:1fr 1fr auto;gap:20px;align-items:end;margin:24px 0 12px;padding:0}.kb-candidate-filters label{font-size:12px;line-height:1.6;color:var(--kb-muted);display:block;min-width:0}.kb-candidate-filters select,.kb-candidate-filters input{font:14px/1.5 Arial,sans-serif;min-height:44px;width:100%;border:1px solid #b9c3bc;background:#fff;border-radius:0;color:var(--kb-ink);padding:10px 12px;margin-top:6px}.kb-candidate-filters>button,.kb-candidate-filter-empty button{font:13px Arial,sans-serif;min-height:40px;border:0;background:none;color:#37664f;padding:8px 0;text-decoration:underline;text-underline-offset:3px}.kb-candidate-filters>button:disabled{color:#87918a;text-decoration:none;cursor:default}.kb-candidate-filter-count{margin:0 0 20px;font-size:12px;line-height:1.7;color:var(--kb-muted)}.kb-candidate-filter-empty{padding:20px 0;margin:0;color:var(--kb-muted);font-size:14px;line-height:1.7}.kb-candidate-filter-empty button{display:block;padding:0;margin-top:6px}
-@media(max-width:600px){.kb-candidate-filters{grid-template-columns:1fr;gap:14px}.kb-candidate-filters>button{justify-self:start}.kb-candidate-filters select,.kb-candidate-filters input{font-size:16px}}
+/* Filters stand on one line above the comparison they narrow. */
+.kb-candidate-filters{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+  align-items:end;
+  gap:.75rem 1.25rem;
+}
+.kb-candidate-filters>button{min-height:44px}
+.kb-candidate-filters>button:disabled{color:var(--ink-3);text-decoration:none}
+.kb-candidate-filter-count{color:var(--ink-2);font-size:var(--t-note);line-height:1.45;font-variant-numeric:tabular-nums}
+.kb-candidate-filter-empty{padding:1.25rem 0}
+.kb-candidate-filter-empty button{display:block;min-height:44px}
+
+@container evidence (max-width:36rem){
+  .kb-candidate-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .kb-candidate-filters>button{grid-column:1/-1;justify-self:start}
+  /* Until a filter is set there is nothing to clear. */
+  .kb-candidate-filters>button:disabled{display:none}
+}
+@container evidence (max-width:24rem){.kb-candidate-filters{grid-template-columns:minmax(0,1fr)}}
 @media print{.kb-candidate-filters{display:none}}
