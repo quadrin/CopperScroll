@@ -42,7 +42,7 @@ function meaning(word:Word,glossary:TextData['gloss']){
     const entry=glossary[lemma];
     if(!entry)return unavailable;
     if(/transcriber cancels/.test(entry))continue;
-    if(lemma==='צויח'){parts.push('chamber?');continue;}
+    if(lemma==='צויח'){parts.push('chamber (a slip in the spelling)');continue;}
     if(lemma==='פֶּרַע_9'){parts.push('a valley name (meaning unclear)');continue;}
     // Two more entries quote Hebrew only in a note on abbreviations.
     const value=/[\u0590-\u05ff]/.test(entry)?entry.split(/; for the| \(the letter/)[0]:entry;

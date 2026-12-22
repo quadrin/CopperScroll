@@ -36,6 +36,11 @@ const sigla: Record<string, string> = {
   c: "Letters in angle brackets are supplied or corrected by the editor.",
   s: "A raised letter is written above the line on the scroll.",
 };
+// Signs that stand in the line themselves.
+const marks: [string, string][] = [
+  ["◦", "A small circle in place of a letter marks one that cannot be read."],
+  ["…", "Dots mark a gap in the text."],
+];
 
 // Readings are quoted as the editions print them: in Hebrew, transliterated, or in Greek.
 function script(reading: string) {
@@ -93,6 +98,7 @@ export function Signs({ data }: { data: TextData }) {
     <summary>Signs in the text<span className="at-value" aria-hidden="true">{kinds.map(k => <Fragment key={k}>{sign(k)} </Fragment>)}</span></summary>
     <dl>
       {kinds.map(k => <Fragment key={k}><dt>{sign(k)}</dt><dd>{sigla[k]}</dd></Fragment>)}
+      {marks.map(([mark, meaning]) => <Fragment key={mark}><dt lang="he" dir="rtl"><span className="st-w">{mark}</span></dt><dd>{meaning}</dd></Fragment>)}
       <dt><span className="st-w st-num">42</span></dt><dd>A framed figure is a numeral, written with signs on the scroll.</dd>
       <dt lang="he" dir="rtl"><span className="st-w has-note">אבג</span></dt><dd>A dotted line marks a word or phrase with a note.</dd>
     </dl>
