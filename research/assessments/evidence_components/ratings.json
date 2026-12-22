@@ -8384,7 +8384,7 @@
   "entry": "59",
   "lines": "XII 8-9",
   "candidate": "jer_wall_drain_cisterns",
-  "candidate_name": "Cisterns cut by the Western Wall great drain, under Robinson's Arch, Jerusalem",
+  "candidate_name": "Western Wall great drain through two older cisterns, under Robinson's Arch, Jerusalem",
   "atlas_status": "possible",
   "atlas_confidence": "low",
   "anchor_words": [
@@ -8405,7 +8405,7 @@
   },
   "P": {
    "level": "u",
-   "basis": "Under the common-noun reading the entry names no place. Jerusalem is chosen on feature grounds (a recorded great drain running through cisterns).",
+   "basis": "Under the common-noun reading the entry names no place. Jerusalem is chosen on feature grounds (a recorded great drain cut through two older cisterns).",
    "sources": [
     "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md"
    ],
@@ -8417,16 +8417,18 @@
   },
   "F": {
    "level": 2,
-   "basis": "Warren (Recovery 1871 pp. 80–83) records the rock-cut canal under Robinson's Arch running through a circular rock-cut cistern 16 ft across and 14 ft 4 in high, with a masonry manhole from the pavement and its bottom 3 ft below the passages, and a second pool 12 ft 9 in across with a manhole and its bottom 3 ft below the canal; a third is cut by the Haram wall. Shukron and Reich 2011 (pp. 160–162) give 4.9 m and 3.87 m and read them as older cisterns breached by the drain, holding water only below the channel floor. A specific great drain through specific cisterns, with sumps, is recorded. The deposit point is unknown, and 'the drain of the cistern' is not the same as 'a drain through the cistern'.",
+   "basis": "Rests on the drain: a specific rock-cut channel that is 'great' (about 1.2–1.3 m wide and 3.85 m high in all; Reich and Shukron 2012, NSJ 17, p. 223) and runs through two older circular cisterns, 4.9 m and 3.87 m across (Shukron and Reich 2011 pp. 160–162; Warren, Recovery 1871 pp. 80–83, London edition pp. 106–107). Both cistern floors lie about 1 m below the channel floor. The cisterns count as chambers of the drain, not as working cisterns: the south one (L15) 'no longer served any purpose' once the drain breached it (NSJ 17 p. 224). Unknown: the deposit point, and whether 'the drain of the cistern' can mean a drain cut through an old cistern.",
    "sources": [
-    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'The feature'"
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'The feature'",
+    "research/assessments/evidence_components/sources/entry59_drain_review_2026-12-22.md"
    ]
   },
   "D": {
    "level": 2,
-   "basis": "The drain was cut after the first course of the Herodian SW corner; the street over it was paved after 26–36 CE (Pilate coins under the paving), and both were used until 70 CE (Shukron and Reich 2011 pp. 179–181). The cisterns were breached as cisterns before about 30 CE, but the manholes kept the sumps reachable from the street; no fill earlier than 70 is reported (Warren's 8 ft 6 in of mud in 1868 is undated). The chambers' use as sumps in the window is inferred, not dated.",
+   "basis": "Rests on the drain. It was cut after the first course of the Herodian south-west corner, the street over it was paved after 26–36 CE (Pilate coins under the paving), and both were used until 70 CE (Shukron and Reich 2011 pp. 179–181). Kept at 2, not 3: the excavators say the fill between vault and paving dates the roofing only broadly to the late Second Temple period (p. 180), and nothing dates a deposit in the two chambers. The cisterns are older; the south one is dated to Iron Age II by its clay plaster (NSJ 17 p. 224). Access: the 2011 article joins both shafts to the street (pp. 160–161), but the 2012 report says the paving passes over the south shaft and cuts off access from the street (p. 224). Warren 1884 Pl. XXVIII draws that shaft open. The north shaft has not been re-examined. This basis therefore does not use access from the street.",
    "sources": [
-    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'Date of the drain', 'The owner's test'"
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'Date of the drain', 'The owner's test'",
+    "research/assessments/evidence_components/sources/entry59_drain_review_2026-12-22.md"
    ],
    "date_class": "A-"
   },
@@ -8437,15 +8439,17 @@
     "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md"
    ]
   },
-  "decisive_next": "Warren's field notes, or the Robinson's Arch sheets of the PEF portfolio (Warren 1884, Plans, Elevations, Sections; Internet Archive planselevationss00warr, the same PDF the repo uses for Plate VII; not in the bucket, and archive.org is blocked from this session): what lay in the sumps below the 1868 mud, and whether each manhole is bonded to the Herodian pavement course. A dated fill in the sumps earlier than 66 CE, or manholes later than the pavement, defeats the row.",
+  "decisive_next": "IAA permit file A-6131 (Reich and Shukron 2011): a photograph or section of the paving over the south cistern's shaft; and any record of the north cistern's shaft and fill. A drain cut or closed outside 50 BCE–135 CE, or a secure reading of a place name in XII 8, defeats the row.",
   "flags": [
    "Added 4 Dec 2026 by owner decision under the minority reading הבור ('cistern'). The drain was a refuge and a Roman search target in 70 CE (Josephus, War 6.429ff).",
    "No coordinate assigned. The southern chamber is under the Robinson's Arch pavement, about 12–20 ft from the Western Wall.",
-   "Review flag, 6 Dec 2026 (Sprint 3 relation scoring, Amendment 4; U stays untested): named rival. Warren records a rock-cut cistern near Bir Eyyub, fed by the Kedron aqueducts, which he calls 'similar … to those found under Robinson's Arch'. Two aqueducts enter it, and its entry is 9 ft or more above the floor, so 9 ft of water stays in it (Recovery pp. 202–205). It is undated, and Warren says the work was 'never completed'. In the Jerusalem drain-and-cistern set it is the one independent unit besides the candidate's own exit passage (k_J = 2). Decided 6 Dec 2026: U set to 'not unique' (B515)."
+   "Review flag, 6 Dec 2026 (Sprint 3 relation scoring, Amendment 4; U stays untested): named rival. Warren records a rock-cut cistern near Bir Eyyub, fed by the Kedron aqueducts, which he calls 'similar … to those found under Robinson's Arch'. Two aqueducts enter it, and its entry is 9 ft or more above the floor, so 9 ft of water stays in it (Recovery pp. 202–205). It is undated, and Warren says the work was 'never completed'. In the Jerusalem drain-and-cistern set it is the one independent unit besides the candidate's own exit passage (k_J = 2). Decided 6 Dec 2026: U set to 'not unique' (B515).",
+   "22 Dec 2026 (B535): the row now rests on the drain, not on the cisterns as places reached from the street. The candidate id is unchanged."
   ],
   "review": [
    "4 Dec 2026: candidate added (owner decision); rated from Warren 1871 pp. 80–83 and Shukron and Reich 2011 pp. 158–185",
-   "6 Dec 2026 (owner decision, Alex 05:12Z): U untested → not unique on a named rival; levels, label and status unchanged (edit-log row B515)."
+   "6 Dec 2026 (owner decision, Alex 05:12Z): U untested → not unique on a named rival; levels, label and status unchanged (edit-log row B515).",
+   "22 Dec 2026 (review ordered by the owner; adopted on owner approval of the B535 pull request): feature refocused from the cisterns to the great drain; F and D bases rewritten; levels, label, status and U unchanged."
   ],
   "open": [
    "P"
