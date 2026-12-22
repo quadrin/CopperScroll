@@ -10,7 +10,7 @@ Browse all 61 entries and their candidate places from the map, or read all twelv
 
 The moving copper illustration follows the 181 lines of 3Q15 in column order and fills the window. The shared header is the rolled top of the same sheet and turns as the page scrolls. The numerals at the left edge go to a column.
 
-Point at the copper, or focus it, and the whole word lights. Click, tap or press Enter to read that word. **Read the sentence**, a double-click or Shift+Enter gives the English sentence. The left and right arrows move from word to word. Drag, or hold Shift with the arrows, for an exact range, which can be copied. A reading sits beside its word and travels with the sheet; on phones it rests on the bottom edge. Escape or a click on bare copper closes it. The first word opens by itself once in a browser session, to show what a click does. Only an English phrase taken word for word from the translation has quotation marks. A dictionary entry has none and is shown whole, with every sense and doubt.
+Point at the copper, or focus it, and the whole word lights. Click, tap or press Enter to read that word. **Read the sentence**, a double-click or Shift+Enter gives the English sentence. The left and right arrows move from word to word. Drag, or hold Shift with the arrows, for an exact range, which can be copied. A reading sits beside its word and travels with the sheet; on phones it rests on the bottom edge. Escape or a click on bare copper closes it. The first word opens by itself once in a browser session, to show what a click does. Only an English phrase taken word for word from the translation has quotation marks. A dictionary entry has none. It keeps its senses and doubts; only remarks that quote a Hebrew spelling are left out or paraphrased.
 
 `app/atlas-copper.js` draws the copper with WebGL. Its relief comes from two repeating noise tiles sampled at angles that never line up, so the sheet has no joins. Without a graphics card, or if WebGL fails or loses its context for more than two seconds, the same words are drawn on a still picture of the sheet. A small slip follows loading, then a page turn marks each change of section. Reduced motion holds the light still and skips page turns.
 
@@ -28,7 +28,7 @@ Scenes open by address, at `#entry-11/scene` and `#entry-25/scene`. These two en
 
 **3D object**, in the bar of the Scroll view, opens a three.js model of the whole sheet (`app/atlas-scroll-3d.tsx`, geometry in `app/atlas-scroll-3d-model.ts`). **Rolled**, **Unrolled** and **Strips** move between one illustrative roll, the flat sheet and the 23 cut strips. The strips carry the edition-based transcription. Letters that the edition restores or supplies are drawn light, because they are not on the metal; letters it strikes out are left out. Selecting a strip shows its segment and column and lights the strips of the current column; **Read column** returns to the text. `#entry-30/scroll/3d` opens it directly.
 
-The column-to-segment map for I–X follows Puech 2006's radiograph captions (`research/text/letter_controls/controls_manifest.csv`); XI = 19–20 and XII = 21–23 are assumed. Without photographs the strip widths are equal shares of a 2.4 m sheet.
+The column-to-segment map follows the radiograph captions of Brizemeure, Lacoudre and Puech 2006, plates CCCXXXIII–CCCLVI (I–X also in `research/text/letter_controls/controls_manifest.csv`; XI = 19–20 and XII = 21–23 read from the plates). Without photographs the strip widths are equal shares of a 2.4 m sheet.
 
 ### Images (access-controlled build only)
 
@@ -113,7 +113,7 @@ The Text tab in each field note shows the entry's lines of the scroll: the Hebre
 
 ## Map
 
-The map opens with all 41 geographically placed sites in view, including the northern candidates. **Search** covers all 48 candidates. The seven without established coordinates appear in the results without pins. The frame key beside the zoom keys returns to the full extent. Entry searches do not hide other map pins.
+The map carries 41 geographically placed sites, including the northern candidates. **Search** covers all 48 candidates. The seven without established coordinates appear in the results without pins. The frame key beside the zoom keys brings them all into view. Entry searches do not hide other map pins.
 
 A sheet at the left edge, or at the bottom on phones, names the selected entry and place and how certain each is. Select a pin or a search result, then **3D view** or **Focus on map** for a close-up at its approximate anchor. Zoom buttons work on phones and desktops; wheel, pinch and keyboard zoom remain available. Nearby site names appear at close zoom. **Site**, **Plan**, **Photos** and **Sources** are tabs on the same sheet. Photos also contains a gallery of openly licensed photographs (Wikimedia Commons and the Library of Congress Matson collection) and, first at the Kidron monuments, ten of the project owner's 19 October 2026 field photographs (used with permission; no open licence; [record](../research/assets/plans/kidron-field-2026-10-19/README.md)), curated site videos embedded from YouTube, and, at 15 places, third-party 3D models in Sketchfab’s viewer. The models are not georeferenced and are not the atlas’s source-based models; each photograph, video and model keeps its own credit and licence ([record](../research/sources/online_imagery_2026-10-17/README.md)). Historical maps open from **Layers**. Plans pan and zoom up to 32×; candidates without a plan expose their existing references. The plan, numbered feature list, description, interpretation, citations and expandable Hebrew/English passage are native atlas content. They share the same panel on desktop and phone, without a separate explorer or collapsed inspector drawer. Unplaced IV/17 opens its plan for legacy source/model/walk links and is not assigned an invented map pin.
 
@@ -155,7 +155,7 @@ MapLibre owns each marker's outer `site-marker` element, including its absolute 
 
 ## Interaction
 
-The primary map opens the regional overview and zooms continuously into supported site geometry. **Search** opens searchable browsing; entry details and research tools open on demand. **Plan** opens the selected source plan and feature inspector beside the geographic view. Site evidence and interpretations remain in the same panel under Sources. Other places retain their references and a clear source-plan coverage gap. IV/17 has a source plan but no established geographic location for map-based eye level.
+The primary map zooms continuously from the regional overview into supported site geometry. **Search** opens searchable browsing; entry details and research tools open on demand. **Plan** opens the selected source plan and feature inspector beside the geographic view. Site evidence and interpretations remain in the same panel under Sources. Other places retain their references and a clear source-plan coverage gap. IV/17 has a source plan but no established geographic location for map-based eye level.
 
 Drag to pan, scroll/pinch to zoom, and select plan features to focus the map camera. **Return to map overview** restores the regional view. The surrounding landscape uses sampled Mapterhorn elevation at the existing site anchor; model placement, bearing and the display bench remain illustrative. Sources & assumptions explains the display geometry. Three.js 0.186.1 supplies the renderer; its MIT notice is in `public/licenses/three-LICENSE.txt`. Run `node scripts/check-models.mjs` for source-dimension and geometry checks.
 
@@ -197,7 +197,7 @@ Edit `app/atlas-evidence.json` for the shared Site/Pages content. The narrative 
 
 ## Home and contextual evidence
 
-The homepage and `#home` display the illuminated copper engraving. Hover, focus or tap one of its four lines to see the project translation of Entry 1. The reproduction simplifies editorial marks. Drag sideways on a touchscreen to move the light. Reduced motion keeps the light still. Below the engraving, five phrases from Entry 25 relate the reading to the licensed IV/17 plan. Select a phrase to hold an annotation, or press Escape to clear it. The overlays use the figure’s own coordinates and printed scale, leaving the original plan available separately.
+The homepage and `#home` show the whole text on one sheet of copper, described under [Interactive homepage](#interactive-homepage).
 
 **Map** opens Qumran. **Scroll** starts at entry 1, where **3D object** opens the rolled model. The shared header links to **What is the Copper Scroll?** at `#what-is-the-copper-scroll`. On phones the same link appears in the menu.
 

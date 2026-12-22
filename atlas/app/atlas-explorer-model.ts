@@ -41,7 +41,8 @@ export function explorerHash(s: ExplorerState) {
   if(s.mode==="scroll" && s.featureId && sitePlans.find(p=>p.id==="siloam-receiver")?.features.some(f=>f.id===s.featureId)) params.set("feature",s.featureId);
  }
  if(s.inspection){params.set('inspect',s.inspection);if(s.recordId)params.set('record',s.recordId);}
- return base+(params.size?'?'+params.toString():'');
+ const query=params.toString();
+ return base+(query&&'?'+query);
 }
 export function explorerFromHash(hash: string, primaryPlace: (id: string) => string | null): ExplorerState | null {
  // Evidence links retain the chosen locality even when it has no source plan

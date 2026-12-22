@@ -315,7 +315,7 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
   return <div className={`scroll-view reading-desk ${english ? "with-english" : ""} ${sources ? "with-sources" : ""}`}>
     <header className="scroll-heading reader-bar" aria-label="Scroll reader tools">
       <div className="reader-columns">
-        <button type="button" className="reader-step" aria-label="Previous column" title={col > 0 ? `Column ${ROMAN[col - 1]}` : undefined} disabled={col === 0} onClick={() => chooseColumn(col - 1)}><ChevronLeft size={20} aria-hidden="true"/></button>
+        <button type="button" className="reader-step" aria-label="Previous column" title={col > 0 ? `Column ${ROMAN[col - 1]}` : undefined} aria-disabled={col === 0} onClick={() => { if (col > 0) chooseColumn(col - 1); }}><ChevronLeft size={20} aria-hidden="true"/></button>
         <span className="reader-column">
           <select ref={columnChoice} className="reader-column-choice" aria-label="Select scroll column" value={col} onChange={event => chooseColumn(+event.target.value)}>
             {columns.map((_, i) => <option key={i} value={i}>Column {ROMAN[i]}</option>)}
@@ -323,7 +323,7 @@ export default function ScrollView({ entry, entries, onEntry, photograph: photoO
           <span aria-hidden="true"><span className="reader-action-wide">Column </span>{ROMAN[col]}</span>
           <ChevronDown size={16} aria-hidden="true"/>
         </span>
-        <button type="button" className="reader-step" aria-label="Next column" title={col < ROMAN.length - 1 ? `Column ${ROMAN[col + 1]}` : undefined} disabled={col === ROMAN.length - 1} onClick={() => chooseColumn(col + 1)}><ChevronRight size={20} aria-hidden="true"/></button>
+        <button type="button" className="reader-step" aria-label="Next column" title={col < ROMAN.length - 1 ? `Column ${ROMAN[col + 1]}` : undefined} aria-disabled={col === ROMAN.length - 1} onClick={() => { if (col < ROMAN.length - 1) chooseColumn(col + 1); }}><ChevronRight size={20} aria-hidden="true"/></button>
       </div>
       <div className="reader-head-actions">
         <button type="button" className="reader-toggle" aria-pressed={english} aria-label="English translation" onClick={() => { rememberLine(); toggleEnglish(); }}>English</button>
