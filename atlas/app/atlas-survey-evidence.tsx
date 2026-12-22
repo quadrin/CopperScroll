@@ -16,7 +16,6 @@ export default function SurveyEvidence({entryId, placeId}: {entryId: string; pla
   return <div className="flow-survey">
     <h3>Survey evidence · E{entryId}</h3>
     <p>Project register v102 · {review.date}. {notes[entryId]}</p>
-    {["12","12a","21"].includes(entryId) && <p>Score disputed. The register reports F1 and the Atlas evidence table reports F2 for affected pairs. Both retain weak overall.</p>}
     <p>The 19 November 2026 ASI screen tagged {tags[entryId] ?? 0} of 210 descriptions for this entry. Tags may overlap and do not establish identity, date or field coverage.</p>
     <a href={base+"inventory.html?entry="+encodeURIComponent(entryId)}>Map and survey inventory for E{entryId}</a>
     {pair&&<details><summary>Report checks for this candidate</summary>
