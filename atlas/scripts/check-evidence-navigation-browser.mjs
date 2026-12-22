@@ -14,7 +14,7 @@ try{
    await page.waitForFunction(()=>!location.hash.startsWith('#kb'));
    assert((await page.evaluate(()=>location.hash)).startsWith('#entry-25/'+surface+'?'));
    const nav=page.getByRole('navigation',{name:'Atlas sections'});
-   assert.equal(await nav.getByRole('link').count(),2);assert.equal(await nav.getByRole('link',{name:'Evidence',exact:true}).count(),0);
+   assert.equal(await nav.getByRole('link').count(),viewport.width>920?4:2,'Section links; phones keep the other two in the menu');assert.equal(await nav.getByRole('link',{name:'Evidence',exact:true}).count(),0);
    assert.equal(await page.locator('.kb-entry-toolbar,.kb-workspace,.kb-case-overview').count(),0);
    await sheet.getByRole('button',{name:'Close contextual evidence',exact:true}).click();await sheet.waitFor({state:'detached'});
   }
@@ -35,5 +35,5 @@ try{
   assert.deepEqual(errors,[]);
   await page.close();
  }
- console.log('Legacy Evidence views/record links restore contextual Map/Scroll panels on desktop/mobile; reload, explicit site, two-link navigation and close passed.');
+ console.log('Legacy Evidence views/record links restore contextual Map/Scroll panels on desktop/mobile; reload, explicit site, section links and close passed.');
 }finally{await browser.close();}

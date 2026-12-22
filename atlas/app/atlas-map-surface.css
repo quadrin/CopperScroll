@@ -1,0 +1,570 @@
+/* The map page: the map itself, the field sheet for the selected passage, the
+   tools at the right edge, pins and credits.
+
+   The page measures what its sheets cover and publishes it as --covered-left,
+   --covered-right and --covered-bottom, so everything that floats stays on the
+   open part of the map. "Narrow" is the map's own width, not the window's. */
+
+.atlas-shell.unified-atlas{
+  display:flex;
+  flex-direction:column;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+}
+.unified-atlas>.unified-surface{
+  position:relative;
+  flex:1;
+  min-height:0;
+  overflow:hidden;
+  isolation:isolate;
+}
+.unified-surface>.map-surface{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  border:0;
+  /* An unfolded sheet, creased in eighths and in the map's own ground colour,
+     until the map is drawn over it. */
+  --crease:#4a2e1200 calc(50% - 26px),#4a2e1217 calc(50% - .5px),#fff7 calc(50% + .5px),#fff0 calc(50% + 30px);
+  background:
+    linear-gradient(90deg,var(--crease)) 0 0/25% 100%,
+    linear-gradient(var(--crease)) 0 0/100% 50%,
+    #e6d5b7;
+  color:var(--ink);
+  font:400 var(--t-ui)/1.45 var(--atlas-text);
+}
+.map-surface:not(.ground-mode){container:map/size}
+/* MapLibre's stylesheet can arrive late and would collapse the host. */
+.map-surface>.map-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.map-canvas .maplibregl-canvas:focus-visible{outline:3px solid var(--copper);outline-offset:-5px}
+.ground-mode>.map-canvas>.maplibregl-control-container{display:none}
+
+
+/* Field sheet. Everything about the selected passage is on it. */
+
+.flow-dock{
+  --pad:18px;
+  position:absolute;
+  z-index:14;
+  top:0;
+  left:0;
+  display:flex;
+  flex-direction:column;
+  width:min(22.5rem,50%);
+  max-height:100%;
+  background:var(--sheet);
+  box-shadow:1px 0 #17302a29,0 1px #17302a29,var(--sheet-shadow);
+}
+.flow-dock[data-panel=history]{width:min(760px,56%);height:100%}
+.flow-dock[data-panel=history]>aside{flex:1}
+@media(min-width:1200px){.flow-dock:is([data-panel=plan],[data-panel=photos]){width:min(30rem,50%)}}
+
+.flow-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  flex:none;
+  align-items:center;
+  padding:12px var(--pad) 10px;
+}
+.flow-choice,.flow-title{display:contents}
+.flow-entry{color:var(--ink-2);font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+.flow-choice .at-set>button{width:44px;min-height:36px;padding:0}
+.flow-choice .at-set>button:disabled{color:var(--rule-2);cursor:default}
+.flow-title h2{
+  grid-column:1/-1;
+  margin:8px 0 10px;
+  font:700 1.875rem/1.08 var(--atlas-text);
+  text-wrap:balance;
+}
+
+.flow-place,.flow-candidate{grid-area:3/1/4/-1}
+.flow-place{
+  display:grid;
+  grid-template-columns:24px minmax(0,1fr);
+  align-items:baseline;
+  align-self:start;
+  min-height:44px;
+}
+.flow-head:has(.flow-candidate) .flow-place>strong{padding-right:66px}
+.flow-place>.pin-head{align-self:start;margin-top:5px}
+.flow-place>strong{font:500 var(--t-body)/1.3 var(--atlas-text)}
+/* How sure the identification is, then the location. The dot between them is
+   clipped away where the second falls on a line of its own. */
+.flow-place>p{
+  --gap:.85em;
+  grid-column:1/-1;
+  display:flex;
+  flex-wrap:wrap;
+  margin:0 0 0 calc(var(--gap)*-1);
+  clip-path:inset(0 0 0 var(--gap));
+  color:var(--ink-2);
+}
+.flow-place small{
+  padding-left:var(--gap);
+  background:radial-gradient(circle,currentColor .8px,#0000 1.3px) 0 0/var(--gap) 1.45em no-repeat;
+  font-size:inherit;
+}
+.flow-place[data-location=unmapped]{grid-template-columns:minmax(0,1fr)}
+.flow-place[data-location=unmapped]>.pin-head{display:none}
+
+/* The whole place line opens the list of candidates. */
+.flow-candidate{
+  position:relative;
+  display:flex;
+  align-items:center;
+  align-self:stretch;
+  justify-content:flex-end;
+  gap:3px;
+  color:var(--ink-2);
+  font-variant-numeric:lining-nums tabular-nums;
+  cursor:pointer;
+}
+.flow-candidate>:is(span,svg){align-self:start;margin-top:2px}
+.flow-candidate select{
+  position:absolute;
+  inset:-4px -8px;
+  width:calc(100% + 16px);
+  height:calc(100% + 8px);
+  opacity:0;
+  cursor:pointer;
+}
+.flow-candidate:hover{color:var(--ink)}
+.flow-title:has(+.flow-candidate:hover) strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.flow-candidate:has(select:focus-visible){outline:2px solid var(--copper);outline-offset:4px}
+
+.flow-dock>aside{display:flex;flex:0 1 auto;flex-direction:column;min-height:0}
+.flow-dock>aside>header{
+  display:flex;
+  flex:none;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 var(--pad);
+  border-bottom:1px solid var(--rule);
+}
+.flow-dock>aside>header>.at-tabs{border:0}
+/* Wider targets than the words, which still line up with the text below. */
+.flow-dock>aside>header>.at-tabs>button{min-width:44px;margin:0 -8px;padding:0 8px}
+.flow-dock>aside>header>.at-tabs>button::after{inset-inline:4px}
+.flow-dock>aside>header>strong{font:700 var(--t-lead)/1.2 var(--atlas-text)}
+.flow-fold,
+.research-layer-panel>header>button,
+.map-drop-hint>button,
+.map-image-site-card>button{
+  display:grid;
+  flex:none;
+  place-items:center;
+  width:44px;
+  height:44px;
+  margin-right:-12px;
+  color:var(--ink-2);
+}
+:is(.flow-fold,.research-layer-panel>header>button):hover{color:var(--ink)}
+
+.map-inline-body{
+  position:relative;
+  flex:1;
+  min-height:0;
+  overflow:hidden auto;
+  overscroll-behavior:contain;
+}
+.flow-feature{
+  display:block;
+  padding:10px var(--pad);
+  border-bottom:1px solid var(--rule);
+  background:var(--copper-pale);
+}
+
+.flow-actions{display:flex;flex:none;gap:10px;padding:14px var(--pad) 18px}
+.flow-actions>*{flex:1 1 0;max-width:calc(50% - 5px)}
+.flow-dock[data-panel] .flow-actions{padding-block:12px;border-top:1px solid var(--rule)}
+
+/* Site tab */
+.flow-details{padding:14px 0 0}
+.flow-details>*{margin:0;padding:0 var(--pad)}
+.flow-details>p+p{padding-top:.6em;color:var(--ink-2)}
+.flow-details .at-link{display:inline-flex;align-items:center;min-height:36px}
+.flow-links{padding-block:6px 8px;list-style:none}
+.flow-site{padding-block:14px 6px;border-top:1px solid var(--rule)}
+.flow-site>h3{margin:0 0 .5em;font:700 var(--t-lead)/1.2 var(--atlas-text)}
+.flow-site>p{margin:0 0 .6em;color:var(--ink-2)}
+.flow-site>label{display:block;margin:0 0 .9em;color:var(--ink-2)}
+.flow-site select{margin-top:4px;color:var(--ink)}
+.flow-site>.at-key{min-width:9rem;margin:4px 14px 8px 0}
+.flow-site>.map-model-settings{margin:8px calc(var(--pad)*-1) -6px;padding:0 var(--pad)}
+
+
+/* Tools at the right edge */
+
+.flow-back,.flow-layers,.flow-zoom{position:absolute;z-index:12}
+.flow-back{top:14px;left:calc(var(--covered-left,0px) + 14px);padding-left:.6em}
+.flow-layers{top:14px;right:14px}
+.flow-layers>span{padding-left:.55em;border-left:1px solid var(--rule-2);color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums}
+.flow-zoom{top:70px;right:calc(var(--covered-right,0px) + 14px);display:grid}
+.flow-zoom>button{width:44px;padding:0;border-top:1px solid var(--rule);border-left:0}
+.flow-zoom>button:first-child{border-top:0}
+.flow-zoom>button:disabled{color:var(--rule-2);cursor:default}
+.flow-north{transform:rotate(calc(var(--bearing,0)*-1deg))}
+.map-surface:has(>.research-layer-panel)>.flow-zoom{top:14px}
+
+
+/* Pins. The form says how a place is located: a full disc for a coordinate
+   with a stated uncertainty, an open ring for an earlier estimate, a dashed
+   ring for a regional locator, half a disc for a weak match. The selected
+   place is larger, in worn copper, and keeps its form. */
+
+.map-canvas .site-marker,
+.map-canvas .site-pin{width:36px;height:36px}
+.map-surface .pin-head{
+  --metal:var(--patina);
+  --shine:#5d9484;
+  box-sizing:border-box;
+  width:15px;
+  height:15px;
+  border:0;
+  border-radius:50%;
+  background:radial-gradient(circle at 36% 26%,var(--shine),var(--metal) 58%);
+  box-shadow:0 0 0 2px var(--sheet),0 0 0 3px #12302a8c,0 2px 5px 1px #0b201a59;
+}
+.map-surface [data-location=historical]>.pin-head{border:4px solid var(--metal);background:var(--sheet)}
+.map-surface [data-location=regional]>.pin-head{border:3px dashed var(--metal);background:var(--sheet)}
+.map-surface :is(.site-pin.weak,[data-status=weak])>.pin-head{
+  border:2px solid var(--metal);
+  background:linear-gradient(90deg,var(--metal) 50%,var(--sheet) 50%);
+}
+.map-surface :is(.site-pin.selected,.flow-place,[data-chosen])>.pin-head{
+  --metal:#c98452;
+  --shine:#ffdcb4;
+  box-shadow:0 0 0 2px var(--sheet),0 0 0 3.5px #6d3413,0 3px 7px 1px #2b140a73;
+}
+.map-canvas .site-pin.selected>.pin-head{width:22px;height:22px}
+.map-canvas .site-pin.selected[data-location=historical]:not(.weak)>.pin-head{border-width:6px}
+.map-surface .flow-place>.pin-head{width:12px;height:12px;margin-left:3px}
+.map-surface .flow-place[data-location=historical]:not([data-status=weak])>.pin-head{border-width:3.5px}
+.map-canvas .site-pin:is(:hover,:focus-visible)>.pin-head{transform:scale(1.2)}
+.map-canvas :is(.site-pin,.site-cluster):focus-visible{outline:3px solid var(--copper);outline-offset:-2px;border-radius:50%}
+@media(forced-colors:active){.map-surface .pin-head,.map-canvas .site-cluster{forced-color-adjust:none}}
+
+.map-canvas .site-cluster{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  padding:0;
+  border-radius:50%;
+  background:radial-gradient(circle at 36% 22%,#437767,var(--patina) 60%);
+  box-shadow:0 0 0 2px var(--sheet),0 0 0 3px #12302a8c,0 2px 6px 1px #0b201a59;
+  color:var(--on-patina);
+  font:700 1rem/1 var(--atlas-text);
+  font-variant-numeric:lining-nums tabular-nums;
+  cursor:pointer;
+}
+.map-canvas .site-cluster:hover{z-index:4;background:var(--patina-lift)}
+
+/* Names are slips of the sheet; the slip of the place in hand is raised. */
+.map-canvas .pin-label{
+  top:50%;
+  left:calc(50% + 17px);
+  padding:4px 8px 3px;
+  border:0;
+  background:var(--sheet);
+  box-shadow:0 0 0 1px #17302a33,0 2px 6px #0b201a40;
+  color:var(--ink);
+  font:500 1rem/1.2 var(--atlas-text);
+  white-space:nowrap;
+  transform:translateY(-50%);
+}
+.map-canvas .selected>.pin-label{font-weight:700}
+.map-canvas .site-pin[data-label-left] .pin-label{right:calc(50% + 17px);left:auto}
+.map-canvas .site-pin[data-label-above] .pin-label{
+  top:auto;
+  right:auto;
+  bottom:calc(50% + 16px);
+  left:50%;
+  transform:translateX(-50%);
+}
+.map-canvas[data-site-labels=true] .pin-label{display:block}
+.map-canvas .site-pin[data-covered]:not(.selected) .pin-label{visibility:hidden}
+/* Four well-known places keep their names when the basemap has none. */
+.map-canvas .site-pin[data-reference]:not(.selected,[data-overview-name]) .pin-label{display:block}
+.map-canvas .site-pin[data-reference][data-place-id=jer_bethesda]:not(.selected) .pin-label{right:calc(50% + 17px);left:auto}
+.map-canvas .site-pin[data-reference][data-place-id=tell_es_sultan]:not(.selected) .pin-label{right:auto;left:calc(50% + 17px)}
+
+.map-canvas [data-overview-name]::after{
+  position:absolute;
+  top:50%;
+  left:calc(50% + 19px);
+  padding:2px 4px;
+  color:var(--ink);
+  content:attr(data-overview-name);
+  /* The grouping code measures names in this face and size. */
+  font:500 var(--t-note)/1.2 var(--atlas-text);
+  /* Written on the ground, not on a card. */
+  text-shadow:0 0 2px #f8eed9,0 0 2px #f8eed9,0 0 3px #f8eed9,0 0 4px #f8eed9,0 0 6px #f8eed9;
+  white-space:nowrap;
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+.map-canvas[data-basemap=satellite] [data-overview-name]::after{background:#fafaf6e6;text-shadow:none}
+.map-canvas [data-overview-name][data-label-side=left]::after{right:calc(50% + 19px);left:auto}
+.map-canvas [data-overview-name]:is(:hover,:focus-visible,.selected):not(.site-cluster)::after{content:none}
+
+.map-canvas .site-marker:has(.selected){z-index:2}
+.map-canvas .site-marker:has(.site-pin:is(:hover,:focus-visible)){z-index:3}
+.map-canvas .site-marker:is([data-grouped],[data-distant],[hidden]){display:none}
+/* At a site drawn in place, its own pin and name would cover the model. */
+.map-surface[data-site-state=ready] .map-canvas[data-site-labels=true] .site-marker:has(.selected){opacity:0;pointer-events:none}
+
+
+/* Scale and credits */
+
+.map-canvas .maplibregl-ctrl-bottom-right{
+  right:var(--covered-right,0px);
+  bottom:var(--covered-bottom,0px);
+  left:var(--covered-left,0px);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:flex-end;
+  gap:6px 12px;
+  padding:8px 14px 8px 8px;
+}
+.map-canvas .maplibregl-ctrl-bottom-right>.maplibregl-ctrl{float:none;margin:0}
+/* The published stylesheet marks these two as !important inside a layer, where
+   the earlier declaration of a layer wins only by specificity. */
+@layer atlas-legacy{
+  .map-canvas .maplibregl-ctrl-bottom-right>.maplibregl-ctrl-scale{
+    margin:0!important;
+    border-color:var(--ink)!important;
+    background:#fafaf6a6!important;
+    color:var(--ink)!important;
+    font:500 var(--t-note)/1.3 var(--atlas-text)!important;
+  }
+  .map-canvas .maplibregl-ctrl-bottom-right>.maplibregl-ctrl-attrib{
+    background:#fafaf6e0!important;
+    color:var(--ink-2)!important;
+    font:400 var(--t-note)/1.35 var(--atlas-text)!important;
+  }
+  .map-canvas .maplibregl-ctrl-bottom-right>.maplibregl-ctrl-attrib:not(.maplibregl-compact-show){background:none!important}
+}
+.map-canvas .maplibregl-ctrl-scale{border-width:0 1.5px 1.5px;font-variant-numeric:lining-nums}
+.map-canvas .maplibregl-ctrl-attrib.maplibregl-compact{
+  box-sizing:border-box;
+  min-width:28px;
+  min-height:28px;
+  padding:0;
+  border-radius:var(--corner);
+}
+.map-canvas .maplibregl-ctrl-attrib.maplibregl-compact-show{padding:4px 32px 4px 8px}
+.map-canvas .maplibregl-ctrl-attrib a{color:inherit}
+.map-canvas .maplibregl-ctrl-attrib a:hover{color:var(--ink)}
+.map-canvas .maplibregl-ctrl-attrib-button{
+  top:auto;
+  bottom:0;
+  width:28px;
+  height:28px;
+  padding:2px;
+  border-radius:50%;
+  background-color:var(--sheet)!important;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-clip:content-box;
+}
+.map-canvas .maplibregl-ctrl-attrib-button:focus{box-shadow:none}
+
+
+/* Loading, faults and messages, centred on the open part of the map */
+
+.unified-surface .map-status,.map-drop-hint{
+  position:absolute;
+  z-index:11;
+  left:calc((100% + var(--covered-left,0px) - var(--covered-right,0px))/2);
+  width:max-content;
+  max-width:min(26rem,calc(100% - var(--covered-left,0px) - var(--covered-right,0px) - 32px));
+  transform:translateX(-50%);
+}
+.unified-surface .map-status{
+  top:calc((100% - var(--covered-bottom,0px))*.42);
+  right:auto;
+  bottom:auto;
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--ink-2);
+  font:400 var(--t-lead)/1.4 var(--atlas-text);
+  text-align:center;
+}
+.unified-surface .map-status:has(button){
+  padding:20px 24px 22px;
+  border-radius:0;
+  background:var(--sheet);
+  box-shadow:0 0 0 1px #17302a29,var(--sheet-shadow);
+  color:var(--ink);
+  font-size:var(--t-body);
+}
+.map-status>.at-key{display:flex;margin:14px auto 0;color:var(--ink);font-size:var(--t-ui);text-decoration:none}
+
+.flow-notice{
+  position:absolute;
+  z-index:11;
+  top:14px;
+  left:calc(var(--covered-left,0px) + 14px);
+  max-width:calc(100% - var(--covered-left,0px) - var(--covered-right,0px) - 150px);
+  padding:5px 10px;
+  border-left:3px solid var(--alert);
+  background:var(--sheet);
+  color:var(--ink);
+}
+.flow-back~.flow-notice{top:70px}
+.map-drop-hint{
+  top:14px;
+  z-index:15;
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  padding:6px 6px 6px 16px;
+  background:var(--sheet);
+  box-shadow:0 0 0 1px #17302a29,var(--sheet-shadow);
+}
+.map-drop-hint>p{margin:0;padding:9px 0}
+.map-drop-hint>button{margin:0}
+
+.map-image-site-card{
+  position:absolute;
+  z-index:11;
+  bottom:calc(var(--covered-bottom,0px) + 56px);
+  left:calc(var(--covered-left,0px) + 14px);
+  width:min(340px,calc(100% - var(--covered-left,0px) - var(--covered-right,0px) - 86px));
+  max-height:46%;
+  padding:12px 44px 14px 16px;
+  overflow:auto;
+  background:var(--sheet);
+  box-shadow:0 0 0 1px #17302a29,var(--sheet-shadow);
+}
+.map-image-site-card>button{position:absolute;top:0;right:0;margin:0}
+.map-image-site-card>strong{display:block;font:700 var(--t-body)/1.25 var(--atlas-text)}
+.map-image-site-card>p{margin:.4em 0 0}
+.map-image-site-card>small{display:block;margin-top:.6em;color:var(--ink-2);font-size:var(--t-note)}
+.image-site-status{display:inline-flex;align-items:center;gap:.45em}
+/* The same marks as on the map. */
+.image-site-status::before{width:9px;height:9px;border:2px solid #8a8f98;border-radius:50%;content:""}
+.image-site-status.seen::before{border-color:#5b6f8c}
+.image-site-status.probable::before{border-width:3px;border-color:#b7791f}
+.image-site-status.checked::before{border-color:#1f6f54;background:#1f6f54}
+
+
+/* Small maps. The head of the sheet closes up. */
+@container map (width<=760px) or (height<=420px){
+  .flow-head{padding:6px var(--pad) 4px}
+  .flow-choice .at-set{grid-area:1/2/3/3;align-self:start;margin-top:6px}
+  .flow-title h2{grid-column:1;margin:0 8px 6px 0;font-size:1.5rem}
+}
+@container map (width<=380px){
+  .flow-title h2{font-size:var(--t-lead)}
+}
+@container map ((width<=760px) and (height<=560px)) or (height<=420px){
+  .flow-title h2{margin-bottom:4px;font-size:var(--t-lead)}
+  .flow-place{min-height:0}
+  .flow-place>strong{font-size:var(--t-ui)}
+  .flow-place>p{font-size:var(--t-note)}
+  .flow-dock .flow-actions{padding-block:6px}
+}
+@container map ((width<=760px) and (height<=500px)) or (height<=420px){
+  .flow-zoom{grid-template-columns:auto auto}
+  .flow-zoom>button:nth-child(2){border-top:0}
+  .flow-zoom>button:nth-child(even){border-left:1px solid var(--rule)}
+}
+/* There is no room for two sheets side by side. */
+@container map (width<=900px){
+  .map-surface:has(>.research-layer-panel)>.flow-dock{visibility:hidden}
+}
+
+/* Narrow maps: the sheet rises from the bottom edge and scrolls as one. */
+@container map (width<=760px) and (height>420px){
+  .flow-dock,.flow-dock[data-panel=history]{
+    top:auto;
+    bottom:0;
+    width:100%;
+    height:auto;
+    max-height:65%;
+    overflow:hidden auto;
+    overscroll-behavior:contain;
+    /* What the keyboard reaches stops clear of the sheet's fixed head and foot. */
+    scroll-padding:50px 0 calc(72px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -1px #17302a29,0 -10px 28px -12px #0f1f1a66;
+  }
+  .flow-choice .at-set>button{min-height:44px}
+  .flow-dock>aside{display:contents}
+  .flow-dock>aside>header{position:sticky;z-index:2;top:0;min-height:45px;background:var(--sheet)}
+  .map-inline-body{flex:none;overflow:visible}
+  .flow-actions{
+    position:sticky;
+    z-index:2;
+    bottom:0;
+    padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom,0px));
+    background:var(--sheet);
+  }
+
+  /* The historical view fits itself to the space it is given. */
+  .flow-dock[data-panel=history]{height:85%;max-height:85%;overflow:hidden}
+  .flow-dock[data-panel=history] .flow-head{display:none}
+  .map-surface:has(>.flow-dock[data-panel=history]) .maplibregl-ctrl-scale{display:none}
+  .flow-dock[data-panel=history] .map-inline-body{flex:1;min-height:0;overflow:hidden auto}
+
+  .map-surface>.research-layer-panel{
+    --from:translateY(100%);
+    top:auto;
+    bottom:0;
+    width:100%;
+    max-height:65%;
+    box-shadow:0 -1px #17302a29,0 -10px 28px -12px #0f1f1a66;
+  }
+  .map-surface:has(>:is(.flow-dock[data-panel],.research-layer-panel))>:is(.flow-back,.flow-layers,.flow-zoom){display:none}
+
+  .flow-back,.flow-notice{top:10px;left:10px}
+  .flow-back~.flow-notice{top:64px}
+  .map-drop-hint{top:64px;left:10px;max-width:calc(100% - 78px);transform:none}
+  .flow-layers{top:10px;right:10px}
+  .flow-zoom{top:64px;right:10px}
+  .map-canvas .maplibregl-ctrl-bottom-right{gap:4px 8px;padding:4px 4px 0}
+  .map-canvas .maplibregl-ctrl-scale{margin-bottom:8px!important}
+}
+
+/* Short windows: the sheet stays at the side and scrolls as one. */
+@container map (height<=420px){
+  .flow-dock{width:min(20rem,50%);overflow:hidden auto;scroll-padding:50px 0 70px}
+  .flow-dock>aside{display:contents}
+  .flow-dock>aside>header{position:sticky;z-index:2;top:0;background:var(--sheet)}
+  .map-inline-body{flex:none;overflow:visible}
+  .flow-dock[data-panel=history]{overflow:hidden}
+  .flow-dock[data-panel=history] :is(.flow-head,.flow-actions){display:none}
+  .flow-dock[data-panel=history] .map-inline-body{flex:1;overflow:hidden auto}
+  .map-surface:not(:has(>.research-layer-panel))>.flow-zoom{top:68px}
+}
+
+@media(pointer:coarse){
+  .map-canvas .site-marker,
+  .map-canvas .site-pin{width:44px;height:44px}
+  .map-canvas .site-cluster::before{position:absolute;inset:-5px;content:""}
+  .map-canvas .maplibregl-ctrl-attrib.maplibregl-compact{min-width:44px;min-height:44px}
+  .map-canvas .maplibregl-ctrl-attrib.maplibregl-compact-show{padding:8px 44px 8px 10px}
+  .map-canvas .maplibregl-ctrl-attrib-button{width:44px;height:44px;padding:10px}
+  .flow-choice .at-set>button,.flow-details .at-link{min-height:44px}
+}
+
+
+/* Reviewed edition: the public comparison that takes the place of the full one. */
+.flow-evidence{overflow-wrap:anywhere}
+.flow-evidence>section{padding:14px 0 8px;border-top:1px solid var(--rule)}
+.flow-evidence p{margin:.25em 0 .6em}
+.flow-evidence a{display:inline-block;margin-right:16px;padding:9px 0;color:var(--copper);text-decoration:underline;text-underline-offset:.18em}
+.flow-evidence small{color:var(--ink-2);font-size:var(--t-note)}
+.flow-evidence summary{padding:11px 0;border-top:1px solid var(--rule);cursor:pointer}

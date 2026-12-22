@@ -1,45 +1,178 @@
-body:has(dialog.atlas-finder[open]) { overflow: hidden; }
-dialog.atlas-finder {
-  position: fixed;
-  inset: 0;
-  width: min(610px, calc(100vw - 24px));
-  max-width: none;
-  max-height: none;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  margin: auto;
-  background: #fffdf8;
-  color: var(--atlas-ink);
-  box-shadow: 0 24px 120px #1a130c55;
-  text-align: left;
-  font: 14px/1.45 var(--atlas-sans);
+/* Search: an index sheet drawn down from under the header. */
+body:has(dialog.atlas-finder[open]){overflow:hidden}
+
+dialog.atlas-finder{
+  --margin:1.75rem;
+  position:fixed;
+  inset:var(--nav-h) 0 0 auto;
+  width:min(40rem,100vw);
+  height:auto;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  background:var(--sheet);
+  color:var(--ink);
+  box-shadow:var(--sheet-shadow);
+  font:400 var(--t-ui)/1.35 var(--atlas-text);
+  text-align:left;
 }
-.atlas-finder::backdrop { background: #1a160f70; backdrop-filter: blur(4px); }
-.finder-inner { display: flex; flex-direction: column; height: min(620px, 86dvh); }
-.finder-input,.finder-controls { display: flex; gap: 12px; align-items: center; flex: none; padding: 12px 18px; border-bottom: 1px solid var(--atlas-rule); }
-.finder-input { color: var(--atlas-copper); }
-.atlas-finder button,.atlas-finder input { padding: 0; background: none; border: 0; font: inherit; color: inherit; }
-.atlas-finder button { display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; cursor: pointer; }
-.atlas-finder :is(button, select):focus-visible { outline: 2px solid var(--atlas-copper); outline-offset: -2px; }
-.finder-input input { flex: 1; min-width: 0; outline: none; font-size: 17px; color: var(--atlas-ink); }
-.finder-input:focus-within { border-color: var(--atlas-copper); }
-.finder-controls { background: var(--atlas-paper); padding-block: 4px; gap: 18px; }
-.finder-controls button { gap: 6px; color: #716b62; }
-.finder-controls button[aria-pressed=true] { color: var(--atlas-copper); font-weight: 650; box-shadow: 0 5px var(--atlas-paper), inset 0 -2px var(--atlas-copper); }
-.finder-controls select { min-width: 0; max-width: 50%; margin-left: auto; border-radius: 4px; background: transparent; border: none; min-height: 44px; font: inherit; color: inherit; }
-.atlas-finder nav { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
-.atlas-finder nav>button { width: 100%; text-align: left; gap: 18px; padding: 14px 22px; border-bottom: 1px solid #eee9e0; color: #864522; }
-.atlas-finder button:hover { background: #f4ecdf; }
-.atlas-finder nav>button>span:not(.finder-number) { flex: 1; }
-.atlas-finder nav strong { display: block; font: 500 20px/1.25 var(--atlas-serif); color: var(--atlas-ink); margin-top: 3px; }
-.atlas-finder nav small { display: block; font-size: 13px; color: #6e665b; }
-.finder-number { min-width: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.finder-empty { display: grid; justify-items: center; padding: 36px 12px; }
-.finder-empty button { margin-top: 6px; padding-inline: 14px; color: var(--atlas-copper); text-decoration: underline; }
-@media(max-width:520px) {
-  .finder-controls,.finder-input { padding-inline: 12px; gap: 10px; font-size: 13px; }
-  .finder-input input { font-size: 16px; }
-  .finder-controls button { flex-shrink: 0; gap: 4px; }
-  .atlas-finder nav>button { padding: 12px; gap: 10px; }
+/* The header stays lit. A press on one of its links closes the sheet and follows it. */
+.atlas-finder::backdrop{
+  background:linear-gradient(transparent var(--nav-h,64px),#0f1f1a94 var(--nav-h,64px));
 }
+.finder-inner{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  box-shadow:inset 0 9px 9px -9px #0b1a158c;
+}
+
+.finder-input{
+  display:flex;
+  align-items:center;
+  gap:1.25rem;
+  flex:none;
+  padding:1.25rem var(--margin) 0;
+}
+.finder-input input{
+  flex:1;
+  min-width:0;
+  height:3.25rem;
+  padding:0;
+  border:0;
+  border-bottom:1px solid var(--rule-2);
+  border-radius:0;
+  background:none;
+  color:var(--ink);
+  caret-color:var(--copper);
+  font:400 var(--t-title)/1.2 var(--atlas-text);
+  text-overflow:ellipsis;
+}
+/* The line under the words turns copper; a second outline would double it. */
+.atlas-finder .finder-input input:focus{outline:0;border-color:var(--copper);box-shadow:0 1px var(--copper)}
+.finder-input input::placeholder{color:var(--ink-3);opacity:1}
+.finder-input .at-key{flex:none;width:44px;padding:0}
+
+.finder-controls{
+  display:flex;
+  align-items:stretch;
+  justify-content:space-between;
+  gap:1.5rem;
+  flex:none;
+  margin:.75rem var(--margin) 0;
+  border-bottom:1px solid var(--rule-2);
+}
+.finder-controls .at-tabs{flex:none;border-bottom:0;white-space:nowrap}
+.finder-controls .at-tabs span{
+  display:inline-block;
+  min-width:2ch;
+  margin-left:.2em;
+  color:var(--ink-2);
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+}
+.finder-controls select{
+  min-width:0;
+  min-height:44px;
+  padding:0 1.35rem 0 .25rem;
+  border:0;
+  border-radius:0;
+  appearance:none;
+  background:var(--select-mark) right center no-repeat;
+  color:var(--ink-2);
+  font:inherit;
+  text-align:right;
+  text-overflow:ellipsis;
+  cursor:pointer;
+}
+.finder-controls select:hover{color:var(--ink)}
+.finder-controls select[data-filtered]{color:var(--copper);font-weight:600}
+.finder-controls option,
+.finder-controls optgroup{color:var(--ink);font-weight:400}
+.finder-note{flex:none;margin:.75rem var(--margin) .35rem}
+
+.atlas-finder nav{flex:1;min-height:0;padding-bottom:1.5rem;overflow-y:auto;overscroll-behavior:contain}
+.atlas-finder nav>button{
+  position:relative;
+  display:grid;
+  align-items:baseline;
+  column-gap:1rem;
+  width:100%;
+  min-height:44px;
+  padding:.62rem var(--margin);
+  border:0;
+  border-radius:0;
+  background:none;
+  color:var(--ink);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.finder-entry{grid-template-columns:2rem minmax(0,1.2fr) minmax(0,1fr) 5.75rem}
+.finder-place{grid-template-columns:minmax(0,1fr) 8.25rem 9.25rem}
+.atlas-finder nav>button+button::before{
+  content:"";
+  position:absolute;
+  inset:0 var(--margin) auto;
+  border-top:1px solid var(--rule);
+}
+.atlas-finder nav strong{font-size:var(--t-body);font-weight:600;line-height:1.25}
+.atlas-finder nav small{display:contents;color:var(--ink-2);font-size:inherit}
+.finder-where{grid-row:1;grid-column:-3/-2}
+.finder-lines{grid-row:1;grid-column:-2/-1;text-align:right;font-variant-numeric:tabular-nums}
+.finder-number{
+  min-width:2ch;
+  justify-self:start;
+  color:var(--ink-2);
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+  text-align:right;
+  white-space:nowrap;
+}
+
+.atlas-finder nav>button:hover{background:var(--sheet-2)}
+/* While the reader is typing, Enter opens this row. */
+.finder-inner:has(input:focus) nav[data-query]>button:first-of-type{background:var(--sheet-3)}
+.atlas-finder nav>button:focus-visible{
+  z-index:1;
+  background:var(--copper-pale);
+  outline:2px solid var(--copper);
+  outline-offset:-2px;
+}
+/* A copper marker at the edge of the sheet: the entry or place already open. */
+.atlas-finder nav>button[aria-current]::after{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:6px;
+  background:var(--key-copper);
+  box-shadow:var(--key-copper-side);
+}
+
+.finder-empty{padding:2rem var(--margin)}
+.finder-empty p{margin:0;font-size:var(--t-body)}
+.finder-empty button{min-height:44px}
+
+@media(max-width:760px){
+  dialog.atlas-finder{--margin:1rem;inset:0;width:100%}
+  .finder-inner{box-shadow:none}
+  .finder-input{gap:.75rem;padding-top:.75rem}
+  .finder-input input{font-size:var(--t-lead)}
+  .finder-controls{gap:1rem;margin-top:.5rem}
+  .atlas-finder nav>button{row-gap:.1rem;min-height:3.75rem;padding-block:.6rem}
+  .finder-entry{grid-template-columns:2rem minmax(0,1fr)}
+  .finder-place{grid-template-columns:minmax(0,1fr)}
+  .atlas-finder nav small{display:block;grid-row:2;grid-column:-2/-1}
+  .atlas-finder nav small>span+span::before{content:"· "}
+}
+@media(prefers-reduced-motion:no-preference){
+  dialog.atlas-finder[open]{animation:finder-drop .24s var(--ease)}
+  .atlas-finder[open]::backdrop{animation:finder-dim .24s linear}
+}
+@keyframes finder-drop{
+  from{clip-path:inset(0 -48px 100%)}
+  to{clip-path:inset(0 -48px -48px)}
+}
+@keyframes finder-dim{from{opacity:0}}

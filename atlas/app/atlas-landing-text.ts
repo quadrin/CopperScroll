@@ -1,9 +1,11 @@
 // ETCBC DSS 2.0.1, Abegg, Bowley & Cook, CC BY-NC 4.0.
 // The Atlas edition supplies the readings, lexical glosses and English sentences.
+// `quoted` marks a gloss taken word for word from its sentence. The others are
+// dictionary senses and must not be shown as a quotation.
 import type {Line, TextData, Word} from './atlas-text';
 
 type Sentence={text:string;start:number;end:number};
-export type LandingWord={gloss:string;ref:string;shown:string;index:number;sentence:Sentence|null};
+export type LandingWord={gloss:string;quoted:boolean;ref:string;entry:string;shown:string;index:number;sentence:Sentence|null};
 
 function inscription({h,n}:Word){
   // Leave a space for signs whose value alone is recorded. A facsimile of
@@ -31,28 +33,28 @@ const breaks: Record<string,[number,string,string]>={
 const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 const unavailable='Translation unavailable';
 
-// Keep lexical meanings separate from the edition's usage notes.
+// The glossary entry as it stands. Its other senses and doubts are what
+// reconcile a word with the translation of its line.
 function meaning(word:Word,glossary:TextData['gloss']){
   if(!word.m||word.greek)return unavailable;
   const parts=[];
   for(const [,lemma] of word.m){
     const entry=glossary[lemma];
-    if(!entry||/^(?:illegible|a stray|a partly|a word the editors|meaning unclear)/.test(entry))return unavailable;
+    if(!entry)return unavailable;
     if(/transcriber cancels/.test(entry))continue;
     if(lemma==='צויח'){parts.push('chamber?');continue;}
-    if(lemma==='פֶּרַע_9'){parts.push('a valley name?');continue;}
-    let value=entry.split(';')[0].split(' (')[0];
-    if(/meaning (unclear|debated)|\?/.test(entry)||lemma==='דֹּוק')value+='?';
-    if(!value||/[\u0590-\u05ff]/.test(value))return unavailable;
+    if(lemma==='פֶּרַע_9'){parts.push('a valley name (meaning unclear)');continue;}
+    // Two more entries quote Hebrew only in a note on abbreviations.
+    const value=/[\u0590-\u05ff]/.test(entry)?entry.split(/; for the| \(the letter/)[0]:entry;
+    if(/[\u0590-\u05ff]/.test(value))return unavailable;
     parts.push(value);
   }
   return parts.join(' · ')||unavailable;
 }
 
+// The Greek letters that close a line stand apart from its sentence.
 function plainEnglish(text:string){
-  return text.replace(/\.\s+[Α-Ω]+$/u,'.')
-    .replace(/ \((?:an unclear word|the line is corrupt)\)/g,'')
-    .replace(/◦+/g,'…').trim();
+  return text.replace(/\.\s+[Α-Ω]+$/u,'.').trim();
 }
 
 // The opening line group has several inflections and a split number.
@@ -69,6 +71,8 @@ const opening=new Map([
 // appears twice, with the complete wording in each entry.
 export function landingText({entries,gloss:glossary}:TextData){
   const unique=new Map<string,Line & {column:number;line:number}>();
+  const owners=new Map<string,string[]>();
+  for(const [id,entry] of Object.entries(entries))for(const line of entry)owners.set(line.ref,[...owners.get(line.ref)??[],id]);
   for(const entry of Object.values(entries))for(const line of entry){
     const [id,n]=line.ref.split(' ');
     const column=roman.indexOf(id)+1;
@@ -92,7 +96,9 @@ export function landingText({entries,gloss:glossary}:TextData){
       for(const word of line.w.slice(start,end)){
         const shown=inscription(word);
         if(!shown.trim())continue;
-        const token:LandingWord={gloss:meaning(word,glossary),ref,shown,index:tokens.length,sentence:null};
+        // Two entries can share a line. The next one starts with its second sentence.
+        const entry=owners.get(ref)!;
+        const token:LandingWord={gloss:meaning(word,glossary),quoted:false,ref,entry:entry[part]??entry[0],shown,index:tokens.length,sentence:null};
         tokens.push(token);
         // The terminal Greek groups are not translated by the edition.
         if(!word.greek)members.push(token);
@@ -106,7 +112,7 @@ export function landingText({entries,gloss:glossary}:TextData){
         for(const token of members){
           token.sentence=sentence;
           const phrase=opening.get(token.shown);
-          if(sentence.start===0&&phrase&&sentence.text.includes(phrase))token.gloss=phrase;
+          if(sentence.start===0&&phrase&&sentence.text.includes(phrase)){token.gloss=phrase;token.quoted=true;}
         }
         members=[];phrase=[];
       }

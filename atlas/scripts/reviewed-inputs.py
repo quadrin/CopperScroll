@@ -37,7 +37,7 @@ plans = [p for p in read('site-plans') if p['id'] in models]
 assert len(plans) == 5 and all(p['source'] for p in plans)
 places = {site for p in plans for site in p['placeIds']}
 write('site-plans', plans)
-write('view-options', {'modernContext':False, 'reviewed':True})
+write('view-options', {'modernContext':False, 'reviewed':True, 'limitedTools':True})
 for p in plans:
     if p.get('image'):
         asset(p['image'])

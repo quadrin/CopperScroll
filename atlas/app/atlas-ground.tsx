@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Camera, ExternalLink, Eye, EyeOff, Minus, Move, Plus, RotateCcw } from "lucide-react";
+import { ExternalLink, Eye, EyeOff, Maximize, Minus, Plus } from "lucide-react";
 import sceneData from "./atlas-scenes.json";
 import galleryData from "./atlas-site-gallery.json";
 import type { Entry, Place } from "./atlas-types";
@@ -15,30 +15,35 @@ const gallery=(galleryData as GalleryItem[]).map(g=>({placeId:g.placeId,src:`dos
 const scenes=[...annotated,...gallery];
 const photographedPlaces=[...new Set(scenes.map(s=>s.placeId))];
 type Props={place:Place|null;entry:Entry;places:Place[];onPlace:(id:string)=>void};
+type Point={x:number;y:number};
 const clamp=(n:number,low:number,high:number)=>Math.min(high,Math.max(low,n));
-const licence=(s:Scene)=>s.licenseUrl?<a href={s.licenseUrl} target="_blank" rel="noreferrer">{s.license}</a>:<span>{s.license}</span>;
+const licence=(s:Scene)=>s.licenseUrl?<a className="at-link" href={s.licenseUrl} target="_blank" rel="noreferrer">{s.license}</a>:<span>{s.license}</span>;
 
 export default function GroundView({place,entry,places,onPlace}:Props){
   const placeScenes=scenes.filter(s=>s.placeId===place?.id);
   const [photoIndex,setPhotoIndex]=useState(0);
   const scene=placeScenes[photoIndex]??placeScenes[0];
   const base=import.meta.env?.BASE_URL??"/";
-  const viewport=useRef<HTMLDivElement>(null);
-  const [size,setSize]=useState({width:600,height:350});
+  const viewport=useRef<HTMLDivElement>(null),strip=useRef<HTMLDivElement>(null);
+  const [size,setSize]=useState({width:360,height:270});
   const [zoom,setZoom]=useState(1);
   const [offset,setOffset]=useState({x:0,y:0});
   const [showHighlights,setShowHighlights]=useState(true);
   const [active,setActive]=useState(scene?.highlights[0]?.id??"");
   const [imageState,setImageState]=useState("loading");
-  const drag=useRef<{x:number;y:number;originX:number;originY:number}|null>(null);
-  const feature=scene?.highlights.find(h=>h.id===active);
+  // Fingers or mouse on the photograph, with the zoom and offset they started from.
+  const drag=useRef<{pointers:Map<number,Point>;start:Point;origin:Point;distance:number;zoom:number}|null>(null);
   const ratio=scene?scene.width/scene.height:1;
   const baseWidth=Math.max(size.width,size.height*ratio);
   const imageWidth=baseWidth*zoom,imageHeight=imageWidth/ratio;
   const maxX=Math.max(0,(imageWidth-size.width)/2),maxY=Math.max(0,(imageHeight-size.height)/2);
   const panX=clamp(offset.x,-maxX,maxX),panY=clamp(offset.y,-maxY,maxY);
   const minimumZoom=Math.min(1,size.width/baseWidth,size.height/(baseWidth/ratio));
+  // Everything the photograph holds is in the frame, so a drag or wheel may scroll the sheet instead.
+  // The frame's own rules take a pixel at each edge.
+  const whole=maxX<=2&&maxY<=2;
   const streetUrl=place?.lat!=null&&place.lon!=null?`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${place.lat}%2C${place.lon}`:null;
+  const image=(s:Scene,thumb=false)=>{const src=thumb?s.thumb??s.src:s.src;return /^https?:/.test(src)?src:`${base}${src}`;};
 
   useEffect(()=>{
     const element=viewport.current;if(!element)return;
@@ -46,43 +51,80 @@ export default function GroundView({place,entry,places,onPlace}:Props){
     observer.observe(element);return()=>observer.disconnect();
   },[scene]);
   function choosePhoto(index:number){setPhotoIndex(index);setZoom(1);setOffset({x:0,y:0});setActive(placeScenes[index]?.highlights[0]?.id??"");setImageState("loading")}
-  function changeZoom(value:number){setZoom(clamp(value,minimumZoom,4));setOffset({x:panX,y:panY})}
+  // Zoom about a point given from the middle of the frame, or about the middle.
+  function changeZoom(value:number,at:Point={x:0,y:0}){const next=clamp(value,minimumZoom,4),k=next/zoom;setZoom(next);setOffset({x:(panX-at.x)*k+at.x,y:(panY-at.y)*k+at.y})}
   function reset(){setZoom(1);setOffset({x:0,y:0})}
   function selectFeature(h:Highlight){
     setActive(h.id);setShowHighlights(true);
     setOffset({x:clamp((50-h.x)/100*imageWidth,-maxX,maxX),y:clamp((50-h.y)/100*imageHeight,-maxY,maxY)});
   }
-  return <div className="ground-view">
-    <header className="ground-heading"><span className="small-caps">At ground level</span><h2>{place?.shortName??"Location unresolved"}</h2><p>{scene?(scene.highlights.length?"Pan & zoom a real photograph. Select a highlight to read the landscape.":"Pan & zoom a real photograph."):"This candidate has no photograph in the atlas yet."}</p></header>
+  const fromMiddle=(x:number,y:number):Point=>{const r=viewport.current!.getBoundingClientRect();return{x:x-r.left-r.width/2,y:y-r.top-r.height/2}};
+  const wheel=useRef<(event:WheelEvent)=>void>(()=>{});
+  wheel.current=event=>{
+    if(whole&&!event.ctrlKey&&(event.deltaY>0||(viewport.current?.closest(".map-inline-body")?.scrollTop??0)>0))return;
+    event.preventDefault();changeZoom(zoom*(event.deltaY<0?1.08:.92),fromMiddle(event.clientX,event.clientY));
+  };
+  useEffect(()=>{
+    const element=viewport.current;if(!element)return;
+    const turn=(event:WheelEvent)=>wheel.current(event);
+    element.addEventListener("wheel",turn,{passive:false});return()=>element.removeEventListener("wheel",turn);
+  },[!!scene]);
+  function press(event:React.PointerEvent<HTMLDivElement>){
+    if((event.target as Element).closest("button,a"))return;
+    event.currentTarget.setPointerCapture(event.pointerId);event.currentTarget.classList.add("dragging");
+    const point={x:event.clientX,y:event.clientY},pointers=drag.current?.pointers??new Map<number,Point>();
+    pointers.set(event.pointerId,point);
+    const [a,b]=[...pointers.values()];
+    drag.current={pointers,start:point,origin:{x:panX,y:panY},distance:b?Math.hypot(a.x-b.x,a.y-b.y):0,zoom};
+  }
+  function move(event:React.PointerEvent<HTMLDivElement>){
+    const d=drag.current;if(!d?.pointers.has(event.pointerId))return;
+    d.pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    const [a,b]=[...d.pointers.values()];
+    if(b&&d.distance){changeZoom(d.zoom*Math.hypot(a.x-b.x,a.y-b.y)/d.distance,fromMiddle((a.x+b.x)/2,(a.y+b.y)/2));return;}
+    setOffset({x:clamp(d.origin.x+event.clientX-d.start.x,-maxX,maxX),y:clamp(d.origin.y+event.clientY-d.start.y,-maxY,maxY)});
+  }
+  function release(event:React.PointerEvent<HTMLDivElement>){
+    const d=drag.current;if(!d)return;
+    d.pointers.delete(event.pointerId);
+    const [left]=[...d.pointers.values()];
+    if(left)drag.current={...d,start:left,origin:{x:panX,y:panY},distance:0};
+    else{drag.current=null;event.currentTarget.classList.remove("dragging")}
+  }
+  // Left and right turn through the photographs once the strip has focus.
+  function turnPhoto(event:React.KeyboardEvent<HTMLDivElement>){
+    const step=event.key==="ArrowRight"?1:event.key==="ArrowLeft"?-1:0;if(!step)return;
+    const next=clamp(photoIndex+step,0,placeScenes.length-1);event.preventDefault();
+    if(next!==photoIndex)choosePhoto(next);
+    (strip.current?.children[next] as HTMLElement|undefined)?.focus();
+  }
+  return <section className="ground-view" aria-label={`Photographs of ${place?.shortName??"this proposal"}`}>
     {scene?<>
-      <div ref={viewport} className="photo-viewport" tabIndex={0} role="region" aria-label={`${scene.title}. Drag to pan; arrow keys to move; plus or minus to zoom.`}
-        onPointerDown={event=>{if((event.target as Element).closest("button,[role=button]"))return;event.currentTarget.setPointerCapture(event.pointerId);drag.current={x:event.clientX,y:event.clientY,originX:panX,originY:panY};event.currentTarget.classList.add("dragging")}}
-        onPointerMove={event=>{if(!drag.current)return;setOffset({x:clamp(drag.current.originX+event.clientX-drag.current.x,-maxX,maxX),y:clamp(drag.current.originY+event.clientY-drag.current.y,-maxY,maxY)})}}
-        onPointerUp={event=>{drag.current=null;event.currentTarget.classList.remove("dragging")}}
-        onPointerCancel={event=>{drag.current=null;event.currentTarget.classList.remove("dragging")}}
-        onKeyDown={event=>{const moves:Record<string,[number,number]>={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]};if(moves[event.key]){event.preventDefault();setOffset({x:clamp(panX+moves[event.key][0],-maxX,maxX),y:clamp(panY+moves[event.key][1],-maxY,maxY)})}else if(event.key==="+"||event.key==="="){event.preventDefault();changeZoom(zoom*1.25)}else if(event.key==="-"){event.preventDefault();changeZoom(zoom/1.25)}}}
-        onWheel={event=>{changeZoom(zoom*(event.deltaY<0?1.08:.92))}}>
+      <div ref={viewport} className="photo-viewport" tabIndex={0} role="region" aria-label={`${scene.title}. Drag to pan; arrow keys to move; plus or minus to zoom.`} style={{aspectRatio:`${scene.width}/${scene.height}`,touchAction:whole?"pan-y":"none"}}
+        onPointerDown={press} onPointerMove={move} onPointerUp={release} onPointerCancel={release}
+        onKeyDown={event=>{const moves:Record<string,[number,number]>={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]};if(moves[event.key]){event.preventDefault();setOffset({x:clamp(panX+moves[event.key][0],-maxX,maxX),y:clamp(panY+moves[event.key][1],-maxY,maxY)})}else if(event.key==="+"||event.key==="="){event.preventDefault();changeZoom(zoom*1.25)}else if(event.key==="-"){event.preventDefault();changeZoom(zoom/1.25)}}}>
         <div className="photo-sheet" style={{width:imageWidth,height:imageHeight,left:(size.width-imageWidth)/2+panX,top:(size.height-imageHeight)/2+panY}}>
-          <img src={/^https?:/.test(scene.src)?scene.src:`${base}${scene.src}`} alt={scene.alt} draggable={false} onLoad={()=>setImageState("ready")} onError={()=>setImageState("error")}/>
-          {showHighlights&&imageState==="ready"&&<><svg className="photo-regions" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{scene.highlights.map(h=><polygon key={h.id} points={h.points} className={active===h.id?"active":""} vectorEffect="non-scaling-stroke"/>)}</svg>{scene.highlights.map((h,index)=><button className={`photo-hotspot ${active===h.id?"active":""}`} key={h.id} style={{left:`${h.x}%`,top:`${h.y}%`}} onClick={()=>selectFeature(h)} aria-label={h.label} aria-pressed={active===h.id}><span>{index+1}</span><strong>{h.label}</strong></button>)}</>}
+          <img src={image(scene)} alt={scene.alt} draggable={false} onLoad={()=>setImageState("ready")} onError={()=>setImageState("error")}/>
+          {showHighlights&&imageState==="ready"&&<><svg className="photo-regions" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{scene.highlights.map(h=><polygon key={h.id} points={h.points} className={active===h.id?"active":""} vectorEffect="non-scaling-stroke"/>)}</svg>{scene.highlights.map((h,index)=><button className={`photo-hotspot ${active===h.id?"active":""}`} key={h.id} style={{left:`${h.x}%`,top:`${h.y}%`}} onClick={()=>selectFeature(h)} aria-label={h.label} title={h.label} aria-pressed={active===h.id}><span>{index+1}</span></button>)}</>}
         </div>
-        <div className="photo-view-label"><Camera size={13}/>Photographic view · limited field of view</div>
-        <div className="photo-controls"><button aria-label={showHighlights?"Hide photographic highlights":"Show photographic highlights"} aria-pressed={showHighlights} onClick={()=>setShowHighlights(v=>!v)}>{showHighlights?<Eye size={17}/>:<EyeOff size={17}/>}</button><button aria-label="Zoom out photograph" onClick={()=>changeZoom(zoom/1.25)} disabled={zoom<=minimumZoom+.001}><Minus size={17}/></button><button aria-label="Zoom in photograph" onClick={()=>changeZoom(zoom*1.25)} disabled={zoom>=4}><Plus size={17}/></button><button aria-label="Reset photograph view" onClick={reset}><RotateCcw size={15}/></button></div>
+        <p className="photo-view-label">Photographic view · limited field of view</p>
+        <div className="photo-controls at-set" role="group" aria-label="Photograph view">{scene.highlights.length>0&&<button aria-label={showHighlights?"Hide photographic highlights":"Show photographic highlights"} title={showHighlights?"Hide the marks":"Show the marks"} onClick={()=>setShowHighlights(v=>!v)}>{showHighlights?<Eye size={17}/>:<EyeOff size={17}/>}</button>}<button aria-label="Zoom out photograph" onClick={()=>changeZoom(zoom/1.25)} disabled={zoom<=minimumZoom+.001}><Minus size={17}/></button><button aria-label="Zoom in photograph" onClick={()=>changeZoom(zoom*1.25)} disabled={zoom>=4}><Plus size={17}/></button><button aria-label="Reset photograph view" title="Show the whole photograph" onClick={reset}><Maximize size={15}/></button></div>
         {imageState==="loading"&&<div className="photo-status" role="status">Opening the field photograph…</div>}
-        {imageState==="error"&&<div className="photo-status" role="status">The photograph could not load.<a href={scene.sourceUrl} target="_blank" rel="noreferrer">View it at the source <ExternalLink size={12}/></a></div>}
-        <div className="photo-drag-hint"><Move size={13}/>Drag to look around · scroll to zoom</div>
+        {imageState==="error"&&<div className="photo-status" role="status">The photograph could not load. <a className="at-link" href={scene.sourceUrl} target="_blank" rel="noreferrer">View it at the source <ExternalLink size={13}/></a></div>}
       </div>
-      {placeScenes.length>1&&<div className="photo-gallery-strip" role="listbox" aria-label={`${placeScenes.length} photographs of this place`}>{placeScenes.map((s,index)=><button key={s.src} role="option" aria-selected={s===scene} aria-label={`${index+1}. ${s.title}${s.date?`, ${s.date}`:""}`} onClick={()=>choosePhoto(index)}><img src={/^https?:/.test(s.thumb??s.src)?(s.thumb??s.src):`${base}${s.thumb??s.src}`} alt="" loading="lazy" decoding="async" draggable={false}/></button>)}</div>}
+      {placeScenes.length>1&&<div ref={strip} className="photo-gallery-strip" role="listbox" aria-orientation="horizontal" aria-label={`${placeScenes.length} photographs of this place`} onKeyDown={turnPhoto}>{placeScenes.map((s,index)=><button key={s.src} role="option" aria-selected={s===scene} aria-label={`${index+1}. ${s.title}${s.date?`, ${s.date}`:""}`} onClick={()=>choosePhoto(index)}><img src={image(s,true)} alt="" loading="lazy" decoding="async" draggable={false}/></button>)}</div>}
       <div className="ground-notes">
-        <div className="scroll-comparison"><span className="small-caps">Entry {entry.id} · {entry.title}</span><p>{entry.description}</p></div>
-        <div className="feature-tabs" aria-label="Photograph highlights">{scene.highlights.map((h,index)=><button key={h.id} aria-pressed={active===h.id} onClick={()=>selectFeature(h)}><span>{index+1}</span>{h.label}</button>)}</div>
-        {feature&&<div className="feature-reading" aria-live="polite"><span className="small-caps">{feature.entryIds.includes(entry.id)?`Compare with entry ${entry.id}`:"Visible landscape context"}</span><p>{feature.note}</p></div>}
-        {!scene.highlights.length&&(scene.kind||scene.date)&&<p className="gallery-title"><span>{[scene.kind,scene.date].filter(Boolean).join(", ")}</span></p>}
-        <p className="scene-caption">{scene.caption}</p>
-        {scene.relevance&&<p className="scene-relevance">{scene.relevance}</p>}
-        <div className="photo-credit">{scene.credit?<>Photo: <a href={scene.sourceUrl} target="_blank" rel="noreferrer" title={scene.title}>{scene.credit.replace(/,?\s*(CC[\w .-]*|Public domain|No known restrictions[^,]*)$/i,"")}</a> · {licence(scene)}. Shown resized; framing changes as you pan.</>:<>Photo: <a href={scene.sourceUrl} target="_blank" rel="noreferrer">{scene.author}</a> · {licence(scene)}. Atlas overlays added; framing changes as you pan.</>}</div>
+        <p className="scene-caption">{(scene.kind||scene.date)&&<b>{[scene.kind,scene.date].filter(Boolean).join(", ")}</b>} {scene.caption}</p>
+        {scene.relevance&&<p>{scene.relevance}</p>}
+        <p className="photo-credit">{scene.credit?<>Photo: <a className="at-link" href={scene.sourceUrl} target="_blank" rel="noreferrer" title={scene.title}>{scene.credit.replace(/,?\s*(CC[\w .-]*|Public domain|No known restrictions[^,]*)$/i,"")}</a> · {licence(scene)}. Shown resized; framing changes as you pan.</>:<>Photo: <a className="at-link" href={scene.sourceUrl} target="_blank" rel="noreferrer">{scene.author}</a> · {licence(scene)}. Atlas overlays added; framing changes as you pan.</>}</p>
+        <p className="scroll-comparison"><b>Entry {entry.id}</b> {entry.description}</p>
       </div>
-    </>:<div className="ground-empty"><Camera size={34} strokeWidth={1}/><h3>Explore another viewpoint</h3><p>{place?.lat==null?"This proposal has no defensible coordinate for a Street View search.":"Try nearby Google Street View imagery, or open one of the photographed candidates below. Coverage may be absent or some distance from the site."}</p><div className="scene-shortcuts">{photographedPlaces.filter(id=>places.some(p=>p.id===id)).map(id=><button key={id} onClick={()=>onPlace(id)}><Camera size={14}/>{places.find(p=>p.id===id)?.shortName}</button>)}</div></div>}
-    {streetUrl&&<div className="street-view-link"><a href={streetUrl} target="_blank" rel="noreferrer">Open nearby Google Street View <ExternalLink size={13}/></a><span>Opens separately; imagery coverage varies. Atlas highlights stay in this view.</span></div>}
-  </div>;
+      {scene.highlights.length>0&&<div className="feature-tabs" role="group" aria-label="Photograph highlights">{scene.highlights.map((h,index)=>{const open=active===h.id;return <div key={h.id}>
+        <button aria-pressed={open} onClick={()=>selectFeature(h)}><span>{index+1}</span>{h.label}</button>
+        {open&&<p className="feature-reading" aria-live="polite"><b>{h.entryIds.includes(entry.id)?`Compare with entry ${entry.id}`:"Visible landscape context"}</b> {h.note}</p>}
+      </div>;})}</div>}
+    </>:<div className="ground-empty"><p>This candidate has no photograph in the atlas yet.</p>{place?.lat==null&&<p>This proposal has no defensible coordinate for a Street View search.</p>}</div>}
+    {streetUrl&&<p className="street-view-link"><a className="at-link" href={streetUrl} target="_blank" rel="noreferrer">Open nearby Google Street View <ExternalLink size={13}/></a> <span>Coverage may be absent or some distance from the site.</span></p>}
+    {!scene&&<div className="scene-shortcuts" role="group" aria-label="Places with photographs"><h3>Places with photographs</h3>{photographedPlaces.filter(id=>places.some(p=>p.id===id)).map(id=><button key={id} onClick={()=>onPlace(id)}>{places.find(p=>p.id===id)?.shortName}</button>)}</div>}
+  </section>;
 }

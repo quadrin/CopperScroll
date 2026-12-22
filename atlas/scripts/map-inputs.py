@@ -122,7 +122,7 @@ ul{padding:0;list-style:none}li{border-top:1px solid #c9c6b4}li a{display:block;
 li a:focus-visible,li a:hover{background:#e2ebdf;outline:2px solid #17483e}
 small{display:block;color:#665441}b{font:normal 1.26rem Georgia,serif}</style>
 <a href="./#entry-21/2d">← Map</a><h1>Site models</h1>
-<p>14 plans across 10 principal sites. Qumran and Jericho each have three models. Open a model and choose Explore for its source and limits.</p>
+<p>14 plans across 10 principal sites. Qumran and Jericho each have three models. Open a model and choose Site for its source and limits.</p>
 <p>Locations are approximate. The map retains 41 older estimates. Register v102 omits 13 of these pins and shows nine only regionally. Supplementary plans are for comparison. The modern terrain and illustrative surfaces do not establish ancient levels.</p><ul>"""
 targets={'temple-great-sea':'3','east-gate-warren':'9','hyrcania-waterworks':'16',
          'qumran-settlement':'21','qumran-reeder':'21','qumran-ilan':'21',

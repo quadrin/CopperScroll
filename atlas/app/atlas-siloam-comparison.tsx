@@ -30,18 +30,19 @@ export default function SiloamComparison() {
   const preferred = defaultSubject[nav.reading];
   const subjects = [preferred, ...(Object.keys(features) as SiloamSubject[]).filter(id => id !== preferred)];
   return <section className="siloam-comparison" aria-label="Entry 49 reading and feature">
-    <header><div><small>X 15–16 · Entry 49</small><h3>{reading.label}</h3></div><button type="button" onClick={nav.read}>Back to passage</button></header>
+    <h3>{reading.label} <span>X 15–16</span></h3>
     <p>{reading.reading}</p>
     {nav.reading === "water-closet-jehu" && <p>This reading leaves the locality open. These Siloam features serve as comparisons.</p>}
+    <button type="button" className="at-link" onClick={nav.read}>Back to passage</button>
     <label>Compare a water feature
-      <select value={active} onChange={event => nav.inspect(event.target.value as SiloamSubject)}>
+      <select className="at-field" value={active} onChange={event => nav.inspect(event.target.value as SiloamSubject)}>
         {subjects.map(id => <option key={id} value={id}>{features[id].label}</option>)}
       </select>
     </label>
     <div aria-live="polite"><p>{feature.observation}</p><p><b>Open question</b> {feature.unresolved}</p>
-      {source && <a href={source.url} target="_blank" rel="noreferrer">{source.title} · {source.locator}</a>}
+      {source && <p className="siloam-source"><a className="at-link" href={source.url} target="_blank" rel="noreferrer">{source.title} · {source.locator}</a></p>}
     </div>
-    {photo && <figure><img src={imageRoot + photo.web} alt={photo.alt} loading="lazy"/><figcaption><a href={photo.sourceUrl} target="_blank" rel="noreferrer">{photo.date} · {photo.author}</a> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> : photo.license}</figcaption></figure>}
+    {photo && <figure><img src={imageRoot + photo.web} alt={photo.alt} loading="lazy"/><figcaption><a className="at-link" href={photo.sourceUrl} target="_blank" rel="noreferrer">{photo.date} · {photo.author}</a> · {photo.licenseUrl ? <a className="at-link" href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> : photo.license}</figcaption></figure>}
     <p className="siloam-frame-note">The map pin marks the pool complex. The plan below shows L103 and the small receiver in excavation coordinates.</p>
   </section>;
 }

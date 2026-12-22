@@ -8,7 +8,7 @@ export default function JerichoWalk({layer, onLayer, open, setOpen}: Props) {
   return <details className="jericho-walk" open={open} onToggle={event => setOpen(event.currentTarget.open)}>
     <summary>Compare pool phases</summary>
     <div className="jericho-walk-card">
-      <div className="jericho-walk-phases" role="group" aria-label="Pools Complex phase">
+      <div className="jericho-walk-phases at-set" role="group" aria-label="Pools Complex phase">
         <button aria-pressed={layer === "stage6"} onClick={() => onLayer("stage6")}>Stage 6 · two pools</button>
         <button aria-pressed={layer === "herodian"} onClick={() => onLayer("herodian")}>Herodian · joined basin</button>
       </div>
@@ -19,7 +19,7 @@ export default function JerichoWalk({layer, onLayer, open, setOpen}: Props) {
         <svg viewBox="355 470 325 305" role="img" aria-label="Stage 6 plan detail showing the northern channel. A circle marks the approximate limit of its paired edges transferred from Plan 15.">
           <image href={image} width="1039" height="896"/>
           <circle cx="530.8" cy="669.7" r="8" fill="none" stroke="white" strokeWidth="5"/>
-          <circle cx="530.8" cy="669.7" r="8" fill="none" stroke="#963d1b" strokeWidth="3"/>
+          <circle cx="530.8" cy="669.7" r="8" fill="none" stroke="#8a4018" strokeWidth="3"/>
         </svg>
         <figcaption>Stage 6 detail. The circle marks the approximate end of the paired edges on Plan 15, transferred to the Stage 6 drawing.</figcaption>
       </figure>

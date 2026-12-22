@@ -1,13 +1,106 @@
-/* Hosts supply their own contextual title, close control and scroll surface. */
-.kb-context-evidence{min-width:0;max-width:100%;background:#fff;container-type:inline-size}.kb-context-evidence .kb-compare{padding-top:0}.kb-context-evidence .kb-content-view{padding-top:0}.kb-context-evidence .kb-reading-notes{margin-top:0}.kb-context-evidence .kb-inspector{padding:0}.kb-context-record-back{position:sticky;top:0;z-index:3;background:#fff;padding:8px 0 12px;border-bottom:1px solid var(--kb-border);margin-bottom:20px}.kb-context-record-back>button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:8px 0;font-size:13px;min-height:40px}.kb-context-assessment>p{font-size:15px;line-height:1.8}.kb-context-evidence .kb-loading{padding:20px 0}.kb-context-evidence .kb-target-grid{grid-template-columns:1fr}.kb-context-evidence .kb-candidate-toggle{grid-template-columns:minmax(0,1fr) 20px;gap:12px}.kb-context-evidence .kb-candidate-accession{display:none}.kb-context-evidence .kb-candidate-name{grid-column:1}.kb-context-evidence .kb-candidate-counts{grid-column:1;grid-row:2;text-align:left;grid-template-columns:repeat(3,75px);gap:8px}.kb-context-evidence .kb-candidate-toggle>svg{grid-column:2;grid-row:1/3}.kb-context-evidence .kb-candidate-name strong{font-size:22px}.kb-context-evidence .kb-section-heading h3{font-size:24px}.kb-context-evidence .kb-fixed-assignment{grid-template-columns:1fr}.kb-context-evidence .kb-candidate-filters{grid-template-columns:1fr}.kb-context-evidence .kb-timeline article{grid-template-columns:1fr;gap:12px}.kb-context-evidence .kb-timeline-date{grid-row:auto;grid-column:1}.kb-context-evidence .kb-timeline article>p,.kb-context-evidence .kb-timeline article>dl{grid-column:1}.kb-context-evidence .kb-inspector-title h2{font-size:28px}.kb-context-evidence .kb-source-card>a{margin-left:0;display:flex;min-height:36px}.kb-context-evidence .kb-graph-tools{align-items:start}
+/* The ground rules for everything read inside an evidence sheet. Each view adds
+   only its own arrangement (atlas-kb.css, atlas-components.css, atlas-dossiers.css),
+   so these stay at element strength. Widths are measured on the sheet, not the
+   window. */
+.kb-context-evidence{
+  container:evidence/inline-size;
+  min-width:0;
+  max-width:100%;
+  color:var(--ink);
+  font:400 var(--t-ui)/1.5 var(--atlas-text);
+}
+:where(.kb-context-evidence) :is(p,h2,h3,h4,dl,dd,ol,ul,figure,pre){margin:0}
+:where(.kb-context-evidence) p{max-width:46rem}
+:where(.kb-context-evidence) h3{font:700 var(--t-lead)/1.25 var(--atlas-text);color:var(--ink)}
+:where(.kb-context-evidence) h4{font:600 var(--t-body)/1.3 var(--atlas-text);color:var(--ink)}
+:where(.kb-context-evidence) strong{font-weight:600}
+:where(.kb-context-evidence) :is(ol,ul){padding:0;list-style:none}
+:where(.kb-context-evidence) button{
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+:where(.kb-context-evidence) button:disabled{cursor:default}
+:where(.kb-context-evidence) summary{cursor:pointer}
+:where(.kb-context-evidence) summary::-webkit-details-marker{display:none}
 
-@container(min-width:700px){.kb-context-evidence .kb-candidate-toggle{grid-template-columns:72px minmax(0,1fr) 230px 20px;gap:16px}.kb-context-evidence .kb-candidate-accession{display:block}.kb-context-evidence .kb-candidate-name{grid-column:2}.kb-context-evidence .kb-candidate-counts{grid-column:3;grid-row:1;grid-template-columns:repeat(3,1fr);text-align:right}.kb-context-evidence .kb-candidate-toggle>svg{grid-column:4;grid-row:1}.kb-context-evidence .kb-candidate-filters{grid-template-columns:1fr 1fr auto}.kb-context-evidence .kb-fixed-assignment{grid-template-columns:1fr 1fr}.kb-context-evidence .kb-target-grid{grid-template-columns:1fr 1fr;gap:0 32px}.kb-context-evidence .kb-timeline article{grid-template-columns:150px minmax(0,1fr);gap:8px 28px}.kb-context-evidence .kb-timeline-date{grid-column:1;grid-row:1/5}.kb-context-evidence .kb-timeline article>p,.kb-context-evidence .kb-timeline article>dl{grid-column:2}}
+/* References: a record, a source or another view. */
+:where(.kb-context-evidence) a,
+.kb-inline-link,
+.kb-record-row strong,
+.kb-source-card>button,
+.kb-check-links button,
+.kb-check button,
+.kb-inspector-tabs>*,
+.kb-impact-list li button,
+.kb-candidate-filters>button,
+.kb-candidate-filter-empty button,
+.kb-timeline article>button strong,
+.kb-inspector-top>button,
+.kb-context-record-back>button{
+  color:var(--copper);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.18em;
+}
+:where(.kb-context-evidence) a:hover,
+:is(.kb-inline-link,.kb-source-card>button,.kb-check-links button,.kb-check button,.kb-inspector-tabs>*,.kb-impact-list li button,.kb-candidate-filters>button,.kb-candidate-filter-empty button,.kb-inspector-top>button,.kb-context-record-back>button):hover,
+:is(.kb-record-row,.kb-timeline article>button):hover strong{text-decoration-thickness:2px}
+/* An arrow stays only on links that leave the atlas. */
+:is(.kb-inline-link,.kb-record-row,.kb-source-card>button,.kb-check-links button,.kb-check button,.kb-inspector-tabs button,.kb-evidence-action,.kb-timeline article>button)>svg{display:none}
+:where(.kb-context-evidence) a>svg{display:inline-block;width:.8em;height:.8em;margin-left:.3em;vertical-align:-.05em}
+.kb-inline-link{display:inline-block;min-height:28px;padding:.25rem 0;line-height:1.35}
 
-.kb-record-search{padding:0 0 24px;margin-bottom:24px;border-bottom:1px solid var(--kb-border)}.kb-record-search>label{display:block;font-size:13px;color:var(--kb-muted)}.kb-record-search input{display:block;width:100%;margin-top:8px}.kb-record-search>.kb-muted{margin:10px 0;font-size:12px}.kb-record-search>p[role=status]{font-size:13px;color:var(--kb-muted);margin-top:18px}
+:where(.kb-context-evidence) label{color:var(--ink-2);font-size:var(--t-note);line-height:1.4}
+:where(.kb-context-evidence) :is(select,input):not(:where([type=checkbox])){
+  display:block;
+  width:100%;
+  min-height:44px;
+  margin-top:.25rem;
+  padding:.3em .7em;
+  border:1px solid var(--rule-2);
+  border-radius:var(--corner);
+  background:#fff;
+  box-shadow:inset 0 1px 2px #17302a1a;
+  color:var(--ink);
+  font:400 var(--t-ui)/1.3 var(--atlas-text);
+}
+:where(.kb-context-evidence) select{
+  padding-right:2.1rem;
+  appearance:none;
+  background:#fff var(--select-mark) right .8rem center no-repeat;
+  text-overflow:ellipsis;
+  cursor:pointer;
+}
+:where(.kb-context-evidence) ::placeholder{color:var(--ink-3);opacity:1}
+:where(.kb-context-evidence) pre{
+  max-width:100%;
+  padding:.75rem .9rem;
+  overflow:auto;
+  background:var(--sheet-2);
+  color:var(--ink);
+  font:400 var(--t-note)/1.5 var(--atlas-text);
+  font-variant-numeric:tabular-nums;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
 
-/* Shared numerical confidence rows retain their limits and printed ratings. */
+.kb-muted,.kb-comparison-note,.kb-count-note{color:var(--ink-2);font-size:var(--t-note);line-height:1.45}
+/* Something the reader must know before trusting the lines around it. */
+.kb-notice{margin:.9rem 0;font-style:italic}
+.kb-empty{padding:.5rem 0;color:var(--ink-2)}
 
-.kb-context-evidence .ec-panel{border:0;border-radius:0;background:none;padding:24px 0;margin:0 0 24px;color:var(--kb-ink)}.kb-context-evidence .ec-panel header{margin-bottom:16px;flex-wrap:wrap}.kb-context-evidence .ec-panel header .small-caps{font:12px/1.6 Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--kb-muted)}.kb-context-evidence .ec-panel header .ec-label{background:none;padding:0;border-radius:0;font-size:13px}.kb-context-evidence .ec-panel dl{gap:0}.kb-context-evidence .ec-panel dl>div{padding:18px 0;border-color:var(--kb-border);grid-template-columns:1fr;gap:8px}.kb-context-evidence .ec-panel dt{font:500 14px/1.6 Arial,sans-serif;flex-direction:row;justify-content:space-between;align-items:baseline}.kb-context-evidence .ec-panel dt span{font-size:12px}.kb-context-evidence .ec-panel dd{font:14px/1.8 Arial,sans-serif;color:var(--kb-muted)}.kb-context-evidence .ec-panel .ec-pips{display:none}.kb-context-evidence .ec-next{font:14px/1.8 Arial,sans-serif;margin-top:20px}.kb-context-evidence .ec-method{font:12px/1.8 Arial,sans-serif;color:var(--kb-muted);opacity:1}
-.kb-comparison-context{font-size:14px;color:var(--kb-muted);margin:0 0 24px}
+/* Back to the view a record was opened from. */
+.kb-context-record-back{position:sticky;top:-1.25rem;z-index:3;margin:-1.25rem 0 .75rem;background:var(--sheet)}
+.kb-context-record-back>button{display:inline-flex;align-items:center;gap:.45rem;min-height:44px}
 
-@container(min-width:650px){.kb-context-evidence .ec-panel dl>div{grid-template-columns:150px minmax(0,1fr);gap:24px}.kb-context-evidence .ec-panel dt{flex-direction:column;justify-content:start;align-items:start}}
+/* Assessment of one candidate: the passage, the rating of each part, the argument. */
+.kb-context-assessment{display:grid;gap:1rem}
+.kb-context-assessment>p:first-child{font-size:var(--t-lead);line-height:1.35}
+
+@media(pointer:coarse){.kb-inline-link{min-height:44px;padding:.65rem 0}}

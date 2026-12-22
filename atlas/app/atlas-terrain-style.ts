@@ -18,8 +18,16 @@ export function terrainOnlyStyle(input: StyleSpecification): StyleSpecification 
   if(layer.type==="symbol"){
    const place=(layer["source-layer"]??"")==="place";
    if(place)layer.maxzoom=Math.min(layer.maxzoom??24,11.5);
-   layer.paint={...layer.paint,"text-color":"#393e35","text-halo-color":"#fff9eb","text-halo-width":1.6};
-   if(place)layer.layout={...layer.layout,"text-field":["coalesce",["get","name:en"],["get","name_en"],["get","name:latin"],["get","name"]]};
+   // Modern towns are for finding your way. They stay quieter than the sites.
+   layer.paint={...layer.paint,"text-color":"#5a5745","text-halo-color":"#f3e7cf","text-halo-width":1.5};
+   if(place){
+    const {"text-anchor":anchor="center","text-offset":offset=[0,0],"text-font":font,...layout}=layer.layout??{};
+    // The sites of Jerusalem cover the city's own dot, so its name stands beside them.
+    const jerusalem=["==",["get","name:en"],"Jerusalem"];
+    layer.layout={...layout,"text-field":["coalesce",["get","name:en"],["get","name_en"],["get","name:latin"],["get","name"]],
+     "text-anchor":["case",jerusalem,"right",anchor],"text-offset":["case",jerusalem,["literal",[-1.5,.1]],["literal",offset]],
+     ...(font?{"text-font":(font as string[]).map(name=>name.replace("Bold","Regular"))}:{})} as typeof layer.layout;
+   }
   }
  }
  return style;
