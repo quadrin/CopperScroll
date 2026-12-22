@@ -1,0 +1,113 @@
+/* atlas-landing-text.ts */
+function inscription({ h, n }) {
+  let text = n == null ? "" : " ";
+  for (const [part, kind] of h) {
+    if (kind === "x" || kind === "d") continue;
+    if (kind === "r" || kind === "c") text += " ".repeat([...part].length);
+    else text += part.replace(/[◦…]/gu, " ");
+  }
+  return text;
+}
+const breaks = {
+  "I 6": [2, "בבור", "In the great cistern"],
+  "I 11": [2, "פתחו", "Its opening"],
+  "III 9": [3, "ביאתא", "Its entrance"],
+  "XII 1": [5, "ביאתו", "Its entrance"],
+  "XII 2": [4, "תחת", "Under the threshold"]
+};
+const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+const unavailable = "Translation unavailable";
+function meaning(word, glossary) {
+  if (!word.m || word.greek) return unavailable;
+  const parts = [];
+  for (const [, lemma] of word.m) {
+    const entry = glossary[lemma];
+    if (!entry) return unavailable;
+    if (/transcriber cancels/.test(entry)) continue;
+    if (lemma === "צויח") {
+      parts.push("chamber (a slip in the spelling)");
+      continue;
+    }
+    if (lemma === "פֶּרַע_9") {
+      parts.push("a valley name (meaning unclear)");
+      continue;
+    }
+    const value = /[\u0590-\u05ff]/.test(entry) ? entry.split(/; for the| \(the letter/)[0] : entry;
+    if (/[\u0590-\u05ff]/.test(value)) return unavailable;
+    parts.push(value);
+  }
+  return parts.join(" · ") || unavailable;
+}
+function plainEnglish(text) {
+  return text.replace(/\.\s+[Α-Ω]+$/u, ".").trim();
+}
+const opening = /* @__PURE__ */ new Map([
+  ["בחרובא", "In the ruin"],
+  ["שבעמק", "that is in the Valley"],
+  ["עכור", "Achor"],
+  ["תחת", "under"],
+  ["המעלות", "the steps"],
+  ["הביאה", "that go in"],
+  ["למזרח", "toward the east"],
+  ["אמות", "cubits"],
+  ["ארבעין", "forty"],
+  ["שדת", "a chest"],
+  ["כסף", "silver"],
+  ["וכליה", "and its vessels"],
+  ["משקל", "weighing"],
+  ["ככרין", "talents"],
+  ["שבעשרה", "seventeen"]
+]);
+export function landingText({ entries, gloss: glossary }) {
+  const unique = /* @__PURE__ */ new Map();
+  const owners = /* @__PURE__ */ new Map();
+  for (const [id, entry] of Object.entries(entries)) for (const line of entry) owners.set(line.ref, [...owners.get(line.ref) ?? [], id]);
+  for (const entry of Object.values(entries)) for (const line of entry) {
+    const [id, n] = line.ref.split(" ");
+    const column = roman.indexOf(id) + 1;
+    if (!column || !Number.isInteger(Number(n))) throw Error("Unknown line " + line.ref);
+    unique.set(line.ref, { ...line, column, line: Number(n) });
+  }
+  const source = [...unique.values()].sort((a, b) => a.column - b.column || a.line - b.line);
+  const lines = source.map(({ column, line, w }) => ({ column, line, words: w.map(inscription).filter(Boolean) }));
+  const tokens = [];
+  let phrase = [], members = [];
+  for (const line of source) {
+    const ref = line.ref;
+    const text = plainEnglish(line.tr.map((s) => typeof s === "string" ? s : s[0]).join(""));
+    const split = breaks[ref];
+    const pieces = text.split(/(?<=\.)\s+/);
+    if (pieces.length !== (split ? 2 : 1) || split && (line.w[split[0]].h.map(([s]) => s).join("") !== split[1] || !pieces[1].startsWith(split[2]))) throw Error("Unverified sentence break at " + ref);
+    for (const [part, fragment] of pieces.entries()) {
+      const start = part ? split[0] : 0, end = split && !part ? split[0] : line.w.length;
+      for (const word of line.w.slice(start, end)) {
+        const shown = inscription(word);
+        if (!shown.trim()) continue;
+        const entry = owners.get(ref);
+        const token = { gloss: meaning(word, glossary), quoted: false, ref, entry: entry[part] ?? entry[0], shown, index: tokens.length, sentence: null };
+        tokens.push(token);
+        if (!word.greek) members.push(token);
+      }
+      phrase.push(fragment);
+      if (fragment.endsWith(".")) {
+        const sentence = {
+          text: phrase.join(" ").replace(/-\s+-?/g, ""),
+          start: members[0].index,
+          end: members.at(-1).index
+        };
+        for (const token of members) {
+          token.sentence = sentence;
+          const phrase2 = opening.get(token.shown);
+          if (sentence.start === 0 && phrase2 && sentence.text.includes(phrase2)) {
+            token.gloss = phrase2;
+            token.quoted = true;
+          }
+        }
+        members = [];
+        phrase = [];
+      }
+    }
+  }
+  if (phrase.length) throw Error("Unterminated translation");
+  return { lines, tokens };
+}

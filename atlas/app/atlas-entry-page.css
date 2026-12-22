@@ -1,0 +1,160 @@
+/* The page around the text. One edition stands in the middle and its readers
+   around it, each always in the same seat: Milik and Lefkovits on the left, Puech
+   and the others on the right. Beside the text, what they say of a word stays in
+   view while its note is open. Copper marks that word and all that is said of it. */
+.with-page .copper-sheet, .with-page.with-english .copper-sheet { max-width: 80rem; }
+.with-page .copper-sheet > :not(.entry-page) { max-width: 34rem; margin-inline: auto; }
+.with-page.with-english .copper-sheet > :not(.entry-page) { max-width: 64rem; }
+
+.entry-page {
+  --held: #fbe7d0;
+  container: entry-page / inline-size;
+  margin: 0 0 44px;
+  padding-top: 26px;
+  color: var(--ink);
+  font: 400 var(--t-ui)/1.5 var(--atlas-text);
+  overflow-wrap: break-word;
+}
+.entry-page p { margin: 0; }
+.entry-page > header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 0 20px;
+  padding: 0 2px 9px;
+  border-bottom: 3px double var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.entry-page > header h2 { margin: 0; font: 700 1.75rem/1.15 var(--atlas-text); text-align: center; text-wrap: balance; }
+.entry-page > header > :last-child { text-align: right; }
+.reading-desk .entry-page .entry-number {
+  padding: .1em .4em .06em;
+  border-radius: var(--corner);
+  background: var(--key-copper);
+  box-shadow: var(--key-copper-edge);
+  color: var(--on-copper);
+  font-weight: 600;
+}
+
+.page-field {
+  display: grid;
+  grid-template: "milik text puech" auto "lefkovits text others" 1fr / minmax(0, 311fr) minmax(0, 594fr) minmax(0, 311fr);
+  gap: 0 32px;
+  padding-top: 18px;
+}
+.page-text { grid-area: text; text-align: center; }
+.page-milik { grid-area: milik; }
+.page-puech { grid-area: puech; }
+.page-lefkovits { grid-area: lefkovits; }
+.page-others { grid-area: others; }
+:is(.page-lefkovits, .page-others) { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--ink); }
+/* Where no other reader is noted, the right side is Puech's. Many of them run
+   across the whole page below, so that no column goes on alone. */
+.page-field[data-voices] { grid-template: "milik text puech" auto "lefkovits text puech" 1fr "others others others" auto / minmax(0, 311fr) minmax(0, 594fr) minmax(0, 311fr); }
+.page-field[data-voices=many] > .page-others { margin-top: 18px; columns: 3; column-gap: 32px; }
+/* No remark starts a column without its reader's name. */
+.page-others > div { break-inside: avoid; }
+
+.entry-page .speaker { font-size: 1.12rem; line-height: 1.3; font-weight: 700; }
+.entry-page cite { color: var(--ink-3); font-size: .9em; font-style: normal; }
+.entry-page .silent { color: var(--ink-3); }
+.entry-page .silent .speaker { color: var(--ink); }
+.entry-page :is(.page-seat, .page-shared, .page-atlas) p { padding: 3px 7px 4px; margin: 0 -7px .35em; border-radius: var(--corner); break-inside: avoid; }
+.page-opening { padding: 0; border-radius: var(--corner); color: inherit; font: inherit; font-weight: 600; text-align: inherit; cursor: pointer; }
+.page-opening bdi, .page-reads { font-size: 1.1em; line-height: 1.3; }
+/* Rings over damaged letters would push the line down. */
+.page-opening .ringed { display: inline-block; margin-top: -.5em; }
+.page-opening .st-s { font-size: .8em; }
+.page-opening:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.page-asks, .page-reads { font-weight: 600; }
+/* Known through another scholar. */
+.entry-page .second-hand { font-style: italic; }
+.entry-page .second-hand :is(.speaker, .page-asks) { font-style: normal; }
+
+.entry-page [data-lit=near] { background: #fdf4e9; }
+.entry-page [data-lit=held] { background: var(--held); }
+.entry-page [data-lit=dim], .entry-page [data-lit=dim] :is(cite, .speaker) { color: #68736d; }
+
+.page-he { --room: calc(46.4cqi - 6rem); width: max-content; max-width: calc(100% - 6rem); margin: 6px auto 0; }
+.page-he p { position: relative; font: 500 clamp(1.4rem, min(2.75cqi, var(--room) / var(--longest)), 2.3rem)/1.66 var(--atlas-text); text-align: right; }
+.page-no { position: absolute; top: 0; left: calc(100% + 12px); color: var(--ink-3); font: 400 var(--t-note)/3.9rem var(--atlas-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.page-he .st-num { padding-block: 0; line-height: 1.15; }
+.page-he .st-w.near { background: var(--copper-pale); }
+.entry-page .page-en { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule-2); font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
+.entry-page .page-hint { max-width: 32rem; margin: 14px auto 0; color: var(--ink-2); text-wrap: pretty; }
+
+/* What the Atlas knows about the chosen word stands under the text. */
+.entry-page .st-card {
+  margin: 18px 0 0;
+  padding: 12px 18px 16px;
+  border: 0;
+  background: var(--held);
+  text-align: left;
+  overflow-wrap: break-word;
+}
+.entry-page .st-close { top: 4px; right: 4px; }
+.entry-page .st-close:hover { background: #fff8; }
+.entry-page .st-card .st-note { border-color: #d9b48f; }
+.entry-page .st-card :is(.st-small, .st-sign) { color: #4d4236; }
+
+.page-shared { margin-top: 18px; text-align: left; }
+.entry-page .reader-disclosure, .page-general { margin-top: 18px; padding: 0 7px; text-align: left; }
+.entry-page :is(.reader-disclosure, .page-general) + .page-general { margin-top: 0; }
+.reading-desk.with-page .entry-page .reader-disclosure::before { content: none; }
+.page-general > summary { font-weight: 600; justify-content: space-between; }
+.page-general p { padding: 0 0 8px; }
+.page-general p:last-child { padding-bottom: 14px; }
+.entry-page .page-signs { margin-top: 14px; color: var(--ink-3); font-size: var(--t-note); line-height: 1.45; text-wrap: pretty; }
+
+/* What the Atlas adds keeps to the width of the text it stands under. */
+.page-atlas { display: grid; grid-template-columns: minmax(0, 311fr) minmax(0, 594fr) minmax(0, 311fr); gap: 0 32px; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--rule-2); }
+.page-atlas > .speaker { padding-top: 2px; }
+.page-how > summary { justify-content: space-between; padding-inline: 0; color: var(--ink-2); }
+
+/* Beside the text the marked remarks are in view. Below it, or beyond the window, the card says who speaks and leads there.
+   A note opened below the text is named only where it lies beyond the window. */
+.entry-page .st-card .page-marked { margin: 12px 0 0; }
+.entry-page .st-close + .page-marked { margin-top: 0; padding-right: 40px; }
+.entry-page .st-card .page-opened:not([data-beyond]) { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page-opened:not([data-beyond]) button { display: none; }
+@container entry-page (min-width: 900.02px) {
+  .entry-page .st-card .page-marked:not([data-beyond]) { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .page-marked:not([data-beyond]) button { display: none; }
+  /* A remark opened on its own begins the card, so no rule stands above it. */
+  .entry-page .st-close + .page-marked:not([data-beyond]) + .st-note { margin-top: 0; padding-top: 6px; border-top: 0; }
+  .st-close + .page-marked:not([data-beyond]) + .st-note h4 { padding-right: 36px; }
+}
+
+@container entry-page (max-width: 1100px) {
+  .entry-page .reader-branches .at-set { display: flex; flex-direction: column; background: #fff; }
+  .entry-page .reader-branches .at-set > button { border-left: 0; }
+  .entry-page .reader-branches .at-set > button + button { border-top: 1px solid var(--rule); }
+}
+@container entry-page (max-width: 900px) {
+  .page-field { grid-template: "text text" auto "milik puech" auto "lefkovits others" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .page-field[data-voices] { grid-template: "text text" auto "milik puech" auto "lefkovits puech" 1fr "others others" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .page-field[data-voices=many] > .page-others { columns: 2; }
+  .page-text { padding-bottom: 20px; margin-bottom: 16px; border-bottom: 1px solid var(--ink); }
+  .page-he { --room: calc(100cqi - 6rem); }
+  .page-he p { font-size: clamp(1.4rem, min(4cqi, var(--room) / var(--longest)), 2.3rem); }
+  :is(.page-lefkovits, .page-others) { border-color: var(--rule-2); }
+  .page-atlas { grid-template-columns: minmax(0, 42rem); }
+}
+@container entry-page (max-width: 560px) {
+  .page-field { display: block; }
+  .page-field[data-voices=many] > .page-others { margin-top: 14px; columns: auto; }
+  .page-seat { margin-top: 0; padding-top: 14px; }
+  .page-seat + .page-seat { margin-top: 14px; border-top: 1px solid var(--rule-2); }
+  .page-he { max-width: calc(100% - 3.5rem); margin-right: 3rem; }
+}
+
+@media print {
+  .atlas-shell .atlas-site-nav, .scroll-road, .reader-bar, .reader-desk-image, .reader-turn, .page-hint, .page-marked, .st-close, .skip-link { display: none !important; }
+  html, body, #root, .atlas-shell, .unified-surface, .map-surface, .scroll-view, .reader-desk-body, .reading-desk .scroll-body {
+    position: static !important; display: block !important; width: auto !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important;
+  }
+  .scroll-row, .scroll-head, .page-he p { break-inside: avoid; }
+  /* Room for the title and the first lines of the text, or the entry starts on a new sheet. */
+  .entry-page::before { content: ""; display: block; height: 20rem; margin-bottom: -20rem; break-inside: avoid; }
+  .scroll-head, .entry-page > header { break-after: avoid; }
+}

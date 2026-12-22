@@ -64,6 +64,8 @@ body{font-family:var(--atlas-text);color:var(--ink);background:var(--sheet);text
 /* An empty <i> is a drawn mark. Set upright, it does not fetch the italic. */
 i:empty{font-style:normal}
 :where(a,button,summary,select,input,[tabindex="0"]):focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+/* A heading the keyboard is sent to after its key has gone. */
+:where(h1,h2,h3)[tabindex="-1"]:focus-visible{outline:2px solid var(--copper);outline-offset:5px;border-radius:1px}
 .skip-link{
   display:grid;place-items:center;min-height:44px;padding:0 1.1em;
   border-radius:var(--corner);background:var(--sheet);box-shadow:var(--sheet-shadow);

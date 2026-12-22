@@ -35,7 +35,7 @@ const branches: Record<string, Branch[]> = {
     {
       id: "displayed-baths", label: "Base text · baths", editor: "Abegg · project translation", hebrew: "בים בית חמים של רחיל",
       paraphrase: "In the basin(?) of the bathhouse(?) of Raḥil(?), under the trough.",
-      requirement: "A basin with a bathhouse function, a trough, and a defensible explanation of the disputed name. This is the base transcription displayed below, not a full reconstructed Milik edition.",
+      requirement: "A basin with a bathhouse function, a trough, and a defensible explanation of the disputed name. This is the base transcription shown here, not a full reconstructed Milik edition.",
       consequence: "These displayed letters do not supply Puech’s Siloam reading. A Siloam map label therefore requires a separate textual argument.",
       references: ["Milik 1962, pp. 270–271 (baths discussion)", "Project notes: e49-outlet and e49-siloam"],
     },

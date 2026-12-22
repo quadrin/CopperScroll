@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.ATLAS_PLAYWRIGHT_MODULE||'playwright-core');
 const origin=process.env.ATLAS_TEST_ORIGIN||'http://127.0.0.1:5174/CopperScroll/atlas-site/';
-const {places}=JSON.parse(await readFile(new URL('../app/atlas-data.json',import.meta.url),'utf8'));
+const {places,entries}=JSON.parse(await readFile(new URL('../app/atlas-data.json',import.meta.url),'utf8'));
 const browser=await chromium.launch({executablePath:process.env.ATLAS_CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{for(const mobile of [false,true]){
  const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
@@ -18,11 +18,23 @@ try{for(const mobile of [false,true]){
  const tab=name=>page.locator(`[data-tab="${name}"]`);
  const camera=()=>page.evaluate(()=>window.history.state?.atlas?.camera);
  // The camera is saved with the history entry when the map comes to rest.
+ // An entry opens on all its places, so each lies in the open part of the map.
  const stands=async(id,what)=>{
   const {lon,lat}=places.find(p=>p.id===id);
-  await page.waitForFunction(([lon,lat])=>{const c=window.history.state?.atlas?.camera;return c&&Math.hypot(c.center[0]-lon,c.center[1]-lat)<.01&&c.zoom>13;},[lon,lat])
+  await page.waitForFunction(([lon,lat])=>{const c=window.history.state?.atlas?.camera;return c&&c.zoom>9.5&&Math.hypot(c.center[0]-lon,c.center[1]-lat)<Math.min(innerWidth,innerHeight)/2*360/(512*2**c.zoom);},[lon,lat])
    .catch(()=>assert.fail(`${what}: the map is not at ${id}`));
   return camera();
+ };
+ // Wide windows step through the entries on the strip, phones with the arrows.
+ const next=async()=>{
+  if(mobile)return button('Next entry').click();
+  const at=await page.evaluate(()=>window.history.state.atlas.entryId),{id}=entries[entries.findIndex(e=>e.id===at)+1];
+  const road=page.getByRole('navigation',{name:'The scroll in reading order'}),stop=road.getByRole('button',{name:new RegExp(`^Entry ${id},`)});
+  if(!await stop.count())for(const column of await road.locator('.strip-column').all()){
+   const [from,to]=(await column.getAttribute('aria-label')).match(/\d+/g).map(Number);
+   if(from<=+id&&+id<=(to??from))await column.click();
+  }
+  await stop.click();
  };
  const open=async hash=>{await page.goto('about:blank');await page.goto(origin+hash,{waitUntil:'domcontentloaded'});await page.locator('.map-canvas[data-map-frame="ready"]').waitFor();};
 
@@ -33,7 +45,7 @@ try{for(const mobile of [false,true]){
   const name=await page.locator('.flow-place strong').innerText();
   const shown=await page.locator('.ground-view').evaluateAll(views=>views.map(view=>view.getAttribute('aria-label')));
   assert.deepEqual(shown,[`Photographs of ${name}`],'Photographs belong to the place in hand');
-  await button('Next entry').click();
+  await next();
   await page.waitForFunction(before=>document.querySelector('.flow-place strong')?.innerText!==before||window.history.state.atlas.entryId!=='19',name);
  }
 
@@ -50,13 +62,13 @@ try{for(const mobile of [false,true]){
  await page.waitForFunction(()=>location.hash==='#entry-21/2d');
  assert.deepEqual(await camera(),qumran,'Back returns to the view that was left');
  // An address typed over a stepped entry.
- await button('Next entry').click();
+ await next();
  await page.evaluate(()=>{location.hash='#entry-29/2d';});
  await stands('jericho_palaces','An address after a step');
 
  // A place without a position must not stay over the ground of the last one.
  await open('#entry-27/2d');
- await button('Next entry').click();
+ await next();
  await page.waitForFunction(()=>window.history.state.atlas.placeId==='jordan_ford'&&window.history.state.atlas.camera?.zoom<11);
 
  // Another plan on the open sheet replaces the drawing and leaves the sheet.

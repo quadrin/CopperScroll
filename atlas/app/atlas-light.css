@@ -1,0 +1,50 @@
+/* The light stands where the north key was, cut from the same copper as the header. */
+.light-dial {
+  position: absolute;
+  z-index: 12;
+  top: 215px;
+  right: calc(var(--covered-right, 0px) + 14px);
+  width: 64px;
+  height: 64px;
+}
+.map-surface:has(> .research-layer-panel) > .light-dial { top: 159px; }
+.light-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -1.2deg, #4a200c 0 2.4deg, #0000 2.4deg 30deg), linear-gradient(#dc9a64b0 0 0), url('./textures/sheet.webp') 50% 0/420px;
+  box-shadow: inset 0 0 0 1px #4a200c;
+  cursor: grab;
+  touch-action: none;
+}
+.light-ring:active { cursor: grabbing; }
+.light-ring i { position: absolute; inset: 0; }
+.light-ring i::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  outline: 2px solid #4a200c;
+  background: #f2c14e;
+}
+.light-dial > button {
+  position: absolute;
+  inset: 13px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #4a200c;
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--ink);
+  cursor: pointer;
+}
+.light-dial > button:hover { background: var(--sheet-2); }
+.light-ring:focus-visible, .light-dial > button:focus-visible { outline: 3px solid var(--patina); outline-offset: 2px; }
+@media (forced-colors: active) {
+  .light-ring { border: 2px solid; }
+  .light-ring i::before { background: Highlight; }
+}

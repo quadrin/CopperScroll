@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Camera, X } from "lucide-react";
 import galleryData from "./atlas-site-gallery.json";
 import sceneData from "./atlas-scenes.json";
@@ -31,6 +31,19 @@ export default function WalkReferences({ placeId, planId, walker, site, containe
   const [index, setIndex] = useState(0);
   const [viewing, setViewing] = useState<{ photo: ReferencePhoto; edit: boolean } | null>(null);
   const base = import.meta.env?.BASE_URL ?? "/";
+  // The first Escape puts the photographs away, the next one ends the walk.
+  const shown = open && !viewing;
+  useEffect(() => {
+    if (!shown) return;
+    const away = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || document.pointerLockElement) return;
+      event.preventDefault();
+      setOpen(false);
+      (document.activeElement as HTMLElement | null)?.blur();
+    };
+    window.addEventListener("keydown", away, true);
+    return () => window.removeEventListener("keydown", away, true);
+  }, [shown]);
   if (!photos.length) return null;
   const photo = photos[Math.min(index, photos.length - 1)];
   const viewpoint = planId ? viewpointFor(photo.key, planId) : null, tools = !!(planId && walker && site && container);

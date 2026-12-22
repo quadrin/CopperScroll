@@ -20,6 +20,7 @@ import {existsSync,mkdirSync,readFileSync,readdirSync,rmSync,writeFileSync} from
 import {createRequire} from 'node:module';
 import {basename,dirname,extname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import vm from 'node:vm';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const options={out:join(root,'atlas/outputs/interface'),base:'d0dc2bb3',all:false};
@@ -76,8 +77,8 @@ const styles={
   system:['atlas-type.css','atlas-system.css','atlas-site-nav.css','atlas-finder.css','atlas-page-turn.css'],
   home:['atlas-landing.css'],
   map:['atlas-map-surface.css','atlas-research-layers.css','atlas-site-reference.css','atlas-siloam-comparison.css',
-    'atlas-library-references.css','atlas-walk-tools.css','atlas-jericho-walk.css','atlas-walk-touch.css',
-    'atlas-reader.css','atlas-scroll-3d.css','atlas-landscape.css'],
+    'atlas-library-references.css','atlas-walk-tools.css','atlas-jericho-walk.css','atlas-walk-touch.css','atlas-ink.css',
+    'atlas-reader.css','atlas-entry-page.css','atlas-strip.css','atlas-light.css','atlas-scholars.css','atlas-scroll-3d.css','atlas-landscape.css'],
   evidence:['atlas-kb.css','atlas-kb-filters.css','atlas-components.css','atlas-context-evidence.css','atlas-evidence-dossier.css','atlas-dossiers.css','atlas-context-sheet.css'],
   workbench:['atlas-workbench-shell.css','atlas-workbench.css'],
   notes:['atlas-field-notes.css'],
@@ -121,6 +122,11 @@ const always=['atlas-site-nav.tsx','atlas-landing.tsx','atlas-home.tsx','atlas-p
 // Committed source for these is ahead of, or behind, the published modules.
 const frozen=new Set(['atlas-context-evidence.tsx','atlas-workbench.tsx','atlas-landscape.tsx','atlas-survey-evidence.tsx',
   'atlas-dossiers-data.ts','atlas-ancient-ground.ts','atlas-walk-signs.ts','atlas-walk-physics.ts','atlas-model-geometry.ts']);
+
+// The line that left the survey notes on 22 December 2026 was never in their published
+// copy. This one version of the source needs no new build; any other still stops here.
+const settled={'atlas-survey-evidence.tsx':'a074bed584ab3f2b1538134d07173d3bdabe22b2'};
+for(const [name,blob] of Object.entries(settled))if(differs.has(name)&&git('hash-object',join(app,name)).trim()===blob)differs.delete(name);
 
 const compile=new Map();
 function include(name){
@@ -173,6 +179,86 @@ for(const [name,code] of compile)files.set(`app/${name}.js`,code);
 // The older bundles read the header through one-letter names.
 files.set('app/shared-nav.js',`export {default as t,FIELD_NOTES as n,sectionRoutes as r} from "${UI}app/atlas-site-nav.tsx.js";\nexport {default as i,useSiloamNavigation as a} from "${map}app/atlas-siloam-navigation.tsx.js";\n`);
 
+// The map reads one copy of the place list; the story, the compare sheet and the
+// site records read another. Both follow the reviewed register, so that every page
+// shows the same places with the same doubt. Only the place records change. The
+// entries keep their published text.
+const records='app/atlas-data.json.js',older='atlas-data-BvKWs1zx.js';
+const notes={
+  'atlas-components-Cn4PPv7V.js':[[/(\(Site \d+), at \d{5} \d{5}\)/g,'$1)',1],[/(canyon-entrance grids) \d{4}\.\d{4} \/ \d{4}\.\d{4}/g,'$1',1],[/(prints the dam) at grid \d{4} \d{4}/g,'$1',1],
+    [/(site \d+|Kh\. Salhab) \(\d{4} \d{4}\)/g,'$1',6]],
+  'dist-DikcUaA4.js':[[/(Site \d+); Israel grid \d{4}\/\d{4}\./g,'$1.',1]],
+  // The site record names a place once, and promises a look at the map only where there is one.
+  'atlas-evidence-dossier-JrQE7nI3.js':[[/\(0,k\.jsx\)\(`p`,\{children:p\?\.subtitle\?\?t\?\.name\?\?/g,'(p?.subtitle??t?.name??0)!==(p?.name??t?.shortName)&&$&',1],
+    [/children:(`View this site on the map`)/g,'children:i.lat===null&&!/^regional/.test(i.precision)?`Go to the map`:$1',1]],
+};
+// What the site records report about a place stays. Only the words that place it are
+// cut, where the Atlas shows an area or nothing, and the register's own instructions.
+const placing=[
+  ['jer_se_corner',/^Identifications at the corner/,'Identifications at the south-east corner'],
+  ['jer_bir_ayyub',/; the point marks the named well only$/,''],
+  ['jordan_ford',/^Label only, on/,'On'],
+  ['tekoa_herodium',/^Label only, between/,'Between'],
+  ['jer_shaveh',/^Drawn as a label only, between (.*); the label position is schematic$/,'Between $1'],
+  ['asla',/; the Nabi Musa shrine .*$/,''],
+  ['ibziq',/ \(Old Israel Grid [^)]*\)/,''],
+  ['ibziq',/ Lower Kh\. Ibziq, site \d+, lies [^.]*\./,''],
+  ['kh_salhab',/^Tell \d+ km .*? road\. /,''],
+  ['horvat_geres_miqveh',/about \d+ km W of Qumran, /,''],
+  ['xii53',/ about \d+ km south of the Qumran park/,''],
+  ['x35_cave13',/ [\d.]+ km north of Kh\. Qumran/,''],
+  ['jericho_tomb_h',/ No WGS84 coordinate .*$/,''],
+];
+const hidden='The Atlas does not show where this place is.';
+const instruction=/^(?:The old anchor|Use|Display|Suppress|Only a coarse)\b/;
+const sentences=(...texts)=>texts.map(text=>text?.trim()).filter(Boolean).map(text=>/[.”]$/.test(text)?text:text+'.').join(' ');
+// A bundle that moves to the new folder must still find its neighbours.
+const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+assets);
+{
+  const reviewed=new Map(JSON.parse(read(join(app,'atlas-data.json'))).places.map(place=>[place.id,place]));
+  const prefix='export default ',shown=read(published(map+records));
+  const data=JSON.parse(shown.slice(shown.indexOf(prefix)+prefix.length).trim().replace(/;$/,''));
+  const earlier=data.places.filter(place=>place.locationStatus==='historical');
+  for(const place of earlier){
+    const {lat,lon,precision,locationStatus,note:reason}=reviewed.get(place.id);
+    // The reason for withholding a place is a working note of the register.
+    const note=locationStatus==='withheld'?hidden:reason;
+    if(locationStatus!=='regional'&&(locationStatus!=='withheld'||lat!==null||lon!==null))throw Error(`${place.id} has no reviewed position`);
+    Object.assign(place,{lat,lon,precision,locationStatus,note});
+  }
+  const count=status=>earlier.filter(place=>place.locationStatus===status).length;
+  if(count('withheld')!==13||count('regional')!==9)throw Error('The place records have changed. Check them before building.');
+  files.set(records,prefix+JSON.stringify(data)+';\n');
+
+  // The older copy sits in a bundle with two icons. Its map can only draw pins,
+  // so there an area has no position.
+  const bundle=read(published(assets+older)),from=bundle.indexOf('{snapshot:'),to=bundle.lastIndexOf('};export{')+1;
+  const archive=vm.runInNewContext('('+bundle.slice(from,to)+')');
+  for(const place of archive.places){
+    const {name,shortName,precision}=data.places.find(shown=>shown.id===place.id),{locationStatus,note:reason}=reviewed.get(place.id);
+    for(const [,words,rest] of placing.filter(([id])=>id===place.id)){
+      if(!words.test(place.note))throw Error(`The note of ${place.id} has changed. Check it before building.`);
+      place.note=place.note.replace(words,rest);
+    }
+    const source={withheld:'withheld with the position.',regional:'none, because the place is given as an area.',unresolved:place.source}[locationStatus];
+    if(!source)continue;
+    const why={withheld:hidden,regional:reason.split(/(?<=\.) /).filter(text=>!instruction.test(text)).join(' ')}[locationStatus];
+    Object.assign(place,{name,shortName,lat:null,lon:null,precision,note:sentences(place.note,why),source});
+  }
+  if(archive.places.filter(place=>place.lat!==null).length!==19)throw Error('The older place list has changed. Check it before building.');
+  files.set('app/'+older,moved(bundle.slice(0,from)+JSON.stringify(archive)+bundle.slice(to)));
+
+  // A few research notes follow the same register. They keep the site numbers.
+  for(const [name,cuts] of Object.entries(notes)){
+    let code=read(published(assets+name));
+    for(const [grid,rest,times] of cuts){
+      if(code.match(grid)?.length!==times)throw Error(`${name} has changed. Check its notes before building.`);
+      code=code.replace(grid,rest);
+    }
+    files.set('app/'+name,moved(code));
+  }
+}
+
 const media=new Set();
 for(const [name,list] of Object.entries(styles)){
   const css=list.map(file=>`/* ${file} */\n`+read(join(app,file)).replace(/url\((['"]?)\.\/(fonts|textures)\/([^'")]+)\1\)/g,(_,q,dir,file)=>{
@@ -190,6 +276,8 @@ for(const file of media)files.set(file,readFileSync(join(app,file)));
 
 const redirects={[chunk.router]:UI+'app/atlas-home.tsx.js',[chunk.nav]:UI+'app/shared-nav.js',[chunk.landing]:UI+'app/atlas-landing.tsx.js'};
 for(const name of compile.keys())if(mapModules.has(name))redirects[`${map}app/${name}.js`]=`${UI}app/${name}.js`;
+redirects[map+records]=UI+records;
+for(const name of [older,...Object.keys(notes)])redirects[assets+name]=UI+'app/'+name;
 
 // Everything a module imports, at any depth. Asking for the whole list at once
 // saves the browser from finding one level of imports after another.
@@ -263,11 +351,14 @@ askFor('shell');
 `;
 
 // The list of site models is a page of its own, outside the app. It keeps its
-// published text, takes the shared header and type, and names the tab that
-// replaced the map's Explore button. The text comes from the published commit,
+// published text but for two sentences: one names the tab that replaced the
+// map's Explore button, the other says what the map shows of the places. It
+// takes the shared header and type. The text comes from the published commit,
 // because this build replaces the file.
 const list=git('show',base+':atlas-site/models.html'),step='choose Explore for';
-if(!list.includes(step)||!list.includes('<h1>'))throw Error('models.html has changed. Check the page this script makes from it.');
+const estimates='The map retains 41 older estimates. Thirteen have no confirmed pin and nine have only regional precision.';
+const reviewed='The map marks 28 of the 48 places, nine of them only as areas about 10 km around. It withholds seventeen, and three have no agreed location. The models for entries 16, 31 and 51 open as plans, because the map does not mark those places exactly.';
+if(!list.includes(step)||!list.includes(estimates)||!list.includes('<h1>'))throw Error('models.html has changed. Check the page this script makes from it.');
 const models=`<!doctype html>
 <html lang="en">
 <head>
@@ -283,7 +374,7 @@ ${[...list.matchAll(/<(?:meta|title)[^>]*>(?:[^<]*<\/title>)?/g)].map(m=>m[0]).j
 <nav aria-label="Atlas sections"><a class="atlas-intro-link" href="./#what-is-the-copper-scroll">What is the Copper Scroll?</a><a href="./#entry-21/2d">Map</a><a href="./#entry-21/scroll">Scroll</a></nav>
 </header>
 <main class="models">
-${list.slice(list.indexOf('<h1>')).replace(step,'choose Site for').replace('</html>','')}
+${list.slice(list.indexOf('<h1>')).replace(step,'choose Site for').replace(estimates,reviewed).replace('</html>','')}
 </main>
 </body>
 </html>

@@ -9,7 +9,7 @@ function storedCubit() { try { const v = Number(localStorage.getItem(STORE)); re
 
 // The numbers of the eye-level measuring tool (atlas-walk-measure.ts), in metres and in a chosen cubit.
 // The points are picked on the display model; the card says so, and that it is not a test.
-export default function WalkMeasureCard({ points, style, units, onClear }: { points: MeasurePoint[]; style: "minecraft" | "smooth" | null; units: "metres" | "relative" | null; onClear: () => void }) {
+export default function WalkMeasureCard({ points, style, units, onClear }: { points: MeasurePoint[]; style: "minecraft" | "smooth" | "drawn" | null; units: "metres" | "relative" | null; onClear: () => void }) {
   const [cubit, setCubit] = useState(storedCubit);
   const [locked, setLocked] = useState(() => typeof document !== "undefined" && !!document.pointerLockElement);
   useEffect(() => { const sync = () => setLocked(!!document.pointerLockElement); document.addEventListener("pointerlockchange", sync); return () => document.removeEventListener("pointerlockchange", sync); }, []);

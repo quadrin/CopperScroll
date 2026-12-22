@@ -54,9 +54,11 @@ function DossierBody({ entry, place, onEntry, onLandscape, onRead }: AtlasDossie
   const dossier = comparisonId ? placeDossiers.find(item => item.id === comparisonId) : baseDossier;
   const comparison = !!comparisonId && comparisonId !== place?.id;
   const scene = !comparison ? scenes.find(item => item.placeId === dossier?.id) : undefined;
+  const name = dossier?.name ?? place?.shortName ?? "Location unresolved";
+  const subtitle = dossier?.subtitle ?? place?.name ?? "Read the entry’s requirements before choosing a locality.";
   const tabs: { id: Tab; label: string }[] = [{ id: "place", label: "Place & features" }, { id: "interpretations", label: "Interpretations" }, { id: "sources", label: "Source gallery" }];
   return <div className="dossier-surface">
-    <header className="ds-heading"><div><span className="small-caps"><MapPin size={13} aria-hidden="true" />Place dossier</span><h2>{dossier?.name ?? place?.shortName ?? "Location unresolved"}</h2><p>{dossier?.subtitle ?? place?.name ?? "Read the entry’s requirements before choosing a locality."}</p></div><div className="ds-heading-actions">
+    <header className="ds-heading"><div><span className="small-caps"><MapPin size={13} aria-hidden="true" />Place dossier</span><h2>{name}</h2>{subtitle !== name && <p>{subtitle}</p>}</div><div className="ds-heading-actions">
       {onLandscape && !comparison && <button className="ds-action" onClick={onLandscape}><Layers size={15} />Landscape through time</button>}
       {onRead && <button className="ds-action" onClick={onRead}><BookOpen size={15} />Read entry {entry.id}</button>}
     </div></header>

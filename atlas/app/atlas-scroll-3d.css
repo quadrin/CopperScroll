@@ -87,8 +87,11 @@
   font: 400 var(--t-ui)/1.5 var(--atlas-text);
 }
 .scroll-3d-card { display: grid; gap: 10px; }
-.scroll-3d-choice { display: flex; flex-wrap: wrap; gap: 8px 12px; }
-.scroll-3d-choice .at-field { flex: 0 1 18rem; }
+/* The longest state sets the height, so the picture above keeps its size. */
+.scroll-3d-choice { display: flex; gap: 8px 12px; }
+.scroll-3d-choice .at-field { flex: 0 1 18rem; min-width: 0; }
+.scroll-3d-choice .at-key { flex: none; }
+.scroll-3d-choice + div { min-height: 3em; min-height: 2lh; }
 .scroll-3d :is(.scroll-3d-card, .scroll-3d-notes) a { color: var(--copper); text-decoration: underline; text-underline-offset: .18em; }
 .scroll-3d a svg { display: inline; vertical-align: -.1em; }
 .scroll-3d-notes { border-top: 0; }
@@ -102,6 +105,7 @@
   .scroll-3d-actions .at-set { flex: 1 0 100%; }
   .scroll-3d-light { display: grid; flex: 1 0 100%; grid-template-columns: 4rem minmax(0, 1fr); }
   .scroll-3d-foot { grid-template-columns: minmax(0, 1fr); }
+  .scroll-3d-choice { flex-wrap: wrap; }
   .scroll-3d-choice .at-field { flex: 1 0 14rem; }
   .scroll-3d-notes { border-top: 1px solid var(--rule); }
 }
