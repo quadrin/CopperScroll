@@ -107,14 +107,14 @@ export default function PhotoView({ photo, start, edit = false, planId, walker, 
   return <>
     {overlay}
     <aside className="photo-view-panel" aria-label="Photo viewpoint" data-photo={photo.key}>
-      <header><strong>View from the photo</strong><button onMouseDown={e => e.preventDefault()} onClick={onExit} aria-label="Leave the photo viewpoint"><X size={15} /></button></header>
+      <header><strong>View from the photo</strong><button className="walk-close" onMouseDown={e => e.preventDefault()} onClick={onExit} aria-label="Leave the photo viewpoint"><X size={18} /></button></header>
+      <label className="photo-view-opacity"><span>Model</span><input type="range" min={0} max={1} step={.05} value={opacity} aria-label="Photo opacity: 0 shows the model only, 1 the photo only" onChange={e => setOpacity(e.currentTarget.valueAsNumber)} onPointerUp={e => e.currentTarget.blur()} /><span>Photo</span></label>
       <p className="photo-view-title">{photo.title}</p>
       <p className="photo-view-status" role="status">{start && !edited ? viewpointStatus(viewpoint) : start ? "Viewpoint changed here and not saved." : "No viewpoint is recorded for this photo. The view starts from the walker’s camera."}</p>
       {start && !edited && viewpoint.note && <p className="photo-view-note">{viewpoint.note}</p>}
-      <label className="photo-view-opacity"><span>Model</span><input type="range" min={0} max={1} step={.05} value={opacity} aria-label="Photo opacity: 0 shows the model only, 1 the photo only" onChange={e => setOpacity(e.currentTarget.valueAsNumber)} onPointerUp={e => e.currentTarget.blur()} /><span>Photo</span></label>
       <p className="photo-view-credit">{photo.date && <span>{photo.date} · </span>}<a href={photo.sourceUrl} target="_blank" rel="noreferrer">{photo.credit}</a> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> : <span>{photo.license}</span>}</p>
       <p className="photo-view-limit">{start?.status === "from EXIF/GPS" ? "The camera position comes from the photo’s record; the model is not surveyed." : "The camera was placed by eye, not measured: an inference that carries the model’s own errors."} Walking is paused; Esc or × returns to walking.</p>
-      <button className="photo-view-edit-toggle" aria-pressed={editing} onMouseDown={e => e.preventDefault()} onClick={() => setEditing(v => !v)}>{editing ? "Close the viewpoint editor" : "Adjust viewpoint (for editors)"}</button>
+      <button className="photo-view-edit-toggle at-link" aria-pressed={editing} onMouseDown={e => e.preventDefault()} onClick={() => setEditing(v => !v)}>{editing ? "Close the viewpoint editor" : "Adjust viewpoint (for editors)"}</button>
       {editing && <div className="photo-view-editor" aria-label="Viewpoint editor">
         <small>Drag the photo to turn and tilt, wheel to zoom. Keys: W A S D move 0.1 m · Q E turn · R F tilt · Z X field of view · [ ] roll · T G height; Shift for ten times.</small>
         <div className="photo-view-fields">
@@ -132,7 +132,7 @@ export default function PhotoView({ photo, start, edit = false, planId, walker, 
         <label className="photo-view-wide">Height<select aria-label="Height reference" value={absolute ? "y" : "eye"} onChange={e => { const runtime = site(), eye = viewpointEye(viewpoint, (x, z) => runtime?.groundAt(x, z) ?? null), ground = runtime?.groundAt(viewpoint.position[0], viewpoint.position[1]) ?? 0; update(e.currentTarget.value === "y" ? { y: eye[1], eyeHeight: undefined } : { eyeHeight: eye[1] - ground, y: undefined }); e.currentTarget.blur(); }}><option value="eye">above the ground</option><option value="y">absolute (model y)</option></select></label>
         <label className="photo-view-wide">Note<textarea aria-label="Note" rows={2} value={viewpoint.note} onChange={e => update({ note: e.currentTarget.value })} /></label>
         <label className="photo-view-wide">Aligned by<input aria-label="Aligned by" type="text" value={viewpoint.alignedBy} onChange={e => update({ alignedBy: e.currentTarget.value })} /></label>
-        <div className="photo-view-actions"><button onClick={() => void copy()}>Copy viewpoint JSON</button></div>
+        <div className="photo-view-actions"><button className="at-key" onClick={() => void copy()}>Copy viewpoint JSON</button></div>
         {copyState && <small role="status">{copyState}</small>}
         {json && <textarea className="photo-view-json" aria-label="Viewpoint JSON" readOnly rows={8} value={json} onFocus={e => e.currentTarget.select()} />}
       </div>}

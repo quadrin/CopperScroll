@@ -13,7 +13,8 @@ const siloam=compile('../app/atlas-siloam-navigation.tsx',{'./atlas-siloam-readi
 const options=JSON.parse(readFileSync(new URL('../app/atlas-view-options.json',import.meta.url),'utf8'));
 const navigation=(flags,env)=>compile('../app/atlas-site-nav.tsx',{
  './atlas-view-options.json':flags,'./atlas-siloam-navigation':siloam,
- './atlas-navigation':routing,'./atlas-context-routes':contextRoutes
+ './atlas-navigation':routing,'./atlas-context-routes':contextRoutes,
+ './atlas-boundary':compile('../app/atlas-boundary.tsx')
 },env);
 const nav=navigation(options);
 const protectedNav=navigation(options,{VITE_PROTECTED_BUILD:'1',BASE_URL:'/'});
@@ -22,20 +23,20 @@ const protectedHeader=renderToStaticMarkup(React.createElement(protectedNav.defa
 assert.match(protectedHeader,/href="#field-notes"/);
 assert.match(protectedHeader,/Connection graph/);
 assert(!protectedHeader.includes('inventory.html'));
-const reviewed=navigation({reviewed:true,modernContext:false});
-for(const edition of [nav,reviewed]){
- const compact=renderToStaticMarkup(React.createElement(edition.default,{entry:'25',active:'map',onSelect(){}}));
- assert.equal((compact.match(/aria-label="Search entries and places"/g)??[]).length,1);
- assert.match(compact,/aria-label="Menu and research tools"/);
- assert.match(compact,/candidate-register\.html/);
- assert(!compact.includes('aria-label="Atlas sections"'));
- assert(!compact.includes('Connection graph'));
- if(edition===reviewed){
-  assert.match(compact,/inventory\.html/);
-  assert(!compact.includes('Field notes'));
-  const scroll=renderToStaticMarkup(React.createElement(edition.default,{entry:'25',active:'scroll'}));
-  for(const label of ['Compare candidates','Candidate assessment','Survey evidence and sources'])assert(scroll.includes(label));
- }else assert(compact.includes('Field notes'));
+// Every page has the same header: the sections, one search button and one menu
+// of research tools. No edition links the candidate register or the inventory.
+const limited=navigation({...options,limitedTools:true});
+for(const edition of [nav,protectedNav,limited])for(const props of [{active:'map',onSelect(){}},{active:'scroll'},{active:'home'}]){
+ const header=renderToStaticMarkup(React.createElement(edition.default,{entry:'25',...props}));
+ assert.equal((header.match(/aria-label="Search entries and places"/g)??[]).length,1);
+ assert.equal((header.match(/aria-label="Menu and research tools"/g)??[]).length,1);
+ assert.equal((header.match(/<nav aria-label="Atlas sections">/g)??[]).length,1);
+ assert(header.includes('Field notes'));
+ assert.doesNotMatch(header,/(candidate-register|inventory|reviewed-map)\.html/);
+ const tools=edition===limited?['Compare candidates','Candidate assessment','Survey evidence and sources']:
+  ['Connection graph','Saved tests','Change impact','Source catalogue','Names &amp; attestations','Feature workbench','Changelog'];
+ for(const label of tools)assert(header.includes(label),label);
+ assert.equal(header.includes('Connection graph'),edition!==limited);
 }
 const html=renderToStaticMarkup(React.createElement(nav.default,{entry:'21',active:'map'}));
 const primary=html.match(/<nav aria-label="Atlas sections">(.*?)<\/nav>/)?.[1];
@@ -45,13 +46,24 @@ assert(!html.includes('More sections'));assert(html.includes('<details'));assert
 assert.equal(nav.sectionRoutes('25').map,'#entry-25/2d');
 assert.equal(nav.sectionRoutes('25').scroll,'#entry-25/scroll');
 const map=readFileSync(new URL('../app/atlas-map.tsx',import.meta.url),'utf8');
-assert(map.includes('aria-label="Site reference panel"'));
-assert(!map.includes('map-place-details'));assert(!map.includes('Show selected site details'));assert(map.includes('className="flow-explore" onClick={()=>setPanel("overview")}>Explore'));
-assert(map.includes('aria-label="Close site reference panel"'));assert(!map.includes('onDetails'));assert(map.includes('onPointerDown={panelOpen?closePanel:undefined}'));
+// The field sheet: its tabs open and fold it, and so does a click on open ground.
+assert(map.includes('aria-label={tab?"Site reference panel":undefined}'));
+assert(map.includes('const tabs=[["overview","Site"],["plan","Plan"],["photos","Photos"],["sources","Sources"]] as const;'));
+assert(!map.includes('map-place-details'));assert(!map.includes('Show selected site details'));
+assert(map.includes('className={id==="overview"?"flow-explore":undefined}'));assert(map.includes('onClick={()=>tab===id?closePanel():setPanel(id)}'));
+assert(map.includes('aria-label="Close site reference panel"'));assert(!map.includes('onDetails'));assert(map.includes('onClickCapture={foldFromMap}'));
 assert(map.includes('window.addEventListener("keydown",close)'));
 assert(map.includes('window.removeEventListener("keydown",close)'));
 assert(map.includes('event.key!=="Escape"'));
-assert(map.includes('trigger.current==="layers"?".flow-layers":".flow-explore"'));
+// Focus returns to the control that opened a sheet.
+assert(map.includes('opener.current=openPanel==="layers"||openPanel==="history"?[".flow-layers"]:[`[data-tab=${openPanel}]`];'));
+assert(map.includes('if(handBack.current||lost)focusFirst(opener.current);'));
+for(const label of ['Zoom in','Zoom out','Return to map overview','Reset north','Map layers'])assert(map.includes(`aria-label="${label}"`),label);
+// The map has one main stylesheet.
+assert(map.includes('import "./atlas-map-surface.css";'));
+for(const name of ['mobile','clean','workflow','revamp','unified','map-cartography','map-unified','terrain','explore'])
+ for(const file of ['atlas.tsx','atlas-map.tsx','atlas-site-nav.tsx'])
+  assert(!readFileSync(new URL('../app/'+file,import.meta.url),'utf8').includes(`atlas-${name}.css`),`${file} still loads atlas-${name}.css`);
 assert(!map.includes('className="map-selection-note"'));assert(!map.includes('className="terrain-controls"'));assert(!map.includes('className="map-legend"'));
 assert(map.includes('startMapWalk'));assert(map.includes('createMapSiteLayer'));assert.equal((map.match(/className="flow-dock"/g)??[]).length,1);
 assert(map.includes('<SiteReference '));assert(!map.includes('SiteExplorer'));

@@ -1,51 +1,349 @@
-.atlas-introduction{--story-paper:#f7f5ef;--story-ink:#2b3d32;background:var(--story-paper);color:var(--story-ink);min-height:100svh;overflow-x:clip;font:18px/1.6 Georgia,'Times New Roman',serif}
-.atlas-introduction *{box-sizing:border-box}.atlas-introduction a{text-underline-offset:4px}.atlas-introduction :is(a,summary):focus-visible{outline:2px solid #95643f;outline-offset:5px}.story-skip{position:absolute;left:20px;top:10px;transform:translateY(-160%);z-index:1000;background:var(--story-paper);padding:12px 20px}.story-skip:focus{transform:none}#story-start:focus{outline:none}
-/* Every sticky scene reserves independent space for its art and its reading. */
-.story-scene{position:relative;height:340svh}.story-sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:minmax(0,1fr) 144px;justify-items:center;align-items:center;gap:28px;padding:40px max(24px,6vw);overflow:hidden;background:var(--story-paper)}
-.story-sticky>:first-child{grid-row:1;min-height:0;max-height:100%}.story-narration{grid-row:2;align-self:start;width:min(780px,100%);min-height:0;margin:0;text-align:center;font:normal clamp(22px,2.5vw,32px)/1.45 Georgia,serif;letter-spacing:-.015em}.story-line{display:none;margin:0;opacity:1}.story-line.is-current{display:block;transition:opacity 170ms ease-in}.story-narration[data-transition=out] .story-line.is-current{opacity:0}.story-narration[data-transition=in] .story-line.is-current{animation:story-sentence-in 230ms ease-out both}@keyframes story-sentence-in{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.story-line.is-current{transition:none!important;animation:none!important}.story-narration .story-line{opacity:1!important}}.story-word{display:inline;position:relative}.story-word-copper,.story-word-gold,.story-word-silver{background:linear-gradient(110deg,#795136,#b78050 35%,#6b8171 70%,#90603f);background-size:180% 100%;background-position:var(--word-position) 50%;background-clip:text;-webkit-background-clip:text;color:color-mix(in srgb,var(--story-ink) calc((1 - var(--word-progress))*100%),transparent)}.story-word-gold{background-image:linear-gradient(110deg,#8a7138,#c6a35b,#8c713a)}.story-word-silver{background-image:linear-gradient(110deg,#596963,#a2aba2,#69766e)}
-.story-sequence-art{display:block;width:min(1100px,100%);height:100%;overflow:hidden}.story-sequence-art>g{transform:none;scale:1}.story-sequence-static{max-width:1100px;margin:auto;padding:30px 6vw}.story-sequence-static>div{margin-block:25px 45px}.story-sequence-static .story-sequence-art{height:340px;max-width:900px;margin:auto}.story-sequence-static p{max-width:760px;margin:24px auto;font-size:24px;line-height:1.5}
-[data-render=illustrative-render]{filter:none}[data-render=reference-photo],[data-render=manuscript-photo]{mask-image:radial-gradient(ellipse at center,#000 72%,transparent 100%)}
-.story-inventory-art{max-width:1200px;overflow:hidden}
-/* The source image, modern Hebrew and English share one stage, not three text blocks. */
-.story-entry-reveal{height:400svh}.story-entry-art{position:relative;width:min(1100px,100%);height:100%;min-height:0}.story-entry-radiographs,.story-entry-hebrew,.story-entry-english{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;text-align:center}.story-entry-radiographs{flex-direction:row;gap:12px}.story-entry-radiographs img{max-width:32%;width:auto;height:100%;object-fit:contain;min-width:0}.story-entry-radiographs>svg{width:100%;height:100%}.story-entry-hebrew{font:normal clamp(24px,3.4vw,42px)/1.35 'Times New Roman',serif;color:#503820}.story-entry-hebrew p{margin:0;white-space:nowrap}.story-entry-english{font:normal clamp(19px,2.3vw,30px)/1.45 Georgia,serif}.story-entry-english p{margin:0;max-width:100%}
-.story-entry-meaning{height:400svh}.story-clause-art{width:min(1000px,100%);height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px}.story-clue-drawing{grid-row:1;display:block;width:100%;height:100%;min-height:0}.story-clause-art>div[data-reading]{grid-row:2;grid-column:1;display:none;text-align:center;padding:0}.story-clause-art>div.is-current{display:block}.story-clause-art p{margin:0}.story-clause-art p:first-child{font:normal clamp(25px,3.3vw,40px)/1.35 'Times New Roman',serif;color:#805b3c}.story-clause-art p:last-child{font:normal clamp(20px,2.3vw,28px)/1.4 Georgia,serif;margin-top:10px}
-.story-candidates{height:420svh}.story-candidate-art{position:relative;width:min(1120px,100%);height:100%;min-height:0}.story-candidate-art figure{position:absolute;inset:0;margin:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.story-candidate-art figure[aria-hidden=true]{display:none}.story-candidate-art img{width:100%;height:100%;min-height:0;object-fit:contain}.story-candidate-art.compare-all{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:center}.story-candidate-art.compare-all figure{position:static;height:100%;width:100%;min-width:0}.story-candidate-art figcaption{flex-shrink:0;font:14px/1.4 Georgia,serif;text-align:center}.story-candidate-locator{width:100%;height:100%;min-height:0}.story-candidate-locator .story-regional-map{height:100%;width:100%}
-.story-cave{height:380svh}.story-cave-art{position:relative;width:min(860px,100%);height:100%;min-height:0}.story-cave-art>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.story-cave-depth text{font:22px Georgia,serif;paint-order:stroke;stroke:var(--story-paper);stroke-width:4px;stroke-linejoin:round;fill:#76563d}
-.story-phase{height:340svh}.story-phase-art{width:min(960px,100%);height:100%;display:block;min-height:0}.story-copy{height:320svh}.story-copy-art{width:min(960px,100%);height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;align-items:center;gap:16px;text-align:center}.story-copy-drawing{width:100%;height:100%;min-height:0}.story-copy-art p{font:normal clamp(28px,3.4vw,42px)/1.3 'Times New Roman',serif;color:#805b3c;margin:0}.story-copy-art blockquote{font:normal clamp(22px,2.7vw,32px)/1.35 Georgia,serif;margin:0}
-/* Returning relief map: a continuous camera pan and deterministic pin drops. */
-.story-regional-map{position:relative;display:block;width:min(1200px,100%);height:100%;min-height:0}.story-regional-canvas,.story-regional-fallback{position:absolute;inset:0;width:100%;height:100%}.story-regional-canvas canvas{display:block;width:100%;height:100%}.story-regional-pin{position:absolute;pointer-events:none}.story-regional-area{position:absolute;left:-24px;top:-12px;width:48px;height:24px;border:1px dashed #93613f77;border-radius:50%}.story-pin-leader{position:absolute;left:-90px;top:-70px;overflow:visible}.story-pin-content{position:absolute;left:-40px;top:-35px;width:80px;text-align:center;display:flex;align-items:center;flex-direction:column}.story-pin-content>svg{flex-shrink:0}.story-pin-name{white-space:nowrap;font:18px/1.3 Georgia,serif;color:#69442c;text-shadow:0 1px 4px var(--story-paper),0 0 9px var(--story-paper)}.story-pin-area{white-space:nowrap;font:12px/1.4 Georgia,serif;color:#4b594a;text-shadow:0 1px 4px var(--story-paper),0 0 9px var(--story-paper)}
-/* The opening finishes framing its object before the first discovery line. */
-.story-opening{height:760svh;position:relative;background:#d9d6cd}.story-opening-sticky{position:sticky;top:0;width:100%;height:100svh;overflow:hidden;isolation:isolate}.story-opening-canvas,.story-opening-fallback,.story-opening-wash{position:absolute;inset:0}.story-opening-canvas canvas{display:block;width:100%;height:100%;touch-action:pan-y}.story-opening-wash{background:linear-gradient(90deg,#f7f5efcc,#f7f5ef33 52%,transparent 75%);pointer-events:none}.story-opening h1,.story-opening-loading h1{position:absolute;left:7vw;top:32%;max-width:87%;margin:0;color:var(--story-ink);font:normal clamp(50px,7.2vw,104px)/1.05 Georgia,serif;letter-spacing:-.04em;pointer-events:none}.story-opening-place{position:absolute;opacity:0;transform:translate(-50%,-100%);color:#2c3d2c;text-shadow:0 1px 4px #fff6db;font:13px/1.4 Georgia,serif;white-space:nowrap;pointer-events:none}.story-opening-place:before{content:'';display:block;width:5px;height:5px;border-radius:50%;background:#6d5235;margin:0 auto 6px}.story-opening-down{position:absolute;bottom:7svh;left:7vw;font:30px Georgia,serif;color:#314330;pointer-events:none}.story-opening-fallback{background:#d9d6cd}.story-opening-fallback svg{width:100%;height:100%;object-fit:cover}.story-opening-loading{position:relative;height:100svh;background:#d9d6cd}.story-opening-copy{position:absolute;top:68%;left:50%;transform:translateX(-50%);width:min(960px,calc(100% - 48px));pointer-events:none}.story-opening-copy .story-narration{width:100%;font-size:clamp(22px,2.9vw,36px);line-height:1.4}.story-opening-static-copy{padding:35px 7vw;background:var(--story-paper)}
-.story-links{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;padding:35px 24px 70px}.story-links a{display:inline-flex;align-items:center;gap:8px;color:var(--story-ink)}.story-sources{width:min(1000px,calc(100% - 48px));margin:auto;padding:20px 0 60px;font:13px/1.7 Arial,sans-serif;color:#657063}.story-sources summary{cursor:pointer}.story-sources p{margin:16px 0}.story-sources a{color:inherit}
-@media(max-width:760px){.story-sticky{grid-template-rows:minmax(0,1fr) 132px;gap:24px;padding:24px max(20px,6vw) max(24px,env(safe-area-inset-bottom))}.story-narration{font-size:21px;line-height:1.4}.story-sequence-art[data-layout=single]{overflow:hidden}.story-entry-hebrew{font-size:25px}.story-entry-english{font-size:19px;line-height:1.4}.story-entry-radiographs{gap:5px}.story-clause-art{gap:12px}.story-clause-art p:first-child{font-size:25px}.story-clause-art p:last-child{font-size:20px;margin-top:8px}.story-candidate-art.compare-all{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;scrollbar-width:thin;align-items:stretch}.story-candidate-art.compare-all figure{flex:0 0 88%;scroll-snap-align:center;height:100%;min-width:0}.story-copy-art{gap:12px}.story-copy-art p{font-size:29px}.story-copy-art blockquote{font-size:24px}.story-pin-name{font-size:16px}.story-pin-area{font-size:11px}.story-opening{height:740svh}.story-opening h1,.story-opening-loading h1{font-size:clamp(48px,10vw,76px)}.story-opening-copy{top:65%;width:calc(100% - 40px)}.story-opening-copy .story-narration{font-size:21px}.story-sequence-static{padding-inline:24px}.story-sequence-static .story-sequence-art{height:290px}.story-sequence-static p{font-size:22px}.story-sources{font-size:12px}}
-@media(max-height:600px){.story-sticky{grid-template-rows:minmax(0,1fr) 100px;gap:14px;padding:16px 24px}.story-narration{font-size:18px;line-height:1.35}.story-entry-hebrew{font-size:21px;line-height:1.25}.story-entry-english{font-size:18px;line-height:1.3}.story-clause-art{gap:8px}.story-clause-art p:first-child{font-size:22px}.story-clause-art p:last-child{font-size:18px;margin-top:5px}.story-copy-art{gap:8px}.story-copy-art p{font-size:25px}.story-copy-art blockquote{font-size:21px}.story-opening-copy{top:66%}.story-opening-copy .story-narration{font-size:19px}.story-pin-name{font-size:14px}.story-pin-area{font-size:10px}}
-/* The example opens on the source plates at full reading scale. */
-.story-entry-reveal[data-source-images=true]:not([data-reduced=true])>.story-sticky{padding:24px max(20px,5vw) 28px;gap:24px;grid-template-rows:minmax(0,1fr) 100px}
-.story-entry-reveal[data-source-images=true] .story-entry-art{width:100%;max-width:1600px}
-.story-entry-reveal[data-source-images=true] .story-entry-radiographs{gap:12px;align-items:center}
-.story-entry-reveal[data-source-images=true] .story-entry-radiographs img{height:100%;max-width:calc((100% - 24px)/3);width:auto}
-.story-entry-reveal[data-source-images=true] .story-narration{width:min(1400px,100%);font-size:clamp(23px,3.5vw,46px);line-height:1.35}
-@media(max-width:760px){.story-entry-reveal[data-source-images=true]:not([data-reduced=true])>.story-sticky{padding:20px 16px 24px;gap:20px;grid-template-rows:minmax(0,1fr) 108px}.story-entry-reveal[data-source-images=true] .story-entry-radiographs{gap:6px}.story-entry-reveal[data-source-images=true] .story-entry-radiographs img{max-width:calc((100% - 12px)/3)}.story-entry-reveal[data-source-images=true] .story-narration{font-size:22px}}
-@media(max-height:600px){.story-entry-reveal[data-source-images=true]:not([data-reduced=true])>.story-sticky{padding:12px 20px 16px;gap:14px;grid-template-rows:minmax(0,1fr) 75px}.story-entry-reveal[data-source-images=true] .story-narration{font-size:19px}}
-/* A settled passage reads itself once, then returns to its complete overview. */
-.story-passage-lines{width:100%;text-align:center}.story-passage-line{color:inherit;transition:color 550ms ease,opacity 700ms ease,transform 700ms cubic-bezier(.4,0,.4,1);transform:translateX(0);opacity:1}.story-passage-line[data-state=reading]{color:#a46035}.story-passage-line:is([data-state=leaving],[data-state=gone]){color:#a46035;transform:translateX(-125vw);opacity:0}.story-passage-lines[data-language=he] .story-passage-line:is([data-state=leaving],[data-state=gone]){transform:translateX(125vw)}.story-passage-lines.is-complete{animation:story-sentence-in 700ms ease-out both}
-.story-entry-meaning .story-clause-reading{position:relative;display:block;width:min(1000px,100%);overflow:visible}.story-entry-meaning .story-clause-reading>[data-reading]{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:38px;grid-row:auto}.story-entry-meaning .story-clause-reading>.is-current{display:flex;animation:story-phrase-enter 550ms ease-out both}.story-entry-meaning .story-clause-reading p:first-child{font-size:clamp(27px,4.2vw,54px);line-height:1.4;color:#9d6038}.story-entry-meaning .story-clause-reading p:last-child{font-size:clamp(25px,4.1vw,52px);line-height:1.35;margin:0;animation:story-phrase-copper 1500ms 900ms ease forwards}.story-entry-meaning[data-playing=false] .story-clause-reading .is-current,.story-entry-meaning[data-playing=false] .story-clause-reading p{animation-play-state:paused}.story-entry-meaning .story-clause-reading>[data-motion=leaving]{animation:story-phrase-leave 700ms ease-in forwards}@keyframes story-phrase-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes story-phrase-leave{to{opacity:0;transform:translateX(-125vw)}}@keyframes story-phrase-copper{to{color:#a46035}}
-@media(max-width:760px){.story-entry-meaning .story-clause-reading>[data-reading]{gap:30px}.story-entry-meaning .story-clause-reading p:first-child{font-size:clamp(24px,5.5vw,38px)}.story-entry-meaning .story-clause-reading p:last-child{font-size:clamp(25px,6vw,40px)}}
-@media(prefers-reduced-motion:reduce){.story-passage-line,.story-clause-reading .is-current,.story-clause-reading p{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
-.story-entry-meaning[data-reduced=true] .story-clause-reading>[data-reading]{position:relative;inset:auto;display:flex;transform:none;animation:none;margin:35px 0 55px}.story-entry-meaning[data-reduced=true] .story-clause-reading p:last-child{animation:none}
-/* Reduced motion is ordinary document flow, with every reading available. */
-.story-scene[data-reduced=true]{height:auto!important}.story-scene[data-reduced=true]>.story-sticky{position:relative;height:auto;display:flex;flex-direction:column;gap:30px;padding:40px 24px;overflow:visible}.story-narration[data-static=true]{width:min(760px,100%);display:block}.story-narration[data-static=true] .story-line{display:block;margin:0 0 1.2em;opacity:1}.story-entry-reveal[data-reduced=true] .story-entry-art{height:auto;display:flex;flex-direction:column;gap:35px}.story-entry-reveal[data-reduced=true] :is(.story-entry-radiographs,.story-entry-hebrew,.story-entry-english){position:relative;inset:auto;width:100%;transform:none!important;opacity:1!important}.story-entry-reveal[data-reduced=true] .story-entry-radiographs{height:50svh;flex:none}.story-entry-meaning[data-reduced=true] .story-clause-art{height:auto;display:block}.story-entry-meaning[data-reduced=true] .story-clue-drawing{height:220px}.story-entry-meaning[data-reduced=true] [data-reading]{display:block;margin:25px 0 35px}.story-candidates[data-reduced=true] .story-candidate-art{height:auto;display:block;overflow:visible}.story-candidates[data-reduced=true] .story-candidate-art figure{position:relative;display:flex;opacity:1;height:50svh;max-width:800px;margin:0 auto 40px}.story-cave[data-reduced=true] .story-cave-art{height:auto;display:flex;flex-direction:column;gap:25px}.story-cave[data-reduced=true] .story-cave-art>svg{position:relative;height:50svh;opacity:1!important}.story-phase[data-reduced=true] .story-phase-art{height:45svh}.story-copy[data-reduced=true] .story-copy-art{height:420px}.story-opening[data-reduced=true]{height:auto}.story-opening[data-reduced=true]>.story-opening-sticky{position:relative}.story-opening-static-copy .story-narration{width:min(780px,100%);margin:auto}.story-sequence-static .story-regional-map{height:50svh}
+/* What is the Copper Scroll?
 
-/* Visuals finish their reveal before narration advances. */
-.story-visual-beat{height:100%;width:min(1200px,100%);min-height:0;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);place-items:center;overflow:hidden}.story-visual-beat>:first-child{min-height:0;max-height:100%}.story-scene[data-reduced=true] .story-visual-beat{height:auto;display:contents}
+   A film the reader scrolls through, followed by its notes and sources. Each
+   scene is one picture with one sentence beneath it, and the sentence starts
+   on the same line of the window from the first landscape to the last map.
+   Three stages share that line, so its measurements are set once, here. */
+.atlas-introduction{
+  /* The opening is rendered on this paper. The drawings after it are
+     transparent and lie on the site's own sheet. */
+  --film:#f7f5ef;
 
-.story-opening-final-art{position:absolute;inset:5% 6% 38%;display:grid;place-items:center;pointer-events:none}.story-opening-final-art>svg{width:100%;height:100%;min-height:0}
+  --plate-top:60px;
+  --plate-side:max(28px,5vw);
+  --reading-gap:clamp(16px,2.5svh,28px);
+  --reading:clamp(116px,14.5svh,150px);
+  --reading-foot:max(30px,env(safe-area-inset-bottom));
+  --plate-bottom:calc(var(--reading-gap) + var(--reading) + var(--reading-foot));
 
-.story-visual-beat>.story-sequence-art{width:100%;height:100%;max-width:100%;max-height:100%;overflow:hidden}.story-column-diagram{width:100%;height:100%;min-height:0}
+  --title:clamp(3rem,8.2vw,8.75rem);
+  --title-top:25svh;
+  --caption:clamp(1.5rem,1.05rem + 1.35vw,2.625rem);
+  --caption-still:clamp(1.3125rem,1.1rem + .75vw,1.75rem);
+  --phrase:clamp(1.75rem,1.25rem + 1.4vw,2.75rem);
+  /* About 65 characters, so no sentence needs more than two lines on a desk. */
+  --measure:min(31*var(--caption),100%);
+  /* Without animation the keys set a scene's top edge this far down the window.
+     The scene before it needs this much space to end behind the strip there. */
+  --step:min(84px,13svh);
+  --step-gap:calc(var(--step) - var(--plate-top) + 4px);
 
-/* Object studies reserve the lower reading area, including short windows. */
-.story-opening[data-object-study=true] .story-opening-copy{top:77%;width:min(960px,calc(100% - 56px))}
-.story-opening[data-object-study=true] .story-opening-copy .story-narration{font-size:clamp(21px,2.6vw,32px);line-height:1.4}
-.story-opening-final-art{inset:5% 6% 32%}
-@media(max-width:700px){.story-opening[data-object-study=true] .story-opening-copy{width:calc(100% - 40px)}.story-opening[data-object-study=true] .story-opening-copy .story-narration{font-size:21px}}
-@media(max-height:600px){.story-opening[data-object-study=true] .story-opening-copy{top:75%}.story-opening[data-object-study=true] .story-opening-copy .story-narration{font-size:18px;line-height:1.35}}
+  min-height:100svh;
+  overflow-x:clip;
+  background:var(--sheet);
+  color:var(--ink);
+  font:400 var(--t-body)/1.6 var(--atlas-text);
+}
+/* Frank Ruhl pulls a following v, w or A across a third of the word space. */
+.atlas-introduction>:not(.atlas-site-nav){word-spacing:.06em}
+@media(max-width:700px){
+  .atlas-introduction{
+    --plate-top:58px;
+    --plate-side:18px;
+    --reading-gap:16px;
+    --reading:142px;
+    --reading-foot:max(24px,env(safe-area-inset-bottom));
+    --title:clamp(2.75rem,13.4vw,5.5rem);
+    --title-top:27svh;
+  }
+}
+@media(max-height:650px){
+  .atlas-introduction{
+    --plate-side:16px;
+    --reading-gap:12px;
+    --reading:108px;
+    --reading-foot:16px;
+    --caption:1.3125rem;
+    --phrase:1.75rem;
+  }
+}
+@media(max-height:650px) and (min-width:701px),(max-height:500px) and (min-width:460px){
+  .atlas-introduction{
+    --reading:92px;
+    --title:clamp(2.75rem,13svh,5rem);
+    --title-top:15svh;
+  }
+}
+@media(max-height:440px){
+  .atlas-introduction{
+    --plate-top:46px;
+    --plate-side:max(14px,env(safe-area-inset-left));
+    --reading-gap:10px;
+    --reading:70px;
+    --reading-foot:12px;
+    --caption:1.25rem;
+  }
+}
+/* A narrow window with little height: what a page zoomed to 400% leaves. */
+@media(max-height:360px) and (max-width:459px){.atlas-introduction{--title:1.75rem;--title-top:21svh}}
+.atlas-introduction *{box-sizing:border-box}
+
+/* Under the header, where the page is empty. */
+.story-skip{
+  position:absolute;
+  left:clamp(16px,2.6vw,48px);
+  top:calc(var(--nav-h) + 14px);
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:.35em 1em;
+  border:1px solid var(--rule-2);
+  border-radius:var(--corner);
+  background:var(--key-face);
+  box-shadow:var(--key-edge);
+  color:var(--ink);
+  font:500 var(--t-ui)/1.2 var(--atlas-text);
+  text-decoration:none;
+}
+.story-skip:not(:focus){clip-path:inset(50%);pointer-events:none}
+#story-start:focus{outline:none}
+
+/* The sentence under each picture. */
+.story-narration,
+.investigation-caption{
+  margin:0;
+  font:400 var(--caption)/1.25 var(--atlas-text);
+  letter-spacing:-.006em;
+  text-align:center;
+  text-wrap:balance;
+}
+.story-line{display:none;margin:0}
+.story-line.is-current{display:block}
+.story-narration[data-transition=in] .story-line.is-current{animation:story-sentence-in 230ms ease-out both}
+@keyframes story-sentence-in{from{opacity:0}to{opacity:1}}
+
+/* The names of the metals take on their sheen as the sentence is read. */
+.story-word-copper,
+.story-word-gold,
+.story-word-silver{
+  background:linear-gradient(110deg,#7a3a16,#a65a2b 35%,#3f6a5c 70%,#8a4018);
+  background-size:180% 100%;
+  background-position:var(--word-position) 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:color-mix(in srgb,currentColor calc((1 - var(--word-progress))*100%),transparent);
+}
+.story-word-gold{background-image:linear-gradient(110deg,#6f5417,#8a6a20,#71571d)}
+.story-word-silver{background-image:linear-gradient(110deg,#4d5a56,#65726d,#53605b)}
+
+/* The opening film. */
+.story-opening,
+.story-opening-loading{position:relative;height:760svh;background:var(--film)}
+.story-opening-sticky{
+  position:sticky;
+  top:0;
+  width:100%;
+  height:100svh;
+  overflow:hidden;
+  isolation:isolate;
+}
+.story-opening-canvas,
+.story-opening-fallback,
+.story-opening-wash{position:absolute;inset:0}
+.story-opening-canvas canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.story-opening-fallback{background:var(--film)}
+.story-opening-fallback :is(img,svg){display:block;width:100%;height:100%;object-fit:cover}
+/* The rolls stand where the drawings that follow them will stand. Their soft
+   shadow fades out before the canvas ends. */
+.story-opening :is(.story-opening-canvas,.story-opening-fallback){transition:translate .6s var(--ease)}
+.story-opening[data-object-study=true] :is(.story-opening-canvas,.story-opening-fallback){
+  translate:0 4.5svh;
+  -webkit-mask:linear-gradient(#000 88%,transparent);
+  mask:linear-gradient(#000 88%,transparent);
+}
+
+/* Paper behind the title, mist behind the first sentence, night behind the second. */
+.story-opening-wash{
+  background:linear-gradient(90deg,#f7f5efd9,#f7f5ef40 52%,transparent 75%);
+  pointer-events:none;
+}
+.story-opening-wash~.story-opening-wash{
+  background:linear-gradient(transparent 48%,#f7f5efa6 82%,#f7f5ef80)!important;
+}
+.story-opening-wash~.story-opening-wash~.story-opening-wash{
+  background:linear-gradient(transparent 40%,#1f3630 82%)!important;
+  mix-blend-mode:multiply;
+}
+
+.atlas-introduction h1{
+  position:absolute;
+  left:7vw;
+  top:var(--title-top);
+  margin:0;
+  color:var(--ink);
+  font:800 var(--title)/.96 var(--atlas-text);
+  letter-spacing:-.028em;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.atlas-introduction h1::first-line{font-weight:300;letter-spacing:-.02em}
+
+.story-opening-place{
+  position:absolute;
+  opacity:0;
+  transform:translate(-50%,-100%);
+  color:var(--ink)!important;
+  font:500 var(--t-ui)/1.3 var(--atlas-text)!important;
+  text-shadow:0 0 3px #fff6db,0 0 8px #fff6db!important;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.story-opening-place::before{
+  content:"";
+  display:block;
+  width:7px;
+  height:7px;
+  margin:0 auto 5px;
+  border:1px solid var(--film);
+  border-radius:50%;
+  background:var(--patina);
+}
+.story-opening-copy{
+  position:absolute;
+  top:calc(100% - var(--reading) - var(--reading-foot));
+  left:50%;
+  width:min(31*var(--caption),100% - 2*var(--plate-side));
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+/* The last frame of the film turns the whole window from film to sheet. */
+.story-opening-final-art{
+  position:absolute;
+  inset:var(--plate-top) var(--plate-side) var(--plate-bottom);
+  display:grid;
+  place-items:center;
+  background:var(--sheet);
+  box-shadow:0 0 0 100vmax var(--sheet);
+  pointer-events:none;
+}
+
+/* After the film: notes, where to go next, sources. */
+.investigation-further,
+.story-links,
+.story-sources{width:min(35rem,100% - 40px);margin-inline:auto}
+.investigation-further{margin-top:clamp(2rem,7svh,5rem)}
+:is(.investigation-further,.story-sources)>details{border-block:1px solid var(--rule)}
+/* Keep whatever is jumped to or focused clear of the running head. */
+:is(.investigation-further,.story-sources,.story-links) :is(details,summary,a),
+.entry-investigation-static a{scroll-margin-block:calc(var(--plate-top) + 12px) 12px}
+:is(.investigation-further,.story-sources) summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  min-height:56px;
+  padding:.5rem 0;
+  list-style:none;
+  font:500 var(--t-body)/1.3 var(--atlas-text);
+  cursor:pointer;
+}
+:is(.investigation-further,.story-sources) summary::-webkit-details-marker{display:none}
+:is(.investigation-further,.story-sources) summary::after{
+  content:"";
+  flex:none;
+  width:9px;
+  height:9px;
+  margin:-4px 4px 0 0;
+  border:solid var(--ink-2);
+  border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg);
+  transition:transform .18s var(--ease);
+}
+:is(.investigation-further,.story-sources) [open]>summary::after{transform:translateY(4px) rotate(225deg)}
+:is(.investigation-further,.story-sources) a{
+  color:var(--copper);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.18em;
+}
+.investigation-further details>div{padding:.25rem 0 1.75rem}
+.investigation-further p{margin:0 0 1em;text-wrap:pretty}
+
+/* One key, into the Atlas. The other way on is a link. */
+.story-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;padding-block:2.5rem}
+.story-links a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45em;
+  min-height:48px;
+  color:var(--copper);
+  font:500 var(--t-body)/1.2 var(--atlas-text);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.18em;
+}
+.story-links a:first-child{
+  padding:.35em 1.1em;
+  border:1px solid var(--patina-deep);
+  border-radius:var(--corner);
+  background:var(--key-patina);
+  box-shadow:var(--key-patina-edge);
+  color:var(--on-patina);
+  text-decoration:none;
+}
+.story-links a:first-child:active{transform:translateY(1px);box-shadow:inset 0 1px 3px #0b201a4d}
+@media(hover:hover){
+  :is(.investigation-further,.story-sources,.story-links) a:hover{text-decoration-thickness:2px}
+  .story-links a:first-child:hover{background:linear-gradient(#387363,#225145)}
+}
+
+/* Set as a bibliography: each source hangs from its first line. */
+.story-sources{padding-bottom:5rem}
+.story-sources details>div{padding:.25rem 0 2rem;color:var(--ink-2);font-size:1.0625rem;line-height:1.5}
+.story-sources p{margin:0 0 .85em;padding-left:1.4em;text-indent:-1.4em;overflow-wrap:break-word;text-wrap:pretty}
+.story-sources cite{color:var(--ink);font-style:italic}
+.story-sources a cite{color:inherit}
+
+/* Read without animation: the same pictures and sentences down one page. */
+.atlas-introduction[data-reading=true] :is(.story-opening,.story-opening-loading){height:auto}
+.atlas-introduction[data-reading=true] .story-opening-sticky{
+  position:relative;
+  -webkit-mask:linear-gradient(#000 82%,transparent);
+  mask:linear-gradient(#000 82%,transparent);
+}
+.story-opening-static-copy,
+.story-sequence-static{padding-inline:var(--plate-side)}
+/* The opening's stills carry the film's paper, so this page starts on it. */
+.story-opening-static-copy{
+  position:relative;
+  padding-block:clamp(2rem,5svh,4rem) 6rem;
+  background:linear-gradient(var(--film) calc(100% - 9rem),var(--sheet));
+}
+.story-opening-static-copy .story-line,
+.story-sequence-static p,
+.investigation-static-caption{
+  display:block;
+  max-width:60rem;
+  margin:0 auto;
+  font:400 var(--caption-still)/1.35 var(--atlas-text);
+  letter-spacing:0;
+  text-align:center;
+  text-wrap:balance;
+}
+.story-opening-static-copy .story-line+.story-line{margin-top:1.1em}
+.story-opening-static-copy picture{display:block;padding:1.75rem 0 1.25rem}
+.story-opening-static-copy img{display:block;width:100%;height:auto;max-height:50svh;object-fit:contain}
+.story-sequence-static>div+div{margin-top:clamp(3rem,9svh,5.5rem)}
+.story-sequence-static{padding-bottom:var(--step-gap)}
+.story-sequence-static .story-plate{height:clamp(230px,46svh,480px);margin-bottom:1.5rem}
+
+@media(max-width:760px){
+  .atlas-introduction[data-reading=false] :is(.story-opening,.story-opening-loading){height:740svh}
+}
+@media(max-width:990px),(max-height:540px){
+  .story-opening-wash{
+    background:
+      linear-gradient(0deg,#f7f5efde,#f7f5ef88 15%,transparent 33%),
+      linear-gradient(90deg,#f7f5efc4,#f7f5ef33 70%,transparent);
+  }
+}
+@media(max-width:480px){
+  .story-links{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  .story-line.is-current{animation:none!important}
+  :is(.investigation-further,.story-sources) summary::after,
+  .story-opening :is(.story-opening-canvas,.story-opening-fallback){transition:none}
+}

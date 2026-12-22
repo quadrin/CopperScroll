@@ -67,15 +67,19 @@ export default function WalkTouchControls({ walker, flying, crouched, sprintEnab
   const forward = cells.some(c => c === "forward" || diagonal(c));
   return <div className="walk-touch" aria-label="Touch controls">
     <div className="walk-touch-pad" role="group" aria-label="Move" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}>
-      {PAD.map(([cell, label, Icon]) => <button key={cell} className={`walk-touch-${cell}`} aria-label={label} hidden={diagonal(cell) && !forward} data-held={cells.includes(cell)} onClick={e => step(e, KEYS[cell])}><Icon size={26} strokeWidth={2.5} /></button>)}
+      {PAD.map(([cell, label, Icon]) => <button key={cell} className={`walk-touch-${cell}`} aria-label={label} hidden={diagonal(cell) && !forward} data-held={cells.includes(cell)} onClick={e => step(e, KEYS[cell])}><Icon size={26} strokeWidth={2} /></button>)}
       <button className="walk-touch-centre" aria-label="Crouch" aria-pressed={crouched} disabled={flying} onClick={e => { if (e.detail === 0) walker()?.toggleCrouch(); }}><span /></button>
     </div>
     <div className="walk-touch-actions">
-      {canFullscreen && <button className="walk-touch-small" aria-label={fullscreen ? "Exit full screen" : "Full screen"} aria-pressed={fullscreen} onClick={() => { if (document.fullscreenElement) void document.exitFullscreen().catch(() => {}); else void document.documentElement.requestFullscreen().catch(() => {}); }}>{fullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}</button>}
-      <button className="walk-touch-small" aria-pressed={flying} title="Creative-mode flight (or double-tap jump)" onClick={() => walker()?.toggleFly()}>Fly</button>
-      <button className="walk-touch-small" aria-pressed={sprintEnabled} title="Sprint (or double-tap forward)" onClick={() => walker()?.toggleSprint()}>Sprint</button>
-      {flying && <button className="walk-touch-big walk-touch-down" aria-label="Down" data-held={buttons.includes("shift")} {...holdKey("shift")}><ChevronDown size={30} strokeWidth={2.5} /></button>}
-      <button className="walk-touch-big walk-touch-jump" aria-label={flying ? "Up" : "Jump"} data-held={buttons.includes(" ")} {...holdKey(" ")}>{flying ? <ChevronUp size={30} strokeWidth={2.5} /> : <ChevronsUp size={30} strokeWidth={2.5} />}</button>
+      <div className="walk-touch-modes">
+        <button aria-pressed={sprintEnabled} title="Sprint (or double-tap forward)" onClick={() => walker()?.toggleSprint()}>Sprint</button>
+        <button aria-pressed={flying} title="Creative-mode flight (or double-tap jump)" onClick={() => walker()?.toggleFly()}>Fly</button>
+        {canFullscreen && <button aria-label={fullscreen ? "Exit full screen" : "Full screen"} aria-pressed={fullscreen} onClick={() => { if (document.fullscreenElement) void document.exitFullscreen().catch(() => {}); else void document.documentElement.requestFullscreen().catch(() => {}); }}>{fullscreen ? <Minimize2 size={20} /> : <Maximize2 size={20} />}</button>}
+      </div>
+      <div className="walk-touch-lift">
+        {flying && <button className="walk-touch-down" aria-label="Down" data-held={buttons.includes("shift")} {...holdKey("shift")}><ChevronDown size={30} strokeWidth={2} /></button>}
+        <button className="walk-touch-jump" aria-label={flying ? "Up" : "Jump"} data-held={buttons.includes(" ")} {...holdKey(" ")}>{flying ? <ChevronUp size={30} strokeWidth={2} /> : <ChevronsUp size={30} strokeWidth={2} />}</button>
+      </div>
     </div>
   </div>;
 }

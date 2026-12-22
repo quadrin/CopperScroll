@@ -37,17 +37,18 @@ export default function WalkReferences({ placeId, planId, walker, site, containe
   // Keep keyboard focus off the buttons so W/A/S/D keep moving the walker.
   const release = () => (document.activeElement as HTMLElement | null)?.blur();
   if (viewing && tools) return <PhotoView key={`${viewing.photo.key}/${viewing.edit}`} photo={viewing.photo} start={viewpointFor(viewing.photo.key, planId)} edit={viewing.edit} planId={planId!} walker={walker!} site={site!} container={container!} onExit={() => { setViewing(null); release(); }} />;
-  if (!open) return <button className="walk-reference-toggle" onMouseDown={e => e.preventDefault()} onClick={() => { setOpen(true); release(); }} aria-label={`Show ${photos.length} reference photographs`}><Camera size={15} />Reference photos · {photos.length}</button>;
+  if (!open) return <button className="walk-reference-toggle" onMouseDown={e => e.preventDefault()} onClick={() => { setOpen(true); release(); }} aria-label={`Show ${photos.length} reference photographs`}><Camera size={18} /><span>Reference photos</span>{photos.length}</button>;
   return <aside className="walk-references" aria-label="Reference photographs">
-    <header><strong>Reference photos</strong><button onMouseDown={e => e.preventDefault()} onClick={() => { setOpen(false); release(); }} aria-label="Hide reference photographs"><X size={15} /></button></header>
+    <header><button className="walk-close" onMouseDown={e => e.preventDefault()} onClick={() => { setOpen(false); release(); }} aria-label="Hide reference photographs"><X size={18} /></button></header>
     <a className="walk-reference-photo" href={photo.sourceUrl} target="_blank" rel="noreferrer" title="Open the photograph at its source"><img src={`${base}${photo.src}`} alt={photo.caption} /></a>
+    <p className="walk-reference-caption">{photo.caption}</p>
     <p className="walk-reference-credit">{photo.date && <span>{photo.date} · </span>}<a href={photo.sourceUrl} target="_blank" rel="noreferrer">{photo.credit}</a> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> : <span>{photo.license}</span>}</p>
-    {tools && <div className="walk-reference-viewpoint">
-      {viewpoint && <button onMouseDown={e => e.preventDefault()} onClick={() => setViewing({ photo, edit: false })} title="Stand where the photo was taken and compare it with the model">View from here</button>}
-      <button className="walk-reference-align" onMouseDown={e => e.preventDefault()} onClick={() => setViewing({ photo, edit: true })} title="For the people who set viewpoints: align this photo from the current camera and copy the viewpoint as JSON">Align (editors)</button>
-      {viewpoint && <small>{viewpointStatus(viewpoint)}</small>}
-    </div>}
     <div className="walk-reference-strip" role="listbox" aria-label="Choose a reference photograph">{photos.map((p, i) => <button key={p.key} role="option" aria-selected={i === index} aria-label={`${i + 1}. ${p.title}${planId && viewpointFor(p.key, planId) ? " (viewpoint)" : ""}`} onMouseDown={e => e.preventDefault()} onClick={() => { setIndex(i); release(); }}><img src={`${base}${p.thumb}`} alt="" loading="lazy" /></button>)}</div>
     <p className="walk-reference-limit">{viewpoint ? "This photo has a viewpoint aligned by eye: an inference, not a measured camera position." : "For comparison only: the model is not aligned to this photo’s camera."}</p>
+    {tools && <div className="walk-reference-viewpoint">
+      {viewpoint && <button className="at-key-primary" onMouseDown={e => e.preventDefault()} onClick={() => setViewing({ photo, edit: false })} title="Stand where the photo was taken and compare it with the model">View from here</button>}
+      <button className="walk-reference-align at-link" onMouseDown={e => e.preventDefault()} onClick={() => setViewing({ photo, edit: true })} title="For the people who set viewpoints: align this photo from the current camera and copy the viewpoint as JSON">Align (editors)</button>
+      {viewpoint && <small>{viewpointStatus(viewpoint)}</small>}
+    </div>}
   </aside>;
 }

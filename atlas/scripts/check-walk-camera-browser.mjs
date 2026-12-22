@@ -14,8 +14,11 @@ const files=new Map([
  ...['Octree','Capsule'].map(name=>[`/math/${name}.js`,readFileSync(new URL(`../node_modules/three/examples/jsm/math/${name}.js`,import.meta.url))]),
 ]);
 for(const name of ['atlas-map-walk','atlas-walk-physics','atlas-walk-signs'])files.set('/'+name,ts.transpileModule(readFileSync(name==='atlas-map-walk'&&process.env.ATLAS_WALK_SOURCE?process.env.ATLAS_WALK_SOURCE:new URL(`../app/${name}.ts`,import.meta.url),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText);
-// The sign styles from the app, so that card sizes and overlap are as in the atlas.
-const signStyle=readFileSync(new URL('../app/atlas-map-unified.css',import.meta.url),'utf8').split('\n').filter(line=>line.includes('.walk-sign')).join('\n');
+// The sign styles from the app and the tokens they use, so that card sizes and overlap are as in the atlas.
+const appStyle=name=>readFileSync(new URL(`../app/${name}.css`,import.meta.url),'utf8');
+const signRules=appStyle('atlas-walk-tools').match(/^\.walk-sign[^{]*\{[^}]*\}/gm);
+assert.ok(signRules?.some(rule=>/^\.walk-sign-card \{/.test(rule)),'The sign styles live in atlas-walk-tools.css');
+const signStyle=[...['atlas-type','atlas-system'].map(name=>appStyle(name).match(/^:root\{[\s\S]*?^\}/m)[0]),...signRules].join('\n');
 const html=`<!doctype html><style>html,body,#map{margin:0;width:100%;height:100%}canvas{outline:0}${signStyle}</style><div id="map"></div>
 <script type="importmap">{"imports":{"three":"/three.js","three/addons/math/Octree.js":"/math/Octree.js","three/addons/math/Capsule.js":"/math/Capsule.js","maplibre-gl":"/maplibre-gl.mjs"}}</script>
 <script type="module">
