@@ -141,7 +141,7 @@
 /* The comparison. The ruler under the maps is as wide as they are, so its thumb
    stands at the foot of the dividing line. */
 .landscape-body{position:relative;padding:18px var(--pad) 8px}
-.landscape-body[data-view=comparison]{display:flex;flex:1 0 auto;min-height:350px;padding:0}
+.landscape-body[data-view=comparison]{display:flex;flex:1 0 auto;min-height:230px;padding:0}
 .landscape-comparison{
   --foot:74px;
   position:relative;

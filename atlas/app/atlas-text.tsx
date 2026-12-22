@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { imageChecks, noteIndex } from "./atlas-entry-page-model";
 
 // The entry's lines of 3Q15: Abegg's transcription (ETCBC dss 2.0.1, CC BY-NC 4.0),
 // with the translation, glosses and reading notes written for the project.
@@ -43,8 +44,9 @@ const marks: [string, string][] = [
 ];
 
 // Readings are quoted as the editions print them: in Hebrew, transliterated, or in Greek.
-function script(reading: string) {
-  if (/[\u0590-\u05FF]/.test(reading)) return { lang: "he", dir: "rtl" };
+// One that says something in English about its Hebrew ("עכון, corrected to עכור") runs as English does.
+export function script(reading: string) {
+  if (/[\u0590-\u05FF]/.test(reading)) return /[a-z]/i.test(reading) ? { dir: "ltr" } : { lang: "he", dir: "rtl" };
   return { lang: /[\u0370-\u03FF]/.test(reading) ? "grc" : "he-Latn", dir: "ltr" };
 }
 export function plain(w: Word) {
@@ -114,20 +116,7 @@ export function useScrollText() {
     if (!loaded) loadText().then(d => { if (live) setData(d); }, () => { if (live) setFailed(true); });
     return () => { live = false; };
   }, []);
-  const index = useMemo(() => {
-    const byWord: Record<string, string[]> = {}, byLemma: Record<string, string[]> = {}, lineWords: Record<string, Word[]> = {};
-    if (data) for (const ls of Object.values(data.entries)) for (const l of ls) lineWords[l.ref] = l.w;
-    if (data) for (const [id, n] of Object.entries(data.notes)) {
-      for (const [line, words] of n.at) for (const i of words) (byWord[`${line}#${i}`] ??= []).push(id);
-      for (const lx of n.lemma ?? []) (byLemma[lx] ??= []).push(id);
-    }
-    const notesFor = (line: string, i: number) => {
-      const ids = [...(byWord[`${line}#${i}`] ?? [])];
-      for (const m of lineWords[line]?.[i]?.m ?? []) for (const id of byLemma[m[1]] ?? []) if (!ids.includes(id)) ids.push(id);
-      return ids;
-    };
-    return { lineWords, notesFor };
-  }, [data]);
+  const index = useMemo(() => noteIndex(data), [data]);
   return { data, failed, ...index };
 }
 
@@ -165,12 +154,13 @@ export default function EntryText({ entryId, onOpenScroll }: { entryId: string; 
   </section>;
 }
 
-/** A word's reading: its parts, its line if the text is not beside it, what the editions read, and the project's note. */
-export function ReadingCard({ data, line, sel, notesFor, lineWords, onClose, children }: { data: TextData; line: Pick<Line, "ref" | "w">; sel: NonNullable<Selection>; notesFor: (line: string, i: number) => string[]; lineWords: Record<string, Word[]>; onClose?: () => void; children?: ReactNode }) {
+/** A word's reading: its parts, its line if the text is not beside it, what the editions read, and the project's note.
+    `around`: the page already prints the readings and the image checks beside the text. */
+export function ReadingCard({ data, line, sel, notesFor, lineWords, onClose, around, children }: { data: TextData; line: Pick<Line, "ref" | "w">; sel: NonNullable<Selection>; notesFor: (line: string, i: number) => string[]; lineWords: Record<string, Word[]>; onClose?: () => void; around?: boolean; children?: ReactNode }) {
   const w = sel.word !== undefined ? line.w[sel.word] : null;
   const ids = sel.note ? [sel.note] : w ? notesFor(line.ref, sel.word!) : [];
   const kinds = w ? Array.from(new Set(w.h.map(s => s[1]).filter(k => sigla[k]))) : [];
-  return <div className="st-card" role="region" aria-label="Word and readings" aria-live="polite">
+  return <div className="st-card" role="region" aria-label="Word and readings" aria-live={around ? undefined : "polite"}>
     {onClose && <button type="button" className="st-close" aria-label="Close" onClick={onClose}><X size={18} aria-hidden="true"/></button>}
     {w && (w.n != null
       ? <><div className="st-card-word st-card-num">{w.n}</div><p>A numeral written with signs. In this transcription: {w.ns?.split("+").join(" + ")} (a stroke is 1; the other signs are 10, 20 and 100).</p></>
@@ -187,13 +177,14 @@ export function ReadingCard({ data, line, sel, notesFor, lineWords, onClose, chi
     {ids.map(id => {
       const n = data.notes[id]; if (!n) return null;
       const shown = n.at.map(([ln, words]) => words.map(i => { const x = lineWords[ln]?.[i]; return x ? (x.n != null ? String(x.n) : plain(x)) : ""; }).join(" ")).join(" … ");
+      const said = around ? imageChecks(n.note).rest : n.note;
       return <section key={id} className="st-note">
         <h4>{n.label ?? id}</h4>
-        <ul className="st-readings">
+        {!around && <ul className="st-readings">
           {shown && <li className="shown"><span className="who">Text shown <em>Abegg</em></span><span className="rd" lang="he" dir="rtl">{shown}</span></li>}
           {(n.readings ?? []).map((r, i) => <li key={i}><span className="who">{r.who}{r.ref && <em> {r.ref}</em>}</span>{r.reading && <span className="rd" {...script(r.reading)}>{r.reading}</span>}{r.meaning && <span className="mn">{r.meaning}</span>}</li>)}
-        </ul>
-        {n.note && <p>{n.note}</p>}
+        </ul>}
+        {said && <p>{said}</p>}
         {n.src && n.src.length > 0 && <p className="st-small">Research files: {n.src.map((f, i) => <Fragment key={f}>{i > 0 && ", "}<a href={research + f} target="_blank" rel="noreferrer">{f.split("/").pop()}</a></Fragment>)}</p>}
       </section>;
     })}

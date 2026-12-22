@@ -296,27 +296,6 @@
 @container page (min-width: 700px) and (max-width: 900px) {
   .with-english .scroll-he { font-size: 1.5rem; line-height: 1.84; }
 }
-/* Room for a margin. Notes stand there, level with their line. */
-@container page (min-width: 1100px) {
-  .reading-desk .copper-sheet {
-    --note: 20.5rem;
-    --gap: 3.25rem;
-    max-width: calc(34rem + var(--gap) + var(--note));
-    padding-right: calc(var(--gap) + var(--note));
-  }
-  .reading-desk.with-english .copper-sheet { max-width: calc(64rem + var(--gap) + var(--note)); }
-  .reading-desk .scroll-row.active::after { content: ""; }
-  .reading-desk .reader-hint {
-    position: absolute;
-    top: 27px;
-    left: calc(100% + var(--gap));
-    width: var(--note);
-    margin: 0;
-  }
-  .reading-desk .reader-hint::before { content: none; }
-  .reading-desk .reader-hint.read { display: none; }
-}
-
 /* Marks in the text, shared with the passage in the site panel. */
 .st-w {
   position: relative;
@@ -459,27 +438,13 @@
   .st-small { font-size: var(--t-note) !important; }
 }
 .st-card > p, .st-note > p { max-width: 42rem; }
-@container page (min-width: 700px) and (max-width: 1099.9px) {
+@container page (min-width: 700px) {
   .with-english .st-readings li { grid-template-columns: 12rem 9rem minmax(0, 1fr); }
   .with-english .st-readings li:not(:has(.rd)) .who { grid-column: 1; }
   .with-english .st-readings .rd { text-align: left; }
   .with-english .st-readings .rd + .mn { grid-column: 3; }
   .with-english .st-readings .mn { grid-column: 2/-1; }
 }
-@container page (min-width: 1100px) {
-  .reading-desk .st-card {
-    position: absolute;
-    top: 2px;
-    left: calc(100% + var(--gap));
-    z-index: 1;
-    width: var(--note);
-    margin: 0;
-    padding-top: 6px;
-    border-bottom: 0;
-    transform: translateY(calc(var(--raise, 0px) * -1));
-  }
-}
-
 /* The passage in the site panel. */
 .scroll-text { margin: 0; padding: 0; border: 0; }
 .st-head {
@@ -573,11 +538,22 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  gap: 12px;
   margin-bottom: 26px;
 }
-.reader-turn .at-key { justify-self: start; }
+.reader-turn .at-key { justify-self: start; white-space: nowrap; }
 .reader-turn .reader-column-count { grid-column: 2; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .reader-turn .reader-column-count + .at-key { justify-self: end; }
+@container page (max-width: 22rem) {
+  .reader-turn .at-key { padding-inline: .5em; }
+}
+/* The smallest phones, and enlarged type: the count stands over the two keys. */
+@container page (max-width: 20rem) {
+  .reader-turn { grid-template-columns: 1fr 1fr; }
+  .reader-turn .reader-column-count { grid-area: 1/1/auto/-1; justify-self: center; }
+  .reader-turn .at-key { grid-row: 2; white-space: normal; }
+  .reader-turn .reader-column-count + .at-key { grid-column: 2; }
+}
 .st-signs { border-bottom: 1px solid var(--rule); }
 .st-signs > summary > .at-value { display: inline-flex; align-items: baseline; gap: .6em; overflow: visible; }
 .st-signs :is(.at-value, dt) { font: 400 var(--t-lead)/1.2 var(--atlas-text); }
@@ -661,7 +637,9 @@
 /* A neutral dark, so the colour of the metal is not read against a tint. */
 .reader-stage {
   position: relative;
-  flex: 1 0 320px;
+  /* A finger on the photograph moves the photograph. On a low screen a line of
+     the text below stays in view, for the swipe that brings up the rest. */
+  flex: 1 0 min(320px, 100% - 44px);
   min-height: 0;
   overflow: hidden;
   background: #161816;
@@ -707,6 +685,13 @@
   font: 400 var(--t-ui)/44px var(--atlas-text);
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+/* Two by two on a low screen, as on the map: in one row they cover the word in hand. */
+@media (max-height: 500px) {
+  .reader-stage .reader-controls { top: 8px; left: 8px; display: grid; grid-template-columns: auto auto; }
+  .reader-stage .reader-controls > :nth-child(odd) { border-left: 0; }
+  .reader-stage .reader-controls > :nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .reader-stage .reader-controls span { grid-column: 1/-1; line-height: 28px; }
 }
 
 .reader-plate-caption { padding: 12px var(--side); color: var(--ink-2); font: 400 var(--t-ui)/1.45 var(--atlas-text); }
@@ -763,10 +748,17 @@
 .reader-reading .reader-disclosure::before { content: none; }
 
 @container reader (max-width: 760px) {
-  .reader-workspace { display: block; overflow-y: auto; }
-  .reader-plate { overflow: visible; border: 0; border-bottom: 1px solid var(--rule); }
-  .reader-stage { height: clamp(300px, 50svh, 460px); }
-  .reader-reading { overflow: visible; }
+  .reader-workspace { grid-template-columns: minmax(0, 1fr) 300px; }
   .reader-tools { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .reader-trace-choice .at-check { margin: 0; }
+}
+/* One column on an upright phone. On its side the phone has no height for that,
+   and the reading stays beside the photograph. */
+@media (min-height: 500.02px), (max-width: 539.98px) {
+  @container reader (max-width: 760px) {
+    .reader-workspace { display: block; overflow-y: auto; }
+    .reader-plate { overflow: visible; border: 0; border-bottom: 1px solid var(--rule); }
+    .reader-stage { flex: none; height: min(320px, 62svh); }
+    .reader-reading { overflow: visible; }
+  }
 }

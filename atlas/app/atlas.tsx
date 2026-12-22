@@ -60,7 +60,8 @@ export default function Atlas(){
  },[]);
  const navigate=useCallback((patch:Partial<HistoryState>,replace=false)=>{
   const prev=current.current;
-  const next={...prev,...patch};
+  // Every step but the one that goes up comes down from the air.
+  const next={...prev,air:undefined,...patch};
   // A camera belongs to the place it was set for.
   if(next.placeId!==prev.placeId&&!patch.camera)next.camera=undefined;
   if(explorerHash(next)===explorerHash(prev)&&JSON.stringify(next)===JSON.stringify(prev))return;
@@ -99,7 +100,8 @@ export default function Atlas(){
   else if(state.featureId)navigate({featureId:null},true);
   else {navigate({mode:"2d",workbench:null,featureId:null},true);window.dispatchEvent(new Event("atlas:overview"));}
  }
- function changeMode(mode:string){navigate({mode,workbench:null,scrollPhoto:false,scroll3d:false,explicitPlace:mode==='scroll'?!!current.current.placeId:current.current.explicitPlace,inspection:null,recordId:null,enlarged:false})}
+ // The view from the air has its own place to stand, so it keeps no camera.
+ function changeMode(mode:string,air=false){navigate({mode,...(air?{air,camera:undefined}:{}),workbench:null,scrollPhoto:false,scroll3d:false,explicitPlace:mode==='scroll'?!!current.current.placeId:current.current.explicitPlace,inspection:null,recordId:null,enlarged:false})}
  function inspect(view:InspectionView,record?:string){
   const mode=state.mode==='scroll'&&['compare','assessment','dossier'].includes(view)?'2d':state.mode;
   navigate({mode,workbench:null,inspection:view,recordId:record??(view==='impact'?state.recordId:null),scrollPhoto:mode==='scroll'?state.scrollPhoto:false,scroll3d:mode==='scroll'?state.scroll3d:false});
@@ -140,7 +142,7 @@ export default function Atlas(){
   <div id="explore-surface" tabIndex={-1} className="unified-surface">
    <h1 className="sr-only">{state.workbench?'Feature workbench':['scroll','scene'].includes(state.mode)?'Scroll':'Map'}, entry {entry.id}</h1>
    {state.workbench?<Suspense fallback={<p>Opening research tools…</p>}><Workbench moduleId={state.workbench} onModule={id=>navigate({workbench:id})} onClose={back}/></Suspense>:<>
-    <AtlasMap onChoose={chooseEntry} onBack={canBack?back:undefined} representation={state.representation} planId={plan?.id} featureId={state.featureId} onFeature={id=>navigate({featureId:id})} onPlan={id=>navigate({planId:id,featureId:null})} entry={entry} places={places} entries={entries} focusId={state.placeId} focusNonce={focusNonce} visibleIds={visibleIds} mode={state.mode} onMode={changeMode} onPlace={choosePlace} onEntry={selectScrollEntry} mobileView="map" onText={()=>read()}
+    <AtlasMap onChoose={chooseEntry} onBack={canBack?back:undefined} representation={state.representation} planId={plan?.id} featureId={state.featureId} onFeature={id=>navigate({featureId:id})} onPlan={id=>navigate({planId:id,featureId:null})} entry={entry} places={places} entries={entries} focusId={state.placeId} focusNonce={focusNonce} visibleIds={visibleIds} mode={state.mode} air={state.air} onMode={changeMode} onPlace={choosePlace} onEntry={selectScrollEntry} mobileView="map" onText={()=>read()}
      onExploreSite={()=>exploreCandidate()} onCamera={camera=>saveSnapshot({camera})} restoreCamera={mapRestore.camera} restoreNonce={mapRestore.nonce}
      onRecord={id=>inspect('record',id)} recordId={state.recordId}
      inspection={state.inspection} onInspect={inspect}

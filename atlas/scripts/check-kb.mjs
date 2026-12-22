@@ -28,7 +28,7 @@ const janoah=model.impact(i,'reading/e60-janoah:4').filter(r=>r.record.kind==='e
 assert.equal(janoah.length,4);assert.ok(janoah.every(r=>r.record.payload.branch_key==='branch/RB-L'));
 const survey=model.impact(i,'observation/icrc2017-native-plan').filter(r=>r.record.kind==='evaluation');
 assert.equal(survey.length,16);assert.ok(survey.every(r=>r.record.payload.hypothesis_key==='hypothesis/A41:XII/53'));
-const text=compile('../app/atlas-text.tsx');
+const text=compile('../app/atlas-text.tsx','',{'./atlas-entry-page-model':compile('../app/atlas-entry-page-model.ts')});
 const textData=JSON.parse(readFileSync(new URL('../app/atlas-text.json',import.meta.url),'utf8'));
 const plans=JSON.parse(readFileSync(new URL('../app/atlas-site-plans.json',import.meta.url),'utf8'));
 const filters=compile('../app/atlas-kb-filters-model.ts');

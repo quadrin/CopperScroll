@@ -7,8 +7,10 @@ import models from "./atlas-public-models.json";
 import data from './atlas-data.json';
 import {entryHash} from './atlas-navigation';
 import type {AtlasSection, SearchTarget} from './atlas-site-nav';
+import type {Place} from './atlas-types';
 import './atlas-finder.css';
 
+const spots=new Set((data.places as Place[]).filter(p=>p.lat!==null&&p.locationStatus!=='regional').map(p=>p.id));
 const regions = [
  ['jericho','Jericho & Qumran'], ['jerusalem','Jerusalem'],
  ['region','Judean hills & north'],
@@ -18,7 +20,7 @@ const places = data.places.map(place=>({
  ...place, entries:data.entries.filter(e=>e.candidates.some(c=>c.placeId===place.id && c.status!=="eliminated")),
 })).filter(p=>p.entries.length>0).sort((a,b)=>a.shortName.localeCompare(b.shortName));
 const byPlace=Object.fromEntries(places.map(p=>[p.id,p]));
-const locationNote=(p:(typeof places)[number])=>p.locationStatus==='historical'?'Historical estimate':p.locationStatus==='withheld'?'Location withheld':p.lat===null?'Location unresolved':p.locationStatus==='regional'?'Regional locator':'';
+const locationNote=(p:(typeof places)[number])=>p.locationStatus==='historical'?'Historical estimate':p.locationStatus==='withheld'?'Location withheld':p.lat===null?'Location unresolved':p.locationStatus==='regional'?'Shown only as an area':'';
 const normalize=(text:string)=>text.toLowerCase().normalize('NFD').replace(/\p{M}|['’ʿ]/gu,'').trim();
 
 type Props = {
@@ -38,8 +40,10 @@ export default function AtlasFinder({active,entry,place,onSelect,onClose}:Props)
  const includes=(text:string)=>normalize(text).includes(q);
  const inRegion=(id:string)=>region==='all'||region===id||(region==='jericho'&&id==='qumran');
  const allowed:Record<string,string[]>=models;
- const eligible=(id:string,placeId?:string)=>region!=="models"||!!allowed[id]?.some(key=>
-  !placeId||plansForPlace(placeId).some(plan=>plan.id===key));
+ // A model opens only at a place that the map marks as a spot.
+ const stands=(id:string,key:string)=>spots.has(id)&&plansForPlace(id).some(plan=>plan.id===key);
+ const eligible=(id:string,placeId?:string)=>region!=="models"||!!allowed[id]?.some(key=>placeId?stands(placeId,key):
+  !!data.entries.find(e=>e.id===id)?.candidates.some(c=>stands(c.placeId,key)));
  const matchingPlaces=places.filter(p=>(region==="models"?p.entries.some(e=>eligible(e.id,p.id)):inRegion(p.region))&&includes(p.name+' '+p.shortName));
  const entries=data.entries.filter(e=>{
   if(region==="models"?!eligible(e.id):!inRegion(e.region))return false;
