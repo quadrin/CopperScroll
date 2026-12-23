@@ -100,12 +100,12 @@ function Translation({reading,control,select,copied,onCopied}:{
 function SoundKey({sound}:{sound:RefObject<Sound|null>}){
   const [on,setOn]=useState(true);
   useEffect(()=>{
-    const made=mountCopperSound(clips);
+    const made=mountCopperSound(clips,setOn);
     sound.current=made;setOn(made.on);
     return ()=>{made.dispose();sound.current=null;};
   },[sound]);
   return <button type="button" className="copper-sound" aria-label="Sound" aria-pressed={on}
-    onClick={()=>{sound.current?.set(!on);setOn(!on);}}>
+    onClick={()=>{sound.current?.set(!on);}}>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8"
       strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>

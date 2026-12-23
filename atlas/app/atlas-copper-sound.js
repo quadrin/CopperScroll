@@ -2,7 +2,8 @@
 // clips are recordings (atlas-copper-sounds.json names the sources). Sound is on
 // until the reader turns it off, but a browser lets none out before the first
 // click, tap or key.
-const KEY='atlas-copper-sound';
+import {onSound,setSound,soundOn} from './atlas-sound-setting.js';
+
 const LEVEL=.3;
 
 // One of the clips, never the same one twice running.
@@ -17,10 +18,10 @@ export function onset(samples){
   return Math.max(0,first);
 }
 
-export function mountCopperSound(clips){
+// `changed` hears of a turn of the switch, here or in the menu.
+export function mountCopperSound(clips,changed=()=>{}){
   const set=[];
-  let on=true,audio=null,gone=false,last=-1;
-  try{on=localStorage.getItem(KEY)!=='off';}catch{}
+  let on=soundOn(),audio=null,gone=false,last=-1;
 
   // Clips are made ready beforehand, so that the first click already sounds.
   async function decode(){
@@ -65,6 +66,11 @@ export function mountCopperSound(clips){
     if(document.hidden)audio.suspend().catch(()=>{});
     else if(on)audio.resume().catch(()=>{});
   }
+  const unfollow=onSound(next=>{
+    on=next;
+    if(!on)audio?.suspend().catch(()=>{});
+    changed(on);
+  });
   const gesture=()=>{wake()?.catch(()=>{});};
   const events=[[document,'visibilitychange',seen],
     [window,'pointerdown',gesture],[window,'pointerup',gesture],[window,'touchend',gesture],[window,'keydown',gesture]];
@@ -73,13 +79,11 @@ export function mountCopperSound(clips){
     get on(){return on;},
     strike,
     set(next){
-      on=next;
-      try{localStorage.setItem(KEY,on?'on':'off');}catch{}
-      if(on)strike(); // Answer with a tap, so the reader hears that it works.
-      else audio?.suspend().catch(()=>{});
+      setSound(next);
+      if(next)strike(); // Answer with a chime, so the reader hears that it works.
     },
     dispose(){
-      gone=true;
+      gone=true;unfollow();
       for(const [el,name,fn] of events)el.removeEventListener(name,fn);
       audio?.close().catch(()=>{});
     }
