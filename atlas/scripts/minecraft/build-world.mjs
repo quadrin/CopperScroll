@@ -38,11 +38,13 @@ export const SITES=[
  {id:'gerizim-precinct',size:.5,rings:CONTEXT_RINGS},
  {id:'doq-waterworks',size:.25},
  // Spread round its hill (about 110 m of relief), so 0.5 m blocks keep it within one strip and the height limit.
- {id:'hyrcania-waterworks',size:.5,rings:CONTEXT_RINGS},
+ // The Atlas withholds its position, so its builds get no map file.
+ {id:'hyrcania-waterworks',size:.5,rings:CONTEXT_RINGS,mapped:false},
  {id:'abu-saraj-iv17',size:.25,roof:true,mapped:false},
  {id:'bethesda-pools',size:.5,rings:CONTEXT_RINGS},
  {id:'east-gate-warren',size:.5,rings:CONTEXT_RINGS},
- {id:'kidron-bene-hezir',size:.25,rings:CONTEXT_RINGS},
+ // Withheld like Hyrcania.
+ {id:'kidron-bene-hezir',size:.25,rings:CONTEXT_RINGS,mapped:false},
  {id:'temple-great-sea',size:.5,rings:CONTEXT_RINGS},
 ];
 const PILOT_GROUND=new Set(['qumran-ground','qumran-ridge-back','connected-limestone-bed']);
@@ -69,7 +71,7 @@ export function buildSpecs(models){
  const planSpecs=(plan,base)=>traced(plan)||plan?.layers?.length?(plan.layers??[{id:'remains'}]).map(l=>({...base,id:buildKey(plan.id,l.id),plan:plan.id,layer:l.id})):[{...base,plan:plan.id}];
  for(const spec of SITES)specs.push(...planSpecs(models.plans.find(p=>p.id===spec.id),spec));
  for(const plan of models.plans)if(traced(plan)&&!SITES.some(s=>s.id===plan.id))specs.push(...planSpecs(plan,{id:plan.id,size:plan.blockSize??.5}));
- for(const plan of models.plans)if(plan.terrain==='wide'&&specs.some(s=>s.plan===plan.id))ringsFor(plan.id).forEach((r,i)=>specs.push({id:`${plan.id}~ring${i+1}`,plan:plan.id,ring:i,size:r.size,half:r.half,context:!!r.context}));
+ for(const plan of models.plans)if(plan.terrain==='wide'&&specs.some(s=>s.plan===plan.id))ringsFor(plan.id).forEach((r,i)=>specs.push({id:`${plan.id}~ring${i+1}`,plan:plan.id,ring:i,size:r.size,half:r.half,context:!!r.context,...(SITES.find(s=>s.id===plan.id)?.mapped===false?{mapped:false}:{})}));
  // The bare builds come after all others, in the same order, so every other build keeps its world strip.
  const pads=new Map();
  for(const spec of [...specs])if(models.ancient.hasAncientGround(spec.plan)){

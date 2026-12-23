@@ -152,7 +152,7 @@ export function landingText({entries,gloss:glossary}:TextData,missing=new Map<st
       if(fragment.endsWith('.')){
         const sentence={
           text:phrase.join(' ').replace(/-\s+-?/g,''),
-          start:members[0].index,end:members.at(-1).index
+          start:members[0].index,end:members.at(-1)!.index
         };
         for(const token of members){
           token.sentence=sentence;

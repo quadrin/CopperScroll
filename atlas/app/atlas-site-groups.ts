@@ -8,7 +8,7 @@ type Group={marker:Marker;button:HTMLButtonElement;sites:Site[];point:Position};
 // Only Atlas candidate buttons participate. Keep the finder independent.
 export function groupSites(map:LibreMap, markers:Site[], lib:typeof import('maplibre-gl')) {
   const canvas = map.getContainer();
-  const surface = canvas.closest('.map-surface')??canvas;
+  const surface = canvas.closest<HTMLElement>('.map-surface')??canvas;
   const groups:Group[] = [];
   let frame = 0;
   function clear() {
@@ -37,7 +37,7 @@ export function groupSites(map:LibreMap, markers:Site[], lib:typeof import('mapl
         const c=map.getCenter();
         const range=Math.max(1250,canvas.clientWidth*135000/2**map.getZoom());
         for(const {place,marker,button} of markers){
-          if(button.getAttribute('aria-pressed')!=='true' && c.distanceTo([place.lon!,place.lat!])>range)
+          if(button.getAttribute('aria-pressed')!=='true' && c.distanceTo(new lib.LngLat(place.lon!,place.lat!))>range)
             marker.getElement().dataset.distant='true';
         }
       }
