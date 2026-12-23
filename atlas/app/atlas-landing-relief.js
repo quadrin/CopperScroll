@@ -152,7 +152,7 @@ export function mountCopperPlate(canvas,lines,on){
     const px=x/scale,py=y/scale+offset;
     // The nearest word counts, so a click between letters or just beside a word finds it.
     let best=null,near=Math.max(view.pitch*.42,(touch===null?16:24)/scale);
-    for(const w of view.targets)if(Math.abs(w.y-py)<view.pitch*1.6&&px>w.left-near&&px<w.right+near){
+    for(const w of view.targets)if(Math.abs(w.y-py)<view.pitch*1.6&&px>w.from-near&&px<w.to+near){
       const far=reach(w,px,py,view);
       if(far<near){near=far;best=w;}
     }
