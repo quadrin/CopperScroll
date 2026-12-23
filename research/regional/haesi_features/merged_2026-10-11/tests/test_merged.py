@@ -18,7 +18,7 @@ LANE = Path(__file__).resolve().parents[1]
 HAESI = LANE.parent
 REPO = LANE.parents[3]
 PLAN_SHA256 = "ff13b357ae37c558bf5cebba0db01541cc0d17db0d2b12e1c7b8fe0710be676f"
-FREEZE_COMMIT = "bf4320f"
+FREEZE_COMMIT = "2ea21b5"
 OUTPUTS = ["features_all.csv", "report_groups.csv", "sites.csv", "conflicts.csv", "pair_candidates.csv", "site_review.csv",
            "ha_esi_volume_map.csv", "summary.json", "summary.md"]
 

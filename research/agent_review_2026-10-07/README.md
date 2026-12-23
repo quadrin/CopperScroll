@@ -61,7 +61,7 @@ Two waves of parallel AI research agents worked through a 19-task program aimed 
 8. Carmel.
 9. Transjordan.
 
-The wave-1 registry (`wave1/T03_T04_registry/`, 79 predictions over35 entries) is historical. Its entry60 records are superseded by [registry v2](wave2/W2B_model_v1/registry_v2_entry60.json), informed by the source follow-up; old heuristic values are explicitly historical and current target probabilities null. The [image-reading freeze `fd3f334`](https://github.com/quadrin/CopperScroll/commit/fd3f334ea2a40c0f8e99921ef663f8b126112fe1) fixes the XII10 criteria; no unused scan or confirmatory identification is certified.
+The wave-1 registry (`wave1/T03_T04_registry/`, 79 predictions over35 entries) is historical. Its entry60 records are superseded by [registry v2](wave2/W2B_model_v1/registry_v2_entry60.json), informed by the source follow-up; old heuristic values are explicitly historical and current target probabilities null. The [image-reading freeze `fd3f334`](https://github.com/quadrin/CopperScroll/commit/b539e4f4fe05ccb2182ae58951ae90678f587854) fixes the XII10 criteria; no unused scan or confirmatory identification is certified.
 
 ## Imagery leads
 - **CORONA KH-4B, 26 Sep 1967:** DS1101-2168DF040/041/042 are already scanned at USGS and free with a login. Use DF041 for Tell es-Sultan, DF042 for Qumran and DF040 for ʿEin Samiya.
