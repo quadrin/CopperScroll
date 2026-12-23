@@ -10,7 +10,7 @@ const app=name=>readFileSync(new URL('../app/'+name,import.meta.url),'utf8');
 // The layout decides where a word stands. Node reads its JSON import only with an attribute.
 const {layout:place}=await import('data:text/javascript,'+encodeURIComponent(
   app('atlas-landing-metal.js').replace(/^import letters from .*$/m,()=>'const letters='+app('atlas-letters.json')+';')));
-const {lines}=landingText(JSON.parse(app('atlas-text.json')));
+const {lines,tokens}=landingText(JSON.parse(app('atlas-text.json')));
 // The middle of the first word, in window pixels.
 const firstWord=(width,height,roll)=>{
   const view=place(lines,{width,height,roll}),word=view.targets[0],scale=width/view.W;
@@ -80,6 +80,34 @@ try{
     assert.match(await english.innerText(),/Valley of Achor/);
     await page.keyboard.press('Escape');
     await card.waitFor({state:'detached'});
+    // The Hebrew, the meaning and the word belong together for every word, opened
+    // one after another. A browser's translator may rewrap the panel's text on the way.
+    const readings=await plate.evaluate(async(el,count)=>{
+      const press=key=>el.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+      const text=name=>document.querySelector('.translation '+name)?.textContent??'',seen=[];
+      el.focus();
+      for(let i=0;i<count;i++){
+        if(i)press('ArrowLeft');
+        press('Enter');
+        await new Promise(done=>setTimeout(done,20));
+        seen.push([text('.original'),text('.english').replace(/[“”]/g,''),document.querySelector('.copper-reader>[role=status]').textContent]);
+        for(const part of document.querySelectorAll('.translation :is(.original,.english)'))for(const node of [...part.childNodes])if(node.nodeType===3){
+          const wrap=document.createElement('font');wrap.textContent=node.data;node.replaceWith(wrap);
+        }
+      }
+      return seen;
+    },phone?60:tokens.length);
+    for(const [i,[original,meaning,said]] of readings.entries()){
+      const t=tokens[i];
+      assert.deepEqual([original,meaning],[t.letters.map(([part])=>part).join(''),t.gloss.replace(/[“”]/g,'')],t.ref+' '+t.label);
+      assert(said.startsWith(t.label),t.ref+' '+said);
+    }
+    await page.keyboard.press('Escape');
+    await card.waitFor({state:'detached'});
+    await button('Column I').click();
+    await page.waitForFunction(()=>scrollY<innerHeight);
+    await plate.focus();
+    while(!/^בחרובא/.test(await page.locator('.copper-reader>[role=status]').innerText()))await page.keyboard.press('ArrowRight');
     // Several words can be copied, but only a whole sentence has a translation.
     await page.keyboard.press('Shift+ArrowLeft');
     await button('Copy').waitFor();

@@ -48,7 +48,7 @@ function English({text,quoted}:{text:string;quoted:boolean}){
 // strike out stand back from those read on the metal.
 function Original({letters}:{letters:[string,string][]}){
   const greek=letters.some(([part])=>/[\u0370-\u03ff]/.test(part));
-  return <p className="original" lang={greek?'grc':'he'} dir={greek?'ltr':'rtl'}>
+  return <p className="original" translate="no" lang={greek?'grc':'he'} dir={greek?'ltr':'rtl'}>
     {letters.map(([part,kind],i)=>['r','c','x','d'].includes(kind)?<em key={i}>{part}</em>:part)}
   </p>;
 }
@@ -75,9 +75,11 @@ function Translation({reading,control,select,copied,onCopied}:{
     return ()=>observer.disconnect();
   },[control,index,start,end]);
 
+  // Each word gets new elements. A translator or add-on in the browser may rewrap
+  // the text of a panel, and text it has taken hold of no longer changes.
   return <div className={'translation'+(full?' complete':'')} ref={card} role="group" aria-label="Translation">
-    {mode==='word'&&token.letters.length>0&&<Original letters={token.letters}/>}
-    {english&&<p className="english"><English text={english} quoted={quoted}/></p>}
+    {!full&&mode!=='range'&&token.letters.length>0&&<Original key={index} letters={token.letters}/>}
+    {english&&<p key={`${mode} ${start} ${end}`} className="english"><English text={english} quoted={quoted}/></p>}
     {note&&<p className="translation-note">{note}</p>}
     <div className="translation-actions">
       {token.sentence&&<button type="button" className="mode"
