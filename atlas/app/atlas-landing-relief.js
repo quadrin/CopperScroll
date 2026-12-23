@@ -1,7 +1,7 @@
 // The moving view of the sheet: what the lamp, the pointer, the keyboard and
 // the scroll do to it. Drawing the metal is atlas-copper.js.
 import {copperSheet} from './atlas-copper.js';
-import {layout,LETTERS,SCRIPTS} from './atlas-landing-metal.js';
+import {cracks,gaps,inscribe,layout,LETTERS,lineAt,SCRIPTS,words} from './atlas-landing-metal.js';
 
 // Without WebGL the sheet is a still picture of the same metal (a background
 // in the stylesheet). Only the letters and the lamp are drawn over it.
@@ -17,27 +17,16 @@ function plainSheet(canvas){
     light.addColorStop(.42,'rgba(70,34,16,.12)');
     light.addColorStop(1,'rgba(20,9,4,.56)');
     pen.fillStyle=light;pen.fillRect(0,0,view.W,view.H);
-    pen.font=view.font;pen.direction='rtl';pen.textAlign='right';pen.textBaseline='alphabetic';
-    pen.lineJoin='round';pen.lineWidth=view.stroke*.7;
-    const from=Math.max(0,Math.floor((down-view.first)/view.pitch));
-    const to=Math.min(view.rows.length-1,Math.floor((down+view.H-view.first)/view.pitch));
-    for(let i=from;i<=to;i++){
-      const y=view.first+i*view.pitch+view.base-down,middle=view.first+(i+.5)*view.pitch;
-      for(const {text,x,width} of view.rows[i]?.words??[]){
-        const at=x-width/2;
-        const held=range&&middle>range[1]-9&&middle<range[3]+9&&
-          (middle>range[1]+9||at<=range[0])&&(middle<range[3]-9||at>=range[2]);
-        const over=word&&Math.abs(word.y-middle)<9&&at>word.left&&at<word.right;
-        const on=Math.max(held?level:0,over?glow:0);
-        pen.fillStyle='rgba(255,206,160,.42)';pen.fillText(text,x+.8,y+1.3,width);
-        pen.fillStyle=pen.strokeStyle='#2b140a';pen.strokeText(text,x,y,width);pen.fillText(text,x,y,width);
-        if(on>0){
-          pen.globalAlpha=on;pen.fillStyle='#ffcf8a';
-          pen.shadowColor='#ff9d3c';pen.shadowBlur=14*k;
-          pen.fillText(text,x,y,width);
-          pen.shadowBlur=0;pen.globalAlpha=1;
-        }
-      }
+    pen.setTransform(k,0,0,k,0,-down*k);
+    const from=down,to=down+view.H;
+    pen.save();pen.translate(.8,1.3);pen.strokeStyle='rgba(255,206,160,.42)';inscribe(pen,view,from,to);pen.restore();
+    pen.strokeStyle='rgba(30,14,8,.6)';cracks(pen,view,from,to);
+    pen.strokeStyle='#2b140a';inscribe(pen,view,from,to);
+    pen.fillStyle='#120b07';gaps(pen,view,from,to);
+    for(const [start,end,on] of [word&&[word.index,word.index,glow],range&&[...range,level]].filter(Boolean))if(on>0){
+      pen.globalAlpha=on;pen.strokeStyle='#ffcf8a';pen.shadowColor='#ff9d3c';pen.shadowBlur=14*k;
+      words(pen,view,start,end,view.stroke);
+      pen.shadowBlur=0;pen.globalAlpha=1;
     }
   }};
 }
@@ -118,8 +107,7 @@ export function mountCopperPlate(canvas,lines,on){
       light.word=word;light.glow=0;dirty=true;
     }
     if(active){
-      const a=view.targets[active.start],b=view.targets[active.end];
-      light.range=[a.right,a.y,b.left,b.y];
+      light.range=[active.start,active.end];
     }
     const ease=(value,goal,time_)=>{
       if(value===goal)return goal;
@@ -162,7 +150,12 @@ export function mountCopperPlate(canvas,lines,on){
   }
   function hit(x,y){
     const px=x/scale,py=y/scale+offset;
-    return view.targets.find(w=>px>=w.left&&px<=w.right&&Math.abs(py-w.y)<view.pitch*.46);
+    let best=null,near=view.pitch*.46;
+    for(const w of view.targets)if(px>=w.left&&px<=w.right){
+      const far=Math.abs(py-lineAt(w,px));
+      if(far<near){near=far;best=w;}
+    }
+    return best;
   }
 
   // A reading belongs to its word. It sits just under it, or over it near the
@@ -278,7 +271,11 @@ export function mountCopperPlate(canvas,lines,on){
     gesture=null;ignoreClick=true;leave();
   }
   const height=word=>(word.y-offset)*scale;
-  const visible=()=>Math.max(0,view.targets.findIndex(w=>height(w)-view.pitch*.4*scale>view.top));
+  // Below the last line there is no metal. From there, go back to the last word.
+  const visible=()=>{
+    const i=view.targets.findIndex(w=>height(w)-view.pitch*.4*scale>view.top);
+    return i<0?view.targets.length-1:i;
+  };
   function focused(){
     // Arriving by keyboard lights the first word in view. Coming back from a
     // reading lights the word it belonged to.
@@ -302,6 +299,8 @@ export function mountCopperPlate(canvas,lines,on){
     const from=focus<0?active?.index:focus;
     focus=from??visible();
     if(e.key==='Enter'||e.key===' '){
+      const y=height(view.targets[focus]);
+      if(y<view.top||y>foot()){window.scrollBy({top:y-foot()*.45,behavior:'instant'});settle();}
       choose(focus,e.shiftKey?'sentence':'word');return;
     }
     const anchor=active?.anchor??from??focus;
