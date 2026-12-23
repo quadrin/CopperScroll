@@ -1,5 +1,5 @@
 // One switch for every sound of the Atlas: the chime on the home page and
-// on the keys of the map. The key on the scroll and the line in the menu both
+// the clicks and ticks of the map. The key on the scroll and the line in the menu both
 // turn it, and each follows the other.
 const KEY='atlas-copper-sound',OLDER='atlas-paper-sound';
 const listeners=new Set();
