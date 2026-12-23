@@ -1,4 +1,5 @@
-// The sound of the sheet: a soft chime of metal tines when a word is opened. The
+// The sound of the sheet: a soft chime of metal tines when a word is opened, and
+// softer when a key of the map is pressed (atlas-map-sound.js). The
 // clips are recordings (atlas-copper-sounds.json names the sources). Sound is on
 // until the reader turns it off, but a browser lets none out before the first
 // click, tap or key.
@@ -19,7 +20,7 @@ export function onset(samples){
 }
 
 // `changed` hears of a turn of the switch, here or in the menu.
-export function mountCopperSound(clips,changed=()=>{}){
+export function mountCopperSound(clips,changed=()=>{},level=LEVEL){
   const set=[];
   let on=soundOn(),audio=null,gone=false,last=-1;
 
@@ -50,7 +51,7 @@ export function mountCopperSound(clips,changed=()=>{}){
     const {buffer,from}=set[last=pick(set.length,last)];
     const source=audio.createBufferSource(),gain=audio.createGain();
     source.buffer=buffer;
-    gain.gain.value=LEVEL*(.88+Math.random()*.12);
+    gain.gain.value=level*(.88+Math.random()*.12);
     source.connect(gain).connect(audio.destination);
     source.onended=()=>{source.disconnect();gain.disconnect();};
     source.start(0,from);

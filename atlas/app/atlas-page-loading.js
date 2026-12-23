@@ -1,5 +1,5 @@
 import {warmAtlasMap} from './atlas-map-runtime';
-import {onSound,setSound,soundChoice,soundOn} from './atlas-sound-setting.js';
+import {onSound,setSound,soundOn} from './atlas-sound-setting.js';
 
 // Native links and the router own navigation. The cue never gates the route.
 function section(hash) {
@@ -12,10 +12,9 @@ function section(hash) {
   return null;
 }
 
-export function installPageTurns() {
+export function installPageLoading() {
   // Pages provides #root. The hosted app renders directly into body.
   const root = document.getElementById('root') || document.body;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const events = new AbortController();
   const listen = (node, type, fn, options = {}) =>
     node.addEventListener(type, fn, {...options, signal: events.signal});
@@ -29,10 +28,7 @@ export function installPageTurns() {
   progress.append(paper, label);
   document.body.append(progress);
 
-  // Use the user's activation to unlock audio, but play only when the page is
-  // actually ready. Reduced motion has no page turn, so its rustle needs a choice.
-  let audio, playing, generation = 0;
-  const audible = () => soundOn() && (soundChoice() === 'on' || !reduced.matches);
+  // The switch for all sound, for pages without the key on the scroll.
   const control = document.createElement('button');
   const state = document.createElement('span');
   control.type = 'button';
@@ -53,53 +49,9 @@ export function installPageTurns() {
     }
   }, {capture:true});
   listen(control, 'click', () => setSound(!soundOn()));
-  const unfollow = onSound(on => { updateControl(); if (!on) silence(); });
-  function prepareAudio() {
-    if (!audible()) return;
-    try {
-      const Context = window.AudioContext || window.webkitAudioContext;
-      if (!Context) return;
-      audio ??= new Context();
-      if (audio.state !== 'running') return audio.resume().catch(() => {});
-    } catch {} // Muted or unavailable audio never prevents navigation.
-  }
-  function silence() {
-    generation++;
-    if (playing) {
-      try { playing.stop(); } catch {}
-      playing = null;
-    }
-  }
-  function rustle(unlocked) {
-    if (!audio || !audible()) return;
-    const ticket = generation, start = performance.now();
-    Promise.resolve(unlocked).then(() => {
-      if (ticket !== generation || !audible() || document.hidden ||
-          audio.state !== 'running' || performance.now() - start > 120) return;
-      // The original 190 ms filtered noise sweep, timed to the 220 ms curl.
-      const length = .19, now = audio.currentTime;
-      const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * length), audio.sampleRate);
-      const samples = buffer.getChannelData(0);
-      for (let i=0; i<samples.length; i++) samples[i] = Math.random()*2-1;
-      const source = audio.createBufferSource(), filter = audio.createBiquadFilter(), gain = audio.createGain();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(2500, now);
-      filter.frequency.exponentialRampToValueAtTime(750, now+length);
-      gain.gain.setValueAtTime(.001, now);
-      gain.gain.exponentialRampToValueAtTime(.065, now+.04);
-      gain.gain.exponentialRampToValueAtTime(.001, now+length);
-      source.buffer = buffer;
-      source.connect(filter).connect(gain).connect(audio.destination);
-      source.onended = () => {
-        source.disconnect(); filter.disconnect(); gain.disconnect();
-        if (playing === source) playing = null;
-      };
-      playing = source;
-      source.start();
-    }).catch(() => {}); // Audio output can change while the route loads.
-  }
+  const unfollow = onSound(updateControl);
 
-  let pending, frame, expiry, turningTo;
+  let pending, frame, expiry;
   const observer = new MutationObserver(check);
   const visibleMap = () => root.querySelector('.map-canvas:not([aria-hidden="true"])');
 
@@ -108,24 +60,13 @@ export function installPageTurns() {
     progress.hidden = false;
     document.body.classList.add('atlas-loading');
   }
-  function stopTurn() {
-    turningTo = null;
-    root.classList.remove('paper-turn');
-  }
-  function finish(ready = false) {
-    const turn = ready && pending?.turn && !document.hidden;
-    const unlocked = pending?.unlocked;
+  function finish() {
     observer.disconnect();
     clearTimeout(expiry);
     cancelAnimationFrame(frame);
     pending = null;
     progress.hidden = true;
     document.body.classList.remove('atlas-loading');
-    if (turn) rustle(unlocked);
-    if (turn && !reduced.matches) {
-      turningTo = location.hash;
-      root.classList.add('paper-turn');
-    }
   }
   function check() {
     // The router may canonicalize a site hash with replaceState.
@@ -151,18 +92,17 @@ export function installPageTurns() {
       case 'intro': if (!root.querySelector('.atlas-intro-link[aria-current="page"]')) return; break;
       case 'notes': if (!root.querySelector('.fa-title')) return; break;
     }
-    finish(true);
+    finish();
   }
-  function begin(kind, turn) {
+  function begin(kind) {
     if (pending) finish();
-    stopTurn();
-    pending = {kind, turn, unlocked:turn ? prepareAudio() : undefined};
+    pending = {kind};
     observer.observe(root, {subtree: true, childList: true, attributes: true,
       attributeFilter: ['data-map-frame', 'data-site-state', 'aria-hidden', 'aria-current']});
     progress.dataset.kind = kind;
     show(kind === 'map' ? 'Loading map…' : kind === 'scroll' ? 'Opening Scroll…' : 'Opening page…');
     frame = requestAnimationFrame(check);
-    // Safety cleanup only. A stalled request never earns a success animation.
+    // Safety cleanup only. A stalled request must not leave the slip up.
     expiry = setTimeout(() => finish(), 30000);
     check();
   }
@@ -179,55 +119,37 @@ export function installPageTurns() {
     // Same-section inspector changes, inventory and external links stay native.
     if (!kind || kind === section(location.hash) || new URLSearchParams(url.hash.split('?')[1]).has('inspect')) return;
     if (kind === 'map' && !root.querySelector('.map-canvas')) warmAtlasMap();
-    begin(kind, true);
+    begin(kind);
   });
   function routeChanged() {
     const kind = section(location.hash);
     if (pending?.kind === kind) return check();
-    // Cached routes can commit during popstate, before hashchange arrives.
-    if (turningTo === location.hash) return;
     if (pending) finish();
-    stopTurn();
     if (kind === 'map' && !visibleMap()) {
       if (!root.querySelector('.map-canvas')) warmAtlasMap();
-      begin(kind, false);
+      begin(kind);
     }
   }
   listen(window, 'hashchange', routeChanged);
   // Some in-app actions use pushState and do not fire hashchange.
   listen(window, 'atlas:modechange', routeChanged);
-  function interrupt() {
-    silence();
-    stopTurn();
-    if (pending) pending.turn = false;
-  }
-  for (const type of ['pointerdown', 'wheel', 'keydown']) {
-    listen(window, type, interrupt, {capture: true, passive: true});
-  }
-  for (const type of ['animationend', 'animationcancel']) {
-    listen(root, type, e => {if (e.target === root && e.animationName === 'turn-sheet') stopTurn()});
-  }
-  listen(reduced, 'change', () => { if (reduced.matches) interrupt(); });
-  listen(window, 'pagehide', () => {finish(); interrupt()});
-  // Requests from the 3D view, Walk and Retry get feedback without a page turn.
+  listen(window, 'pagehide', () => finish());
+  // Requests from the 3D view, Walk and Retry get the same feedback.
   const mapObserver = new MutationObserver(() => {
     if (pending || section(location.hash) !== 'map') return;
     const map = visibleMap();
     if (map && (map.dataset.mapFrame === 'loading' ||
-        map.closest('.map-surface')?.dataset.siteState === 'loading')) begin('map', false);
+        map.closest('.map-surface')?.dataset.siteState === 'loading')) begin('map');
   });
   mapObserver.observe(root, {subtree: true, attributes: true,
     attributeFilter: ['data-site-state', 'data-map-frame', 'aria-hidden']});
   routeChanged();
   return () => {
     finish();
-    stopTurn();
     mapObserver.disconnect();
     events.abort();
     unfollow();
-    silence();
     control.remove();
-    if (audio) audio.close().catch(() => {});
     progress.remove();
   };
 }

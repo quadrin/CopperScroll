@@ -166,12 +166,6 @@ try{
     const cue=page.locator('#page-progress');
     assert.equal(await cue.getAttribute('role'),'status');
     assert(await cue.isHidden());
-    await page.evaluate(()=>{
-      window.sheetTurns=0;
-      document.addEventListener('animationstart',event=>{
-        if(event.animationName==='turn-sheet')window.sheetTurns++;
-      });
-    });
     await page.keyboard.press('Escape');
     if(process.env.ATLAS_SCREENSHOT_DIR){
       mkdirSync(process.env.ATLAS_SCREENSHOT_DIR,{recursive:true});
@@ -201,7 +195,6 @@ try{
     await page.locator('.reading-desk').waitFor();
     await cue.waitFor({state:'hidden'});
     assert.equal(await page.evaluate(()=>{cancelAnimationFrame(window.looking);return window.bare;}),0,'The header stays while a page opens');
-    assert.equal(await page.evaluate(()=>window.sheetTurns),0,'Reduced motion skips the roll');
     await page.goBack();
     await plate.waitFor();
     if(width<=920)await header.locator('summary').click();
@@ -212,9 +205,7 @@ try{
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.getByRole('link',{name:'Copper Scroll home',exact:true}).press('Enter');
     await plate.waitFor();
-    await page.waitForFunction(()=>window.sheetTurns===1);
-    await page.locator('.paper-turn').waitFor({state:'detached'});
-    assert(await cue.isHidden());
+    await cue.waitFor({state:'hidden'});
     const previous=await sample();
     await page.waitForTimeout(400);
     assert(!previous.equals(await sample()),'The spotlight should move');

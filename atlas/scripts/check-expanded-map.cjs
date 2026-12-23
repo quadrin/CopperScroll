@@ -83,21 +83,15 @@ async function checkOverview(p) {
   assert.equal(await p.locator('#paper-sound').count(),0);
   await p.evaluate(()=>{
     const cue=document.querySelector('#page-progress');
-    const stats=window.transitionCheck={shown:false,turns:[]};
+    const stats=window.transitionCheck={shown:false};
     new MutationObserver(()=>{
       if(!cue.hidden && getComputedStyle(cue).pointerEvents==='none')stats.shown=true;
     }).observe(cue,{attributes:true,attributeFilter:['hidden']});
-    document.addEventListener('animationstart',e=>{
-      if(e.animationName==='turn-sheet')
-        stats.turns.push([document.querySelector('.map-canvas')?.dataset.mapFrame,cue.hidden]);
-    });
   });
   await use(p.locator('.landing-header').getByRole('link',{name:'Map',exact:true}));
   await p.locator('.map-canvas[data-map-frame="ready"]:not([aria-hidden=true])').waitFor();
   await waitStatus(p);
-  await p.waitForFunction(()=>window.transitionCheck.turns.length>0);
-  await p.locator('.paper-turn').waitFor({state:'detached'});
-  assert.deepEqual(await p.evaluate(()=>window.transitionCheck),{shown:true,turns:[['ready',true]]});
+  assert.deepEqual(await p.evaluate(()=>window.transitionCheck),{shown:true});
   const count=await p.locator('.map-canvas .site-marker.maplibregl-marker').count();
   assert.equal(count,28,'28 of the 41 places have a reviewed position.');
   await use(button(p,'Return to map overview'));
@@ -173,7 +167,6 @@ async function checkModel(p,entry,id) {
   await waitStatus(p);
   assert.match(new URL(p.url()).hash,new RegExp('^#entry-'+entry+'/scroll\\b'));
   assert.equal(await p.locator('.map-canvas').getAttribute('aria-hidden'),'true');
-  assert.equal(await p.locator('.paper-turn').count(),0);
   console.log('PASS model, walk camera, alignment, exit and the Scroll of entry',entry);
 }
 
