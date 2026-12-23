@@ -11,7 +11,8 @@ Writes <out>/index.json and every image the 3D view can show:
   facsimile USC 2013 photographs of the EDF metal facsimile, by column (private, set usc-previews)
   rti       USC RTI poster images of the facsimile, by column (private, set usc-previews)
   djd3      DJD III (1962) plates: Milik's photographs and hand copies, and the
-            plates of the object (research/assets/plans/djdIII1962/plates-volume.pdf)
+            plates of the object (private, set djd3-plates: plates-volume.pdf, or its
+            page images p-55.jpg to p-84.jpg)
   commons   The Jordan Museum photograph of strip 13 (CC BY-SA 4.0, already public)
   model     Registered model (private, decrypted, set scroll-model): each strip
             unrolled along its surface, with every layer on the same grid. The
@@ -202,10 +203,13 @@ def build(out, private):
             lib.add("allegro", p, name, segment=segs[0] if segs else None, segments=segs, title=p.stem)
 
     # DJD III plates: hand copy on the even page, photograph on the odd page of each column.
-    pdf = ROOT / "research/assets/plans/djdIII1962/plates-volume.pdf"
+    plates = private / "djd3-plates" if private else None
     tmp = Path(out) / "_djd"; tmp.mkdir(exist_ok=True)
-    subprocess.run(["pdftoppm", "-r", "150", "-jpeg", "-jpegopt", "quality=86", "-f", "55", "-l", "84", str(pdf), str(tmp / "p")], check=True)
-    pages = {int(re.search(r"(\d+)$", Path(x).stem).group(1)): x for x in glob.glob(str(tmp / "p-*.jpg"))}
+    if plates and (plates / "plates-volume.pdf").exists():
+        subprocess.run(["pdftoppm", "-r", "150", "-jpeg", "-jpegopt", "quality=86", "-f", "55", "-l", "84", str(plates / "plates-volume.pdf"), str(tmp / "p")], check=True)
+    pages = {int(re.search(r"(\d+)$", Path(x).stem).group(1)): x for x in glob.glob(str(tmp / "p-*.jpg")) + (glob.glob(str(plates / "p-*.jpg")) if plates else [])}
+    if not pages:
+        print("DJD III plates not supplied (private set djd3-plates): building without the djd3 set")
     objects = {55: "Pl. XLIII · the two copper rolls before opening", 56: "Pl. XLIV · the sawing machine and the cut segments",
                57: "Pl. XLV", 58: "Pl. XLVI · photographic montage of the segments of the small roll", 59: "Pl. XLVII · the cutting at Manchester", 84: "Pl. LXXII"}
     for page, src in sorted(pages.items()):

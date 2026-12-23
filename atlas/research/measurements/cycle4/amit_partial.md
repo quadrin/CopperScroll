@@ -33,4 +33,4 @@ Accounting: one scoped original survey/page target for pp. 223–224 / Figs. 1�
 
 ## Subsequent completion — 2 October 2026 UTC
 
-The complete six-page extract has since been recovered and pp. 225–228 inspected as original page images. The historical access limit above no longer applies to this chapter. [Completed evidence and dated-feature limitations](../cycle8/doq_completed.md). Original Figs. 1–7 remain in [the archived chapter](../../assets/plans/aqueducts1989/amit-doq-pp223-228.pdf). This adds one new scoped completion target; it does not add an independent publication or field campaign.
+The complete six-page extract has since been recovered and pp. 225–228 inspected as original page images. The historical access limit above no longer applies to this chapter. [Completed evidence and dated-feature limitations](../cycle8/doq_completed.md). Original Figs. 1–7 remain in [the archived chapter](../../assets/plans/aqueducts1989/README.md). This adds one new scoped completion target; it does not add an independent publication or field campaign.
