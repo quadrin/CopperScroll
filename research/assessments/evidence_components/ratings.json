@@ -1283,13 +1283,14 @@
    }
   },
   "F": {
-   "level": 2,
-   "basis": "A specific basin is recorded at the spring on the tell's east foot: SWP's shallow dressed-stone reservoir, 24 x 40 ft, an irregular basin of reused blocks (not the 1898 reservoir). Kind and 'east of' match. The northern corner is unknown; the 1908 plan's curved north end concerns post-ancient states only.",
+   "level": 1,
+   "basis": "A pool is recorded at the spring on the tell's east foot: SWP's shallow reservoir, 24 x 40 ft, of hewn, well-dressed stones (SWP III pp. 222-223). Kind and 'east of' match. Dorrell 1993 p. 96 takes this as the breached remains of an earlier circular or semicircular basin, described as round by Pococke in 1745. No northern corner is recorded, and a fully round basin would contradict it. Dorrell's 'probably' re-used blocks are in the outflow channel walls (pp. 110-111), not the basin.",
    "sources": [
     "tables/phase5_assessments.csv line 16 (SWP III pp. 222-223)",
     "research/agent_review_2026-10-07/followup/README.md lines 13, 39 (Dorrell 1993 pp. 96-97, 111-112)",
     "research/assessments/kohlit_chain/README.md 'What the chains show'",
-    "atlas/app/atlas-kb.json evaluation/relationships-jericho-quarry-RB-P-extended (pool-east compatible; north-corner unknown)"
+    "atlas/app/atlas-kb.json evaluation/relationships-jericho-quarry-RB-P-extended (pool-east compatible; north-corner unknown)",
+    "Dorrell 1993 (PEQ 125) pp. 96, 110-111 and figs 1-2, 20-21, Drive 1ZxW_URsztJxKivDKzDk9p7U5HvgSQ2NK; p. 96 and figs read on page images, pp. 110-111 on the text layer; session note Drive 1GWZ7pkIS-_7Nvs8xMCrl7ZinRBr7_1py"
    ]
   },
   "D": {
@@ -1313,6 +1314,7 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
+   "F",
    "D"
   ],
   "decisive_next": "Sealed finds under the lowest course of the curved spring-house wall or basin rim, about 1 m behind the 1898 back wall (Dorrell p. 112), to date the basin.",
@@ -1320,7 +1322,8 @@
    "Atlas evidence for entry 11 gives no feature; the repo has the SWP basin (east, undated) and the relationships workbench marks the 1898-reservoir branch contradicted."
   ],
   "review": [
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R3 P1 F2 D1, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R3 P1 F2 D1, weak.",
+   "23 Dec 2026 (owner decision, 04:59 UTC): F 2 → 1. Before: Ru Pu F2 D1, weak. Limited by F and D (edit-log row B542)."
   ],
   "open": [
    "R",
