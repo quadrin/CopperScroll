@@ -7,14 +7,14 @@ import type {TextData} from './atlas-text';
 import text from './atlas-text.json';
 import {entryHash} from './atlas-navigation';
 import {landingText} from './atlas-landing-text';
-import {dotted} from './atlas-landing-metal.js';
+import {missing} from './atlas-landing-metal.js';
 import {mountCopperPlate} from './atlas-landing-relief.js';
 import {mountCopperSound} from './atlas-copper-sound.js';
 import clips from './atlas-copper-sounds.json';
 import './atlas-landing.css';
 
 // The home route is lazy. Use the same complete edition as the Scroll route.
-const {lines,tokens}=landingText(text as unknown as TextData);
+const {lines,tokens}=landingText(text as unknown as TextData,missing);
 const columns=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 type Reading={index:number;mode:'word'|'sentence'|'range';anchor?:number};
 type Plate=ReturnType<typeof mountCopperPlate>;
@@ -46,7 +46,7 @@ function English({text,quoted}:{text:string;quoted:boolean}){
 }
 
 // The word as the edition prints it. Letters the editors restore, supply or
-// strike out stand back from those read on the metal.
+// strike out, and letters lost from the metal, stand back from those that survive.
 function Original({letters}:{letters:[string,string][]}){
   const greek=letters.some(([part])=>/[\u0370-\u03ff]/.test(part));
   return <p className="original" translate="no" lang={greek?'grc':'he'} dir={greek?'ltr':'rtl'}>
@@ -64,8 +64,7 @@ function Translation({reading,control,select,copied,onCopied}:{
   const card=useRef<HTMLDivElement>(null);
   const {index,mode}=reading;
   const {token,full,quoted,english,start,end}=read(reading);
-  const note=full?signs.filter(([sign])=>sign.test(english)).map(([,meaning])=>meaning).join(' ')
-    :mode==='word'&&dotted.has(index)?'Dotted letters are lost. They are not traced from the metal.':'';
+  const note=full?signs.filter(([sign])=>sign.test(english)).map(([,meaning])=>meaning).join(' '):'';
 
   useLayoutEffect(()=>{
     const el=card.current!;
@@ -193,10 +192,8 @@ export default function AtlasLanding({entry='21'}:{entry?:string}){
         <p>The letters follow the scroll's own strokes in all twelve columns. They were traced from photographs and
           X-rays of the scroll. Of 2,792 letters, 2,367 are read on the metal and 153 are finished by hand from strokes
           that survive there. Another 93 survive only on the electrotype copy, and 54 of those are finished by hand. The
-          other 179 are lost. Dots mark 158 of them where they must have stood. The dotted letters are not traced from the
-          metal: each repeats the shape of a clear letter elsewhere on the scroll. The last 21 have no clear space to stand in and
-          are left out. Holes, cracks and saw cuts follow the X-rays taken after treatment. The
-          columns stand one below the other here on a single sheet; on the scroll they run side by side. The cut segments of
+          other 179 are lost. Dots stand for 158 of them and are not traced from the metal. Holes, cracks and saw cuts
+          follow the X-rays taken after treatment. The columns stand one below the other here on a single sheet; on the scroll they run side by side. The cut segments of
           columns I, XI and XII are drawn closed up, and worn outer edges are filled in. The copper is a modern illustration.
           Readings adapted from Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, ETCBC DSS 2.0.1,
           CC BY-NC 4.0. Where one word ends and the next begins is approximate.

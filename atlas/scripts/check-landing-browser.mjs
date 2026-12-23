@@ -8,9 +8,9 @@ const {chromium}=require(process.env.ATLAS_PLAYWRIGHT_MODULE||'playwright-core')
 const origin=process.env.ATLAS_TEST_ORIGIN||'http://127.0.0.1:5173/CopperScroll/atlas-site/';
 const app=name=>readFileSync(new URL('../app/'+name,import.meta.url),'utf8');
 // The layout decides where a word stands. Node reads its JSON import only with an attribute.
-const {layout:place}=await import('data:text/javascript,'+encodeURIComponent(
+const {layout:place,missing}=await import('data:text/javascript,'+encodeURIComponent(
   app('atlas-landing-metal.js').replace(/^import letters from .*$/m,()=>'const letters='+app('atlas-letters.json')+';')));
-const {lines,tokens}=landingText(JSON.parse(app('atlas-text.json')));
+const {lines,tokens}=landingText(JSON.parse(app('atlas-text.json')),missing);
 // The middle of the first word, in window pixels.
 const firstWord=(width,height,roll)=>{
   const view=place(lines,{width,height,roll}),word=view.targets[0],scale=width/view.W;

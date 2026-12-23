@@ -18,15 +18,9 @@ const BAND=96;
 
 const widest=Math.max(...letters.map(c=>c.box[2]-c.box[0]));
 
-// The words that have a dotted letter, counted through the whole scroll.
-export const dotted=new Set();
-{
-  let first=0;
-  for(const {lines,lost} of letters)for(const {line,words} of lines){
-    for(const [l,word] of lost)if(l===line)dotted.add(first+word);
-    first+=words.length;
-  }
-}
+// Letters lost from the metal: the column, line and word, and their places in the word.
+export const missing=new Map(letters.flatMap(({column,missing})=>
+  missing.map(([line,word,places])=>[[column,line,word].join(' '),places])));
 
 export function layout(lines,viewport){
   const phone=viewport.phone??(viewport.width<700&&viewport.width<viewport.height*1.15);

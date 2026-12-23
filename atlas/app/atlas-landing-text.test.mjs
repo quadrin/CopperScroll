@@ -4,11 +4,11 @@ import test from 'node:test';
 import {landingText} from './atlas-landing-text.ts';
 
 const edition=JSON.parse(readFileSync(new URL('./atlas-text.json',import.meta.url),'utf8'));
-const {lines,tokens}=landingText(edition);
 const app=name=>readFileSync(new URL('./'+name,import.meta.url),'utf8');
 // Node reads the layout's JSON import only with an attribute.
-const {layout,reach}=await import('data:text/javascript,'+encodeURIComponent(
+const {layout,missing,reach}=await import('data:text/javascript,'+encodeURIComponent(
   app('atlas-landing-metal.js').replace(/^import letters from .*$/m,()=>'const letters='+app('atlas-letters.json')+';')));
+const {lines,tokens}=landingText(edition,missing);
 
 test('The illustration has every line once in column order, with matching word targets',()=>{
   assert.equal(lines.length,181);
@@ -77,8 +77,16 @@ test('Every word of the edition, and every mark on the sheet, can be opened',()=
   const original=(ref,label)=>tokens.find(t=>t.ref===ref&&t.label===label).letters.map(([part])=>part).join('');
   assert.equal(original('I 1','בחרובא'),'בחרובא');
   assert.equal(original('I 3','{ארוה}'),'{ארוה}');
-  assert.equal(tokens.find(t=>t.ref==='VI 1').letters.map(([part])=>part).join(''),'[ב]מערת');
+  assert.equal(tokens.find(t=>t.ref==='VI 1').letters.map(([part])=>part).join(''),'[במ]ערת');
   assert.equal(original('II 2','41'),'');
+  // Letters lost from the metal stand in brackets, never in two pairs.
+  assert.equal(original('I 3','ארבעין'),'ארב[ע]ין');
+  assert.equal(original('IV 1','\u2002חלת'),'[כחלת]');
+  assert.equal([...missing.values()].flat().length,178);
+  for(const t of tokens){
+    const plain=t.letters.map(([part])=>part).join('');
+    assert.doesNotMatch(plain,/\]\[|\[[^\]]*[\[⟨{]/u,t.ref);
+  }
   assert(tokens.every(t=>t.letters.length||/^\d+$/.test(t.label)));
 });
 

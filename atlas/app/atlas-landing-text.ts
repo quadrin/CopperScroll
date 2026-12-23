@@ -6,7 +6,8 @@ import type {Line, TextData, Word} from './atlas-text';
 
 type Sentence={text:string;start:number;end:number};
 // `shown` holds the letters read on the metal. `label` names the word in speech and in copies.
-// `letters` is the word as the edition prints it, part by part with the kind of each. A number has none.
+// `letters` is the word as the edition prints it, with lost letters in brackets, part by part
+// with the kind of each. A number has none.
 export type LandingWord={gloss:string;quoted:boolean;ref:string;entry:string;shown:string;label:string;letters:[string,string][];index:number;sentence:Sentence|null};
 
 function inscription({h,n}:Word){
@@ -29,10 +30,21 @@ const editorial:Record<string,string>={
   c:'supplied or corrected by the editor',
   x:'struck out by the editor as an engraver’s error'
 };
-const letters=({h}:Word)=>h.map(([part,kind]):[string,string]=>{
-  const [open,close]=wraps[kind]??['',''];
-  return [open+part+close,kind];
-});
+// Letters lost from the metal stand in the same brackets as those the editors restore,
+// and share a pair with their neighbours. `lost` gives their places in the word.
+function letters({h}:Word,lost:number[]=[]){
+  const parts:[string,string][]=[];
+  let place=0;
+  for(const [text,kind] of h)for(const [i,sign] of [...text].entries()){
+    const as=lost.includes(place++)&&!wraps[kind]?'r':kind,last=parts.at(-1);
+    if(last?.[1]===as&&(i||as==='r'))last[0]+=sign;
+    else parts.push([sign,as]);
+  }
+  return parts.map(([part,kind]):[string,string]=>{
+    const [open,close]=wraps[kind]??['',''];
+    return [open+part+close,kind];
+  });
+}
 const whole=({h}:Word)=>h.length>0&&h.every(([,kind])=>kind===h[0][1])?h[0][1]:'';
 function label(word:Word){
   const shown=inscription(word);
@@ -103,7 +115,7 @@ const opening=new Map([
 
 // Entry order differs from manuscript order. A shared line such as I 6
 // appears twice, with the complete wording in each entry.
-export function landingText({entries,gloss:glossary}:TextData){
+export function landingText({entries,gloss:glossary}:TextData,missing=new Map<string,number[]>()){
   const unique=new Map<string,Line & {column:number;line:number}>();
   const owners=new Map<string,string[]>();
   for(const [id,entry] of Object.entries(entries))for(const line of entry)owners.set(line.ref,[...owners.get(line.ref)??[],id]);
@@ -127,11 +139,11 @@ export function landingText({entries,gloss:glossary}:TextData){
     ))throw Error('Unverified sentence break at '+ref);
     for(const [part,fragment] of pieces.entries()){
       const start=part?split[0]:0,end=split&&!part?split[0]:line.w.length;
-      for(const word of line.w.slice(start,end)){
+      for(const [i,word] of line.w.slice(start,end).entries()){
         const shown=inscription(word);
         // Two entries can share a line. The next one starts with its second sentence.
         const entry=owners.get(ref)!;
-        const token:LandingWord={gloss:meaning(word,glossary),quoted:false,ref,entry:entry[part]??entry[0],shown,label:label(word),letters:letters(word),index:tokens.length,sentence:null};
+        const token:LandingWord={gloss:meaning(word,glossary),quoted:false,ref,entry:entry[part]??entry[0],shown,label:label(word),letters:letters(word,missing.get([line.column,line.line,start+i].join(' '))),index:tokens.length,sentence:null};
         tokens.push(token);
         // The terminal Greek groups are not translated by the edition.
         if(!word.greek)members.push(token);
