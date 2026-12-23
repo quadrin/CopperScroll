@@ -1,4 +1,5 @@
 import {warmAtlasMap} from './atlas-map-runtime';
+import {onSound,setSound,soundChoice,soundOn} from './atlas-sound-setting.js';
 
 // Native links and the router own navigation. The cue never gates the route.
 function section(hash) {
@@ -28,21 +29,19 @@ export function installPageTurns() {
   progress.append(paper, label);
   document.body.append(progress);
 
-  // Restore the page-sound setting from the original Atlas. Use the user's
-  // activation to unlock audio, but play only when the page is actually ready.
-  const key = 'atlas-paper-sound';
-  let preference, audio, playing, generation = 0;
-  try { preference = localStorage.getItem(key); } catch {}
-  const audible = () => preference === 'on' || (preference !== 'off' && !reduced.matches);
+  // Use the user's activation to unlock audio, but play only when the page is
+  // actually ready. Reduced motion has no page turn, so its rustle needs a choice.
+  let audio, playing, generation = 0;
+  const audible = () => soundOn() && (soundChoice() === 'on' || !reduced.matches);
   const control = document.createElement('button');
   const state = document.createElement('span');
   control.type = 'button';
   control.id = 'paper-sound';
-  control.setAttribute('aria-label', 'Page sound');
-  control.append('Page sound', state);
+  control.setAttribute('aria-label', 'Sound');
+  control.append('Sound', state);
   function updateControl() {
-    state.textContent = audible() ? 'On' : 'Off';
-    control.setAttribute('aria-pressed', String(audible()));
+    state.textContent = soundOn() ? 'On' : 'Off';
+    control.setAttribute('aria-pressed', String(soundOn()));
   }
   updateControl();
   // The router can replace the entire header. Reuse one control across menus.
@@ -53,11 +52,8 @@ export function installPageTurns() {
       if (list && control.parentNode !== list) list.append(control);
     }
   }, {capture:true});
-  listen(control, 'click', () => {
-    preference = audible() ? 'off' : 'on';
-    try { localStorage.setItem(key, preference); } catch {}
-    updateControl();
-  });
+  listen(control, 'click', () => setSound(!soundOn()));
+  const unfollow = onSound(on => { updateControl(); if (!on) silence(); });
   function prepareAudio() {
     if (!audible()) return;
     try {
@@ -211,7 +207,7 @@ export function installPageTurns() {
   for (const type of ['animationend', 'animationcancel']) {
     listen(root, type, e => {if (e.target === root && e.animationName === 'turn-sheet') stopTurn()});
   }
-  listen(reduced, 'change', () => { updateControl(); if (reduced.matches) interrupt(); });
+  listen(reduced, 'change', () => { if (reduced.matches) interrupt(); });
   listen(window, 'pagehide', () => {finish(); interrupt()});
   // Requests from the 3D view, Walk and Retry get feedback without a page turn.
   const mapObserver = new MutationObserver(() => {
@@ -228,6 +224,7 @@ export function installPageTurns() {
     stopTurn();
     mapObserver.disconnect();
     events.abort();
+    unfollow();
     silence();
     control.remove();
     if (audio) audio.close().catch(() => {});
