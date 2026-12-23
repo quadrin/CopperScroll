@@ -36,10 +36,9 @@ export function layout(lines,viewport){
     columns.push({column:source.column,y:top});
     const of=new Map();
     for(const {line,words} of source.lines){
-      const shown=lines.find(l=>l.column===source.column&&l.line===line).words;
-      words.forEach(([l,r,yl,yr,readable],i)=>{
-        if(!readable)return;
-        const t={index:targets.length,shown:shown[i],column:source.column,line,
+      const {labels}=lines.find(l=>l.column===source.column&&l.line===line);
+      words.forEach(([l,r,yl,yr],i)=>{
+        const t={index:targets.length,shown:labels[i],column:source.column,line,
           left:across(l),right:across(r),y:down((yr+yl)/2),yl:down(yl),yr:down(yr),ink:[]};
         of.set(line+' '+i,t.index);targets.push(t);
       });
@@ -52,6 +51,12 @@ export function layout(lines,viewport){
       }
       const word=of.get(line+' '+word_)??-1;
       if(word>=0)targets[word].ink.push(points);
+      else{
+        // A mark no one has read opens the word beside it, but does not light with it.
+        const x=points[0],beside=targets.filter(t=>t.column===source.column&&t.line===line);
+        const gap=t=>Math.max(0,t.left-x,x-t.right);
+        beside.sort((a,b)=>gap(a)-gap(b))[0]?.ink.push(points);
+      }
       strokes.push({points,low,high,force:[.84,.95,1.06,1.17][(p[0]*7+p[1]*13)%4],word});
     }
     for(const p of source.holes){
@@ -64,9 +69,15 @@ export function layout(lines,viewport){
       const ys=points.filter((_,i)=>i%2);
       cracks.push({points,low:Math.min(...ys),high:Math.max(...ys)});
     }
+    for(const t of targets)if(t.column===source.column){
+      const xs=t.ink.flatMap(p=>[...p].filter((_,i)=>i%2===0));
+      t.from=Math.min(t.left,...xs);t.to=Math.max(t.right,...xs);
+    }
     top=down(y1)+gap;
   }
-  const length=Math.max(H,top+(phone?70:50));
+  // On a phone the reading and the label rest on the bottom edge. Leave room
+  // to bring the last lines above them.
+  const length=Math.max(H,top+(phone?250:50));
   strokes.sort((a,b)=>a.low-b.low);
   return {W,H,targets,columns,strokes,holes,cracks,right,limit,first,phone,k,
     band:BAND,pitch:113*k,reach:46*k,stroke:GROOVE*k,crack:CRACK*k,length};

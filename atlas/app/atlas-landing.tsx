@@ -192,7 +192,7 @@ export default function AtlasLanding({entry='21'}:{entry?:string}){
       Shift and Enter translate its sentence. Shift and an arrow select several words. The copy shortcut copies the Hebrew that is lit.
       Escape closes the translation.</p>
     <p className="sr-only" role="status">{copied?'Copied.':spoken&&<>
-      <span lang="he" dir="rtl">{tokens.slice(spoken.start,spoken.end+1).map(t=>t.shown).join(' ')}</span>
+      <span lang="he" dir="rtl">{tokens.slice(spoken.start,spoken.end+1).map(t=>t.label).join(' ')}</span>
       {spoken.english&&<>: <English text={spoken.english} quoted={spoken.quoted}/></>} {place(spoken.token.ref)}.
     </>}</p>
   </div>;
