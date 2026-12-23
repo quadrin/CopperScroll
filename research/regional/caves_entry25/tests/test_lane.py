@@ -19,7 +19,7 @@ from pathlib import Path
 LANE = Path(__file__).resolve().parents[1]
 REPO = LANE.parents[2]
 PLAN_SHA = "b6bc2cd9fa22df86d4ac8d0c5c723384a17f7c4670c848ac1039a711e6a77193"
-FREEZE_COMMIT = "2ff6e5acde5caaea47917dc0fb4269dfc8173609"
+FREEZE_COMMIT = "255e97014a3c5e814251e060aa961683941516f4"
 RULES = REPO / "research/preregistration/entry25_iv17_rules"
 
 
