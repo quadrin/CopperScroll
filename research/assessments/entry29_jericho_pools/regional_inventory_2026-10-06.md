@@ -114,11 +114,11 @@ Existing source-native extracts were read before considering any public lookup. 
 
 | Original source | Native pages/figures reinspected | Existing asset |
 | --- | --- | --- |
-| NETZER2001 | 63,64,67,69 / Ills.92-95 | [NETZER2001 pp.63,64,67,69](../../assets/plans/netzer2001-area-ac/area-ac-and-plan-access-context.pdf) |
-| MESHEL_AMIT1989 | 233,234 / Figs.5-9 | [MESHEL_AMIT1989 pp.233,234](../../assets/plans/aqueducts1989/jericho-cypros-original-pages.pdf) |
-| NETZER1989 | 273,277,278,279,280,281 / Figs.1/9-14, n.19 p. 281 | [NETZER1989 pp.273,277,278,279,280,281](../../assets/plans/aqueducts1989/jericho-cypros-original-pages.pdf) |
-| AMIT1989_DOQ | 223,224,225,226,227,228 / Figs.1-7, dimensions table p. 227 | [AMIT1989_DOQ pp.223,224,225,226,227,228](../../assets/plans/aqueducts1989/amit-doq-pp223-228.pdf) |
-| NETZER2006 | 206,207 | [NETZER2006 pp.206,207](../../assets/plans/netzer2006-doq/netzer2006-doq-pp206-207-cypros-p209-bibliography-p417.pdf) |
+| NETZER2001 | 63,64,67,69 / Ills.92-95 | [NETZER2001 pp.63,64,67,69](../../assets/plans/netzer2001-area-ac/README.md) |
+| MESHEL_AMIT1989 | 233,234 / Figs.5-9 | [MESHEL_AMIT1989 pp.233,234](../../assets/plans/aqueducts1989/README.md) |
+| NETZER1989 | 273,277,278,279,280,281 / Figs.1/9-14, n.19 p. 281 | [NETZER1989 pp.273,277,278,279,280,281](../../assets/plans/aqueducts1989/README.md) |
+| AMIT1989_DOQ | 223,224,225,226,227,228 / Figs.1-7, dimensions table p. 227 | [AMIT1989_DOQ pp.223,224,225,226,227,228](../../assets/plans/aqueducts1989/README.md) |
+| NETZER2006 | 206,207 | [NETZER2006 pp.206,207](../../assets/plans/netzer2006-doq/README.md) |
 | SWP1883 | 192,229 / Deir el-Kelt plan p. 192 is separate from Birket Musa paragraph | [SWP1883 pp.192,229](../../assets/plans/swp1883-jericho-waterworks/swp1883-jericho-pp176-192-228-229.pdf) |
 
 The committed extract hashes match their adjacent manifests. Other facts/citations inherit the normalization's specific prior inspection notes. Original source pages and summaries remain distinguishable. All cited observations were already exposed; no holdout or independent campaign is introduced. No new public lookup, source image, geometry or geographic coordinate was created. Plans 14/15/23 and prior broad hunts remain parked.
