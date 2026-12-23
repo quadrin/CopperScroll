@@ -128,7 +128,20 @@
   .copper-credit p{columns:2;column-gap:28px;padding-bottom:8px}
 }
 
+/* The sound key keeps to the other bottom corner. */
+.copper-sound{
+  position:fixed;z-index:7;right:0;bottom:var(--dock,0px);
+  display:flex;align-items:center;gap:.55em;min-height:36px;padding:4px 14px 4px 12px;
+  border:0;border-radius:var(--corner) 0 0 0;
+  background:#0f2923e8;color:var(--on-patina);cursor:pointer;
+  font:inherit;font-size:var(--t-note);line-height:1.5;
+}
+.copper-sound[aria-pressed=true]{color:var(--lamp)}
+@media(hover:hover){.copper-sound:hover{color:var(--lamp)}}
+.copper-sound:focus-visible{outline:2px solid var(--lamp);outline-offset:-4px}
+
 @media(pointer:coarse){
+  .copper-sound{min-height:44px;min-width:44px;justify-content:center}
   .copper-columns button{height:min(44px,(100svh - var(--nav-h) - var(--dock,0px) - 74px)/12)}
   .translation-actions :is(a,button){min-height:44px}
   .translation-actions .dismiss{min-width:44px}
@@ -142,6 +155,10 @@
     padding:14px 10px calc(4px + env(safe-area-inset-bottom)) 20px;border-radius:0;
     box-shadow:0 -1px 0 #1a0a0440,0 -14px 34px #1a0a0466;
   }
+  /* The label needs the width, so the key shows its mark alone. */
+  .copper-sound{padding:0 12px}
+  .copper-sound span{display:none}
+  .manuscript:has(.translation.complete) .copper-sound{visibility:hidden}
   /* A phone has no margin to spare, so the label shows at both ends of the scroll. */
   .copper-credit{transition:opacity .2s,visibility .2s}
   /* An open sentence needs the height. The label returns when it closes. */
@@ -152,6 +169,7 @@
   .copper-columns{top:calc(50svh + var(--nav-h)/2);max-height:none;grid-auto-flow:column;grid-template-rows:repeat(6,auto)}
   .copper-columns button{width:44px;height:min(44px,(100svh - var(--nav-h) - 60px)/6)}
   .copper-credit{left:88px;border-radius:var(--corner) var(--corner) 0 0}
+  .manuscript:has(.translation:is([data-at=beside],[data-at=edge])) .copper-sound{visibility:hidden}
   /* No height for both: the label returns when the reading closes. */
   .manuscript:has(.translation:is([data-at=beside],[data-at=edge])) .copper-credit:not([open]){visibility:hidden}
 }

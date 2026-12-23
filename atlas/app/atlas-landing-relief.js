@@ -264,6 +264,7 @@ export function mountCopperPlate(canvas,lines,on){
     if(ignoreClick||!view){ignoreClick=false;return;}
     const word=hit(e.clientX,e.clientY);
     if(!word){close();return;}
+    on.struck();
     choose(word.index,e.detail>1&&active?.index===word.index?'sentence':'word');
   }
   function leave(){pointer=null;touch=null;refresh();}
@@ -302,6 +303,7 @@ export function mountCopperPlate(canvas,lines,on){
     if(e.key==='Enter'||e.key===' '){
       const y=height(view.targets[focus]);
       if(y<view.top||y>foot()){window.scrollBy({top:y-foot()*.45,behavior:'instant'});settle();}
+      if(!e.repeat)on.struck();
       choose(focus,e.shiftKey?'sentence':'word');return;
     }
     const anchor=active?.anchor??from??focus;
