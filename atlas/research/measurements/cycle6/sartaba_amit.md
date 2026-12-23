@@ -35,7 +35,7 @@ All supplied pages opened; no new access failure. Correction, cycle7: note2 cite
 Conservative accounting: +1 scoped original-author chapter target, +1 bounded discrepancy audit; +0 new cartographic intakes, decisive candidate tests, conditional candidate assessments or question closures. Reproduced1874PEF map and the1994 synthesis add no independent survey count. Archival extraction adds no research count. Integrator should deduplicate against its source ledger.
 
 
-Integrated archive: [complete Amit chapter and all seven figures](../../assets/plans/aqueducts1989/amit-sartaba-pp215-221.pdf), [provenance and figure inventory](../../assets/plans/aqueducts1989/amit-sartaba-intake.json). The discrepancy check partially resolves the 190 m synthesis against Amit’s 192 m; the 250 m later-survey extent remains open.
+Integrated archive: [complete Amit chapter and all seven figures](../../assets/plans/aqueducts1989/README.md), [provenance and figure inventory](../../assets/plans/aqueducts1989/amit-sartaba-intake.json). The discrepancy check partially resolves the 190 m synthesis against Amit’s 192 m; the 250 m later-survey extent remains open.
 
 
 [Reference correction and exact cited title](../cycle7/sartaba_reference.md).

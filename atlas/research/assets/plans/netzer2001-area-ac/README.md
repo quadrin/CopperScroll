@@ -1,8 +1,10 @@
 # Netzer2001: Area AC and original plan-access context
 
+> **Scans moved, 23 December 2026.** The scans and figures listed in this folder are kept in the project's private storage, not in this public repository. Old paths, hashes and storage keys: [scans_moved.csv](https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/scans_moved.csv). See [SCANS_MOVED.md](https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/SCANS_MOVED.md).
+
 Ehud Netzer, *Hasmonean and Herodian Palaces at Jericho: Final Reports of the1973–1987 Excavations*, Volume I: *Stratigraphy and Architecture*, IES/Hebrew University, Jerusalem2001, ISBN965-221-044-7. The reattached408-page scan matches the whole-source checksum in the earlier cycle14 archive; it is the same publication and excavation lineage.
 
-[Original34-page extract](area-ac-and-plan-access-context.pdf) retains source page objects, OCR, captions, orientation, scales and credits. [Manifest](figure_manifest.json) records source/asset hashes, exact mapping, figure inventory, access limits, exposure and prior user authorization for relevant figure archival. Copyright retained; no open licence inferred. All34 original/extract renders match at0.7× and all34 page texts match. No crop, overlay, tracing, reconstructed connection or geographic registration was added.
+Original34-page extract (`area-ac-and-plan-access-context.pdf`) retains source page objects, OCR, captions, orientation, scales and credits. [Manifest](figure_manifest.json) records source/asset hashes, exact mapping, figure inventory, access limits, exposure and prior user authorization for relevant figure archival. Copyright retained; no open licence inferred. All34 original/extract renders match at0.7× and all34 page texts match. No crop, overlay, tracing, reconstructed connection or geographic registration was added.
 
 | Extract pages | Original viewer pages | Retained context and inspection |
 | --- | --- | --- |
