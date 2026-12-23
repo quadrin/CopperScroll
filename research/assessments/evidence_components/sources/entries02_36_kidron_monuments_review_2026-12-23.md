@@ -1,6 +1,6 @@
 # Entries 2 and 36: the Kidron monuments rows, review of 23 December 2026
 
-**Decision, 23 December 2026 (04:49 UTC), owner's choice.** Entry 2: raise F from 1 to 2. Entry 36: lower D from 2 to 1, class C to E. Edit-log rows B537 and B538. Full test, with figure crops: [session note](https://drive.google.com/file/d/1NSZ7s7uCBpUtVO8Q8aS9LnechhJ3lreu/view).
+**Decision, 23 December 2026 (04:49 UTC), owner's choice.** Entry 2: raise F from 1 to 2. Entry 36: lower D from 2 to 1, class C to E. Edit-log rows B539 and B540. Full test, with figure crops: [session note](https://drive.google.com/file/d/1NSZ7s7uCBpUtVO8Q8aS9LnechhJ3lreu/view).
 
 | Row | R/P/F/D before | R/P/F/D after | Date class | Label |
 |---|---|---|---|---|
