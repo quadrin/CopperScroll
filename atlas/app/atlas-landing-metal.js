@@ -135,10 +135,11 @@ export function ghosts(pen,view,from,to,start=0,end=Infinity,width=view.dots){
   for(const s of view.lost)if(s.high>from-width&&s.low<to+width&&s.word>=start&&s.word<=end)path(pen,s.points);
   pen.stroke();pen.setLineDash([]);
 }
-// The letters of some words, and a soft patch around each.
-export function words(pen,view,start,end,width){
+// The letters of some words, and a soft patch around each. Given the lost
+// letters instead, it draws those as whole strokes.
+export function words(pen,view,start,end,width,marks=view.strokes){
   pen.lineCap=pen.lineJoin='round';pen.lineWidth=width;pen.beginPath();
-  for(const s of view.strokes)if(s.word>=start&&s.word<=end)path(pen,s.points);
+  for(const s of marks)if(s.word>=start&&s.word<=end)path(pen,s.points);
   pen.stroke();
 }
 export function patches(pen,view,start,end,grow=0){
