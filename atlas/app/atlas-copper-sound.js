@@ -1,5 +1,5 @@
-// The sound of the sheet: a soft chime of metal tines when a word is opened, and
-// softer when a key of the map is pressed (atlas-map-sound.js). The
+// The sound of the sheet: a soft chime of metal tines when a word is opened. The
+// map has its own recordings and plays them from here too (atlas-map-sound.js). The
 // clips are recordings (atlas-copper-sounds.json names the sources). Sound is on
 // until the reader turns it off, but a browser lets none out before the first
 // click, tap or key.
@@ -21,17 +21,21 @@ export function onset(samples){
 
 // `changed` hears of a turn of the switch, here or in the menu.
 export function mountCopperSound(clips,changed=()=>{},level=LEVEL){
-  const set=[];
-  let on=soundOn(),audio=null,gone=false,last=-1;
+  const sets={};
+  let on=soundOn(),audio=null,gone=false;
 
   // Clips are made ready beforehand, so that the first click already sounds.
   async function decode(){
     const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
     const context=new Offline(1,1,44100);
-    for(const clip of clips.taps){
-      const bytes=Uint8Array.from(atob(clip.mp3),letter=>letter.charCodeAt(0));
-      const buffer=await context.decodeAudioData(bytes.buffer);
-      set.push({buffer,from:onset(buffer.getChannelData(0))/buffer.sampleRate});
+    for(const [kind,list] of Object.entries(clips)){
+      if(!Array.isArray(list))continue;
+      const set=sets[kind]={clips:[],last:-1};
+      for(const clip of list){
+        const bytes=Uint8Array.from(atob(clip.mp3),letter=>letter.charCodeAt(0));
+        const buffer=await context.decodeAudioData(bytes.buffer);
+        set.clips.push({buffer,from:onset(buffer.getChannelData(0))/buffer.sampleRate});
+      }
     }
   }
   const ready=decode().catch(()=>{}); // Without audio the page works as before.
@@ -46,9 +50,10 @@ export function mountCopperSound(clips,changed=()=>{},level=LEVEL){
       return audio.state==='running'?Promise.resolve():audio.resume();
     }catch{return null;}
   }
-  function play(){
-    if(!set.length||!on||gone||document.hidden||audio?.state!=='running')return;
-    const {buffer,from}=set[last=pick(set.length,last)];
+  function play(kind){
+    const set=sets[kind];
+    if(!set?.clips.length||!on||gone||document.hidden||audio?.state!=='running')return;
+    const {buffer,from}=set.clips[set.last=pick(set.clips.length,set.last)];
     const source=audio.createBufferSource(),gain=audio.createGain();
     source.buffer=buffer;
     gain.gain.value=level*(.88+Math.random()*.12);
@@ -56,11 +61,11 @@ export function mountCopperSound(clips,changed=()=>{},level=LEVEL){
     source.onended=()=>{source.disconnect();gain.disconnect();};
     source.start(0,from);
   }
-  function strike(){
+  function strike(kind='taps'){
     const running=wake(),asked=performance.now();
     if(!running)return;
     // A tap that comes late no longer belongs to its click.
-    Promise.all([running,ready]).then(()=>{if(performance.now()-asked<400)play();}).catch(()=>{});
+    Promise.all([running,ready]).then(()=>{if(performance.now()-asked<400)play(kind);}).catch(()=>{});
   }
   function seen(){
     if(!audio)return;
