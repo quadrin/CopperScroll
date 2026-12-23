@@ -9,6 +9,7 @@ import {entryHash} from './atlas-navigation';
 import {landingText} from './atlas-landing-text';
 import {mountCopperPlate} from './atlas-landing-relief.js';
 import {mountCopperSound} from './atlas-copper-sound.js';
+import clips from './atlas-copper-sounds.json';
 import './atlas-landing.css';
 
 // The home route is lazy. Use the same complete edition as the Scroll route.
@@ -85,11 +86,11 @@ function Translation({reading,control,select,copied,onCopied}:{
   </div>;
 }
 
-// Off until the reader turns it on. The choice is kept for the next visit.
+// On until the reader turns it off. The choice is kept for the next visit.
 function SoundKey({sound}:{sound:RefObject<Sound|null>}){
-  const [on,setOn]=useState(false);
+  const [on,setOn]=useState(true);
   useEffect(()=>{
-    const made=mountCopperSound();
+    const made=mountCopperSound(clips);
     sound.current=made;setOn(made.on);
     return ()=>{made.dispose();sound.current=null;};
   },[sound]);
