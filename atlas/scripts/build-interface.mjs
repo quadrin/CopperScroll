@@ -191,7 +191,7 @@ files.set('app/shared-nav.js',`export {default as t,FIELD_NOTES as n,sectionRout
 const records='app/atlas-data.json.js',older='atlas-data-BvKWs1zx.js';
 const notes={
   'atlas-components-Cn4PPv7V.js':[[/(\(Site \d+), at \d{5} \d{5}\)/g,'$1)',1],[/(canyon-entrance grids) \d{4}\.\d{4} \/ \d{4}\.\d{4}/g,'$1',1],[/(prints the dam) at grid \d{4} \d{4}/g,'$1',1],
-    [/(site \d+|Kh\. Salhab) \(\d{4} \d{4}\)/g,'$1',6]],
+    [/(site \d+|Kh\. Salhab) \(\d{4} \d{4}\)/g,'$1',6],[/(Maghayir et-Tabaqa) \(\d{5}\/\d{5}\)/g,'$1',1]],
   'dist-DikcUaA4.js':[[/(Site \d+); Israel grid \d{4}\/\d{4}\./g,'$1.',1]],
   // The site record names a place once, and promises a look at the map only where there is one.
   'atlas-evidence-dossier-JrQE7nI3.js':[[/\(0,k\.jsx\)\(`p`,\{children:p\?\.subtitle\?\?t\?\.name\?\?/g,'(p?.subtitle??t?.name??0)!==(p?.name??t?.shortName)&&$&',1],
