@@ -1,7 +1,7 @@
 // The moving view of the sheet: what the lamp, the pointer, the keyboard and
 // the scroll do to it. Drawing the metal is atlas-copper.js.
 import {copperSheet} from './atlas-copper.js';
-import {cracks,gaps,ghosts,inscribe,inside,layout,LETTERS,reach,SCRIPTS,words} from './atlas-landing-metal.js';
+import {cracks,gaps,ghosts,inscribe,inside,layout,LETTERS,parted,reach,SCRIPTS,words} from './atlas-landing-metal.js';
 
 // Without WebGL the sheet is a still picture of the same metal (a background
 // in the stylesheet). Only the letters and the lamp are drawn over it.
@@ -32,7 +32,9 @@ function plainSheet(canvas){
       pen.globalAlpha=on;pen.strokeStyle='#ffcf8a';pen.shadowColor='#ff9d3c';pen.shadowBlur=14*k;
       words(pen,view,start,end,view.stroke);
       if(read)words(pen,view,start,end,view.stroke,view.lost);else ghosts(pen,view,from,to,start,end);
-      pen.shadowBlur=0;pen.globalAlpha=1;
+      pen.shadowBlur=0;
+      if(read)for(const letters of [view.filled,view.apart])parted(pen,view,start,end,()=>{pen.strokeStyle='#4a2210';},()=>{pen.strokeStyle='#ffcf8a';},letters);
+pen.globalAlpha=1;
     }
   }};
 }

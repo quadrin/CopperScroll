@@ -13,6 +13,8 @@ const GROOVE=8.8;
 const CRACK=2.6;
 // Letters lost from the metal are only dotted in, in a thinner line than a cut.
 const DOTS=4.7;
+// Metal left standing between two letters that meet, while their word is lit.
+const EDGE=2.1;
 // Height of the strips the renderer cuts, in sheet units.
 const BAND=96;
 
@@ -33,7 +35,7 @@ export function layout(lines,viewport){
   const first=(viewport.roll||0)/scale;
   // The columns follow one another on one sheet, a line apart.
   const gap=62*k;
-  const targets=[],columns=[],strokes=[],lost=[],holes=[],cracks=[];
+  const targets=[],columns=[],strokes=[],apart=[],lost=[],filled=[],holes=[],cracks=[];
   let top=first+(phone?34:46);
   for(const source of letters){
     const [,y0,x1,y1]=source.box;
@@ -57,7 +59,14 @@ export function layout(lines,viewport){
       }
       return {points,low,high};
     };
-    for(const [line,word_,p] of source.strokes){
+    // The strokes of a letter follow one another. Where two letters meet, the
+    // one that is cut across the other's end comes later.
+    let whose='';
+    const collect=(letters,id,stroke)=>{
+      if(id===whose)letters[letters.length-1].push(stroke);else letters.push([stroke]);
+      whose=id;
+    };
+    for(const [line,word_,p,letter] of source.strokes){
       const {points,low,high}=place(p);
       const word=of.get(line+' '+word_)??-1;
       if(word>=0)targets[word].ink.push(points);
@@ -67,13 +76,16 @@ export function layout(lines,viewport){
         const gap=t=>Math.max(0,t.left-x,x-t.right);
         beside.sort((a,b)=>gap(a)-gap(b))[0]?.ink.push(points);
       }
-      strokes.push({points,low,high,force:[.84,.95,1.06,1.17][(p[0]*7+p[1]*13)%4],word});
+      const stroke={points,low,high,force:[.84,.95,1.06,1.17][(p[0]*7+p[1]*13)%4],word};
+      strokes.push(stroke);
+      collect(apart,[line,word_,letter].join(' '),stroke);
     }
     // Not traced: shapes of the scroll's own clear letters, set where one is lost.
-    for(const [line,word_,p] of source.lost){
+    for(const [line,word_,p,letter] of source.lost){
       const mark=place(p),word=of.get(line+' '+word_);
       targets[word].ink.push(mark.points);
-      lost.push({...mark,word});
+      const stroke={...mark,force:1,word};
+      lost.push(stroke);collect(filled,['lost',line,word_,letter].join(' '),stroke);
     }
     for(const p of source.holes){
       const points=p.map((v,i)=>i%2?down(v/TRACE):across(v/TRACE));
@@ -95,8 +107,8 @@ export function layout(lines,viewport){
   // to bring the last lines above them.
   const length=Math.max(H,top+(phone?250:50));
   strokes.sort((a,b)=>a.low-b.low);
-  return {W,H,targets,columns,strokes,lost,holes,cracks,right,limit,first,phone,k,
-    band:BAND,pitch:113*k,reach:46*k,stroke:GROOVE*k,crack:CRACK*k,dots:Math.max(phone?1.55:1.9,DOTS*k),length};
+  return {W,H,targets,columns,strokes,apart,lost,filled,holes,cracks,right,limit,first,phone,k,
+    band:BAND,pitch:113*k,reach:46*k,stroke:GROOVE*k,crack:CRACK*k,edge:Math.max(1,EDGE*k),dots:Math.max(phone?1.55:1.9,DOTS*k),length};
 }
 
 function path(pen,points){
@@ -141,6 +153,18 @@ export function words(pen,view,start,end,width,marks=view.strokes){
   pen.lineCap=pen.lineJoin='round';pen.lineWidth=width;pen.beginPath();
   for(const s of marks)if(s.word>=start&&s.word<=end)path(pen,s.points);
   pen.stroke();
+}
+// The same letters one by one, each with a thin edge left around it, so that
+// letters cut into each other can be told apart. `rub` and `ink` set the pen.
+export function parted(pen,view,start,end,rub,ink,letters=view.apart){
+  pen.lineCap=pen.lineJoin='round';
+  for(const letter of letters){
+    if(!(letter[0].word>=start&&letter[0].word<=end))continue;
+    for(const [set,more] of [[rub,2*view.edge],[ink,0]]){
+      set();
+      for(const s of letter){pen.lineWidth=view.stroke*s.force+more;pen.beginPath();path(pen,s.points);pen.stroke();}
+    }
+  }
 }
 export function patches(pen,view,start,end,grow=0){
   const h=view.reach+grow;pen.beginPath();

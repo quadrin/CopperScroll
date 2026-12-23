@@ -12,7 +12,7 @@
 //
 // Positions are in sheet units with y pointing down.
 
-import {cracks,gaps,ghosts,inscribe,patches,words} from './atlas-landing-metal.js';
+import {cracks,gaps,ghosts,inscribe,parted,patches,words} from './atlas-landing-metal.js';
 
 export const GRAIN=512,BROAD=1024;
 
@@ -414,13 +414,18 @@ export function copperSheet(canvas,{preserve=false}={}){
     pen.setTransform(1,0,0,1,0,0);pen.globalCompositeOperation='source-over';
     pen.fillStyle='#000';pen.fillRect(0,0,w,tall);
     pen.setTransform(w/layout.W,0,0,ky,0,edge-from*ky);
-    pen.strokeStyle='#900';cracks(pen,layout,from-MARGIN,from+layout.band+MARGIN);
     pen.strokeStyle='#f00';inscribe(pen,layout,from-MARGIN,from+layout.band+MARGIN);
+    parted(pen,layout,...filled,()=>{pen.strokeStyle='#000';},()=>{pen.strokeStyle='#f00';});
+    pen.globalCompositeOperation='lighter';
+    pen.strokeStyle='#900';cracks(pen,layout,from-MARGIN,from+layout.band+MARGIN);
+    pen.globalCompositeOperation='source-over';
     pen.fillStyle='#0f0';gaps(pen,layout,from-MARGIN,from+layout.band+MARGIN);
     pen.globalCompositeOperation='lighter';
     pen.strokeStyle='#00f';
     for(const [start,end] of [[0,filled[0]-1],[filled[1]+1,Infinity]])ghosts(pen,layout,from-MARGIN,from+layout.band+MARGIN,start,end);
-    pen.strokeStyle='#f00';words(pen,layout,...filled,layout.stroke,layout.lost);
+    // A lost letter may stand over a hole, so only the cut gives way around it.
+    parted(pen,layout,...filled,()=>{pen.globalCompositeOperation='multiply';pen.strokeStyle='#0ff';},
+      ()=>{pen.globalCompositeOperation='lighter';pen.strokeStyle='#f00';},layout.filled);
     bind(3,raw);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,strip);
     gl.useProgram(cut.p);gl.uniform1i(cut.at('source'),3);
@@ -432,11 +437,11 @@ export function copperSheet(canvas,{preserve=false}={}){
     gl.uniform1f(cut.at('first'),0);gl.uniform2f(cut.at('axis'),0,step/tall);gl.uniform2f(cut.at('part'),edge/tall,h/tall);
     into(ring,0,slot*h,w,h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   }
-  // The lost letters of the words being read are cut like the rest, and go back
-  // to dots afterwards. Only the strips they stand on are cut again.
+  // The words being read are cut again: their lost letters like the rest, and
+  // letters that meet with an edge between them. Afterwards they go back.
   function fill(next){
     if(next[0]===filled[0]&&next[1]===filled[1])return;
-    for(const [start,end] of [filled,next])for(const s of layout.lost)if(s.word>=start&&s.word<=end){
+    for(const [start,end] of [filled,next])for(const s of [...layout.strokes,...layout.lost])if(s.word>=start&&s.word<=end){
       const last=Math.floor((s.high+MARGIN)/layout.band);
       for(let i=Math.floor((s.low-MARGIN)/layout.band);i<=last;i++)if(held[i%slots]===i)held[i%slots]=-1;
     }
