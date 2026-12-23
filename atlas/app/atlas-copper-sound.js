@@ -1,4 +1,4 @@
-// The sound of the sheet: a soft touch of metal when a word is opened. The
+// The sound of the sheet: a soft chime of metal tines when a word is opened. The
 // clips are recordings (atlas-copper-sounds.json names the sources). Sound is on
 // until the reader turns it off, but a browser lets none out before the first
 // click, tap or key.
