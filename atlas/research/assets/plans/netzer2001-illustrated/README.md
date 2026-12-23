@@ -1,8 +1,10 @@
 # Netzer illustrated book: Qarantal and Cypros figures
 
+> **Scans moved, 23 December 2026.** The scans and figures listed in this folder are kept in the project's private storage, not in this public repository. Old paths, hashes and storage keys: [scans_moved.csv](https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/scans_moved.csv). See [SCANS_MOVED.md](https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/SCANS_MOVED.md).
+
 Ehud Netzer, *The Palaces of the Hasmoneans and Herod the Great* (Israel Exploration Society, 2001), printed pp. 69–72 / supplied PDF pp. 73–76.
 
-[Original four-page content extract](netzer2001-illustrated-pp69-72.pdf) preserves the encountered figures and adjacent captions without cropping or rasterization:
+Original four-page content extract (`netzer2001-illustrated-pp69-72.pdf`) preserves the encountered figures and adjacent captions without cropping or rasterization:
 
 | Figure | Printed page | Identity and content |
 |---|---|---|

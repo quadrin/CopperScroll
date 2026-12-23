@@ -1,5 +1,7 @@
 # TIR general North: full-resolution archive
 
+> **Scans moved, 23 December 2026.** The scans and figures listed in this folder are kept in the project's private storage, not in this public repository. Old paths, hashes and storage keys: [scans_moved.csv](../../scans_moved.csv). See [SCANS_MOVED.md](../../SCANS_MOVED.md).
+
 Credit: **University of Michigan Library (Stephen S. Clark Library).**
 
 *Tabula Imperii Romani: Iudaea · Palaestina — NORTH*, 1993, printed scale 1:250,000. Editors Yoram Tsafrir and Leah Di Segni; Israel Roll credited for roads; Tsvika Tsuk for aqueducts. Israel Academy of Sciences and Humanities / Survey of Israel. User supplied the TIFF and authorized repository archiving; original copyrights remain, no open licence is asserted.
@@ -8,16 +10,16 @@ The reattached TIFF opens locally despite the inline error. Its SHA-256 matches 
 
 ## Viewable assets
 
-- [Complete North sheet](tir-north-overview.jpg): upright viewing derivative, 3,815 × 5,000 pixels.
-- [Qumran–Jericho region](tir-north-qumran-jericho.png).
-- [Jerusalem–Beth-Horon region](tir-north-jerusalem-beth-horon.png).
-- [Gerizim region](tir-north-gerizim.png).
-- [Wadi Qelt](tir-north-wadi-qelt.png).
-- [Achor / Noorath](tir-north-achor-noorath.png).
-- [Qumran detail](tir-north-qumran-detail.png).
-- [Hyrcania detail](tir-north-hyrcania-detail.png).
-- [Legend](tir-north-legend.png).
-- [Scale and publication credits](tir-north-scale-credits.png).
+- Complete North sheet (`tir-north-overview.jpg`): upright viewing derivative, 3,815 × 5,000 pixels.
+- Qumran–Jericho region (`tir-north-qumran-jericho.png`).
+- Jerusalem–Beth-Horon region (`tir-north-jerusalem-beth-horon.png`).
+- Gerizim region (`tir-north-gerizim.png`).
+- Wadi Qelt (`tir-north-wadi-qelt.png`).
+- Achor / Noorath (`tir-north-achor-noorath.png`).
+- Qumran detail (`tir-north-qumran-detail.png`).
+- Hyrcania detail (`tir-north-hyrcania-detail.png`).
+- Legend (`tir-north-legend.png`).
+- Scale and publication credits (`tir-north-scale-credits.png`).
 
 The nine PNGs preserve native source pixels, rotated 90 degrees counterclockwise. [Manifest](manifest.json) records exact unrotated crop bounds and hashes. These are regional source-map images, not surveyed feature footprints.
 
