@@ -13,7 +13,7 @@ name: Protected atlas
 on:
   push:
     branches: [main]
-    paths: ["atlas/**", "private-media/**", "images/previews/**", "tools/build_scroll_media.py", "research/assets/plans/djdIII1962/**", ".github/workflows/protected-atlas.yml"]
+    paths: ["atlas/**", "private-media/**", "tools/build_scroll_media.py", "research/assets/plans/djdIII1962/**", ".github/workflows/protected-atlas.yml"]
   workflow_dispatch:
 
 concurrency:

@@ -12,6 +12,6 @@ George J. Brooke and Philip R. Davies, eds., Copper Scroll Studies, T&T Clark In
 - [Fig. 6.7, Cypros bridge, p. 99](copper-pdfpage-116.png).
 - [Fig. 6.8, Doq aqueduct, p. 100](copper-pdfpage-117.png).
 
-[Imaging figures pp. 51–53](imaging-figures-pp51-53.pdf), from Marilyn J. Lundberg and Bruce Zuckerman’s imaging chapter: retains photographs, flattened/restored views and electronic tracing examples, Figs. 4.1–4.8. Processed views and electronic drawings must remain distinguished from untreated photographs. This archival intake does not assert a new manuscript reading.
+The three imaging-chapter pages (pp. 51–53, Marilyn J. Lundberg and Bruce Zuckerman, Figs. 4.1–4.8) are kept outside the repository. The [asset manifest](intake-2026-10-02.json) keeps their size and hashes.
 
 Full-page PNGs rendered at 1.5×. Figures are reference copies; no new calibrated measurements, candidate confidence or KPI increments. [Asset manifest](intake-2026-10-02.json).
