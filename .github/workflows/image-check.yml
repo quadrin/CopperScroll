@@ -1,0 +1,22 @@
+# Fails when an image that must stay out of the repository is tracked again.
+name: Image check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # Only the tree and tools/ are needed, so skip the large file contents.
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: tools
+          persist-credentials: false
+      - run: python3 -I tools/check_restricted_images.py
+      - run: python3 tools/test_check_restricted_images.py
