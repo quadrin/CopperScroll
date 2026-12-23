@@ -94,7 +94,7 @@ index = json.loads((atlas/'public/minecraft/index.json').read_text())
 sites = {k:v for k,v in index['sites'].items() if v['plan'] in models and
          (k.endswith('.bare') or k == 'siloam-receiver')}
 for item in sites.values():
-    asset('minecraft/'+item['file'])
+    if item['file']: asset('minecraft/'+item['file'])
 (public/'minecraft/index.json').write_text(json.dumps({'sites':sites, 'minecraft':index['minecraft']}))
 for place in places:
     if (atlas/'public/terrain'/f'{place}.json').exists():

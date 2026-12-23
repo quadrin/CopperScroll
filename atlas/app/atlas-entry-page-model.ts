@@ -141,7 +141,7 @@ export function entryPage(data: TextData, id: string, notesFor: (line: string, w
     const about = { note, opening: cut > 0 ? label.slice(0, cut) : label, asks: cut > 0 ? label.slice(cut + 2) : "", words: words.length <= 6 ? words : [] };
     for (const r of n.readings ?? []) {
       // Here the project speaks inside an editor's remark. Its words go under its own name.
-      const [, meaning = r.meaning, ours = ""] = /^(.*?),? but (this pass .*)$/s.exec(r.meaning) ?? [];
+      const [, meaning = r.meaning, ours = ""] = /^([^]*?),? but (this pass [^]*)$/.exec(r.meaning) ?? [];
       const secondHand = /\bvia\b|reported by|according to|\bcited (?:by|in)\b|\bquoted\b/i.test(`${r.who} ${r.ref}`);
       const remark = (name: string, work: string): Remark => ({ ...about, reading: r.reading, meaning, name, source: cite(work, r.ref), secondHand });
       const named = /reported by/.test(r.who) ? [] : EDITORS.filter(name => r.who.includes(name));

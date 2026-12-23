@@ -28,7 +28,8 @@ async function readTerrain(id:string):Promise<TerrainPatch|null>{
  }
  const response=await fetch((import.meta.env.BASE_URL??"/")+"terrain/"+id+".json");
  if(!response.ok)return null;
- const {place,lat,lon,size,extent,centreElevation,data}=await response.json();
+ const {place,lat,lon,size,extent,centreElevation,data}=await response.json() as
+   {place:string;lat:number;lon:number;size:number;extent:number;centreElevation:number;data:string};
  if(place!==id||!Number.isInteger(size)||size<2||!Number.isFinite(centreElevation)||
     !Number.isFinite(extent)||extent<=0||extent>span)return null;
  const raw=atob(data);
