@@ -8,7 +8,7 @@ import {cracks,gaps,ghosts,inscribe,inside,layout,LETTERS,parted,reach,SCRIPTS,w
 function plainSheet(canvas){
   const pen=canvas.getContext('2d');
   let view;
-  return {fit(next){view=next;},dispose(){},draw({down,lamp,word,glow,range,level}){
+  return {fit(next){view=next;},dispose(){},draw({down,lamp,word,glow,range,level:shown,filled=[]}){
     const k=canvas.width/view.W;
     pen.setTransform(k,0,0,k,0,0);
     pen.clearRect(0,0,view.W,view.H);
@@ -27,15 +27,23 @@ function plainSheet(canvas){
     pen.strokeStyle='rgba(43,20,10,.8)';ghosts(pen,view,from,to);
     pen.fillStyle='#120b07';gaps(pen,view,from,to);
     pen.strokeStyle='rgba(255,226,190,.6)';inside(pen,view,from,to,()=>ghosts(pen,view,from,to));
-    // The words being read have their lost letters filled in.
-    for(const [start,end,on,read] of [word&&[word.index,word.index,glow],range&&[...range,level,true]].filter(Boolean))if(on>0){
-      pen.globalAlpha=on;pen.strokeStyle='#ffcf8a';pen.shadowColor='#ff9d3c';pen.shadowBlur=14*k;
-      words(pen,view,start,end,view.stroke);
-      if(read)words(pen,view,start,end,view.stroke,view.lost);else ghosts(pen,view,from,to,start,end);
-      pen.shadowBlur=0;
-      if(read)for(const letters of [view.filled,view.apart])parted(pen,view,start,end,()=>{pen.strokeStyle='#4a2210';},()=>{pen.strokeStyle='#ffcf8a';},letters);
-pen.globalAlpha=1;
+    const lit=()=>{pen.strokeStyle='#ffcf8a';pen.shadowColor='#ff9d3c';pen.shadowBlur=14*k;};
+    for(const [start,end,on] of [word&&[word.index,word.index,glow],range&&[...range,shown]].filter(Boolean))if(on>0){
+      pen.globalAlpha=on;lit();
+      words(pen,view,start,end,view.stroke);ghosts(pen,view,from,to,start,end);
     }
+    // The words being read have their lost letters filled in.
+    for(const {start,end,level} of filled)if(level>0){
+      pen.globalAlpha=level;lit();
+      words(pen,view,start,end,view.stroke,view.lost);
+      pen.shadowBlur=0;
+      // Letters that were lit already stay as bright while the edges come and go.
+      const bright=Math.max(level,range&&range[0]===start&&range[1]===end?shown:0,word&&word.index>=start&&word.index<=end?glow:0);
+      for(const [letters,on] of [[view.filled,level],[view.apart,bright]])parted(pen,view,start,end,
+        ()=>{pen.globalAlpha=level;pen.strokeStyle='#4a2210';},()=>{pen.globalAlpha=on;pen.strokeStyle='#ffcf8a';},letters);
+    }
+    pen.shadowBlur=0;pen.globalAlpha=1;
+    return true;
   }};
 }
 
@@ -65,7 +73,10 @@ export function mountCopperPlate(canvas,lines,on){
   let patience=0,pointer=null,focus=-1,lx=.62,ly=.34,column=0,slow=0;
   let touch=null,gesture=null,ignoreClick=false,active=null,card=null,left;
   // The lit word fades in while the one before it fades out.
-  const light={word:null,glow:0,was:null,ember:0,range:null,level:0};
+  const light={word:null,glow:0,was:null,ember:0,range:null,level:0,filled:[]};
+  // Lost letters go from dots to strokes and back in this time, in milliseconds.
+  const MELT=340;
+  let cut=false;
 
   function resolution(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -86,6 +97,7 @@ export function mountCopperPlate(canvas,lines,on){
     scale=w/view.W;roll=top/scale;
     host.style.height=Math.ceil(view.length*scale)+'px';
     if(focus>=view.targets.length)focus=-1;
+    light.filled=[];
     resolution();
     if(place!=null)window.scrollTo({top:page(view.targets[place].y-view.pitch*.6)-top,behavior:'instant'});
     refresh();
@@ -103,7 +115,7 @@ export function mountCopperPlate(canvas,lines,on){
   function draw(time){
     animation=0;
     if(gone||lost||document.hidden||!view)return;
-    const still=motion.matches,dt=previous?Math.min(80,time-previous):16;
+    const still=motion.matches,dt=previous?Math.max(0,Math.min(80,time-previous)):16;
     previous=time;
     if(!still)elapsed+=dt;
     settle();
@@ -116,6 +128,10 @@ export function mountCopperPlate(canvas,lines,on){
     }
     if(active){
       light.range=[active.start,active.end];
+      if(!light.filled.some(f=>f.start===active.start&&f.end===active.end)){
+        light.filled=[...light.filled.filter(f=>f.level>0).slice(-3),{start:active.start,end:active.end,part:0,level:0}];
+        cut=false;dirty=true;
+      }
     }
     const ease=(value,goal,time_)=>{
       if(value===goal)return goal;
@@ -126,6 +142,18 @@ export function mountCopperPlate(canvas,lines,on){
     light.glow=ease(light.glow,word?1:0,75);
     light.ember=ease(light.ember,0,170);
     light.level=ease(light.level,active?1:0,active?90:170);
+
+    // Words keep their place in the list after they have gone back to dots, so
+    // that nothing has to be cut again until another word is opened.
+    let melting=false;
+    for(const f of light.filled){
+      const goal=active&&f.start===active.start&&f.end===active.end?1:0;
+      if(f.part===goal)continue;
+      melting=dirty=true;
+      if(goal&&!cut)continue;
+      f.part=still?goal:Math.max(0,Math.min(1,f.part+(goal?1:-1)*dt/MELT));
+      f.level=f.part*f.part*(3-2*f.part);
+    }
 
     // The lamp drifts over the sheet until a pointer takes hold of it.
     const aimX=pointer?pointer.x/view.width:.55+.25*Math.sin(elapsed/7500+.35);
@@ -141,7 +169,7 @@ export function mountCopperPlate(canvas,lines,on){
       if(time-painted<120&&pointer&&dt>34){
         if(++slow>18&&budget>9e5){slow=0;budget*=.66;resolution();}
       }else slow=Math.max(0,slow-.5);
-      renderer.draw({down:offset,lamp:[lx*view.W,ly*view.H],...light});
+      cut=renderer.draw({down:offset,lamp:[lx*view.W,ly*view.H],...light});
       if(!painted)canvas.dataset.ready='';
       painted=time;dirty=false;
       follow();
@@ -150,7 +178,7 @@ export function mountCopperPlate(canvas,lines,on){
       if(view.columns[at].column!==column){column=view.columns[at].column;on.column(column);}
       host.toggleAttribute('data-midway',offset*scale>40&&offset<view.length-view.H*1.2);
     }
-    if(!still||light.glow!==(word?1:0)||light.ember||light.level!==(active?1:0))animation=requestAnimationFrame(draw);
+    if(!still||melting||light.glow!==(word?1:0)||light.ember||light.level!==(active?1:0))animation=requestAnimationFrame(draw);
   }
   function refresh(){
     dirty=true;

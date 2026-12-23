@@ -157,16 +157,20 @@ void main(){
 const sheetShader=`
 precision highp float;
 varying vec2 uv;
-uniform sampler2D grain,broad,letters,light;
+uniform sampler2D grain,broad,letters,filled,light;
 uniform vec2 view,lamp,span;
 uniform float down,turn,roll,pitch,slots,worn,plain,bias;
 vec2 spin(vec2 p,vec2 a){return vec2(a.x*p.x-a.y*p.y,a.y*p.x+a.x*p.y);}
 vec2 back(vec2 p,vec2 a){return vec2(a.x*p.x+a.y*p.y,-a.y*p.x+a.x*p.y);}
 
+// How far the words being read have gone from dots to whole letters here.
+float melt=0.;
+// Strips live in a ring.
+vec2 ring(vec2 p){return vec2(p.x/span.x,fract(p.y/pitch/slots));}
 vec4 cut(vec2 p){
-  // Strips live in a ring.
-  float r=p.y/pitch;
-  return texture2D(letters,vec2(p.x/span.x,fract(r/slots)))*step(0.,r)*(1.-plain);
+  vec4 c=texture2D(letters,ring(p));
+  if(melt>0.)c=mix(c,texture2D(filled,ring(p)),melt);
+  return c*step(0.,p.y)*(1.-plain);
 }
 vec3 room(vec3 r){
   // A dim room: a tall opening above and to one side, a warm floor below.
@@ -179,6 +183,7 @@ void main(){
   vec2 at=uv*view,p=vec2(at.x,at.y+down);
   float onRoll=step(at.y,roll);
   float t=mix(-.74,.985,clamp(at.y/max(roll,.001),0.,1.)),bend=sqrt(1.-t*t);
+  if(onRoll<.5&&plain<.5)melt=texture2D(light,uv).b;
   if(onRoll>.5)p=vec2(at.x+371.,asin(t)*roll/1.725-turn);
 
   vec2 a1=vec2(.9205,.3907),a2=vec2(.8480,-.5299),a3=vec2(.9781,.2079);
@@ -290,17 +295,27 @@ void main(){
   }
   // Lost letters are dotted on, not cut: dark on the copper, pale over a hole.
   float bare=onRoll>.5?0.:1.-smoothstep(.1,.5,c.g);
-  float dots=bare*smoothstep(.05,.30,cut(p).a),edge=bare*smoothstep(.05,.30,cut(p-vec2(.7,1.1)).a)*(1.-dots);
+  // Halfway to whole letters both are there at half strength, so that the
+  // light never dips between them.
+  vec4 before=cut(p),after=before,deepest=c,whole=c;
+  if(melt>0.){
+    before=texture2D(letters,ring(p));after=texture2D(filled,ring(p));
+    deepest=texture2D(letters,ring(q));whole=texture2D(filled,ring(q));
+  }
+  float dots=(1.-smoothstep(.1,.5,deepest.g))*smoothstep(.05,.30,before.a),kept=(1.-smoothstep(.1,.5,whole.g))*smoothstep(.05,.30,after.a);
+  dots=onRoll>.5?0.:mix(dots,kept,melt);
+  float edge=bare*smoothstep(.05,.30,cut(p-vec2(.7,1.1)).a)*(1.-dots);
   color*=1.+edge*.7*(1.-lost);
   color=mix(color,mix(color*.07,vec3(.26,.21,.16),lost),dots*mix(.92,.75,lost));
   float on=onRoll>.5?0.:texture2D(light,uv).r;
   if(on>0.){
     // Light standing in the cut: hot at the bottom, amber up its walls, and the
     // edge left dark so the letters keep their shape on bright metal.
-    float core=smoothstep(.55,1.,c.b)*smoothstep(.75,1.,c.g);
+    vec2 pair=vec2(1.-melt,melt),g=vec2(deepest.g,whole.g),b=vec2(deepest.b,whole.b);
+    float lit=dot(pair,smoothstep(.45,.95,g)),core=dot(pair,smoothstep(.55,1.,b)*smoothstep(.75,1.,g));
     vec3 flame=mix(vec3(.60,.095,.007),vec3(2.6,1.08,.20),core)*(.72+.56*(1.-deep));
     color=mix(color,color*.22,on*smoothstep(.02,.35,c.g));
-    color+=on*(flame*smoothstep(.45,.95,c.g)+vec3(.42,.12,.02)*c.b*(1.-c.g)*.8+vec3(2.,.90,.20)*dots);
+    color+=on*(flame*lit+vec3(.42,.12,.02)*c.b*(1.-c.g)*.8+vec3(2.,.90,.20)*dots);
   }
   color=color*(1.+color*.10)/(1.+color*.62);
   color=pow(color,vec3(1./2.2));
@@ -386,8 +401,10 @@ export function copperSheet(canvas,{preserve=false}={}){
   const strip=document.createElement('canvas'),pen=strip.getContext('2d',{willReadFrequently:false});
   const spot=document.createElement('canvas'),brush=spot.getContext('2d'),spare=document.createElement('canvas'),soft=spare.getContext('2d');
   const glowing=texture(1,1);
-  let was='',filled=[0,-1];
-  let ring=texture(1,1),raw=null,half=null,slots=1,density=1,held=[],layout=null;
+  let was='';
+  // Two rings: the sheet as it is, and the strips with words being read, whose
+  // lost letters are whole there. The picture melts from one into the other.
+  let ring=texture(1,1),second=texture(1,1),raw=null,half=null,slots=1,density=1,held=[],ready=[],layout=null;
 
   // Strips are cut at close to screen resolution. The profile is soft, so they
   // never need to be sharper than this. Each is drawn with a margin, so that
@@ -395,36 +412,39 @@ export function copperSheet(canvas,{preserve=false}={}){
   const MARGIN=12;
   let tall=1;
   function fit(next,perUnit){
-    layout=next;held=[];was='';filled=[0,-1];
+    layout=next;held=[];ready=[];was='';
     density=Math.min(2.6,Math.max(1.5,perUnit));
     slots=Math.ceil(next.H/next.band)+3;
     const w=Math.round(next.W*density),h=Math.round(next.band*density);
     tall=h+2*Math.round(MARGIN*density);
     strip.width=w;strip.height=tall;
-    for(const t of [ring,raw,half])if(t){gl.deleteTexture(t);textures.splice(textures.indexOf(t),1);}
-    ring=texture(w,h*slots,{down:modern?gl.REPEAT:gl.CLAMP_TO_EDGE});raw=texture(w,tall);half=texture(w,tall);
+    for(const t of [ring,second,raw,half])if(t){gl.deleteTexture(t);textures.splice(textures.indexOf(t),1);}
+    ring=texture(w,h*slots,{down:modern?gl.REPEAT:gl.CLAMP_TO_EDGE});second=texture(w,h*slots,{down:modern?gl.REPEAT:gl.CLAMP_TO_EDGE});raw=texture(w,tall);half=texture(w,tall);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
     spot.width=spare.width=Math.round(next.W*.6);spot.height=spare.height=Math.round(next.H*.6);
   }
-  function engrave(index){
-    const slot=index%slots;
-    if(held[slot]===index)return;
-    held[slot]=index;
+  // Cut a strip. Given spans of words, cut it with their lost letters like the
+  // rest, and with an edge between letters that meet.
+  function engrave(index,spans=[]){
+    const slot=index%slots,done=spans.length?ready:held,name=[index,...spans].join(' ');
+    if(done[slot]===name)return false;
+    done[slot]=name;
     const w=strip.width,h=Math.round(layout.band*density),edge=(tall-h)/2,ky=h/layout.band,from=index*layout.band;
     pen.setTransform(1,0,0,1,0,0);pen.globalCompositeOperation='source-over';
     pen.fillStyle='#000';pen.fillRect(0,0,w,tall);
     pen.setTransform(w/layout.W,0,0,ky,0,edge-from*ky);
     pen.strokeStyle='#f00';inscribe(pen,layout,from-MARGIN,from+layout.band+MARGIN);
-    parted(pen,layout,...filled,()=>{pen.strokeStyle='#000';},()=>{pen.strokeStyle='#f00';});
+    for(const span of spans)parted(pen,layout,...span,()=>{pen.strokeStyle='#000';},()=>{pen.strokeStyle='#f00';});
     pen.globalCompositeOperation='lighter';
     pen.strokeStyle='#900';cracks(pen,layout,from-MARGIN,from+layout.band+MARGIN);
     pen.globalCompositeOperation='source-over';
     pen.fillStyle='#0f0';gaps(pen,layout,from-MARGIN,from+layout.band+MARGIN);
     pen.globalCompositeOperation='lighter';
     pen.strokeStyle='#00f';
-    for(const [start,end] of [[0,filled[0]-1],[filled[1]+1,Infinity]])ghosts(pen,layout,from-MARGIN,from+layout.band+MARGIN,start,end);
+    let next=0;
+    for(const [start,end] of [...spans,[Infinity,0]]){ghosts(pen,layout,from-MARGIN,from+layout.band+MARGIN,next,start-1);next=end+1;}
     // A lost letter may stand over a hole, so only the cut gives way around it.
-    parted(pen,layout,...filled,()=>{pen.globalCompositeOperation='multiply';pen.strokeStyle='#0ff';},
+    for(const span of spans)parted(pen,layout,...span,()=>{pen.globalCompositeOperation='multiply';pen.strokeStyle='#0ff';},
       ()=>{pen.globalCompositeOperation='lighter';pen.strokeStyle='#f00';},layout.filled);
     bind(3,raw);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,strip);
@@ -435,21 +455,37 @@ export function copperSheet(canvas,{preserve=false}={}){
     into(half,0,0,w,tall);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     bind(3,half);
     gl.uniform1f(cut.at('first'),0);gl.uniform2f(cut.at('axis'),0,step/tall);gl.uniform2f(cut.at('part'),edge/tall,h/tall);
-    into(ring,0,slot*h,w,h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    into(spans.length?second:ring,0,slot*h,w,h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    return true;
   }
-  // The words being read are cut again: their lost letters like the rest, and
-  // letters that meet with an edge between them. Afterwards they go back.
-  function fill(next){
-    if(next[0]===filled[0]&&next[1]===filled[1])return;
-    for(const [start,end] of [filled,next])for(const s of [...layout.strokes,...layout.lost])if(s.word>=start&&s.word<=end){
-      const last=Math.floor((s.high+MARGIN)/layout.band);
-      for(let i=Math.floor((s.low-MARGIN)/layout.band);i<=last;i++)if(held[i%slots]===i)held[i%slots]=-1;
+  // Have the strips in view ready for the words being read. Those that already
+  // show are cut at once, the others two in a frame, so that opening a long
+  // sentence does not hold the picture up. True when nothing is left to cut.
+  function prepare(first,last,filled){
+    const spans=[];
+    for(const {start,end} of [...filled].sort((a,b)=>a.start-b.start)){
+      const before=spans.at(-1);
+      if(before&&start<=before[1]+1)before[1]=Math.max(before[1],end);else spans.push([start,end]);
     }
-    filled=next;
+    const reach=(start,end)=>{
+      const words=layout.targets.slice(start,end+1);
+      return [Math.floor((Math.min(...words.map(t=>t.low))-MARGIN)/layout.band),Math.floor((Math.max(...words.map(t=>t.high))+MARGIN)/layout.band)];
+    };
+    const far=spans.map(([start,end])=>reach(start,end)),seen=filled.filter(f=>f.level>0).map(f=>reach(f.start,f.end));
+    let free=2;
+    for(let i=first;i<=last;i++){
+      const here=spans.filter((_,n)=>far[n][0]<=i&&far[n][1]>=i);
+      if(!here.length)continue;
+      const shows=seen.some(([a,b])=>a<=i&&b>=i);
+      if(!shows&&!free){if(ready[i%slots]!==[i,...here].join(' '))return false;continue;}
+      if(engrave(i,here)&&!shows)free--;
+    }
+    return true;
   }
-  // Which letters are lit: red follows their strokes, green is the calm around them.
-  function shine(down,spans){
-    const key=spans.length?JSON.stringify([down,spans]):'none';
+  // Which letters are lit: red follows their strokes, green is the calm around
+  // them. Blue is how far their lost letters have gone from dots to strokes.
+  function shine(down,spans,filled){
+    const key=spans.length||filled.length?JSON.stringify([down,spans,filled]):'none';
     if(key===was)return;
     was=key;
     const k=spot.width/layout.W;
@@ -459,33 +495,36 @@ export function copperSheet(canvas,{preserve=false}={}){
       soft.fillStyle='rgb(0 '+Math.round(v/6)+' 0)';
       for(let i=0;i<6;i++)patches(soft,layout,start,end,i*7);
       brush.strokeStyle='rgb('+v+' 0 0)';
-      words(brush,layout,start,end,layout.stroke*1.9);
-      if(start>=filled[0]&&end<=filled[1])words(brush,layout,start,end,layout.stroke*1.9,layout.lost);
-      else ghosts(brush,layout,-Infinity,Infinity,start,end,layout.dots*4);
+      words(brush,layout,start,end,layout.stroke*1.9,layout.marks);
+    }
+    for(const {start,end,level} of filled){
+      brush.strokeStyle='rgb(0 0 '+Math.round(255*level)+')';
+      words(brush,layout,start,end,layout.stroke*2.2,layout.marks);
     }
     brush.setTransform(1,0,0,1,0,0);brush.drawImage(spare,0,0);
     bind(4,glowing);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,spot);
   }
-  function draw({down=0,turn=0,roll=0,lamp,word=null,glow=0,was:was_=null,ember=0,range=null,level=0,worn=0,plain=0,view}){
-    const {W,H}=view||layout;
+  function draw({down=0,turn=0,roll=0,lamp,word=null,glow=0,was:was_=null,ember=0,range=null,level=0,filled=[],worn=0,plain=0,view}){
+    const {W,H}=view||layout;let done=true;
     if(layout&&!plain){
-      fill(range&&level>0?range:[0,-1]);
       const first=Math.max(0,Math.floor(down/layout.band)),last=Math.floor((down+H)/layout.band)+1;
       for(let i=first;i<=last;i++)engrave(i);
-      shine(down,[word&&[word.index,word.index,glow],was_&&[was_.index,was_.index,ember],range&&[range[0],range[1],level]].filter(x=>x&&x[2]>0));
+      done=prepare(first,last,filled);
+      shine(down,[word&&[word.index,word.index,glow],was_&&[was_.index,was_.index,ember],range&&[range[0],range[1],level]].filter(x=>x&&x[2]>0),filled.filter(f=>f.level>0));
     }
     into(null,0,0,canvas.width,canvas.height);
     gl.useProgram(sheet.p);
-    bind(0,grain);bind(1,broad);bind(2,ring);bind(4,glowing);
+    bind(0,grain);bind(1,broad);bind(2,ring);bind(4,glowing);bind(5,second);
     const u=sheet.at;
-    gl.uniform1i(u('grain'),0);gl.uniform1i(u('broad'),1);gl.uniform1i(u('letters'),2);gl.uniform1i(u('light'),4);
+    gl.uniform1i(u('grain'),0);gl.uniform1i(u('broad'),1);gl.uniform1i(u('letters'),2);gl.uniform1i(u('light'),4);gl.uniform1i(u('filled'),5);
     gl.uniform2f(u('view'),W,H);gl.uniform2f(u('lamp'),lamp[0],lamp[1]);
     gl.uniform2f(u('span'),layout?layout.W:1,1);
     gl.uniform1f(u('down'),down);gl.uniform1f(u('turn'),turn);gl.uniform1f(u('roll'),roll);
     gl.uniform1f(u('pitch'),layout?layout.band:1);gl.uniform1f(u('slots'),slots);
     gl.uniform1f(u('worn'),worn);gl.uniform1f(u('bias'),bias);gl.uniform1f(u('plain'),plain);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    return done;
   }
   return {fit,draw,gl,dispose(){
     for(const p of programs)gl.deleteProgram(p);

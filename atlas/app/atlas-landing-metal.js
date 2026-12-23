@@ -100,6 +100,8 @@ export function layout(lines,viewport){
     for(const t of targets)if(t.column===source.column){
       const xs=t.ink.flatMap(p=>[...p].filter((_,i)=>i%2===0));
       t.from=Math.min(t.left,...xs);t.to=Math.max(t.right,...xs);
+      const ys=t.ink.flatMap(p=>[...p].filter((_,i)=>i%2));
+      t.low=Math.min(t.y,...ys);t.high=Math.max(t.y,...ys);
     }
     top=down(y1)+gap;
   }
@@ -107,7 +109,7 @@ export function layout(lines,viewport){
   // to bring the last lines above them.
   const length=Math.max(H,top+(phone?250:50));
   strokes.sort((a,b)=>a.low-b.low);
-  return {W,H,targets,columns,strokes,apart,lost,filled,holes,cracks,right,limit,first,phone,k,
+  return {W,H,targets,columns,strokes,apart,lost,filled,marks:[...strokes,...lost],holes,cracks,right,limit,first,phone,k,
     band:BAND,pitch:113*k,reach:46*k,stroke:GROOVE*k,crack:CRACK*k,edge:Math.max(1,EDGE*k),dots:Math.max(phone?1.55:1.9,DOTS*k),length};
 }
 
