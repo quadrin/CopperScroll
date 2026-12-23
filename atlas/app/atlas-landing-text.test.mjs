@@ -73,6 +73,13 @@ test('Every word of the edition, and every mark on the sheet, can be opened',()=
   assert.equal(gloss('I 6','100'),'100');
   assert.equal(gloss('I 3','{ארוה}'),'Struck out by the editor as an engraver’s error');
   assert.equal(gloss('V 2','[האבן]'),'the · stone; lost here, restored by the editor');
+  // The reading shows the word as printed, with the editors' letters marked.
+  const original=(ref,label)=>tokens.find(t=>t.ref===ref&&t.label===label).letters.map(([part])=>part).join('');
+  assert.equal(original('I 1','בחרובא'),'בחרובא');
+  assert.equal(original('I 3','{ארוה}'),'{ארוה}');
+  assert.equal(tokens.find(t=>t.ref==='VI 1').letters.map(([part])=>part).join(''),'[ב]מערת');
+  assert.equal(original('II 2','41'),'');
+  assert(tokens.every(t=>t.letters.length||/^\d+$/.test(t.label)));
 });
 
 test('Editorial restorations and signs never reach the copper',()=>{

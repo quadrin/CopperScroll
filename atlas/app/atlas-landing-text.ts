@@ -6,7 +6,8 @@ import type {Line, TextData, Word} from './atlas-text';
 
 type Sentence={text:string;start:number;end:number};
 // `shown` holds the letters read on the metal. `label` names the word in speech and in copies.
-export type LandingWord={gloss:string;quoted:boolean;ref:string;entry:string;shown:string;label:string;index:number;sentence:Sentence|null};
+// `letters` is the word as the edition prints it, part by part with the kind of each. A number has none.
+export type LandingWord={gloss:string;quoted:boolean;ref:string;entry:string;shown:string;label:string;letters:[string,string][];index:number;sentence:Sentence|null};
 
 function inscription({h,n}:Word){
   // Leave a space for signs whose value alone is recorded. A facsimile of
@@ -22,12 +23,16 @@ function inscription({h,n}:Word){
 
 // A number is named by its value. A word the editors restore, supply or strike
 // out keeps the signs of the edition.
-const wraps:Record<string,[string,string]>={r:['[',']'],c:['⟨','⟩'],x:['{','}']};
+const wraps:Record<string,[string,string]>={r:['[',']'],c:['⟨','⟩'],x:['{','}'],d:['{{','}}']};
 const editorial:Record<string,string>={
   r:'lost here, restored by the editor',
   c:'supplied or corrected by the editor',
   x:'struck out by the editor as an engraver’s error'
 };
+const letters=({h}:Word)=>h.map(([part,kind]):[string,string]=>{
+  const [open,close]=wraps[kind]??['',''];
+  return [open+part+close,kind];
+});
 const whole=({h}:Word)=>h.length>0&&h.every(([,kind])=>kind===h[0][1])?h[0][1]:'';
 function label(word:Word){
   const shown=inscription(word);
@@ -126,7 +131,7 @@ export function landingText({entries,gloss:glossary}:TextData){
         const shown=inscription(word);
         // Two entries can share a line. The next one starts with its second sentence.
         const entry=owners.get(ref)!;
-        const token:LandingWord={gloss:meaning(word,glossary),quoted:false,ref,entry:entry[part]??entry[0],shown,label:label(word),index:tokens.length,sentence:null};
+        const token:LandingWord={gloss:meaning(word,glossary),quoted:false,ref,entry:entry[part]??entry[0],shown,label:label(word),letters:letters(word),index:tokens.length,sentence:null};
         tokens.push(token);
         // The terminal Greek groups are not translated by the edition.
         if(!word.greek)members.push(token);
