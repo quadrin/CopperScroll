@@ -27,10 +27,11 @@ function plainSheet(canvas){
     pen.strokeStyle='rgba(43,20,10,.8)';ghosts(pen,view,from,to);
     pen.fillStyle='#120b07';gaps(pen,view,from,to);
     pen.strokeStyle='rgba(255,226,190,.6)';inside(pen,view,from,to,()=>ghosts(pen,view,from,to));
-    for(const [start,end,on] of [word&&[word.index,word.index,glow],range&&[...range,level]].filter(Boolean))if(on>0){
+    // The words being read have their lost letters filled in.
+    for(const [start,end,on,read] of [word&&[word.index,word.index,glow],range&&[...range,level,true]].filter(Boolean))if(on>0){
       pen.globalAlpha=on;pen.strokeStyle='#ffcf8a';pen.shadowColor='#ff9d3c';pen.shadowBlur=14*k;
       words(pen,view,start,end,view.stroke);
-      ghosts(pen,view,from,to,start,end);
+      if(read)words(pen,view,start,end,view.stroke,view.lost);else ghosts(pen,view,from,to,start,end);
       pen.shadowBlur=0;pen.globalAlpha=1;
     }
   }};

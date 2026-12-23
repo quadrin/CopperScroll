@@ -386,7 +386,7 @@ export function copperSheet(canvas,{preserve=false}={}){
   const strip=document.createElement('canvas'),pen=strip.getContext('2d',{willReadFrequently:false});
   const spot=document.createElement('canvas'),brush=spot.getContext('2d'),spare=document.createElement('canvas'),soft=spare.getContext('2d');
   const glowing=texture(1,1);
-  let was='';
+  let was='',filled=[0,-1];
   let ring=texture(1,1),raw=null,half=null,slots=1,density=1,held=[],layout=null;
 
   // Strips are cut at close to screen resolution. The profile is soft, so they
@@ -395,7 +395,7 @@ export function copperSheet(canvas,{preserve=false}={}){
   const MARGIN=12;
   let tall=1;
   function fit(next,perUnit){
-    layout=next;held=[];was='';
+    layout=next;held=[];was='';filled=[0,-1];
     density=Math.min(2.6,Math.max(1.5,perUnit));
     slots=Math.ceil(next.H/next.band)+3;
     const w=Math.round(next.W*density),h=Math.round(next.band*density);
@@ -418,7 +418,9 @@ export function copperSheet(canvas,{preserve=false}={}){
     pen.strokeStyle='#f00';inscribe(pen,layout,from-MARGIN,from+layout.band+MARGIN);
     pen.fillStyle='#0f0';gaps(pen,layout,from-MARGIN,from+layout.band+MARGIN);
     pen.globalCompositeOperation='lighter';
-    pen.strokeStyle='#00f';ghosts(pen,layout,from-MARGIN,from+layout.band+MARGIN);
+    pen.strokeStyle='#00f';
+    for(const [start,end] of [[0,filled[0]-1],[filled[1]+1,Infinity]])ghosts(pen,layout,from-MARGIN,from+layout.band+MARGIN,start,end);
+    pen.strokeStyle='#f00';words(pen,layout,...filled,layout.stroke,layout.lost);
     bind(3,raw);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,strip);
     gl.useProgram(cut.p);gl.uniform1i(cut.at('source'),3);
@@ -429,6 +431,16 @@ export function copperSheet(canvas,{preserve=false}={}){
     bind(3,half);
     gl.uniform1f(cut.at('first'),0);gl.uniform2f(cut.at('axis'),0,step/tall);gl.uniform2f(cut.at('part'),edge/tall,h/tall);
     into(ring,0,slot*h,w,h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  // The lost letters of the words being read are cut like the rest, and go back
+  // to dots afterwards. Only the strips they stand on are cut again.
+  function fill(next){
+    if(next[0]===filled[0]&&next[1]===filled[1])return;
+    for(const [start,end] of [filled,next])for(const s of layout.lost)if(s.word>=start&&s.word<=end){
+      const last=Math.floor((s.high+MARGIN)/layout.band);
+      for(let i=Math.floor((s.low-MARGIN)/layout.band);i<=last;i++)if(held[i%slots]===i)held[i%slots]=-1;
+    }
+    filled=next;
   }
   // Which letters are lit: red follows their strokes, green is the calm around them.
   function shine(down,spans){
@@ -443,7 +455,8 @@ export function copperSheet(canvas,{preserve=false}={}){
       for(let i=0;i<6;i++)patches(soft,layout,start,end,i*7);
       brush.strokeStyle='rgb('+v+' 0 0)';
       words(brush,layout,start,end,layout.stroke*1.9);
-      ghosts(brush,layout,-Infinity,Infinity,start,end,layout.dots*4);
+      if(start>=filled[0]&&end<=filled[1])words(brush,layout,start,end,layout.stroke*1.9,layout.lost);
+      else ghosts(brush,layout,-Infinity,Infinity,start,end,layout.dots*4);
     }
     brush.setTransform(1,0,0,1,0,0);brush.drawImage(spare,0,0);
     bind(4,glowing);
@@ -452,6 +465,7 @@ export function copperSheet(canvas,{preserve=false}={}){
   function draw({down=0,turn=0,roll=0,lamp,word=null,glow=0,was:was_=null,ember=0,range=null,level=0,worn=0,plain=0,view}){
     const {W,H}=view||layout;
     if(layout&&!plain){
+      fill(range&&level>0?range:[0,-1]);
       const first=Math.max(0,Math.floor(down/layout.band)),last=Math.floor((down+H)/layout.band)+1;
       for(let i=first;i<=last;i++)engrave(i);
       shine(down,[word&&[word.index,word.index,glow],was_&&[was_.index,was_.index,ember],range&&[range[0],range[1],level]].filter(x=>x&&x[2]>0));
