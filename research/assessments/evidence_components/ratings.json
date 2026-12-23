@@ -2007,17 +2007,17 @@
    "עמק עכור"
   ],
   "R": {
-   "level": "u",
+   "level": 1,
    "limiting_word": "הכינין / הבינין / הבתין",
-   "basis": "The landmark word is read three ways: הכינין 'cavities' (Puech), הבינין 'tamarisks' (Milik), הבתין 'buildings' (Lefkovits). The plate check did not resolve it. Achor is engraved עכון: Puech corrects it to עכור, and Lefkovits keeps it as a dialect form. The text shown, הכיפין, matches no edition.",
+   "basis": "The landmark word is read three ways: הכינין 'cavities' (Puech), הבינין 'tamarisks' (Milik), הבתין 'buildings' (Lefkovits). The plate check did not resolve it. Achor is engraved עכון: Puech corrects it to עכור, and Lefkovits keeps it as a dialect form. The text shown, הכיפין, matches no edition. Checked on the plate and not resolved. Level 1, because the noun is disputed between three editors and עכון needs a correction or a dialect form.",
    "sources": [
     "text/readings.json e17-pair, e17-achor (Puech 2015 pp. 51–52 n. 201)",
     "tables/plate_check.csv line 7 (IV 6: not resolved)",
-    "research/text/plate_check.md line 148"
+    "research/text/plate_check.md line 148",
+    "research/assessments/evidence_components/sources/entry17_achor_pairs_review_2026-12-23.md"
    ],
    "previous_level": 1,
-   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
-   "provisional": true
+   "a1": "The plate check examined IV 6 and did not resolve the noun; Achor needs a corrected letter or a dialect form."
   },
   "P": {
    "level": "u",
@@ -2045,13 +2045,14 @@
   },
   "D": {
    "level": 2,
-   "basis": "F is 1, so D rates the site. V/49 was used for dwelling and storage from the 1st c. BCE to the First Revolt (Eisenberg p. 120). V/48 is said to be Second Temple, without evidence.",
+   "basis": "F is 1, so D rates the site. V/49 was used for dwelling and storage from the 1st c. BCE to the First Revolt (Eisenberg 2002, p. 120). V/48 has two non-indicative sherds (Aronshtam 2002, pp. 93–94), and its Second Temple date is asserted without a find. The pair is not dated.",
    "sources": [
     "research/sites/dok_achor_feature_tests.md line 29",
     "research/sites/entry17_cave_pair_review.md line 52",
-    "tables/phase5_archaeology_index.csv line 5"
+    "tables/phase5_archaeology_index.csv line 5",
+    "research/assessments/evidence_components/sources/entry17_achor_pairs_review_2026-12-23.md"
    ],
-   "date_class": "B"
+   "date_class": "C"
   },
   "U": {
    "value": "not unique",
@@ -2064,6 +2065,7 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
+   "R",
    "F"
   ],
   "decisive_next": "A new imaging source for IV 6 (kaf/bet/taw). The plate check did not resolve it (tables/plate_check.csv, IV 6); without a reading the cave-pair test applies to one branch only.",
@@ -2071,10 +2073,10 @@
    "The Text tab shows הכיפין 'domes(?)', which matches none of the three edition readings."
   ],
   "review": [
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F1 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F1 D2, weak.",
+   "23 Dec 2026 (owner's choice, 23 Dec 2026, 20:11 UTC): R u→1; D_class B→C, D 2 kept. Edit-log row B543."
   ],
   "open": [
-   "R",
    "P"
   ]
  },
@@ -2090,17 +2092,17 @@
    "עמק עכור"
   ],
   "R": {
-   "level": "u",
+   "level": 1,
    "limiting_word": "הכינין / הבינין / הבתין",
-   "basis": "The landmark word is read three ways: הכינין 'cavities' (Puech), הבינין 'tamarisks' (Milik), הבתין 'buildings' (Lefkovits). The plate check did not resolve it. Achor is engraved עכון: Puech corrects it to עכור, and Lefkovits keeps it as a dialect form. The text shown, הכיפין, matches no edition.",
+   "basis": "The landmark word is read three ways: הכינין 'cavities' (Puech), הבינין 'tamarisks' (Milik), הבתין 'buildings' (Lefkovits). The plate check did not resolve it. Achor is engraved עכון: Puech corrects it to עכור, and Lefkovits keeps it as a dialect form. The text shown, הכיפין, matches no edition. Checked on the plate and not resolved. Level 1, because the noun is disputed between three editors and עכון needs a correction or a dialect form.",
    "sources": [
     "text/readings.json e17-pair, e17-achor (Puech 2015 pp. 51–52 n. 201)",
     "tables/plate_check.csv line 7 (IV 6: not resolved)",
-    "research/text/plate_check.md line 148"
+    "research/text/plate_check.md line 148",
+    "research/assessments/evidence_components/sources/entry17_achor_pairs_review_2026-12-23.md"
    ],
    "previous_level": 1,
-   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
-   "provisional": true
+   "a1": "The plate check examined IV 6 and did not resolve the noun; Achor needs a corrected letter or a dialect form."
   },
   "P": {
    "level": "u",
@@ -2118,45 +2120,50 @@
   },
   "F": {
    "level": 1,
-   "basis": "Iron Age forts, a central ruin (Kh. es-Samra) and Iron Age irrigation works are reported. No paired feature of any reading is reported. Iron Age ruins could serve Lefkovits's 'buildings' only generically.",
+   "basis": "Under Puech's cavity reading only: twin parallel rock-cut cisterns at Maghayir et-Tabaqa (18612/12318), 14.8 and 13.6 m long, 6 m of rock between (Cross and Milik 1956, pp. 13–14; Patrich 1994, site 101). No measured plan. The stepped tunnels north of Hyrcania are a second pair, in a gorge above the plain. Neither pair serves the tamarisk or buildings reading. Level 1, not 2, because the match depends on one disputed letter.",
    "sources": [
     "tables/phase5_assessments.csv line 4 (Milik D3, D7; SWP p. 166; Eshel p. 103)",
-    "research/regional/asi_jerusalem/README.md 'buqeia' (109/7/91, Iron Age II)"
+    "research/regional/asi_jerusalem/README.md 'buqeia' (109/7/91, Iron Age II)",
+    "Cross and Milik 1956, BASOR 142, pp. 13–14 (Drive 1Wr1LYHu-G5LdUl6QUx06td6bRJDE94MD)",
+    "research/assessments/evidence_components/sources/entry17_achor_pairs_review_2026-12-23.md"
    ]
   },
   "D": {
    "level": "u",
-   "basis": "Phase 5 gives the period fit as 'earlier only'. The only Second Temple installation named, Hyrcania's northern aqueduct, runs west of the plateau, not in it. ASI shows no feature dated in the window within 1 km. Revised 17 Oct (U4): the Mar Saba map records Hellenistic and undivided Roman survey sherds at three ruins in the Buqeia (Sites 35, 91, 101; EN pp. 57, 117, 186-187). That is thin district evidence for the window: D 1. No pair of standing ruins is recorded.",
+   "basis": "The cisterns are tied to an Iron II fort (Cross and Milik 1956, p. 6). Roman and Byzantine sherds are listed for the survey entry that contains them, undivided (Patrich 1994, site 101). Survey sherds alone: D u.",
    "sources": [
     "tables/phase5_assessments.csv line 4 (period_fit: earlier only)",
     "research/regional/asi_jerusalem/README.md 'buqeia'",
-    "registration/patrich_mar_saba_map_extracted.md"
+    "registration/patrich_mar_saba_map_extracted.md",
+    "research/assessments/evidence_components/sources/entry17_achor_pairs_review_2026-12-23.md"
    ],
    "previous_level": 1,
    "a1": "The only window evidence is survey sherds.",
-   "date_class": "E"
+   "date_class": "C"
   },
   "U": {
-   "value": "untested",
-   "basis": "No comparison.",
+   "value": "not unique",
+   "basis": "The Hyrcania stepped tunnels are a second pair of cavities, and Patrich's sheet records several others.",
    "sources": [
-    "tables/phase5_assessments.csv line 4"
+    "tables/phase5_assessments.csv line 4",
+    "research/assessments/evidence_components/sources/entry17_achor_pairs_review_2026-12-23.md"
    ]
   },
   "weakest": 1,
-  "label": "open",
+  "label": "weak",
   "limited_by": [
+   "R",
    "F"
   ],
-  "decisive_next": "The IV 6 reading, which the plate check did not resolve (if 'buildings', a pair of standing ruins in the Buqeia with evidence of 1st-c. use); currently no dated feature in the plateau.",
+  "decisive_next": "The IV 6 letter, then the silt in the two cisterns and the depth of cover on the rock between them.",
   "flags": [
    "The atlas gives buqeia 'possible, medium', but the phase 5 check is low and the period fit is 'earlier only' (tables/phase5_assessments.csv line 4). The atlas period 'in use 1st c. BCE–70 CE (caves)' does not apply here."
   ],
   "review": [
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F1 D1, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F1 D1, weak.",
+   "23 Dec 2026 (owner's choice, 23 Dec 2026, 20:11 UTC): R u→1; F basis names the Maghayir et-Tabaqa cisterns, F 1 kept; D_class E→C, D u kept; U untested→not unique; label open→weak. Edit-log row B543."
   ],
   "open": [
-   "R",
    "P",
    "D"
   ]
@@ -2173,17 +2180,17 @@
    "עמק עכור"
   ],
   "R": {
-   "level": "u",
+   "level": 1,
    "limiting_word": "הכינין / הבינין / הבתין",
-   "basis": "The landmark word is read three ways: הכינין 'cavities' (Puech), הבינין 'tamarisks' (Milik), הבתין 'buildings' (Lefkovits). The plate check did not resolve it. Achor is engraved עכון: Puech corrects it to עכור, and Lefkovits keeps it as a dialect form. The text shown, הכיפין, matches no edition.",
+   "basis": "The landmark word is read three ways: הכינין 'cavities' (Puech), הבינין 'tamarisks' (Milik), הבתין 'buildings' (Lefkovits). The plate check did not resolve it. Achor is engraved עכון: Puech corrects it to עכור, and Lefkovits keeps it as a dialect form. The text shown, הכיפין, matches no edition. Checked on the plate and not resolved. Level 1, because the noun is disputed between three editors and עכון needs a correction or a dialect form.",
    "sources": [
     "text/readings.json e17-pair, e17-achor (Puech 2015 pp. 51–52 n. 201)",
     "tables/plate_check.csv line 7 (IV 6: not resolved)",
-    "research/text/plate_check.md line 148"
+    "research/text/plate_check.md line 148",
+    "research/assessments/evidence_components/sources/entry17_achor_pairs_review_2026-12-23.md"
    ],
    "previous_level": 1,
-   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
-   "provisional": true
+   "a1": "The plate check examined IV 6 and did not resolve the noun; Achor needs a corrected letter or a dialect form."
   },
   "P": {
    "level": "u",
@@ -2201,10 +2208,11 @@
   },
   "F": {
    "level": 1,
-   "basis": "Nothing specific to the spring point is recorded for this entry. Only the cave populations of the nearby cliffs (Regions IV–VI) are generic district features.",
+   "basis": "Two adjacent hewn kokh chambers, 21 and 14 kokhim, on the north side of the wadi level with the springs (Clermont-Ganneau, ARP II, pp. 21–23). No plan, spacing or date.",
    "sources": [
     "research/history/salvage_records/searches.csv lines 21–22 (S20, S21)",
-    "tables/phase3_site_index.csv line 19"
+    "tables/phase3_site_index.csv line 19",
+    "research/assessments/evidence_components/sources/entry17_achor_pairs_review_2026-12-23.md"
    ]
   },
   "D": {
@@ -2226,6 +2234,7 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
+   "R",
    "F",
    "D"
   ],
@@ -2234,10 +2243,10 @@
    "The repo records no reason specific to ʿAin Duk as an entry-17 candidate (phase3_site_index lists it only as possible)."
   ],
   "review": [
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F1 D1, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P1 F1 D1, weak.",
+   "23 Dec 2026 (owner's choice, 23 Dec 2026, 20:11 UTC): R u→1; F basis names the two hewn tombs, F 1 kept. Edit-log row B543."
   ],
   "open": [
-   "R",
    "P"
   ]
  },
