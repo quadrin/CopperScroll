@@ -56,6 +56,7 @@ try{
     if(mobile)await page.touchscreen.tap(x,y);
     else await page.mouse.click(x,y);
     assert.equal(await english.innerText(),'“In the ruin”');
+    assert.equal(await card.locator('.original[lang=he]').innerText(),'בחרובא');
     const box=await card.boundingBox();
     assert(box.x>=0&&box.x+box.width<=width+1&&box.y>=roll&&box.y+box.height<=height+1);
     if(phone)assert(Math.abs(box.y+box.height-height)<2,'A phone reads along its bottom edge');
