@@ -5,7 +5,8 @@
 import type {Line, TextData, Word} from './atlas-text';
 
 type Sentence={text:string;start:number;end:number};
-export type LandingWord={gloss:string;quoted:boolean;ref:string;entry:string;shown:string;index:number;sentence:Sentence|null};
+// `shown` holds the letters read on the metal. `label` names the word in speech and in copies.
+export type LandingWord={gloss:string;quoted:boolean;ref:string;entry:string;shown:string;label:string;index:number;sentence:Sentence|null};
 
 function inscription({h,n}:Word){
   // Leave a space for signs whose value alone is recorded. A facsimile of
@@ -17,6 +18,23 @@ function inscription({h,n}:Word){
     else text+=part.replace(/[◦…]/gu,'\u2002');
   }
   return text;
+}
+
+// A number is named by its value. A word the editors restore, supply or strike
+// out keeps the signs of the edition.
+const wraps:Record<string,[string,string]>={r:['[',']'],c:['⟨','⟩'],x:['{','}']};
+const editorial:Record<string,string>={
+  r:'lost here, restored by the editor',
+  c:'supplied or corrected by the editor',
+  x:'struck out by the editor as an engraver’s error'
+};
+const whole=({h}:Word)=>h.length>0&&h.every(([,kind])=>kind===h[0][1])?h[0][1]:'';
+function label(word:Word){
+  const shown=inscription(word);
+  if(shown.trim())return shown;
+  if(word.n!=null)return String(word.n);
+  const [open,close]=wraps[whole(word)]??['',''];
+  return open+word.h.map(([part])=>part).join('')+close;
 }
 
 // Translation follows the Atlas English punctuation, including sentences
@@ -36,6 +54,17 @@ const unavailable='Translation unavailable';
 // The glossary entry as it stands. Its other senses and doubts are what
 // reconcile a word with the translation of its line.
 function meaning(word:Word,glossary:TextData['gloss']){
+  if(word.n!=null){
+    const signs=word.ns?.split('+').map(Number)??[];
+    // The signs for a hundred multiply, so only a plain sum is spelled out.
+    return word.n+(signs.length>1&&signs.reduce((a,b)=>a+b,0)===word.n?` (${signs.join(' + ')})`:'');
+  }
+  const note=editorial[whole(word)],sense=senses(word,glossary);
+  if(!note)return sense;
+  if(word.h.every(([part])=>part==='…'))return 'A gap in the text';
+  return sense===unavailable?note[0].toUpperCase()+note.slice(1):`${sense}; ${note}`;
+}
+function senses(word:Word,glossary:TextData['gloss']){
   if(!word.m||word.greek)return unavailable;
   const parts=[];
   for(const [,lemma] of word.m){
@@ -80,7 +109,7 @@ export function landingText({entries,gloss:glossary}:TextData){
     unique.set(line.ref,{...line,column,line:Number(n)});
   }
   const source=[...unique.values()].sort((a,b)=>a.column-b.column||a.line-b.line);
-  const lines=source.map(({column,line,w})=>({column,line,words:w.map(inscription).filter(Boolean)}));
+  const lines=source.map(({column,line,w})=>({column,line,words:w.map(inscription),labels:w.map(label)}));
   const tokens:LandingWord[]=[];
   let phrase:string[]=[],members:LandingWord[]=[];
   for(const line of source){
@@ -95,10 +124,9 @@ export function landingText({entries,gloss:glossary}:TextData){
       const start=part?split[0]:0,end=split&&!part?split[0]:line.w.length;
       for(const word of line.w.slice(start,end)){
         const shown=inscription(word);
-        if(!shown.trim())continue;
         // Two entries can share a line. The next one starts with its second sentence.
         const entry=owners.get(ref)!;
-        const token:LandingWord={gloss:meaning(word,glossary),quoted:false,ref,entry:entry[part]??entry[0],shown,index:tokens.length,sentence:null};
+        const token:LandingWord={gloss:meaning(word,glossary),quoted:false,ref,entry:entry[part]??entry[0],shown,label:label(word),index:tokens.length,sentence:null};
         tokens.push(token);
         // The terminal Greek groups are not translated by the edition.
         if(!word.greek)members.push(token);

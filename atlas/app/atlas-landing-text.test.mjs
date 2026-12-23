@@ -5,6 +5,10 @@ import {landingText} from './atlas-landing-text.ts';
 
 const edition=JSON.parse(readFileSync(new URL('./atlas-text.json',import.meta.url),'utf8'));
 const {lines,tokens}=landingText(edition);
+const app=name=>readFileSync(new URL('./'+name,import.meta.url),'utf8');
+// Node reads the layout's JSON import only with an attribute.
+const {layout,reach}=await import('data:text/javascript,'+encodeURIComponent(
+  app('atlas-landing-metal.js').replace(/^import letters from .*$/m,()=>'const letters='+app('atlas-letters.json')+';')));
 
 test('The illustration has every line once in column order, with matching word targets',()=>{
   assert.equal(lines.length,181);
@@ -14,19 +18,20 @@ test('The illustration has every line once in column order, with matching word t
     assert.equal(line.line,prev?.column===line.column?prev.line+1:1);
     if(prev)assert(line.column>=prev.column);
   }
-  assert.equal(tokens.length,733);
-  assert.deepEqual(lines.flatMap(l=>l.words.filter(w=>w.trim())),tokens.map(t=>t.shown));
+  assert.equal(tokens.length,793);
+  assert.deepEqual(lines.flatMap(l=>l.words),tokens.map(t=>t.shown));
+  assert.deepEqual(lines.flatMap(l=>l.labels),tokens.map(t=>t.label));
   assert.equal(tokens.filter(t=>t.gloss==='Translation unavailable').length,14);
 });
 
 test('Word and sentence translations remain distinct, even on shared lines',()=>{
   assert.equal(tokens[0].gloss,'In the ruin');
   // Only phrases found in the published sentence count as quotations.
-  assert.deepEqual([tokens[0].quoted,tokens[15].quoted,tokens.at(-1).quoted],[true,false,false]);
+  assert.deepEqual([tokens[0].quoted,tokens[16].quoted,tokens.at(-1).quoted],[true,false,false]);
   for(const t of tokens.filter(t=>t.quoted))assert(t.sentence.text.includes(t.gloss),t.gloss);
-  assert.equal(tokens[0].sentence.end,14);
+  assert.equal(tokens[0].sentence.end,15);
   assert.match(tokens[0].sentence.text,/seventeen talents\.$/);
-  assert.equal(tokens[15].sentence,null);
+  assert.equal(tokens[16].sentence,null);
   const sentences=new Set(tokens.map(t=>t.sentence).filter(Boolean));
   assert.equal(sentences.size,70);
   // Every sentence is the published English, signs, gaps and remarks included.
@@ -50,6 +55,24 @@ test('Word and sentence translations remain distinct, even on shared lines',()=>
   assert.deepEqual([...new Set(tokens.filter(t=>t.ref==='I 6').map(t=>t.entry))],['2','3']);
   for(const t of tokens)assert(edition.entries[t.entry].some(line=>line.ref===t.ref),t.ref);
   for(const t of tokens)assert.doesNotMatch(t.gloss+(t.sentence?.text??''),/[\u0590-\u05ff{}]/u);
+});
+
+test('Every word of the edition, and every mark on the sheet, can be opened',()=>{
+  for(const size of [{width:1440,height:900,roll:60},{width:390,height:844,roll:60}]){
+    const view=layout(lines,size);
+    assert.deepEqual(view.targets.map(t=>t.shown),tokens.map(t=>t.label));
+    for(const t of view.targets)assert(t.right>t.left&&Number.isFinite(t.y+t.from+t.to),t.shown);
+    for(const s of view.strokes){
+      const x=s.points[0],y=s.points[1];
+      assert(view.targets.some(t=>x>=t.from&&x<=t.to&&reach(t,x,y,view)<.01),'a mark that opens nothing');
+    }
+  }
+  // Numbers and words the editors restore or strike out say what they are.
+  const gloss=(ref,label)=>tokens.find(t=>t.ref===ref&&t.label===label).gloss;
+  assert.equal(gloss('II 2','41'),'41 (20 + 20 + 1)');
+  assert.equal(gloss('I 6','100'),'100');
+  assert.equal(gloss('I 3','{ארוה}'),'Struck out by the editor as an engraver’s error');
+  assert.equal(gloss('V 2','[האבן]'),'the · stone; lost here, restored by the editor');
 });
 
 test('Editorial restorations and signs never reach the copper',()=>{
