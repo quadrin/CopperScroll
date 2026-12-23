@@ -96,10 +96,15 @@
           "placeId": "nuweimeh",
           "status": "possible",
           "confidence": "low"
+        },
+        {
+          "placeId": "machaerus",
+          "status": "possible",
+          "confidence": "low"
         }
       ],
-      "evidence": "Milik puts the peristyle court in the Temple (DJD pp. 272–274); Puech queries the Valley of Achor (2006 p. 175). Under the Temple platform, tank No. 8, the “Great Sea”, is the largest cistern (SWP Jerusalem pp. 219–220). The project proposes it as a possible match, low.",
-      "caution": "Tank No. 8 is undated and lies under the southern outer court, while Milik’s peristyle is the inner court. No cistern is reported in relation to a peristyle court. The scroll’s individual feature has not been identified.",
+      "evidence": "Milik puts the peristyle court in the Temple (DJD pp. 272–274); Puech queries the Valley of Achor (2006 p. 175). Under the Temple platform, tank No. 8, the “Great Sea”, is the largest cistern (SWP Jerusalem pp. 219–220). The project proposes it as a possible match, low. At Machaerus a Herodian peristyle court stands over a cistern of 570 m³; the project added it as a rival on 23 December 2026.",
+      "caution": "Tank No. 8 is undated and lies under the southern outer court, while Milik’s peristyle is the inner court. No cistern on the Temple Mount is reported in relation to a peristyle court. The entry names no place, so nothing but the feature points to Machaerus. The scroll’s individual feature has not been identified.",
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon",
@@ -2296,6 +2301,18 @@
       "note": "Two survey aliases refer to one vulnerable cave.",
       "source": "1fa3ad82c2e36b96b3b8eda19eb75e878e0f95a9:atlas/app/atlas-data.json#x35_cave13",
       "locationStatus": "withheld"
+    },
+    {
+      "id": "machaerus",
+      "name": "Machaerus, royal courtyard (Transjordan)",
+      "shortName": "Machaerus · royal courtyard",
+      "lat": null,
+      "lon": null,
+      "precision": "no atlas point; coordinate not yet approved",
+      "kind": "unplaced",
+      "region": "region",
+      "note": "A paved Herodian peristyle court, 23 × 28 m, built over a cistern of 570 m³. The court and this cistern are dated to the building phase of about 30 BCE. A second cistern of 110 m³, with its round mouth in place in the southern portico, is Hasmonean and stayed in use. The entry names no place, so this is a rival for the feature and not an identification.",
+      "source": "Vörös, ADAJ 54 pp. 508–511 and ADAJ 59 pp. 437, 448–449; Leibner 2020, Qadmoniot 160, pp. 109–111"
     }
   ],
   "registerReview": {

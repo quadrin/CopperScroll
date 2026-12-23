@@ -38,10 +38,12 @@ class PublicRegisterTests(unittest.TestCase):
         slots = self.register['entries']
         self.assertEqual(self.page.sections, ['E' + r['entry'] for r in slots])
         self.assertEqual(len(set(self.page.sections)), 61)
+        # The register file is a dated v102 record. Rows added later are listed apart from it.
+        added = self.register['candidatesAddedAfter']
         for slot in slots:
             row = entries[slot['entry']]
             self.assertCountEqual([c['placeId'] for c in row['candidates']],
-                                  [c['placeId'] for c in slot['candidates']])
+                                  [c['placeId'] for c in slot['candidates']] + added.get(slot['entry'], []))
             retired = {c['placeId'] for c in slot['candidates'] if 'decision' in c}
             self.assertEqual(retired, {c['placeId'] for c in row['candidates']
                                        if c['status'] == 'eliminated'})
