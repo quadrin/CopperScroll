@@ -250,7 +250,7 @@ export function createInk({map,renderer,scene,model,planId,layer}:InkSetting):In
  const sky=new T.Mesh(new T.PlaneGeometry(2,2),m.sky);sky.renderOrder=-10000;sky.frustumCulled=false;extra.add(sky);
  renderer.shadowMap.enabled=false;
  account(model.assumptions,drawing);
- const note=document.createElement('p');note.className='ink-note';note.textContent=NOTE;note.hidden=true;map.getContainer().append(note);
+ const note=document.createElement('p');note.className='ink-note';note.textContent=NOTE;note.hidden=true;map.getContainer().appendChild(note);
 
  const set=(name:string,value:number)=>{shared[name].value=value;};
  return {render(camera,eye,walking){

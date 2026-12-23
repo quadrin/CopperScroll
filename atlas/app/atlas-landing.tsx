@@ -14,7 +14,7 @@ import clips from './atlas-copper-sounds.json';
 import './atlas-landing.css';
 
 // The home route is lazy. Use the same complete edition as the Scroll route.
-const {lines,tokens}=landingText(text as unknown as TextData,missing);
+const {lines,tokens}=landingText(text as unknown as TextData,missing as Map<string,number[]>);
 const columns=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 type Reading={index:number;mode:'word'|'sentence'|'range';anchor?:number};
 type Plate=ReturnType<typeof mountCopperPlate>;
@@ -103,7 +103,7 @@ function Translation({reading,control,select,copied,onCopied}:{
 function SoundKey({sound}:{sound:RefObject<Sound|null>}){
   const [on,setOn]=useState(true);
   useEffect(()=>{
-    const made=mountCopperSound(clips,setOn);
+    const made=mountCopperSound(clips,setOn as ()=>void);
     sound.current=made;setOn(made.on);
     return ()=>{made.dispose();sound.current=null;};
   },[sound]);

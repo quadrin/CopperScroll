@@ -187,7 +187,7 @@ files.set('app/shared-nav.js',`export {default as t,FIELD_NOTES as n,sectionRout
 // The map reads one copy of the place list; the story, the compare sheet and the
 // site records read another. Both follow the reviewed register, so that every page
 // shows the same places with the same doubt. Only the place records change. The
-// entries keep their published text.
+// entries keep their published text, but for the ones that gain a candidate.
 const records='app/atlas-data.json.js',older='atlas-data-BvKWs1zx.js';
 const notes={
   'atlas-components-Cn4PPv7V.js':[[/(\(Site \d+), at \d{5} \d{5}\)/g,'$1)',1],[/(canyon-entrance grids) \d{4}\.\d{4} \/ \d{4}\.\d{4}/g,'$1',1],[/(prints the dam) at grid \d{4} \d{4}/g,'$1',1],
@@ -214,13 +214,28 @@ const placing=[
   ['x35_cave13',/ [\d.]+ km north of Kh\. Qumran/,''],
   ['jericho_tomb_h',/ No WGS84 coordinate .*$/,''],
 ];
+// Places the register gained after these copies were published: the entry, and the place.
+const added=[['3','machaerus']];
 const hidden='The Atlas does not show where this place is.';
 const instruction=/^(?:The old anchor|Use|Display|Suppress|Only a coarse)\b/;
 const sentences=(...texts)=>texts.map(text=>text?.trim()).filter(Boolean).map(text=>/[.”]$/.test(text)?text:text+'.').join(' ');
 // A bundle that moves to the new folder must still find its neighbours.
 const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+assets);
 {
-  const reviewed=new Map(JSON.parse(read(join(app,'atlas-data.json'))).places.map(place=>[place.id,place]));
+  const register=JSON.parse(read(join(app,'atlas-data.json')));
+  const reviewed=new Map(register.places.map(place=>[place.id,place]));
+  const extend=(copy,words)=>{
+    for(const [entryId,placeId] of added){
+      const place=reviewed.get(placeId),find=list=>list.entries.find(entry=>entry.id===entryId);
+      const entry=find(copy),source=find(register),candidate=source.candidates.find(item=>item.placeId===placeId);
+      if(!place||!candidate||copy.places.some(item=>item.id===placeId))throw Error(`${placeId} cannot be added to entry ${entryId}. Check the records before building.`);
+      if(place.lat!==null||place.lon!==null)throw Error(`${placeId} now has a position. Check how the map should show it before building.`);
+      // The words after the semicolon are the register's own working note.
+      copy.places.push({...place,precision:place.precision.split(';')[0]});
+      entry.candidates.push({...candidate});
+      for(const key of words)entry[key]=source[key];
+    }
+  };
   const prefix='export default ',shown=read(published(map+records));
   const data=JSON.parse(shown.slice(shown.indexOf(prefix)+prefix.length).trim().replace(/;$/,''));
   const earlier=data.places.filter(place=>place.locationStatus==='historical');
@@ -233,6 +248,8 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
   }
   const count=status=>earlier.filter(place=>place.locationStatus===status).length;
   if(count('withheld')!==13||count('regional')!==9)throw Error('The place records have changed. Check them before building.');
+  // This copy leaves the evidence to the other one.
+  extend(data,[]);
   files.set(records,prefix+JSON.stringify(data)+';\n');
 
   // The older copy sits in a bundle with two icons. Its map can only draw pins,
@@ -250,6 +267,7 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
     const why={withheld:hidden,regional:reason.split(/(?<=\.) /).filter(text=>!instruction.test(text)).join(' ')}[locationStatus];
     Object.assign(place,{name,shortName,lat:null,lon:null,precision,note:sentences(place.note,why),source});
   }
+  extend(archive,['evidence','caution']);
   if(archive.places.filter(place=>place.lat!==null).length!==19)throw Error('The older place list has changed. Check it before building.');
   files.set('app/'+older,moved(bundle.slice(0,from)+JSON.stringify(archive)+bundle.slice(to)));
 
@@ -362,7 +380,7 @@ askFor('shell');
 // because this build replaces the file.
 const list=git('show',base+':atlas-site/models.html'),step='choose Explore for';
 const estimates='The map retains 41 older estimates. Thirteen have no confirmed pin and nine have only regional precision.';
-const reviewed='The map marks 28 of the 48 places, nine of them only as areas about 10 km around. It withholds seventeen, and three have no agreed location. The models for entries 16, 31 and 51 open as plans, because the map does not mark those places exactly.';
+const reviewed='The map marks 28 of the 49 places, nine of them only as areas about 10 km around. It withholds seventeen, and four have no point: three have no agreed location, and the position of Machaerus is not yet reviewed. The models for entries 16, 31 and 51 open as plans, because the map does not mark those places exactly.';
 if(!list.includes(step)||!list.includes(estimates)||!list.includes('<h1>'))throw Error('models.html has changed. Check the page this script makes from it.');
 const models=`<!doctype html>
 <html lang="en">

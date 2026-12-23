@@ -95,7 +95,7 @@ export function createMapSiteLayer(map:Map,plan:SitePlan,place:Place,onReady:(ru
      const center=point?location(point.x,point.z):frame?location(frame.x,frame.z):anchor;
      // Fit what is asked for in the space left by the actual map controls. Only
      // the camera changes, and a feature stays at its precise center.
-     const {clientWidth:w,clientHeight:h}=map.getContainer(),padding=map.getPadding();
+     const {clientWidth:w,clientHeight:h}=map.getContainer(),padding=map.getPadding() as Required<ReturnType<Map["getPadding"]>>;
      const zoom=Math.max(17,Math.min(21.2,21-Math.log2(Math.max(span,20)/40)));
      const view={center,zoom,pitch:55,bearing:map.getBearing(),padding};
      if(point){
