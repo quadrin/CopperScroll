@@ -6712,13 +6712,14 @@
   "R": {
    "level": 1,
    "limiting_word": "שלוח (Siloam), with a supplied של",
-   "basis": "Siloam needs Puech's cursive-waw reading and a של he supplies as lost by haplography. Lefkovits reads 'of Jehu' and others 'of Rachel'. The plates lean to waw but do not decide it, because this hand writes a waw-like reš. The installation word also differs: outlet (Puech), baths (Milik), water closet (Lefkovits). The trough השקת is read by all and confirmed on the plates.",
+   "basis": "Siloam needs Puech's cursive-waw reading and a של he supplies as lost by haplography. Lefkovits reads 'of Jehu' and others 'of Rachel'. The plates lean to waw but do not decide it, because this hand writes a waw-like reš. The installation word also differs: outlet (Puech), baths (Milik), water closet (Lefkovits). The trough השקת is read by all and confirmed on the plates. Named rival on the words (23 Dec 2026): the 'trough of Jehu which was in Jerusalem' (m. Miqva'ot 4:5; b. Yev. 15a; Lefkovits 2000 p. 356), location unknown. The plate check disfavours a resh, so it counts against Rachel, but it does not separate Siloam from Jehu.",
    "sources": [
     "text/readings.json e49-siloam, e49-outlet, e49-trough",
     "tables/plate_check.csv lines 25-26 (X 15 'leans A', X 16 'confirms')",
     "tables/feature_constraints.csv line 17 (Puech 2006 p. 200)",
     "tables/phase5_assessments.csv line 27 (landmark_disputed; Puech 2015 p. 92; Lefkovits pp. 352-354)",
-    "research/OPEN_QUESTIONS.md line 154 (W2-F letter-shape baseline: no usable evidence at X 15)"
+    "research/OPEN_QUESTIONS.md line 154 (W2-F letter-shape baseline: no usable evidence at X 15)",
+    "research/assessments/evidence_components/sources/entry49_siloam_f_review_2026-12-23.md"
    ],
    "previous_level": 1,
    "a1": "Siloam needs supplied letters; the plate check only leans to the cursive waw."
@@ -6740,24 +6741,26 @@
    }
   },
   "F": {
-   "level": 2,
-   "basis": "Under Milik's 'pipe/conduit' sense only: a specific conduit joining the main Second Temple stepped pool is recorded. It is Channel IV, the pool's feed channel ('formerly the overflow channel'). It carries Gihon water from the end of the Siloam Tunnel, so it is at the water's outlet, and it enters the pool at its south-east corner under the City of David cliff. It 'was not cut as part of the Siloam Tunnel but only in the Second Temple period and served as the feed channel of the Siloam Pool' (Grossberg 2011 p. 76 n. 4, checked on the text layer; Reich and Shukron 2010 p. 30). It is not L103. Under Puech's hollowed-stone 'trough' nothing qualifies: none of the seven reports read on 17 Oct records a trough or hollowed stone. No locus, finds or survey of the junction are published. Reich and Shukron 2011 (Perlego, read 16 Oct) say the pool's feeding channel 'was constructed at the same time as the pool' (mid-1st c. BCE).",
+   "level": 1,
+   "basis": "Only a generic conduit is secure. Under Milik's 'pipe/conduit' sense, a short rock-cut branch of Channel IV (the 'active' or feed channel, formerly the 'overflow channel') 'branches off and heads toward the stepped pool'. It was found blocked and has two vertical grooves for a possible sluice plank (Reich and Shukron 2011 p. 247). The junction with the pool is the excavators' inference: no plan, sill level, locus or finds are published. The October increase therefore did not meet frozen test T10, which asked for a conduit junction recorded 'with its position and dated in the window'. An eastern drain that 'originally' opened into the pool (Shukron and Reich 2011 p. 177) carried rainwater, and its junction is also unsurveyed. Under Puech's hollowed-stone 'trough' nothing qualifies: no report read records one. It is not L103.",
    "sources": [
     "registration/siloam_city_of_david_2010_2022_extracted.md (Reich and Shukron 2010 p. 30; Grossberg 2011 p. 76 n. 4, p. 85)",
     "registration/new_sources_2026-10-17_tests.md (T10)",
     "research/progress/outcome_ledger.json conditional_model_exclusions X-L103-HOLLOWED-STONE",
-    "research/OPEN_QUESTIONS.md R06 (Perlego read, Reich and Shukron 2011)"
+    "research/OPEN_QUESTIONS.md R06 (Perlego read, Reich and Shukron 2011)",
+    "research/assessments/evidence_components/sources/entry49_siloam_f_review_2026-12-23.md"
    ]
   },
   "D": {
    "level": 2,
-   "basis": "The pool and outlet setting was in use in the late Second Temple period (Szanton 2023); the stepped pool's first phase is mid-1st c. BCE (Reich, Shukron and Lernau 2007). Channel IV is the pool's feed, cut in the Second Temple period, but its own construction is not dated by finds, so D stays 2. The small-pool floor post-dates a coin of 69/70 CE in the L105 foundation.",
+   "basis": "The pool and outlet setting was in use in the late Second Temple period (Szanton 2023); the stepped pool's first phase is mid-1st c. BCE (Reich, Shukron and Lernau 2007). Channel IV branches off under stone paving that was in use until 70 CE (the same, pp. 164, 166), but the channel's own construction is not dated by finds. Its cutting is disputed: Iron Age (De Groot, Ussishkin) or with the pool (Reich and Shukron). So D stays 2, class A-. The small-pool floor post-dates a coin of 69/70 CE in the L105 foundation.",
    "sources": [
     "tables/phase5_reports.csv line 179 (Szanton 2023)",
     "research/OPEN_QUESTIONS.md line 59 (cycle 10: coin 20 = L105, 69/70 CE)",
-    "research/progress/outcome_ledger.json conditional_model_exclusions X-L103-PRE-FOUNDATION-COIN"
+    "research/progress/outcome_ledger.json conditional_model_exclusions X-L103-PRE-FOUNDATION-COIN",
+    "research/assessments/evidence_components/sources/entry49_siloam_f_review_2026-12-23.md"
    ],
-   "date_class": "A"
+   "date_class": "A-"
   },
   "U": {
    "value": "conditionally excluded",
@@ -6771,9 +6774,10 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R"
+   "R",
+   "F"
   ],
-  "decisive_next": "A surveyed, phase-dated record of the Channel IV junction with the stepped pool (Reich and Shukron's excavation records), or of the eastern plaza drain that 'originally' opened into the pool (Shukron and Reich 2011 pp. 177-178; fill of 70 CE). For Puech's reading, a hollowed-stone trough at the pools, which none of the seven reports read records. R (the trough word) remains the limit.",
+  "decisive_next": "A surveyed, phase-dated record of the Channel IV junction with the stepped pool (Reich and Shukron's excavation records), or of the eastern plaza drain that 'originally' opened into the pool (Shukron and Reich 2011 pp. 177-178; fill of 70 CE). For Puech's reading, a hollowed-stone trough at the pools, which none of the seven reports read records. For R, a clear image of X 15 and the Mishnah manuscripts at Miqva'ot 4:5 (is Jehu named?). R and F limit the row.",
   "flags": [
    "Atlas caution and period ('in use 1st c. BCE-70 CE') omit the two ledger conditional exclusions for entry 49 (X-L103-*) and the 69/70 CE terminus for the small-pool floor (cycle 10).",
    "Atlas confidence 'medium' is the entry label inherited by the preferred candidate; the repo itself rates the reading 'conditional' and the trough unestablished (feature_constraints line 19).",
@@ -6783,7 +6787,8 @@
    "16 Oct 2026: decisive_next updated after the JSTOR Siloam reads (levels kept)",
    "17 Oct 2026: F 1→2 under frozen test T10, conditional on Milik's 'pipe' sense (Channel IV, the Second Temple feed channel)",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F2 D2, weak.",
-   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed"
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed",
+   "23 Dec 2026 (owner's choice, 23 Dec 2026, 03:38 UTC): F 2→1 (T10 not met; junction unsurveyed); D_class A→A-, D 2 kept; trough of Jehu recorded as an unlocated rival under R. Edit-log row B536."
   ],
   "open": [
    "P"
