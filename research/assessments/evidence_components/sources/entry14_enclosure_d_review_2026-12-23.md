@@ -6,6 +6,6 @@ The old D 2 dated the enclosure walls. No tomb is recorded in the enclosure, so 
 
 ## Unequal treatment of a shared basis
 
-Rows for entries 3, 10 and 13 also rest D on the Temple enclosure, and they keep D 2, class C. The owner chose this. Cisterns are recorded inside the enclosure (entries 3 and 13), and the wall is part of it (entry 10); no tomb is. Entries 5, 7, 8 and 12a (`jer_temple`) also rest on the enclosure and are unchanged.
+Rows for entries 3, 10 and 13 also rest D on the Temple enclosure, and they keep D 2, class C. The owner chose this. Cisterns are recorded inside the enclosure (entries 3 and 13), and the wall is part of it (entry 10); no tomb is. Entries 5, 7, 8 and 12a (`jer_temple`) and entry 9 (`jer_east_gate`) also rest on the enclosure and are unchanged.
 
 **What would restore D 2:** a tomb recorded in or against the platform fill, or remains of King Alexander's monument, with a date in the window.

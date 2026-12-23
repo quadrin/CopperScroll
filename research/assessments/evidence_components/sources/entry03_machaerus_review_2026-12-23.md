@@ -8,7 +8,7 @@ The entry names no place. Machaerus is a rival for the feature, not an identific
 
 - **Court:** 23 × 28 m, paved, with columns on four sides (Leibner 2020, pp. 109, 111).
 - **Central cistern:** 570 m³, 9.5 m deep, under the centre of the court (ADAJ 59, pp. 437, 448, Fig. 20). The vault and its upper opening are lost.
-- **Second cistern:** 110 m³, under the southern portico, with its round mouth-block found in place (ADAJ 54, pp. 508, 511, Figs. 8–9).
+- **Second cistern:** Hasmonean, still in use in the Herodian phase (ADAJ 59, p. 448, Fig. 20; Leibner 2020, p. 111). 110 m³, under the southern portico, with its round mouth-block found in place (ADAJ 54, pp. 508, 511, Figs. 8–9).
 - **Date:** the Herodian building phase, about 30 BCE (ADAJ 59, p. 449). Vörös has the palace demolished in 36 CE, so use of the court in 66–71 is not shown. If D should follow use in 66–71 and not construction, it drops to 2.
 - **Floor sump:** seen by the project on the plan, the section and a photograph. The excavators do not describe it on the pages read.
 - **F 2, not 3:** the upper opening is not recorded and the floor feature is not described.
