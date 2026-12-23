@@ -1,7 +1,7 @@
 // The moving view of the sheet: what the lamp, the pointer, the keyboard and
 // the scroll do to it. Drawing the metal is atlas-copper.js.
 import {copperSheet} from './atlas-copper.js';
-import {cracks,gaps,inscribe,layout,LETTERS,lineAt,SCRIPTS,words} from './atlas-landing-metal.js';
+import {cracks,gaps,inscribe,layout,LETTERS,reach,SCRIPTS,words} from './atlas-landing-metal.js';
 
 // Without WebGL the sheet is a still picture of the same metal (a background
 // in the stylesheet). Only the letters and the lamp are drawn over it.
@@ -150,9 +150,10 @@ export function mountCopperPlate(canvas,lines,on){
   }
   function hit(x,y){
     const px=x/scale,py=y/scale+offset;
-    let best=null,near=view.pitch*.46;
-    for(const w of view.targets)if(px>=w.left&&px<=w.right){
-      const far=Math.abs(py-lineAt(w,px));
+    // The nearest word counts, so a click between letters or just beside a word finds it.
+    let best=null,near=Math.max(view.pitch*.42,(touch===null?16:24)/scale);
+    for(const w of view.targets)if(Math.abs(w.y-py)<view.pitch*1.6&&px>w.left-near&&px<w.right+near){
+      const far=reach(w,px,py,view);
       if(far<near){near=far;best=w;}
     }
     return best;
@@ -231,8 +232,8 @@ export function mountCopperPlate(canvas,lines,on){
     if(gesture&&gesture.id===e.pointerId){
       const distance=Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y);
       const next=hit(e.clientX,e.clientY);
-      // A press that slides within its word still opens that word.
-      if(next&&distance>7&&gesture.index!==next.index){
+      // A press that slides a little still opens its word.
+      if(next&&distance>(e.pointerType==='touch'?24:16)&&gesture.index!==next.index){
         if(!gesture.drag){on.select(null);card=null;gesture.drag=ignoreClick=true;host.style.removeProperty('--dock');}
         gesture.index=next.index;
         active={index:next.index,start:Math.min(gesture.start,next.index),end:Math.max(gesture.start,next.index)};
@@ -271,7 +272,7 @@ export function mountCopperPlate(canvas,lines,on){
     gesture=null;ignoreClick=true;leave();
   }
   const height=word=>(word.y-offset)*scale;
-  // Below the last line there is no metal. From there, go back to the last word.
+  // Below the last line there is only bare copper. From there, go back to the last word.
   const visible=()=>{
     const i=view.targets.findIndex(w=>height(w)-view.pitch*.4*scale>view.top);
     return i<0?view.targets.length-1:i;
