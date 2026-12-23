@@ -12,7 +12,7 @@
 //
 // Positions are in sheet units with y pointing down.
 
-import {cracks,gaps,inscribe,patches,words} from './atlas-landing-metal.js';
+import {cracks,gaps,ghosts,inscribe,patches,words} from './atlas-landing-metal.js';
 
 export const GRAIN=512,BROAD=1024;
 
@@ -132,7 +132,8 @@ vec4 field(vec2 p){
 ${encode}`;
 
 // Turn a strip of lettering into a groove: red is metal that is lost, green
-// the cut itself, blue the metal the tool pushed aside.
+// the cut itself, blue the metal the tool pushed aside. Alpha carries the dots
+// that stand for lost letters, which are not cut.
 const cutShader=`
 precision highp float;
 varying vec2 uv;
@@ -146,11 +147,11 @@ void main(){
   for(int i=-8;i<=8;i++){
     float x=float(i);
     vec4 c=texture2D(source,uv+axis*x),w=texture2D(source,uv+axis*x*1.9);
-    if(first>.5){c=c.grra;w=w.grra;}
+    if(first>.5){c=c.grrb;w=w.grrb;}
     float a=exp(-x*x/3.4),b=exp(-x*x/26.);
-    sum.r+=c.r*a;sum.g+=c.g*a;sum.b+=w.b*b;near+=a;far+=b;
+    sum.r+=c.r*a;sum.g+=c.g*a;sum.b+=w.b*b;sum.a+=c.a*a;near+=a;far+=b;
   }
-  gl_FragColor=vec4(sum.r/near,sum.g/near,sum.b/far,1.);
+  gl_FragColor=vec4(sum.r/near,sum.g/near,sum.b/far,sum.a/near);
 }`;
 
 const sheetShader=`
@@ -287,6 +288,11 @@ void main(){
     vec3 table=vec3(.0085,.0052,.0036)*(1.+.7*(b.a-.5)+.5*(speck-.5))*(1.+pool*7.)*(.2+.45*smoothstep(.3,.9,above)+.35*smoothstep(.3,.9,nearby));
     color=mix(color,table,lost);
   }
+  // Lost letters are dotted on, not cut: dark on the copper, pale over a hole.
+  float bare=onRoll>.5?0.:1.-smoothstep(.1,.5,c.g);
+  float dots=bare*smoothstep(.05,.30,cut(p).a),edge=bare*smoothstep(.05,.30,cut(p-vec2(.7,1.1)).a)*(1.-dots);
+  color*=1.+edge*.7*(1.-lost);
+  color=mix(color,mix(color*.07,vec3(.26,.21,.16),lost),dots*mix(.92,.75,lost));
   float on=onRoll>.5?0.:texture2D(light,uv).r;
   if(on>0.){
     // Light standing in the cut: hot at the bottom, amber up its walls, and the
@@ -294,7 +300,7 @@ void main(){
     float core=smoothstep(.55,1.,c.b)*smoothstep(.75,1.,c.g);
     vec3 flame=mix(vec3(.60,.095,.007),vec3(2.6,1.08,.20),core)*(.72+.56*(1.-deep));
     color=mix(color,color*.22,on*smoothstep(.02,.35,c.g));
-    color+=on*(flame*smoothstep(.45,.95,c.g)+vec3(.42,.12,.02)*c.b*(1.-c.g)*.8);
+    color+=on*(flame*smoothstep(.45,.95,c.g)+vec3(.42,.12,.02)*c.b*(1.-c.g)*.8+vec3(2.,.90,.20)*dots);
   }
   color=color*(1.+color*.10)/(1.+color*.62);
   color=pow(color,vec3(1./2.2));
@@ -411,6 +417,8 @@ export function copperSheet(canvas,{preserve=false}={}){
     pen.strokeStyle='#900';cracks(pen,layout,from-MARGIN,from+layout.band+MARGIN);
     pen.strokeStyle='#f00';inscribe(pen,layout,from-MARGIN,from+layout.band+MARGIN);
     pen.fillStyle='#0f0';gaps(pen,layout,from-MARGIN,from+layout.band+MARGIN);
+    pen.globalCompositeOperation='lighter';
+    pen.strokeStyle='#00f';ghosts(pen,layout,from-MARGIN,from+layout.band+MARGIN);
     bind(3,raw);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,strip);
     gl.useProgram(cut.p);gl.uniform1i(cut.at('source'),3);
@@ -435,6 +443,7 @@ export function copperSheet(canvas,{preserve=false}={}){
       for(let i=0;i<6;i++)patches(soft,layout,start,end,i*7);
       brush.strokeStyle='rgb('+v+' 0 0)';
       words(brush,layout,start,end,layout.stroke*1.9);
+      ghosts(brush,layout,-Infinity,Infinity,start,end,layout.dots*4);
     }
     brush.setTransform(1,0,0,1,0,0);brush.drawImage(spare,0,0);
     bind(4,glowing);

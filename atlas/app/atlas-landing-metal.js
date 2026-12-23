@@ -11,10 +11,22 @@ const TRACE=2;
 const GROOVE=8.8;
 // Cracks and saw cuts are narrower than a stroke of the tool.
 const CRACK=2.6;
+// Letters lost from the metal are only dotted in, in a thinner line than a cut.
+const DOTS=4.7;
 // Height of the strips the renderer cuts, in sheet units.
 const BAND=96;
 
 const widest=Math.max(...letters.map(c=>c.box[2]-c.box[0]));
+
+// The words that have a dotted letter, counted through the whole scroll.
+export const dotted=new Set();
+{
+  let first=0;
+  for(const {lines,lost} of letters)for(const {line,words} of lines){
+    for(const [l,word] of lost)if(l===line)dotted.add(first+word);
+    first+=words.length;
+  }
+}
 
 export function layout(lines,viewport){
   const phone=viewport.phone??(viewport.width<700&&viewport.width<viewport.height*1.15);
@@ -27,7 +39,7 @@ export function layout(lines,viewport){
   const first=(viewport.roll||0)/scale;
   // The columns follow one another on one sheet, a line apart.
   const gap=62*k;
-  const targets=[],columns=[],strokes=[],holes=[],cracks=[];
+  const targets=[],columns=[],strokes=[],lost=[],holes=[],cracks=[];
   let top=first+(phone?34:46);
   for(const source of letters){
     const [,y0,x1,y1]=source.box;
@@ -43,12 +55,16 @@ export function layout(lines,viewport){
         of.set(line+' '+i,t.index);targets.push(t);
       });
     }
-    for(const [line,word_,p] of source.strokes){
+    const place=p=>{
       const points=new Float32Array(p.length);let low=1e9,high=-1e9;
       for(let i=0;i<p.length;i+=2){
         points[i]=across(p[i]/TRACE);const y=points[i+1]=down(p[i+1]/TRACE);
         low=Math.min(low,y);high=Math.max(high,y);
       }
+      return {points,low,high};
+    };
+    for(const [line,word_,p] of source.strokes){
+      const {points,low,high}=place(p);
       const word=of.get(line+' '+word_)??-1;
       if(word>=0)targets[word].ink.push(points);
       else{
@@ -58,6 +74,12 @@ export function layout(lines,viewport){
         beside.sort((a,b)=>gap(a)-gap(b))[0]?.ink.push(points);
       }
       strokes.push({points,low,high,force:[.84,.95,1.06,1.17][(p[0]*7+p[1]*13)%4],word});
+    }
+    // Not traced: shapes of the scroll's own clear letters, set where one is lost.
+    for(const [line,word_,p] of source.lost){
+      const mark=place(p),word=of.get(line+' '+word_);
+      targets[word].ink.push(mark.points);
+      lost.push({...mark,word});
     }
     for(const p of source.holes){
       const points=p.map((v,i)=>i%2?down(v/TRACE):across(v/TRACE));
@@ -79,8 +101,8 @@ export function layout(lines,viewport){
   // to bring the last lines above them.
   const length=Math.max(H,top+(phone?250:50));
   strokes.sort((a,b)=>a.low-b.low);
-  return {W,H,targets,columns,strokes,holes,cracks,right,limit,first,phone,k,
-    band:BAND,pitch:113*k,reach:46*k,stroke:GROOVE*k,crack:CRACK*k,length};
+  return {W,H,targets,columns,strokes,lost,holes,cracks,right,limit,first,phone,k,
+    band:BAND,pitch:113*k,reach:46*k,stroke:GROOVE*k,crack:CRACK*k,dots:Math.max(phone?1.55:1.9,DOTS*k),length};
 }
 
 function path(pen,points){
@@ -102,11 +124,22 @@ export function gaps(pen,view,from,to){
   // One at a time: outlines that overlap may run in opposite directions.
   for(const h of view.holes)if(h.high>from&&h.low<to){pen.beginPath();path(pen,h.points);pen.closePath();pen.fill();}
 }
+// Do something to the bare table that shows through each hole.
+export function inside(pen,view,from,to,act){
+  for(const h of view.holes)if(h.high>from&&h.low<to){pen.save();pen.beginPath();path(pen,h.points);pen.clip();act();pen.restore();}
+}
 // Cracks and the saw cuts between segments, as fine lines.
 export function cracks(pen,view,from,to){
   pen.lineCap=pen.lineJoin='round';pen.lineWidth=view.crack;pen.beginPath();
   for(const c of view.cracks)if(c.high>from&&c.low<to)path(pen,c.points);
   pen.stroke();
+}
+// The lost letters, as rows of dots. Given two words, only those between them.
+export function ghosts(pen,view,from,to,start=0,end=Infinity,width=view.dots){
+  pen.lineCap=pen.lineJoin='round';pen.lineWidth=width;
+  pen.setLineDash([.01,view.dots*1.9]);pen.beginPath();
+  for(const s of view.lost)if(s.high>from-width&&s.low<to+width&&s.word>=start&&s.word<=end)path(pen,s.points);
+  pen.stroke();pen.setLineDash([]);
 }
 // The letters of some words, and a soft patch around each.
 export function words(pen,view,start,end,width){
