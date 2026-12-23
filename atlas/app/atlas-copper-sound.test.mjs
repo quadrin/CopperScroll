@@ -1,31 +1,33 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {TAPS,creak,creakAt,tap} from './atlas-copper-sound.js';
-const rate=48000;
-const power=(samples,from,to)=>{let sum=0;for(let i=Math.round(from*rate);i<Math.round(to*rate);i++)sum+=samples[i]**2;return Math.sqrt(sum/((to-from)*rate));};
+import {mover,onset,pick} from './atlas-copper-sound.js';
 
-test('each tap is short, dry and different',()=>{
-  const taps=Array.from({length:TAPS},(_,i)=>tap(i,rate));
-  for(const [i,one] of taps.entries()){
-    assert(one.every(value=>Number.isFinite(value)&&Math.abs(value)<=1.0001));
-    assert(power(one,.1,.12)<power(one,0,.01)*.03,'A tap is over within a tenth of a second');
-    assert.equal(Math.abs(one.at(-1)),0);
-    for(const other of taps.slice(i+1))assert(one.some((value,k)=>Math.abs(value-other[k])>.1));
+test('no clip follows itself',()=>{
+  for(let last=0;last<5;last++)for(const chance of [0,.3,.6,.999]){
+    const next=pick(5,last,chance);
+    assert(next>=0&&next<5&&next!==last);
   }
+  assert.equal(pick(5,-1,.999),4);
 });
-test('the creak repeats without a click',()=>{
-  const loop=creak(rate);
-  assert(loop.every(value=>Number.isFinite(value)&&Math.abs(value)<=1.0001));
-  let step=0;
-  for(let i=1;i<loop.length;i++)step=Math.max(step,Math.abs(loop[i]-loop[i-1]));
-  assert(Math.abs(loop[0]-loop.at(-1))<=step);
+test('the sheet flexes by distance, not by time',()=>{
+  const flex=mover();
+  let rang=0;
+  for(let i=0;i<200;i++)if(flex(1,i*16,.06,.5))rang++;
+  assert.equal(rang,0,'A small nudge is silent');
+  for(let i=200;i<400;i++)if(flex(20,i*16,1.25,.5))rang++;
+  assert(rang>=8&&rang<=14,String(rang));
+  for(let i=400;i<500;i++)assert.equal(flex(0,i*16,0,.5),0,'A sheet at rest is silent');
 });
-test('the creak follows the speed and stops with it',()=>{
-  assert.equal(creakAt(0).gain,0);
-  const speeds=[.1,.5,1,2,3].map(creakAt);
-  for(let i=1;i<speeds.length;i++){
-    assert(speeds[i].gain>speeds[i-1].gain);
-    assert(speeds[i].rate>speeds[i-1].rate);
+test('a clip starts at its sound',()=>{
+  assert.equal(onset(Float32Array.of(0,.001,0,.9,.2)),3);
+});
+test('every clip is short and names its source',()=>{
+  const {source,taps,flexes}=JSON.parse(readFileSync(new URL('./atlas-copper-sounds.json',import.meta.url),'utf8'));
+  assert.match(source.licence,/creativecommons\.org\/publicdomain\/zero/);
+  assert(taps.length>=4&&flexes.length>=3);
+  for(const clip of [...taps,...flexes]){
+    assert(clip.from);
+    assert(clip.mp3.length<16000);
   }
-  assert.deepEqual(creakAt(3.1),creakAt(40));
 });
