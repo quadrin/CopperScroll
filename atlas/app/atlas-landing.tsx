@@ -150,12 +150,14 @@ export default function AtlasLanding({entry='21'}:{entry?:string}){
           onClick={event=>control.current?.go(i+1,event.detail===0)}>{name}</button>)}
       </nav>
       <details className="copper-credit" ref={credit}>
-        <summary id="copper-note">Modern illustration, approximate lettering</summary>
-        <p>Modern illustration with approximate lettering and layout. The letters are
-          present-day typefaces, Frank Ruhl Libre and, for the Greek, STIX Two Text. Surface redrawn after Copper Scroll Experimental Approaches.
-          Reading adapted from Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, ETCBC DSS 2.0.1,
-          CC BY-NC 4.0. Unreadable or supplied text and unverified numeral shapes appear as spaces.
-          Letters the editors strike out are omitted, and damaged letters look like clear ones.
+        <summary id="copper-note">Letters traced from the scroll</summary>
+        <p>The letters follow the scroll's own strokes in all twelve columns. They were traced from photographs and
+          X-rays of the scroll. Of 2,792 letters, 2,370 are read on the metal and 153 are finished by hand from strokes
+          that survive there. Another 99 survive only on the electrotype copy, and 58 of those are finished by hand. The
+          other 170 are lost and mostly left blank. Holes, cracks and saw cuts follow the X-rays taken after treatment. The
+          columns stand one below the other here; on the scroll they run side by side. The copper is a modern illustration.
+          Readings adapted from Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, ETCBC DSS 2.0.1,
+          CC BY-NC 4.0. Where one word ends and the next begins is approximate.
           Sentences give the Atlas translation, single words their entry in its glossary.
           The Scroll section includes the edition and its notes.</p>
       </details>

@@ -1,10 +1,21 @@
 // Exercise the built landing route, using the existing Playwright and browser.
 import assert from 'node:assert/strict';
-import {mkdirSync} from 'node:fs';
+import {mkdirSync,readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
+import {landingText} from '../app/atlas-landing-text.ts';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.ATLAS_PLAYWRIGHT_MODULE||'playwright-core');
 const origin=process.env.ATLAS_TEST_ORIGIN||'http://127.0.0.1:5173/CopperScroll/atlas-site/';
+const app=name=>readFileSync(new URL('../app/'+name,import.meta.url),'utf8');
+// The layout decides where a word stands. Node reads its JSON import only with an attribute.
+const {layout:place}=await import('data:text/javascript,'+encodeURIComponent(
+  app('atlas-landing-metal.js').replace(/^import letters from .*$/m,()=>'const letters='+app('atlas-letters.json')+';')));
+const {lines}=landingText(JSON.parse(app('atlas-text.json')));
+// The middle of the first word, in window pixels.
+const firstWord=(width,height,roll)=>{
+  const view=place(lines,{width,height,roll}),word=view.targets[0],scale=width/view.W;
+  return [(word.left+word.right)/2*scale,word.y*scale];
+};
 const browser=await chromium.launch({executablePath:process.env.ATLAS_CHROMIUM||'/usr/bin/chromium'});
 // The first word opens by itself once in a session. Most of this check starts after that.
 const returning=page=>page.addInitScript(()=>sessionStorage.setItem('atlas-opened','1'));
@@ -31,18 +42,17 @@ try{
     assert(await header.evaluate(h=>h.scrollWidth<=h.clientWidth));
     // The drawing says what it is before anyone touches it.
     assert(await page.locator('.copper-credit summary').isVisible());
-    assert.equal(await page.locator('.copper-credit summary').innerText(),'Modern illustration, approximate lettering');
+    assert.equal(await page.locator('.copper-credit summary').innerText(),'Letters traced from the scroll');
     assert.equal(await page.locator('h1').count(),1);
     const layout=()=>page.evaluate(()=>[scrollY,document.documentElement.scrollHeight,document.documentElement.scrollWidth]);
     const geometry=await layout();
     assert.equal(geometry[2],width);
-    assert(geometry[1]>height*10);
-    const sample=()=>page.screenshot({clip:{x:Math.round(width*.67),y:Math.round(rect.y+rect.height*.44),width:Math.floor(width*.25),height:30}});
+    assert(geometry[1]>height*5);
+    // Clear of the card: it hangs under the first line, or along the bottom edge of a phone.
+    const sample=()=>page.screenshot({clip:{x:Math.round(width*.67),y:Math.round(rect.y+rect.height*(width<700?.44:.75)),width:Math.floor(width*.25),height:30}});
     const before=await sample();
-    // The middle of the first word, from the layout in atlas-landing-metal.js.
-    const phone=width<700,units=phone?410:Math.round(Math.min(1120,Math.max(700,520*width/height)));
-    const roll=(await header.boundingBox()).height;
-    const x=width*(1-(phone?60:110)/units),y=roll+(phone?56:62)*width/units;
+    const phone=width<700,roll=(await header.boundingBox()).height;
+    const [x,y]=firstWord(width,height,roll);
     if(mobile)await page.touchscreen.tap(x,y);
     else await page.mouse.click(x,y);
     assert.equal(await english.innerText(),'“In the ruin”');
@@ -114,8 +124,8 @@ try{
     await page.keyboard.press('Enter');
     assert.match(await status.innerText(),/Column IX, line 1\./);
     assert(await plate.evaluate(el=>el===document.activeElement));
-    // The drawing is described as a modern illustration before its keys are.
-    assert.match(await plate.evaluate(el=>document.getElementById(el.getAttribute('aria-describedby').split(' ')[0]).textContent),/^Modern illustration/);
+    // The drawing says where its letters come from before it names its keys.
+    assert.match(await plate.evaluate(el=>document.getElementById(el.getAttribute('aria-describedby').split(' ')[0]).textContent),/^Letters traced/);
     await button('Column I').click();
     await page.waitForFunction(()=>scrollY<innerHeight);
     await header.locator('summary').click();
@@ -205,7 +215,7 @@ try{
     await page.locator('#copper-plate[data-ready]').waitFor();
     await page.waitForTimeout(1500);
     assert.equal(await english.count(),0,'It opens by itself once');
-    await page.touchscreen.tap(390*(1-60/410),58+56*390/410);
+    await page.touchscreen.tap(...firstWord(390,844,(await page.locator('.landing-header').boundingBox()).height));
     assert.equal(await english.innerText(),'“In the ruin”');
     assert.deepEqual(errors,[]);
     await page.close();

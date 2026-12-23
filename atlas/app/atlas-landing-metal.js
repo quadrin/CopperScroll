@@ -1,64 +1,118 @@
-// Set the text on the sheet: which words share a row, where each one sits, and
-// where every column starts. Positions are sheet units with y pointing down.
+// Set the scroll's own columns on the sheet, one below the other. The letters
+// are centre lines traced from the scroll; positions are sheet units, y down.
+import letters from './atlas-letters.json';
+
 export const LETTERS='500 52px Atlas, "Frank Ruhl Libre", "Times New Roman", serif';
-// The scroll is written in Hebrew, with pairs and triples of Greek letters.
 export const SCRIPTS='\u05d0\u039a';
 
-// Balance short rows without breaking words or joining two lines of the
-// source. Keep gaps inside their original line.
+// The traced points are stored at twice the size of the drawing.
+const TRACE=2;
+// A blunt tool leaves a groove about a seventh of a letter wide.
+const GROOVE=8.8;
+// Cracks and saw cuts are narrower than a stroke of the tool.
+const CRACK=2.6;
+// Height of the strips the renderer cuts, in sheet units.
+const BAND=96;
+
+const widest=Math.max(...letters.map(c=>c.box[2]-c.box[0]));
+
 export function layout(lines,viewport){
   const phone=viewport.phone??(viewport.width<700&&viewport.width<viewport.height*1.15);
   const W=phone?410:Math.round(Math.min(1120,Math.max(700,520*viewport.width/viewport.height)));
   const scale=viewport.width/W,H=viewport.height/scale;
-  // Keep the longest rows clear of the column list on the left edge. It is 44px
-  // wide, and doubled on a phone held sideways.
   const margin=(phone?52:viewport.height<=480?100:70)/scale;
-  const right=W-(phone?24:52),limit=right-(phone?margin:Math.max(74,margin));
-  // A one-line reading hangs under its word, clear of the next row. Small
-  // windows draw the letters smaller, so there the rows stand further apart.
-  const close=phone?84:88;
-  const pitch=phone||viewport.height<=480?close:Math.min(112,Math.max(close,61+56/scale));
-  // The roll covers the top of the sheet. Leave clear copper below it.
-  const first=(viewport.roll||0)/scale+(phone?14:18)-(pitch-close)/2;
-  const pen=document.createElement('canvas').getContext('2d');
-  pen.font=LETTERS;
-  const measure=word=>pen.measureText(word).width;
-  const space=measure(' ')*1.15;
-  const rows=[],targets=[],columns=[];
-  for(const {column,line,words} of lines){
-    if(columns.at(-1)?.column!==column){
-      // An empty row separates one column from the next.
-      if(rows.length)rows.push(null);
-      columns.push({column,y:first+rows.length*pitch});
+  const right=W-(phone?14:52),limit=right-(phone?margin:Math.max(74,margin));
+  // One scale for every column, so their real sizes can be compared.
+  const k=limit/widest;
+  const first=(viewport.roll||0)/scale;
+  const gap=(phone?22:44);
+  const targets=[],columns=[],strokes=[],holes=[],cracks=[];
+  let top=first+(phone?12:18),edge=-W;
+  // Each column is a piece of the sheet, cut along its sides. Around it there is no metal.
+  const bare=(l,t,r,b)=>holes.push({points:[l,t,r,t,r,b,l,b],low:t,high:b});
+  for(const source of letters){
+    const x1=source.box[2];
+    const across=x=>right-(x1-x)*k;
+    const down=y=>top+y*k;
+    columns.push({column:source.column,y:top});
+    const of=new Map();
+    for(const {line,words} of source.lines){
+      const shown=lines.find(l=>l.column===source.column&&l.line===line).words;
+      words.forEach(([l,r,yl,yr,readable],i)=>{
+        if(!readable)return;
+        const t={index:targets.length,shown:shown[i],column:source.column,line,
+          left:across(l),right:across(r),y:down((yr+yl)/2),yl:down(yl),yr:down(yr)};
+        of.set(line+' '+i,t.index);targets.push(t);
+      });
     }
-    const sizes=words.map(measure);
-    const full=sizes.reduce((a,b)=>a+b+space,-space);
-    const rowCount=Math.min(words.length,Math.max(1,Math.ceil(full/(limit*(phone?1.14:1.12)))));
-    let start=0,remaining=full;
-    for(let r=rowCount;r>0;r--){
-      const goal=remaining/r;
-      let end=start+1,length=sizes[start];
-      while(end<=words.length-r){
-        const next=length+space+sizes[end];
-        if(r>1&&Math.abs(next-goal)>Math.abs(length-goal))break;
-        length=next;end++;
+    for(const [line,word,p] of source.strokes){
+      const points=new Float32Array(p.length);let low=1e9,high=-1e9;
+      for(let i=0;i<p.length;i+=2){
+        points[i]=across(p[i]/TRACE);const y=points[i+1]=down(p[i+1]/TRACE);
+        low=Math.min(low,y);high=Math.max(high,y);
       }
-      const ratio=Math.min(1,limit/length),y=first+(rows.length+.5)*pitch,cut=[];
-      let x=right;
-      for(let i=start;i<end;i++){
-        const left=x-sizes[i]*ratio;
-        if(words[i].trim()){
-          cut.push({text:words[i],x,width:sizes[i]*ratio});
-          targets.push({index:targets.length,shown:words[i],column,line,
-            left:left-space*ratio/2,right:x+space*ratio/2,y});
-        }
-        x=left-space*ratio;
-      }
-      rows.push({column,line,words:cut});
-      remaining-=length+space;start=end;
+      strokes.push({points,low,high,force:[.84,.95,1.06,1.17][(p[0]*7+p[1]*13)%4],word:of.get(line+' '+word)??-1});
     }
+    for(const p of source.holes){
+      const points=p.map((v,i)=>i%2?down(v/TRACE):across(v/TRACE));
+      const ys=points.filter((_,i)=>i%2);
+      holes.push({points,low:Math.min(...ys),high:Math.max(...ys)});
+    }
+    for(const p of source.cracks){
+      const points=p.map((v,i)=>i%2?down(v/TRACE):across(v/TRACE));
+      const ys=points.filter((_,i)=>i%2);
+      cracks.push({points,low:Math.min(...ys),high:Math.max(...ys)});
+    }
+    // Overlap the traced outlines, so that no copper shows along the join.
+    const [w,h]=source.size,l=across(4),r=across(w-4),t=down(4),b=down(h-4);
+    bare(-W,edge-2,2*W,t);bare(-W,t-2,l,b+2);bare(r,t-2,2*W,b+2);
+    edge=b;top=b+gap;
   }
-  // The last frame ends in ordinary copper after the last line.
-  return {W,H,rows,targets,columns,right,limit,pitch,first,phone,reach:close*.44,
-    font:LETTERS,stroke:3.4,base:pitch*.5+17,length:Math.max(H,first+rows.length*pitch+(phone?90:70))};
+  const length=Math.max(H,top+(phone?40:10));
+  bare(-W,edge-2,2*W,length+W);
+  strokes.sort((a,b)=>a.low-b.low);
+  return {W,H,targets,columns,strokes,holes,cracks,right,limit,first,phone,k,
+    band:BAND,pitch:113*k,reach:46*k,stroke:GROOVE*k,crack:CRACK*k,length};
 }
+
+function path(pen,points){
+  pen.moveTo(points[0],points[1]);
+  for(let i=2;i<points.length;i+=2)pen.lineTo(points[i],points[i+1]);
+  if(points.length===2||points.length===4&&points[0]===points[2]&&points[1]===points[3])pen.lineTo(points[0]+.01,points[1]);
+}
+// Draw what lies between two heights of the sheet, in the pen's present colour.
+export function inscribe(pen,view,from,to,width=view.stroke){
+  pen.lineCap=pen.lineJoin='round';
+  // No two blows of the tool land alike.
+  for(const force of [.84,.95,1.06,1.17]){
+    pen.lineWidth=width*force;pen.beginPath();
+    for(const s of view.strokes)if(s.force===force&&s.high>from-width&&s.low<to+width)path(pen,s.points);
+    pen.stroke();
+  }
+}
+export function gaps(pen,view,from,to){
+  // One at a time: outlines that overlap may run in opposite directions.
+  for(const h of view.holes)if(h.high>from&&h.low<to){pen.beginPath();path(pen,h.points);pen.closePath();pen.fill();}
+}
+// Cracks and the saw cuts between segments, as fine lines.
+export function cracks(pen,view,from,to){
+  pen.lineCap=pen.lineJoin='round';pen.lineWidth=view.crack;pen.beginPath();
+  for(const c of view.cracks)if(c.high>from&&c.low<to)path(pen,c.points);
+  pen.stroke();
+}
+// The letters of some words, and a soft patch around each.
+export function words(pen,view,start,end,width){
+  pen.lineCap=pen.lineJoin='round';pen.lineWidth=width;pen.beginPath();
+  for(const s of view.strokes)if(s.word>=start&&s.word<=end)path(pen,s.points);
+  pen.stroke();
+}
+export function patches(pen,view,start,end,grow=0){
+  const h=view.reach+grow;pen.beginPath();
+  for(let i=start;i<=end;i++){
+    const t=view.targets[i];
+    pen.moveTo(t.left-grow,t.yl-h);pen.lineTo(t.right+grow,t.yr-h);pen.lineTo(t.right+grow,t.yr+h);pen.lineTo(t.left-grow,t.yl+h);pen.closePath();
+  }
+  pen.fill();
+}
+// The middle of a word's line at x.
+export const lineAt=(t,x)=>t.yl+(t.yr-t.yl)*Math.min(1,Math.max(0,(x-t.left)/(t.right-t.left||1)));

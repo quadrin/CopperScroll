@@ -129,6 +129,8 @@ const settled={'atlas-survey-evidence.tsx':'a074bed584ab3f2b1538134d07173d3bdabe
 for(const [name,blob] of Object.entries(settled))if(differs.has(name)&&git('hash-object',join(app,name)).trim()===blob)differs.delete(name);
 
 const compile=new Map();
+// JSON that only new modules read. It travels as a module of its own.
+const data=new Set();
 function include(name){
   if(compile.has(name)||!isCode(name))return;
   if(frozen.has(name))throw Error(`${name} differs from its published module for reasons other than this build. Port the published version first.`);
@@ -136,7 +138,9 @@ function include(name){
   // New modules arrive with whatever new modules they import.
   for(const [,spec] of read(join(app,name)).matchAll(/(?:from|import)\s*\(?\s*['"]\.\/([^'"]+)['"]/g)){
     const file=source(spec);
-    if(file&&isCode(file)&&!mapModules.has(file)&&!bundles['./'+spec])include(file);
+    if(!file||mapModules.has(file)||bundles['./'+spec])continue;
+    if(isCode(file))include(file);
+    else if(file.endsWith('.json'))data.add(file);
   }
 }
 for(const name of always)include(name);
@@ -154,7 +158,7 @@ function address(spec,importer){
   // The map keeps its own passage text. The home page reads the full edition.
   if(bundles[spec]&&!(spec==='./atlas-text.json'&&importer!=='atlas-landing.tsx'))return assets+bundles[spec];
   if(!file)throw Error(`${importer} imports ${spec}, which does not exist`);
-  if(compile.has(file))return UI+'app/'+file+'.js';
+  if(compile.has(file)||data.has(file))return UI+'app/'+file+'.js';
   if(mapModules.has(file))return map+'app/'+file+'.js';
   throw Error(`${importer} imports ${spec}, which is neither published nor compiled here`);
 }
@@ -176,6 +180,7 @@ for(const name of compile.keys()){
 
 const files=new Map();
 for(const [name,code] of compile)files.set(`app/${name}.js`,code);
+for(const name of data)files.set(`app/${name}.js`,`export default ${JSON.stringify(JSON.parse(read(join(app,name))))};\n`);
 // The older bundles read the header through one-letter names.
 files.set('app/shared-nav.js',`export {default as t,FIELD_NOTES as n,sectionRoutes as r} from "${UI}app/atlas-site-nav.tsx.js";\nexport {default as i,useSiloamNavigation as a} from "${map}app/atlas-siloam-navigation.tsx.js";\n`);
 
