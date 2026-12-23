@@ -760,9 +760,9 @@
   },
   "D": {
    "level": 2,
-   "basis": "F is 1, so D rates the site. The Herodian enclosure was in use in the window.",
+   "basis": "F is 1, so D rates the site. The Herodian enclosure was in use in the window (Shukron and Reich 2011). This dates no stair. The Sifting Project finds (line 204) are out of context and are not used.",
    "sources": [
-    "tables/phase5_reports.csv lines 201, 204"
+    "tables/phase5_reports.csv line 201"
    ],
    "date_class": "C"
   },
@@ -788,7 +788,8 @@
    "17 Oct 2026: new source read under the frozen tests; no level change",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P1 F1 D2, weak.",
-   "Project register v102, 15 Dec 2026, E05; decision B530 (15 Dec, 04:17 UTC)"
+   "Project register v102, 15 Dec 2026, E05; decision B530 (15 Dec, 04:17 UTC)",
+   "23 Dec 2026: D basis text corrected (session note of 23 Dec 2026); no level or class change."
   ],
   "open": [
    "P"
@@ -844,12 +845,13 @@
    ]
   },
   "D": {
-   "level": 2,
-   "basis": "F is 1, so D rates the site. Herodian drainage channels and a 1st-century street are dated in the Tyropoeon.",
+   "level": 1,
+   "basis": "F is 1, so D rates the site. The candidate is the whole valley and no cistern or site in it is selected, so this is district-level occupation, as for Wadi Nuweiʿimeh in entry 1. Herodian drainage channels and a 1st-century street are dated in the valley, but neither is a cistern. No held report dates an open cistern under steps there: L15, Reservoir 6 and L7150 were closed before the end of the window, and the fill of Warren's north pool is undated.",
    "sources": [
-    "research/regional/haesi_features/summary.md lines 81-82 (HAESI 138-003)"
+    "research/regional/haesi_features/summary.md lines 81-82 (HAESI 138-003)",
+    "research/assessments/evidence_components/sources/entry06_tyropoeon_d_review_2026-12-23.md"
    ],
-   "date_class": "C"
+   "date_class": "E"
   },
   "U": {
    "value": "untested",
@@ -861,15 +863,17 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "F"
+   "F",
+   "D"
   ],
-  "decisive_next": "The non-git Phase 3 candidate row (phase3_candidates.csv, entry 6 / jer_tyropoeon) stating who placed the cistern in the Tyropoeon and why.",
+  "decisive_next": "The fill, plaster and access date of Warren's north pool, whose two overlying chambers include one with steps; and what lies beyond the two openings of the built shaft in square S6 by the Double Gate (Mazar 1969 p. 15, Pl. VII:3; Mazar archive locus cards). Earlier wording: 'The non-git Phase 3 candidate row (phase3_candidates.csv, entry 6 / jer_tyropoeon) stating who placed the cistern in the Tyropoeon and why.'",
   "flags": [
    "Entry 6 Tyropoeon placement has no recorded editorial source in the repo; atlas title 'The Millo cistern' follows a reading Puech 2015 and Lefkovits do not adopt here.",
    "readings.json e6-sum: text shown sums to 41, all three editions as recorded give 42."
   ],
   "review": [
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F1 D2, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F1 D2, none.",
+   "23 Dec 2026 (owner's choice, 23 Dec 2026, 03:36 UTC): D 2→1, D_class C→E (the candidate is a valley with no cistern selected; district-level evidence, as in entry 1). Edit-log row B537."
   ],
   "open": [
    "R",
@@ -1105,7 +1109,7 @@
   },
   "D": {
    "level": 2,
-   "basis": "F is 0, so D rates the site. The enclosure was in use in the window. Warren dates none of the cisterns or cuttings; BK: the standing Golden Gate is usually dated late Byzantine or Umayyad (as recorded in the assessment).",
+   "basis": "F is u, so D rates the site. The Temple enclosure was in use in the window; no gate, cistern or channel at the Golden Gate is dated to it. If the gate is the city's (Neh 3:29), this D does not carry over. Warren dates none of the cisterns or cuttings; BK: the standing Golden Gate is usually dated late Byzantine or Umayyad (as recorded in the assessment).",
    "sources": [
     "tables/phase5_reports.csv lines 144-145 (Warren 1871 pp. 153-158, 204 ff.: no dates)",
     "tables/phase5_assessments.csv line 21",
@@ -1125,7 +1129,7 @@
   "limited_by": [
    "D"
   ],
-  "decisive_next": "Gibson and Jacobson 1996 catalogue entry for their No. 23 (= W15) and Conduit 23 (pp. 106-186 and Ch. 5 after p. 197, not photographed), for its date; the plan (Fig. 10) already shows no cistern 7-10 m from the gate. Earlier wording: 'Gibson and Jacobson 1996 for any cistern 7-10 m from the Golden Gate and its date'.",
+  "decisive_next": "ATQ Haram files 88–96 (IAA Mandate archive) for the cistern marked in 1942 beside the gate, and a dated section at the lower gate. The Gibson and Jacobson 1996 pages asked for earlier were read on 13 Dec 2026: No. 23 and Conduit 23 are undated.",
   "flags": [
    "Entry 9 is 'best-supported, medium' in the atlas, but feature_constraints.csv line 26 and F12.4 record that no recorded cistern meets the distance; the atlas evidence ('Partly (undated cisterns with channels)') omits this negative."
   ],
@@ -1133,7 +1137,8 @@
    "17 Oct 2026: new source read under the frozen tests; no level change",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
    "15 Nov 2026: Warren's 'tank or rock-cut tomb' was examined in 1869 (small plastered tank); basis text updated; no level change (edit log D29)",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P2 F0 D2, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P2 F0 D2, none.",
+   "23 Dec 2026: D basis text corrected (session note of 23 Dec 2026); no level or class change. decisive_next updated."
   ],
   "open": [
    "R",
@@ -2245,14 +2250,19 @@
    "a1": "Graded from the plate (round 5): anchor letters ambiguous or leaning against the reading."
   },
   "P": {
-   "level": 2,
-   "basis": "The name survives only in modern Arabic: Wadi el-ʿAṣla / Gofet el-ʿAṣla. Which stretch is meant is open: Milik's middle part of the Mukellik–ʿAṣla–Daber torrent, or Clermont-Ganneau's separate little Wady el-ʿAsala (Q23).",
+   "level": "u",
+   "basis": "A modern Arabic name survives, but its root and its place are both disputed. Root: Palmer 1881 (pp. 344, 353) prints the wadi and the hollow as الاصلع (ṣ-l-ʿ, 'the bald'), and SWP Sheet XVIII (1880) marks the ʿayin at the end; Clermont-Ganneau (SWP III p. 200) and the 1940s 1:20,000 sheet have ʿAsala / ʿAsla, the order the scroll's העצלא needs. Place: the 1880 sheet puts the name on a small wadi north of Hajr el-Asbah; the 1940s sheet and Milik (DJD III p. 263) put it on the main Mukellik–ʿAṣla–Daber gorge. Between two levels the rubric takes the lower. P 1 is not available, because the entry ties the name to no located place, so P is u. Restore P 2 if an Arabic-script Mandate record gives عصلا.",
    "sources": [
     "research/logs/findings_log.md F3.5 (SWP III p. 200; Milik DJD D6)",
-    "tables/landmark_lexicon_index.csv line 111"
+    "tables/landmark_lexicon_index.csv line 111",
+    "research/assessments/evidence_components/sources/entry18_asla_p_review_2026-12-23.md"
    ],
    "previous_level": 2,
-   "a1": "Level kept: an attested name with an independent location or a surviving name. Not exclusive: a rival with a surviving name has the same level."
+   "a1": "A surviving name whose root and position are both contested gives no level.",
+   "metadata": {
+    "kind": "contested_name",
+    "detail": "A modern Arabic name survives, but the witnesses disagree on its root (ṣ-l-ʿ or ʿ-ṣ-l) and on which watercourse bears it."
+   }
   },
   "F": {
    "level": "u",
@@ -2283,19 +2293,21 @@
    ]
   },
   "weakest": 1,
-  "label": "weak",
+  "label": "open",
   "limited_by": [
    "R"
   ],
-  "decisive_next": "A survey record of a pit dug in marl at the ʿAṣla wadi edge or the ʿEin Nebi Musa outlet (ASI 109/5 Kalia records within the wadi, or Yitah et al. 2002 survey map coverage).",
+  "decisive_next": "The Arabic name record for the 1:20,000 sheet 19-13 (Survey of Palestine name lists or cadastral sheets): عصلا restores P 2, اصلع leaves the match on transposed letters. For F, a survey record of a pit dug in marl at the ʿAṣla wadi edge or the ʿEin Nebi Musa outlet (ASI 109/5 Kalia records within the wadi, or Yitah et al. 2002 survey map coverage).",
   "flags": [
    "The atlas rates entry 18 'possible, medium', but no pit is reported and the period is not stated (phase5 check_confidence low, tables/phase5_assessments.csv line 5)."
   ],
   "review": [
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P2 F0 D1, none.",
-   "30 Nov 2026: plate check round 5 (P114); owner's word 30 Nov 2026, 22:21 PT: R open (provisional) → 1 under the frozen round-5 rule; P unchanged."
+   "30 Nov 2026: plate check round 5 (P114); owner's word 30 Nov 2026, 22:21 PT: R open (provisional) → 1 under the frozen round-5 rule; P unchanged.",
+   "23 Dec 2026 (owner's choice, 23 Dec 2026, 03:38 UTC): P 2→u (root and position of the name both contested); label weak→open. Edit-log row B538."
   ],
   "open": [
+   "P",
    "F",
    "D"
   ]
@@ -8178,8 +8190,9 @@
   },
   "D": {
    "level": 2,
-   "basis": "F is 1, so D rates the site. The town was occupied in the window: a dam and pool of the 1st c. BCE-1st c. CE (Har'el, HA-ESI 128) and a mausoleum built in the second half of the 1st c. BCE (Tzin and Najar, HA-ESI 134).",
+   "basis": "F is 1, so D rates the site. The civic centre of Nysa-Scythopolis was laid out by the early 1st c. CE (Mazor and Atrash 2015, IAA Reports 58/1, pp. 1–2), and their Plan 1.1 marks ʿAin el-Melʿab about 19 m from the Southern Theatre. No spring mouth is dated. The dam (Har'el, HA-ESI 128) lies outside the city limits and is district evidence only; the mausoleum (Tzin and Najar, HA-ESI 134) is at the edge of the town.",
    "sources": [
+    "Mazor and Atrash 2015 (IAA Reports 58/1) pp. 1–2, Plan 1.1: https://drive.google.com/file/d/1diEoi9xngw61wq_n14bk_mTRYL5n9ig-/view",
     "tables/phase5_reports.csv lines 234, 236"
    ],
    "date_class": "C"
@@ -8202,7 +8215,8 @@
    "Phase 5 marks feature_attested 'yes' and 'feature fit good' (phase5_assessments line 35), but the dated installations it cites are a dam and pool in the farmland, not a spring mouth, and no spring is selected."
   ],
   "review": [
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R3 P2 F1 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R3 P2 F1 D2, weak.",
+   "23 Dec 2026: D basis text corrected (session note of 23 Dec 2026); no level or class change."
   ],
   "open": [
    "R",
