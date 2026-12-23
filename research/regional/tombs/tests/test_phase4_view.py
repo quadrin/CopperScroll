@@ -23,7 +23,7 @@ FOLDER = os.path.dirname(HERE)
 REPO = os.path.abspath(os.path.join(FOLDER, '..', '..', '..'))
 AMEND = 'research/regional/tombs/PLAN_AMENDMENT_PHASE4_2026-10-12.md'
 AMEND_SHA = 'f9b0ad579e2e551b04708aaa825c828b98c2fae7a82f49b95f953cc40875b9bc'
-AMEND_COMMIT = 'd5a837e14f7bccda6450215fb33f397ee9e84de5'
+AMEND_COMMIT = 'edb5e03b365fe907a367724e83327361aaf61835'
 VIEW_OUT = ['phase4_units.csv', 'phase4_scores.csv', 'phase4_view_2026-10-12.csv', 'phase4_amendment1_view.csv',
             'phase4_summary.json']
 FROZEN_OUT = ['tombs.csv', 'scores.csv', 'scores_summary.csv', 'features_summary.csv', 'amendment1_codes.csv',
