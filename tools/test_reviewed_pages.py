@@ -2,6 +2,7 @@
 import csv
 import json
 import os
+import re
 import runpy
 import shutil
 import subprocess
@@ -96,6 +97,35 @@ class ReviewedPages(unittest.TestCase):
             result = subprocess.run(validate, text=True, capture_output=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('Stale or missing Atlas files', result.stderr)
+
+    def test_published_files_do_not_place_withheld_places(self):
+        """The older bundles are served too, so they must follow the register."""
+        withheld = {p['id'] for p in read(ATLAS/'app/atlas-data.json')['places']
+                    if p.get('locationStatus')=='withheld'}
+        self.assertEqual(len(withheld),17)
+        site = ROOT/'atlas-site'
+        self.assertFalse({p.stem for p in (site/'terrain').glob('*.json')} & withheld)
+        # The older map's estimates hold the only exact positions these places had.
+        positions = {k:(str(p['lat']),str(p['lon'])) for k,p in
+                     read(ATLAS/'scripts/map-estimates.json')['positions'].items() if k in withheld}
+        self.assertEqual(len(positions),13)
+        ids = '|'.join(sorted(withheld))
+        tagged = re.compile(r'(?:place_id|siteId)"?:\s*[`"](?:'+ids+r')[`"]')
+        for path in site.rglob('*'):
+            if path.suffix not in {'.js','.json','.html','.md','.csv','.geojson'}:
+                continue
+            text = path.read_text()
+            for key,(lat,lon) in positions.items():
+                at = text.find(lat)
+                while at>=0:
+                    beside = text[max(0,at-len(lon)-12):at+len(lat)+len(lon)+12]
+                    self.assertNotIn(lon,beside,(key,str(path.relative_to(ROOT))))
+                    at = text.find(lat,at+1)
+            # Map features carry the ID of the place they mark.
+            for match in tagged.finditer(text):
+                before = text[max(0,match.start()-250):match.start()]
+                self.assertNotRegex(before.rsplit('Feature',1)[-1] if 'Feature' in before else '',
+                                    r'coordinates"?:',(match[0],str(path.relative_to(ROOT))))
 
     def test_pages_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:

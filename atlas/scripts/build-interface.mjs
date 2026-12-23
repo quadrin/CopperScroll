@@ -190,29 +190,19 @@ files.set('app/shared-nav.js',`export {default as t,FIELD_NOTES as n,sectionRout
 // entries keep their published text, but for the ones that gain a candidate.
 const records='app/atlas-data.json.js',older='atlas-data-BvKWs1zx.js';
 const notes={
-  'atlas-components-Cn4PPv7V.js':[[/(\(Site \d+), at \d{5} \d{5}\)/g,'$1)',1],[/(canyon-entrance grids) \d{4}\.\d{4} \/ \d{4}\.\d{4}/g,'$1',1],[/(prints the dam) at grid \d{4} \d{4}/g,'$1',1],
-    [/(site \d+|Kh\. Salhab) \(\d{4} \d{4}\)/g,'$1',6],[/(Maghayir et-Tabaqa) \(\d{5}\/\d{5}\)/g,'$1',1]],
-  'dist-DikcUaA4.js':[[/(Site \d+); Israel grid \d{4}\/\d{4}\./g,'$1.',1]],
+  'atlas-components-Cn4PPv7V.js':[],'dist-DikcUaA4.js':[],
   // The site record names a place once, and promises a look at the map only where there is one.
   'atlas-evidence-dossier-JrQE7nI3.js':[[/\(0,k\.jsx\)\(`p`,\{children:p\?\.subtitle\?\?t\?\.name\?\?/g,'(p?.subtitle??t?.name??0)!==(p?.name??t?.shortName)&&$&',1],
     [/children:(`View this site on the map`)/g,'children:i.lat===null&&!/^regional/.test(i.precision)?`Go to the map`:$1',1]],
 };
 // What the site records report about a place stays. Only the words that place it are
-// cut, where the Atlas shows an area or nothing, and the register's own instructions.
+// cut, where the Atlas shows only an area, and the register's own instructions.
 const placing=[
   ['jer_se_corner',/^Identifications at the corner/,'Identifications at the south-east corner'],
-  ['jer_bir_ayyub',/; the point marks the named well only$/,''],
   ['jordan_ford',/^Label only, on/,'On'],
   ['tekoa_herodium',/^Label only, between/,'Between'],
   ['jer_shaveh',/^Drawn as a label only, between (.*); the label position is schematic$/,'Between $1'],
   ['asla',/; the Nabi Musa shrine .*$/,''],
-  ['ibziq',/ \(Old Israel Grid [^)]*\)/,''],
-  ['ibziq',/ Lower Kh\. Ibziq, site \d+, lies [^.]*\./,''],
-  ['kh_salhab',/^Tell \d+ km .*? road\. /,''],
-  ['horvat_geres_miqveh',/about \d+ km W of Qumran, /,''],
-  ['xii53',/ about \d+ km south of the Qumran park/,''],
-  ['x35_cave13',/ [\d.]+ km north of Kh\. Qumran/,''],
-  ['jericho_tomb_h',/ No WGS84 coordinate .*$/,''],
 ];
 // Places the register gained after these copies were published: the entry, and the place.
 const added=[['3','machaerus']];
@@ -237,15 +227,15 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
   const prefix='export default ',shown=read(published(map+records));
   const data=JSON.parse(shown.slice(shown.indexOf(prefix)+prefix.length).trim().replace(/;$/,''));
   const earlier=data.places.filter(place=>place.locationStatus==='historical');
+  // The published copies hold no position for a place the register withholds.
+  const withheld=register.places.filter(place=>place.locationStatus==='withheld').map(place=>place.id);
+  const unplaced=place=>withheld.includes(place.id)&&place.lat===null&&place.lon===null;
   for(const place of earlier){
-    const {lat,lon,precision,locationStatus,note:reason}=reviewed.get(place.id);
-    // The reason for withholding a place is a working note of the register.
-    const note=locationStatus==='withheld'?hidden:reason;
-    if(locationStatus!=='regional'&&(locationStatus!=='withheld'||lat!==null||lon!==null))throw Error(`${place.id} has no reviewed position`);
+    const {lat,lon,precision,locationStatus,note}=reviewed.get(place.id);
+    if(locationStatus!=='regional')throw Error(`${place.id} has no reviewed position`);
     Object.assign(place,{lat,lon,precision,locationStatus,note});
   }
-  const count=status=>earlier.filter(place=>place.locationStatus===status).length;
-  if(count('withheld')!==13||count('regional')!==9)throw Error('The place records have changed. Check them before building.');
+  if(earlier.length!==9||withheld.length!==17||data.places.filter(unplaced).length!==17)throw Error('The place records have changed. Check them before building.');
   // This copy leaves the evidence to the other one.
   extend(data,[]);
   files.set(records,prefix+JSON.stringify(data)+';\n');
@@ -260,13 +250,13 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
       if(!words.test(place.note))throw Error(`The note of ${place.id} has changed. Check it before building.`);
       place.note=place.note.replace(words,rest);
     }
-    const source={withheld:'withheld with the position.',regional:'none, because the place is given as an area.',unresolved:place.source}[locationStatus];
+    const source={regional:'none, because the place is given as an area.',unresolved:place.source}[locationStatus];
     if(!source)continue;
-    const why={withheld:hidden,regional:reason.split(/(?<=\.) /).filter(text=>!instruction.test(text)).join(' ')}[locationStatus];
+    const why=locationStatus==='regional'?reason.split(/(?<=\.) /).filter(text=>!instruction.test(text)).join(' '):undefined;
     Object.assign(place,{name,shortName,lat:null,lon:null,precision,note:sentences(place.note,why),source});
   }
   extend(archive,['evidence','caution']);
-  if(archive.places.filter(place=>place.lat!==null).length!==20)throw Error('The older place list has changed. Check it before building.');
+  if(archive.places.filter(place=>place.lat!==null).length!==20||archive.places.filter(unplaced).length!==17)throw Error('The older place list has changed. Check it before building.');
   files.set('app/'+older,moved(bundle.slice(0,from)+JSON.stringify(archive)+bundle.slice(to)));
 
   // A few research notes follow the same register. They keep the site numbers.
