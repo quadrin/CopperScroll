@@ -6,10 +6,10 @@ Usage (repository root):
 Writes <out>/index.json and every image the 3D view can show:
   wsrp88    WSRP 1988 colour recto masters, 1/4-scale previews (private, decrypted)
   usc       USC Digital Library public previews of the same 1988 photographs:
-            all 23 segments, recto and verso, colour and b&w (images/previews)
+            all 23 segments, recto and verso, colour and b&w (private, set usc-previews)
   allegro   John Allegro's 1955-56 photographs, 2017 DQCAAS scans (private, decrypted)
-  facsimile USC 2013 photographs of the EDF metal facsimile, by column (images/previews)
-  rti       USC RTI poster images of the facsimile, by column (images/previews)
+  facsimile USC 2013 photographs of the EDF metal facsimile, by column (private, set usc-previews)
+  rti       USC RTI poster images of the facsimile, by column (private, set usc-previews)
   djd3      DJD III (1962) plates: Milik's photographs and hand copies, and the
             plates of the object (research/assets/plans/djdIII1962/plates-volume.pdf)
   commons   The Jordan Museum photograph of strip 13 (CC BY-SA 4.0, already public)
@@ -168,9 +168,13 @@ def build(out, private):
         if fit_file.exists() and any(i["set"] == "model" for i in lib.images):
             fit = json.loads(fit_file.read_text(encoding="utf-8"))["strips"]
 
-    # USC public previews of the 1988 photographs, and of the facsimile.
+    # USC public previews of the 1988 photographs, and of the facsimile (private).
+    # Names: <uc_identifier>.jpg. Without this set the library has no usc, facsimile or rti images.
     index = list(csv.DictReader(open(ROOT / "research/sources/usc_copper_scroll_images/index.csv", encoding="utf-8")))
-    have = {Path(p).stem: p for p in glob.glob(str(ROOT / "images/previews/*/*.jpg"))}
+    previews = private / "usc-previews" if private else None
+    have = {p.stem: p for p in previews.glob("*.jpg")} if previews and previews.exists() else {}
+    if not have:
+        print("USC previews not supplied (private set usc-previews): building without the usc, facsimile and rti sets")
     for r in index:
         p = have.get(r["uc_identifier"])
         if not p:
