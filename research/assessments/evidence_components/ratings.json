@@ -392,19 +392,21 @@
    }
   },
   "F": {
-   "level": 1,
-   "basis": "Specific monuments of the right kind are recorded. Under the built-course branch, Zechariah's monument is monolithic and contradicts a third built course; Absalom's lower body is rock-cut and fails too; its built upper section has no established third course. The gravestone and name branches are untested. No monument is shown to match the relation.",
+   "level": 2,
+   "basis": "Absalom's monument is a specific monument of the right kind. Its built upper part has a third course: Avigad 1954 p. 103 counts eight courses (נדבכים) from the rock up, two in the square structure, two in the drum, three in the roof and the flower, so the third from below is the lower course of the drum (Fig. 53). This meets the course reading (Puech). Any built monument of three or more courses would also meet it. The gravestone (Lefkovits) and name (Milik) readings are untested. Zechariah's monument is monolithic and fails; so does Absalom's rock-cut lower body.",
    "sources": [
     "research/feature_workbench/edition_predicates_2026-10-13/entries2_26/README.md lines 17-19 (Kloner–Zissu 2003 pp. 142, 144, 146)",
-    "research/regional/tombs/README.md line 87 (ASI 102/410 the only strict-window nefesh)"
+    "research/regional/tombs/README.md line 87 (ASI 102/410 the only strict-window nefesh)",
+    "research/assessments/evidence_components/sources/entries02_36_kidron_monuments_review_2026-12-23.md"
    ]
   },
   "D": {
    "level": 2,
-   "basis": "F is 1, so D rates the site. Absalom's monument is dated to the 1st century CE by style and listed as a Herodian-period nefesh; the date is stylistic, not stratified.",
+   "basis": "D rates Absalom's monument. Avigad 1954 p. 130 dates it about the beginning of the 1st century CE by ornament, style and parallels; it is also listed as a Herodian-period nefesh. The date is stylistic, not stratified, and no construction deposit is reported.",
    "sources": [
     "research/logs/findings_log.md line 99 (F5.6, Zias 2023)",
-    "research/regional/tombs/README.md line 87"
+    "research/regional/tombs/README.md line 87",
+    "research/assessments/evidence_components/sources/entries02_36_kidron_monuments_review_2026-12-23.md"
    ],
    "date_class": "B"
   },
@@ -415,17 +417,19 @@
     "research/progress/outcome_ledger.json outcome_counts, candidate_assessments, nonunique_comparator_results (no entry 1-12a record)"
    ]
   },
-  "weakest": 1,
+  "weakest": 2,
   "label": "weak",
   "limited_by": [
-   "F"
+   "F",
+   "D"
   ],
-  "decisive_next": null,
+  "decisive_next": "A record of the 1923–24 clearance at the foot of the monument (Slouschz) with a construction deposit: one dated in the window would raise D, one after 70 CE would defeat the row. A secure plate reading of בן רבה would remove the course clause.",
   "flags": [
    "research/schematics/entries/entry_02.py lines 5, 77 attribute the personal-name reading only to news reports of Gibson; Milik 1960 pp. 139, 144 published it (entries2_26 README line 9 recommends the correction)."
   ],
   "review": [
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P0 F1 D2, none."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P0 F1 D2, none.",
+   "23 Dec 2026 (owner decision, 04:49 UTC): F 1 → 2 on Avigad's course count; D 2, class B, status and label unchanged; limited by F and D (edit-log row B537)."
   ],
   "open": [
    "R",
@@ -5320,13 +5324,14 @@
    ]
   },
   "D": {
-   "level": 2,
-   "basis": "F is 1, so D rates the site. The site was in use in the window: the Herodian nefesh (ASI 102/410) and Herodian(?) burial caves.",
+   "level": 1,
+   "basis": "F is 1, so D rates the site. The candidate is a stretch of valley with no chamber selected, so window use of its monuments is district-level evidence. The former basis, the Herodian nefesh (ASI 102/410), is a marker and not the entry's chamber. The Bene Ḥezir tomb there was probably in use until 66–70 CE (Barag 2003 p. 95), but it is not the row's named feature.",
    "sources": [
     "research/regional/asi_jerusalem/README.md line 88",
-    "research/logs/findings_log.md F5.6 (Zias 2023: 1st c. CE by style)"
+    "research/logs/findings_log.md F5.6 (Zias 2023: 1st c. CE by style)",
+    "research/assessments/evidence_components/sources/entries02_36_kidron_monuments_review_2026-12-23.md"
    ],
-   "date_class": "C"
+   "date_class": "E"
   },
   "U": {
    "value": "untested",
@@ -5338,12 +5343,16 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "F"
+   "F",
+   "D"
   ],
   "decisive_next": "As for jer_shaveh: a source that fixes the Shaveh valley. Then a north-facing chamber on the Kidron's east slope.",
-  "flags": [],
+  "flags": [
+   "23 Dec 2026 (B538): alternative not taken: tie the row to the Bene Ḥezir tomb and keep D 2, class B. Its south-east chamber opens through an inner door at about 336° (Avigad 1954 Fig. 22) or 314–327° (Barag 2003 Fig. 4), north-west rather than north."
+  ],
   "review": [
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P1 F1 D2, weak."
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P1 F1 D2, weak.",
+   "23 Dec 2026 (owner decision, 04:49 UTC): D 2 → 1, D_class C → E; the row stays on the valley. F, status and label unchanged; limited by F and D (edit-log row B538)."
   ],
   "open": [
    "R",
