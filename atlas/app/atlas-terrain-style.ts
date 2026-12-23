@@ -27,7 +27,7 @@ export function terrainOnlyStyle(input: StyleSpecification): StyleSpecification 
     const jerusalem=["==",["get","name:en"],"Jerusalem"];
     layer.layout={...layout,"text-field":["coalesce",["get","name:en"],["get","name_en"],["get","name:latin"],["get","name"]],
      "text-anchor":["case",jerusalem,"right",anchor],"text-offset":["case",jerusalem,["literal",[-1.5,.1]],["literal",offset]],
-     ...(font?{"text-font":(font as string[]).map(name=>name.replace("Bold","Regular"))}:{})} as typeof layer.layout;
+     ...(font?{"text-font":(font as string[]).map(name=>name.replace("Bold","Regular"))}:{})} as unknown as typeof layer.layout;
    }
   }
  }
