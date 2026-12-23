@@ -8,6 +8,7 @@ import text from './atlas-text.json';
 import {entryHash} from './atlas-navigation';
 import {landingText} from './atlas-landing-text';
 import {mountCopperPlate} from './atlas-landing-relief.js';
+import {mountCopperSound} from './atlas-copper-sound.js';
 import './atlas-landing.css';
 
 // The home route is lazy. Use the same complete edition as the Scroll route.
@@ -15,6 +16,7 @@ const {lines,tokens}=landingText(text as unknown as TextData);
 const columns=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 type Reading={index:number;mode:'word'|'sentence'|'range';anchor?:number};
 type Plate=ReturnType<typeof mountCopperPlate>;
+type Sound=ReturnType<typeof mountCopperSound>;
 
 const place=(ref:string)=>{const [column,line]=ref.split(' ');return `Column ${column}, line ${line}`;};
 
@@ -83,9 +85,29 @@ function Translation({reading,control,select,copied,onCopied}:{
   </div>;
 }
 
+// Off until the reader turns it on. The choice is kept for the next visit.
+function SoundKey({sound}:{sound:RefObject<Sound|null>}){
+  const [on,setOn]=useState(false);
+  useEffect(()=>{
+    const made=mountCopperSound();
+    sound.current=made;setOn(made.on);
+    return ()=>{made.dispose();sound.current=null;};
+  },[sound]);
+  return <button type="button" className="copper-sound" aria-label="Sound" aria-pressed={on}
+    onClick={()=>{sound.current?.set(!on);setOn(!on);}}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>
+      {on?<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>:<path d="m16 9.5 5 5m0-5-5 5"/>}
+    </svg>
+    <span>{on?'Sound on':'Sound off'}</span>
+  </button>;
+}
+
 export default function AtlasLanding({entry='21'}:{entry?:string}){
   const canvas=useRef<HTMLCanvasElement>(null);
   const control=useRef<Plate|null>(null);
+  const sound=useRef<Sound|null>(null);
   const [selection,setSelection]=useState<Reading|null>(null);
   const [column,setColumn]=useState(1);
   const [focused,setFocused]=useState<number|null>(null);
@@ -100,6 +122,7 @@ export default function AtlasLanding({entry='21'}:{entry?:string}){
       select:(next:Reading|null)=>{if(!next)greeted.current=true;select(next);if(next)setFocused(null);},
       focus:(index:number)=>setFocused(index),
       copied:()=>setCopied(true),
+      struck:()=>sound.current?.strike(),
       column:setColumn,
       // Show what a touch does: the first visit opens on the scroll's first word.
       ready:()=>{
@@ -149,6 +172,7 @@ export default function AtlasLanding({entry='21'}:{entry?:string}){
           aria-current={column===i+1?'location':undefined}
           onClick={event=>control.current?.go(i+1,event.detail===0)}>{name}</button>)}
       </nav>
+      <SoundKey sound={sound}/>
       <details className="copper-credit" ref={credit}>
         <summary id="copper-note">Letters traced from the scroll</summary>
         <p>The letters follow the scroll's own strokes in all twelve columns. They were traced from photographs and
