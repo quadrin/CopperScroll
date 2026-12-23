@@ -1,0 +1,220 @@
+/* atlas-landing.tsx */
+"use client";
+import { Fragment, jsx, jsxs } from "/CopperScroll/atlas-site/assets/map-b4ea43828850/deps/react-jsx-runtime.js";
+import { useEffect, useLayoutEffect, useRef, useState } from "/CopperScroll/atlas-site/assets/map-b4ea43828850/deps/react.js";
+import { X } from "/CopperScroll/atlas-site/assets/map-b4ea43828850/deps/icons.js";
+import AtlasSiteNav from "/CopperScroll/atlas-site/assets/ui-189351fbecaf/app/atlas-site-nav.tsx.js";
+import text from "/CopperScroll/atlas-site/assets/atlas-text-Ds3uYHYC.js";
+import { entryHash } from "/CopperScroll/atlas-site/assets/map-b4ea43828850/app/atlas-navigation.ts.js";
+import { landingText } from "/CopperScroll/atlas-site/assets/ui-189351fbecaf/app/atlas-landing-text.ts.js";
+import { mountCopperPlate } from "/CopperScroll/atlas-site/assets/ui-189351fbecaf/app/atlas-landing-relief.js.js";
+const { lines, tokens } = landingText(text);
+const columns = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+const place = (ref) => {
+  const [column, line] = ref.split(" ");
+  return `Column ${column}, line ${line}`;
+};
+function read({ index, mode, anchor = index }) {
+  const token = tokens[index], sentence = token.sentence;
+  const left = Math.min(anchor, index), right = Math.max(anchor, index);
+  const same = !!sentence && tokens[left].sentence === sentence && tokens[right].sentence === sentence;
+  const full = !!sentence && (mode === "sentence" || mode === "range" && same && left === sentence.start && right === sentence.end);
+  return {
+    token,
+    full,
+    quoted: full || token.quoted,
+    english: full ? sentence.text : mode === "range" ? "" : token.gloss,
+    start: full ? sentence.start : left,
+    end: full ? sentence.end : right
+  };
+}
+const signs = [
+  [/\[[^\]]*\p{L}/u, "Words in square brackets are restored by the editors."],
+  [/(^|[^(])…/, "… marks a gap."],
+  // “(…)” is the translation’s own sign.
+  [/◦/, "◦ marks an illegible letter."]
+];
+function English({ text: text2, quoted }) {
+  const parts = text2.split(/(\[[^\]]+\])/g).map((part, i) => part.startsWith("[") ? /* @__PURE__ */ jsx("em", { children: part }, i) : part);
+  return quoted ? /* @__PURE__ */ jsxs(Fragment, { children: [
+    "“",
+    parts,
+    "”"
+  ] }) : /* @__PURE__ */ jsx(Fragment, { children: parts });
+}
+function Translation({ reading, control, select, copied, onCopied }) {
+  const card = useRef(null);
+  const { index, mode } = reading;
+  const { token, full, quoted, english, start, end } = read(reading);
+  const note = full ? signs.filter(([sign]) => sign.test(english)).map(([, meaning]) => meaning).join(" ") : "";
+  useLayoutEffect(() => {
+    const el = card.current;
+    el.scrollTop = 0;
+    const reposition = () => control.current?.present(el, index, start, end);
+    reposition();
+    const observer = new ResizeObserver(reposition);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [control, index, start, end]);
+  return /* @__PURE__ */ jsxs("div", { className: "translation" + (full ? " complete" : ""), ref: card, role: "group", "aria-label": "Translation", children: [
+    english && /* @__PURE__ */ jsx("p", { className: "english", children: /* @__PURE__ */ jsx(English, { text: english, quoted }) }),
+    note && /* @__PURE__ */ jsx("p", { className: "translation-note", children: note }),
+    /* @__PURE__ */ jsxs("div", { className: "translation-actions", children: [
+      token.sentence && /* @__PURE__ */ jsx(
+        "button",
+        {
+          type: "button",
+          className: "mode",
+          onClick: () => select({ index, mode: full ? "word" : "sentence" }),
+          children: full ? "Back to the word" : "Read the sentence"
+        }
+      ),
+      mode === "range" && !full && /* @__PURE__ */ jsx("button", { type: "button", onClick: async () => {
+        try {
+          if (!control.current) return;
+          await navigator.clipboard.writeText(control.current.copy());
+          onCopied();
+        } catch {
+        }
+      }, children: copied ? "Copied" : "Copy" }),
+      /* @__PURE__ */ jsx("a", { href: entryHash(token.entry, "scroll"), children: place(token.ref) }),
+      /* @__PURE__ */ jsx(
+        "button",
+        {
+          type: "button",
+          className: "dismiss",
+          "aria-label": "Close translation",
+          onClick: () => control.current?.close(true),
+          children: /* @__PURE__ */ jsx(X, { size: 20, "aria-hidden": true })
+        }
+      )
+    ] })
+  ] });
+}
+export default function AtlasLanding({ entry = "21" }) {
+  const canvas = useRef(null);
+  const control = useRef(null);
+  const [selection, setSelection] = useState(null);
+  const [column, setColumn] = useState(1);
+  const [focused, setFocused] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const greeted = useRef(false);
+  function select(next) {
+    setSelection(next);
+    setCopied(false);
+  }
+  useLayoutEffect(() => {
+    let opening = 0;
+    const plate = mountCopperPlate(canvas.current, lines, {
+      select: (next) => {
+        if (!next) greeted.current = true;
+        select(next);
+        if (next) setFocused(null);
+      },
+      focus: (index) => setFocused(index),
+      copied: () => setCopied(true),
+      column: setColumn,
+      // Show what a touch does: the first visit opens on the scroll's first word.
+      ready: () => {
+        try {
+          if (sessionStorage.getItem("atlas-opened")) return;
+          sessionStorage.setItem("atlas-opened", "1");
+        } catch {
+        }
+        opening = window.setTimeout(() => {
+          if (scrollY < 8 && !greeted.current) plate.open(0);
+        }, 900);
+      }
+    });
+    control.current = plate;
+    document.documentElement.classList.remove("opening-home");
+    return () => {
+      window.clearTimeout(opening);
+      plate.dispose();
+      control.current = null;
+    };
+  }, []);
+  useEffect(() => {
+    const begun = () => {
+      greeted.current = true;
+    };
+    const events = ["pointerdown", "keydown", "wheel"];
+    for (const name of events) window.addEventListener(name, begun, { passive: true, once: true });
+    return () => {
+      for (const name of events) window.removeEventListener(name, begun);
+    };
+  }, []);
+  const credit = useRef(null);
+  useEffect(() => {
+    const fold = (event) => {
+      const note = credit.current;
+      if (!note?.open || (event instanceof KeyboardEvent ? event.key !== "Escape" : note.contains(event.target))) return;
+      note.open = false;
+    };
+    window.addEventListener("keydown", fold);
+    window.addEventListener("pointerdown", fold);
+    return () => {
+      window.removeEventListener("keydown", fold);
+      window.removeEventListener("pointerdown", fold);
+    };
+  }, []);
+  const spoken = selection ? read(selection) : focused == null ? null : { token: tokens[focused], english: "", quoted: false, start: focused, end: focused };
+  return /* @__PURE__ */ jsxs("div", { className: "copper-reader", children: [
+    /* @__PURE__ */ jsx("a", { className: "landing-skip", href: "#copper-plate", onClick: (event) => {
+      event.preventDefault();
+      canvas.current?.focus({ preventScroll: true });
+    }, children: "Skip to scroll" }),
+    /* @__PURE__ */ jsx(AtlasSiteNav, { entry, active: "home" }),
+    /* @__PURE__ */ jsxs("main", { className: "manuscript", "aria-label": "The Copper Scroll", children: [
+      /* @__PURE__ */ jsx("h1", { className: "sr-only", children: "The Copper Scroll" }),
+      /* @__PURE__ */ jsx(
+        "canvas",
+        {
+          id: "copper-plate",
+          ref: canvas,
+          className: "metal",
+          tabIndex: 0,
+          role: "application",
+          "aria-label": "The text of the Copper Scroll, word by word",
+          "aria-describedby": "copper-note copper-keys"
+        }
+      ),
+      selection && /* @__PURE__ */ jsx(
+        Translation,
+        {
+          reading: selection,
+          control,
+          select,
+          copied,
+          onCopied: () => setCopied(true)
+        }
+      ),
+      /* @__PURE__ */ jsx("nav", { className: "copper-columns", "aria-label": "Columns of the scroll", children: columns.map((name, i) => /* @__PURE__ */ jsx(
+        "button",
+        {
+          type: "button",
+          "aria-label": "Column " + name,
+          "aria-current": column === i + 1 ? "location" : void 0,
+          onClick: (event) => control.current?.go(i + 1, event.detail === 0),
+          children: name
+        },
+        name
+      )) }),
+      /* @__PURE__ */ jsxs("details", { className: "copper-credit", ref: credit, children: [
+        /* @__PURE__ */ jsx("summary", { id: "copper-note", children: "Letters traced from the scroll" }),
+        /* @__PURE__ */ jsx("p", { children: "The letters follow the scroll's own strokes in all twelve columns. They were traced from photographs and X-rays of the scroll. Of 2,792 letters, 2,370 are read on the metal and 153 are finished by hand from strokes that survive there. Another 99 survive only on the electrotype copy, and 58 of those are finished by hand. The other 170 are lost and mostly left blank. Holes, cracks and saw cuts follow the X-rays taken after treatment. The columns stand one below the other here on a single sheet; on the scroll they run side by side. The cut segments of columns I, XI and XII are drawn closed up, and worn outer edges are filled in. The copper is a modern illustration. Readings adapted from Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, ETCBC DSS 2.0.1, CC BY-NC 4.0. Where one word ends and the next begins is approximate. Sentences give the Atlas translation, single words their entry in its glossary. The Scroll section includes the edition and its notes." })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx("p", { className: "sr-only", id: "copper-keys", children: "Left and right arrows move between words. Enter translates a word. Shift and Enter translate its sentence. Shift and an arrow select several words. The copy shortcut copies the Hebrew that is lit. Escape closes the translation." }),
+    /* @__PURE__ */ jsx("p", { className: "sr-only", role: "status", children: copied ? "Copied." : spoken && /* @__PURE__ */ jsxs(Fragment, { children: [
+      /* @__PURE__ */ jsx("span", { lang: "he", dir: "rtl", children: tokens.slice(spoken.start, spoken.end + 1).map((t) => t.shown).join(" ") }),
+      spoken.english && /* @__PURE__ */ jsxs(Fragment, { children: [
+        ": ",
+        /* @__PURE__ */ jsx(English, { text: spoken.english, quoted: spoken.quoted })
+      ] }),
+      " ",
+      place(spoken.token.ref),
+      "."
+    ] }) })
+  ] });
+}

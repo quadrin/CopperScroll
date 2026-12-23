@@ -25,15 +25,14 @@ export function layout(lines,viewport){
   // One scale for every column, so their real sizes can be compared.
   const k=limit/widest;
   const first=(viewport.roll||0)/scale;
-  const gap=(phone?22:44);
+  // The columns follow one another on one sheet, a line apart.
+  const gap=62*k;
   const targets=[],columns=[],strokes=[],holes=[],cracks=[];
-  let top=first+(phone?12:18),edge=-W;
-  // Each column is a piece of the sheet, cut along its sides. Around it there is no metal.
-  const bare=(l,t,r,b)=>holes.push({points:[l,t,r,t,r,b,l,b],low:t,high:b});
+  let top=first+(phone?34:46);
   for(const source of letters){
-    const x1=source.box[2];
+    const [,y0,x1,y1]=source.box;
     const across=x=>right-(x1-x)*k;
-    const down=y=>top+y*k;
+    const down=y=>top+(y-y0)*k;
     columns.push({column:source.column,y:top});
     const of=new Map();
     for(const {line,words} of source.lines){
@@ -41,17 +40,19 @@ export function layout(lines,viewport){
       words.forEach(([l,r,yl,yr,readable],i)=>{
         if(!readable)return;
         const t={index:targets.length,shown:shown[i],column:source.column,line,
-          left:across(l),right:across(r),y:down((yr+yl)/2),yl:down(yl),yr:down(yr)};
+          left:across(l),right:across(r),y:down((yr+yl)/2),yl:down(yl),yr:down(yr),ink:[]};
         of.set(line+' '+i,t.index);targets.push(t);
       });
     }
-    for(const [line,word,p] of source.strokes){
+    for(const [line,word_,p] of source.strokes){
       const points=new Float32Array(p.length);let low=1e9,high=-1e9;
       for(let i=0;i<p.length;i+=2){
         points[i]=across(p[i]/TRACE);const y=points[i+1]=down(p[i+1]/TRACE);
         low=Math.min(low,y);high=Math.max(high,y);
       }
-      strokes.push({points,low,high,force:[.84,.95,1.06,1.17][(p[0]*7+p[1]*13)%4],word:of.get(line+' '+word)??-1});
+      const word=of.get(line+' '+word_)??-1;
+      if(word>=0)targets[word].ink.push(points);
+      strokes.push({points,low,high,force:[.84,.95,1.06,1.17][(p[0]*7+p[1]*13)%4],word});
     }
     for(const p of source.holes){
       const points=p.map((v,i)=>i%2?down(v/TRACE):across(v/TRACE));
@@ -63,13 +64,9 @@ export function layout(lines,viewport){
       const ys=points.filter((_,i)=>i%2);
       cracks.push({points,low:Math.min(...ys),high:Math.max(...ys)});
     }
-    // Overlap the traced outlines, so that no copper shows along the join.
-    const [w,h]=source.size,l=across(4),r=across(w-4),t=down(4),b=down(h-4);
-    bare(-W,edge-2,2*W,t);bare(-W,t-2,l,b+2);bare(r,t-2,2*W,b+2);
-    edge=b;top=b+gap;
+    top=down(y1)+gap;
   }
-  const length=Math.max(H,top+(phone?40:10));
-  bare(-W,edge-2,2*W,length+W);
+  const length=Math.max(H,top+(phone?70:50));
   strokes.sort((a,b)=>a.low-b.low);
   return {W,H,targets,columns,strokes,holes,cracks,right,limit,first,phone,k,
     band:BAND,pitch:113*k,reach:46*k,stroke:GROOVE*k,crack:CRACK*k,length};
@@ -113,6 +110,17 @@ export function patches(pen,view,start,end,grow=0){
     pen.moveTo(t.left-grow,t.yl-h);pen.lineTo(t.right+grow,t.yr-h);pen.lineTo(t.right+grow,t.yr+h);pen.lineTo(t.left-grow,t.yl+h);pen.closePath();
   }
   pen.fill();
+}
+// How far a point is from a word: from its letters, or from the box around them.
+export function reach(word,x,y,view){
+  const half=view.pitch*.3,dy=Math.abs(y-lineAt(word,x));
+  let near=Math.hypot(Math.max(0,word.left-x,x-word.right),Math.max(0,dy-half))+view.stroke+dy*.1;
+  for(const p of word.ink)for(let i=0;i<p.length;i+=2){
+    const j=Math.min(i+2,p.length-2),dx=p[j]-p[i],dz=p[j+1]-p[i+1];
+    const t=Math.max(0,Math.min(1,((x-p[i])*dx+(y-p[i+1])*dz)/(dx*dx+dz*dz||1)));
+    near=Math.min(near,Math.hypot(x-p[i]-t*dx,y-p[i+1]-t*dz));
+  }
+  return near;
 }
 // The middle of a word's line at x.
 export const lineAt=(t,x)=>t.yl+(t.yr-t.yl)*Math.min(1,Math.max(0,(x-t.left)/(t.right-t.left||1)));

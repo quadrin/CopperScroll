@@ -23,7 +23,7 @@ import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
-const options={out:join(root,'atlas/outputs/interface'),base:'d0dc2bb3',all:false};
+const options={out:join(root,'atlas/outputs/interface'),base:'e0ddfaab',all:false};
 for(let words=process.argv.slice(2);words.length;){
   const word=words.shift(),name=word.slice(2);
   if(!word.startsWith('--')||!(name in options))throw Error(`Unknown option ${word}. Use --out DIR, --base REF or --all.`);

@@ -155,7 +155,8 @@ export default function AtlasLanding({entry='21'}:{entry?:string}){
           X-rays of the scroll. Of 2,792 letters, 2,370 are read on the metal and 153 are finished by hand from strokes
           that survive there. Another 99 survive only on the electrotype copy, and 58 of those are finished by hand. The
           other 170 are lost and mostly left blank. Holes, cracks and saw cuts follow the X-rays taken after treatment. The
-          columns stand one below the other here; on the scroll they run side by side. The copper is a modern illustration.
+          columns stand one below the other here on a single sheet; on the scroll they run side by side. The cut segments of
+          columns I, XI and XII are drawn closed up, and worn outer edges are filled in. The copper is a modern illustration.
           Readings adapted from Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, ETCBC DSS 2.0.1,
           CC BY-NC 4.0. Where one word ends and the next begins is approximate.
           Sentences give the Atlas translation, single words their entry in its glossary.
