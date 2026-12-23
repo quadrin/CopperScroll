@@ -229,9 +229,7 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
       const place=reviewed.get(placeId),find=list=>list.entries.find(entry=>entry.id===entryId);
       const entry=find(copy),source=find(register),candidate=source.candidates.find(item=>item.placeId===placeId);
       if(!place||!candidate||copy.places.some(item=>item.id===placeId))throw Error(`${placeId} cannot be added to entry ${entryId}. Check the records before building.`);
-      if(place.lat!==null||place.lon!==null)throw Error(`${placeId} now has a position. Check how the map should show it before building.`);
-      // The words after the semicolon are the register's own working note.
-      copy.places.push({...place,precision:place.precision.split(';')[0]});
+      copy.places.push({...place});
       entry.candidates.push({...candidate});
       for(const key of words)entry[key]=source[key];
     }
@@ -268,7 +266,7 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
     Object.assign(place,{name,shortName,lat:null,lon:null,precision,note:sentences(place.note,why),source});
   }
   extend(archive,['evidence','caution']);
-  if(archive.places.filter(place=>place.lat!==null).length!==19)throw Error('The older place list has changed. Check it before building.');
+  if(archive.places.filter(place=>place.lat!==null).length!==20)throw Error('The older place list has changed. Check it before building.');
   files.set('app/'+older,moved(bundle.slice(0,from)+JSON.stringify(archive)+bundle.slice(to)));
 
   // A few research notes follow the same register. They keep the site numbers.
@@ -380,7 +378,7 @@ askFor('shell');
 // because this build replaces the file.
 const list=git('show',base+':atlas-site/models.html'),step='choose Explore for';
 const estimates='The map retains 41 older estimates. Thirteen have no confirmed pin and nine have only regional precision.';
-const reviewed='The map marks 28 of the 49 places, nine of them only as areas about 10 km around. It withholds seventeen, and four have no point: three have no agreed location, and the position of Machaerus is not yet reviewed. The models for entries 16, 31 and 51 open as plans, because the map does not mark those places exactly.';
+const reviewed='The map marks 29 of the 49 places, nine of them only as areas about 10 km around. It withholds seventeen, and three have no agreed location. The models for entries 16, 31 and 51 open as plans, because the map does not mark those places exactly.';
 if(!list.includes(step)||!list.includes(estimates)||!list.includes('<h1>'))throw Error('models.html has changed. Check the page this script makes from it.');
 const models=`<!doctype html>
 <html lang="en">
