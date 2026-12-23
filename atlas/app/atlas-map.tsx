@@ -100,6 +100,12 @@ export default function AtlasMap(props:Props) {
   // Once opened, retain the map and its camera across Map / Scroll changes.
   const [started,setStarted]=useState(!offMap);
   useEffect(()=>{if(!offMap)setStarted(true)},[offMap]);
+  // The sound is an extra. It comes after the map, and the keys work without it.
+  useEffect(()=>{
+    let gone=false,stop=()=>{};
+    void import("./atlas-map-sound").then(({mountMapSound})=>{if(!gone&&surface.current)stop=mountMapSound(surface.current);}).catch(()=>{});
+    return ()=>{gone=true;stop();};
+  },[]);
   const [error,setError]=useState("");
   const [retry,setRetry]=useState(0);
   const [modernLayerCount,setModernLayerCount]=useState<number|null>(null);
@@ -325,8 +331,8 @@ export default function AtlasMap(props:Props) {
           else frameEntry(map,0);
           setModernLayerCount(map.getStyle().layers.filter(layer=>layer.type==="fill-extrusion"||/building|transportation|landuse|poi/i.test(("source-layer" in layer?layer["source-layer"]??"":"")+" "+layer.id)).length);
           groupSites(map,markers.current,lib);
-          // Pins and controls are usable immediately. The separate page-turn
-          // signal waits for the first drawn background, never for map idle,
+          // Pins and controls are usable immediately. The loading slip
+          // waits for the first drawn background, never for map idle,
           // an unrelated research overlay or an offscreen site model.
           let shadingReady=false;
           void installSiteRelief(map,places,lib.MercatorCoordinate).then(()=>{

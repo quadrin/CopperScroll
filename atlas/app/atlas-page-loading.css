@@ -28,19 +28,4 @@ body.atlas-loading .atlas-startup:not([role=alert]){visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
   #page-progress i{animation:unroll-paper .82s ease-in-out infinite alternate}
   @keyframes unroll-paper{from{transform:scaleX(.55)}to{transform:none}}
-  /* The whole sheet moves for 220 ms. Only the fold passes over the
-     destination, and links and the map stay live underneath. */
-  :is(body,#root).paper-turn{transform-origin:0 40vh;animation:turn-sheet .22s cubic-bezier(.2,.65,.37,1)}
-  /* Keep the curl fixed to the window even when the sheet below scrolls. */
-  html:has(.paper-turn){overflow-x:clip}
-  html:has(.paper-turn)::after{
-    content:'';position:fixed;inset:-4vh auto auto 0;width:clamp(106px,23vw,330px);height:108dvh;
-    z-index:940;pointer-events:none;
-    /* The fold is a roll of the same copper. */
-    background:linear-gradient(90deg,transparent,#0f1f1a1f 27%,#0f1f1a6b 46%,#3b2216 47%,#7d4c30 50%,
-      #c98d5f 54%,#edbd90 57%,#c08154 61%,#7c4a30 67%,#40281c 73%,#17302a75 74%,#17302a21 80%,transparent);
-    animation:turn-edge .22s cubic-bezier(.33,.12,.44,.98) both;
-  }
-  @keyframes turn-sheet{from{transform:perspective(1500px) rotateY(-3deg) translateX(.65%)}to{transform:none}}
-  @keyframes turn-edge{from{transform:translateX(-100%) skewX(-5deg)}to{transform:translateX(100vw) skewX(2deg)}}
 }

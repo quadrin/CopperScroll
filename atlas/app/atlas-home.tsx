@@ -1,8 +1,8 @@
 "use client";
 import {lazy,Suspense,useEffect,useState,type ReactNode} from 'react';
 import {isKBRoute} from './atlas-kb-model';
-import {installPageTurns} from './atlas-page-turn.js';
-import './atlas-page-turn.css';
+import {installPageLoading} from './atlas-page-loading.js';
+import './atlas-page-loading.css';
 import {parseAtlasHash} from './atlas-navigation';
 import AtlasSiteNav,{FIELD_NOTES} from './atlas-site-nav';
 import Boundary,{Reload} from './atlas-boundary';
@@ -25,8 +25,8 @@ function Opening({hash,failed,children='Opening the atlas…'}:{hash:string;fail
  </div>;
 }
 export default function AtlasHome(){
- // The page turn is an extra. If it cannot start, the pages still open.
- useEffect(()=>{try{return installPageTurns();}catch{}},[]);
+ // The loading slip is an extra. If it cannot start, the pages still open.
+ useEffect(()=>{try{return installPageLoading();}catch{}},[]);
  const [hash,setHash]=useState<string|null>(null);
  useEffect(()=>{const restore=()=>setHash(location.hash);restore();window.addEventListener('hashchange',restore);window.addEventListener('popstate',restore);return()=>{window.removeEventListener('hashchange',restore);window.removeEventListener('popstate',restore)};},[]);
  // The workbench bundle carries its own older copy of the map. Leaving the

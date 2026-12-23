@@ -27,12 +27,6 @@ async function check(browser,width,scenario){
     }
     return r.continue();
   });
-  await page.addInitScript(()=>{
-    window.turns=[];
-    document.addEventListener("animationstart",event=>{
-      if(event.animationName==="turn-sheet")window.turns.push(document.querySelector(".map-canvas")?.dataset.mapFrame);
-    });
-  });
   try{
     // A direct Scroll link must not start a map or request provider data.
     if(reduced){
@@ -51,7 +45,6 @@ async function check(browser,width,scenario){
     assert.equal(await cue.getAttribute("role"),"status");
     assert.equal(await cue.evaluate(n=>getComputedStyle(n).pointerEvents),"none");
     if(reduced)assert.equal(await cue.locator("i").evaluate(n=>getComputedStyle(n).animationName),"none");
-    assert.deepEqual(await page.evaluate(()=>window.turns),[]);
     assert.equal(requests.filter(u=>u.endsWith("/styles/liberty")).length,1);
     assert(!requests.some(u=>u.includes("atlas-map-site-layer")||/\/three(?:\.module)?(?:-|\.js)/.test(u)));
     if(scenario==="interrupt"){
@@ -60,14 +53,10 @@ async function check(browser,width,scenario){
       await cue.waitFor({state:"hidden"});
       resume();
       await l('[data-map-frame="ready"]').waitFor({state:"attached"});
-      assert.deepEqual(await page.evaluate(()=>window.turns),[]);
     }else{
       resume();
       await l('.map-canvas[data-map-frame="ready"]').waitFor();
       await cue.waitFor({state:"hidden"});
-      if(!reduced)await page.waitForFunction(()=>window.turns.length>0);
-      await l(".paper-turn").waitFor({state:"detached"});
-      assert.deepEqual(await page.evaluate(()=>window.turns),reduced?[]:["ready"]);
       assert.equal(requests.filter(u=>u.includes("/terrain/")).length,1);
       assert(await l(".flow-title small").evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth)));
       if(touch){
