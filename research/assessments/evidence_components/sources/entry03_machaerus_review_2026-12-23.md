@@ -12,7 +12,7 @@ The entry names no place. Machaerus is a rival for the feature, not an identific
 - **Date:** the Herodian building phase, about 30 BCE (ADAJ 59, p. 449). Vörös has the palace demolished in 36 CE, so use of the court in 66–71 is not shown. If D should follow use in 66–71 and not construction, it drops to 2.
 - **Floor sump:** seen by the project on the plan, the section and a photograph. The excavators do not describe it on the pages read.
 - **F 2, not 3:** the upper opening is not recorded and the floor feature is not described.
-- **No atlas point:** a coordinate needs separate approval.
+- **Atlas point:** 31.5676° N, 35.6240° E, about 20 m, approved separately on 23 December 2026 (edit-log row B547).
 
 **What would defeat it:** a plan or section showing that the sump is modern or later than 71 CE, or that the vault had no opening into the court.
 

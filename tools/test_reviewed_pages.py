@@ -103,7 +103,7 @@ class ReviewedPages(unittest.TestCase):
             app, public = Path(tmp)/'app', Path(tmp)/'public'
             data = read(app/'atlas-data.json')
             self.assertEqual(len(data['entries']),61)
-            self.assertEqual(sum(p['lat'] is not None for p in data['places']),28)
+            self.assertEqual(sum(p['lat'] is not None for p in data['places']),29)
             withheld = [p for p in data['places'] if p.get('locationStatus')=='withheld']
             self.assertEqual(len(withheld),17)
             self.assertTrue(all(p['lat'] is None and p['lon'] is None for p in withheld))
