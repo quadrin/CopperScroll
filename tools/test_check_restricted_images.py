@@ -15,7 +15,7 @@ class RestrictedImages(unittest.TestCase):
 
     def test_renamed_copy(self):
         blobs = check.restricted_blobs()
-        self.assertEqual(len(blobs), 2277)
+        self.assertEqual(len(blobs), 2282)
         blob = "a" * 40
         listed = {hashlib.sha256(blob.encode()).hexdigest()}
         self.assertEqual(len(check.problems([(blob, "figures/renamed.jpg")], listed)), 1)
