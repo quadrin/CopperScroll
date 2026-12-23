@@ -20,7 +20,7 @@ LANE = Path(__file__).resolve().parents[1]
 REPO = LANE.parents[2]
 AMEND = "research/regional/caves_entry25/PLAN_AMENDMENT_IAA_2026-10-11.md"
 AMEND_SHA = "fc23efe51213b269742f50537e01f76a9816aa21ea66096e71ebedfdb1ef4125"
-AMEND_COMMIT = "7e88f3d64a0016c45de092c1db7ea457822952a3"
+AMEND_COMMIT = "cc2a7a6daf45e66494200ca91bd3ac21ebcc57e9"
 VIEW_OUT = ["iaa_units.csv", "iaa_excluded.csv", "iaa_scores.csv", "iaa_summary.json", "iaa_view_2026-10-11.csv"]
 FROZEN_OUT = ["caves.csv", "scores.csv", "aspect.csv", "summary.json", "excluded.csv", "duplicates.csv"]
 

@@ -20,7 +20,7 @@ LANE = os.path.dirname(HERE)
 REPO = os.path.abspath(os.path.join(LANE, '..', '..', '..'))
 AMEND = 'research/regional/water_systems/PLAN_AMENDMENT_IAA_2026-10-11.md'
 AMEND_SHA = '8387f23fdf84009a8746cf6c49ec90f41ea194de406082d37c511e77f54371c6'
-AMEND_COMMIT = '1804f6dc027fa50db3aca7c0f7e1f16ccbb218e5'
+AMEND_COMMIT = '442e93ddc881c3f0dfe90ddd4881bd4261e68421'
 VIEW_OUT = ['iaa_survey_rows.csv', 'iaa_counts.csv', 'iaa_headline.csv', 'iaa_view_2026-10-11.csv', 'iaa_summary.json']
 FROZEN_OUT = ['water.csv', 'scores.csv', 'merged_units.csv', 'merged_scores.csv', 'counts.csv', 'headline.csv',
               'survey_rows.csv']
