@@ -74,7 +74,7 @@ const packages={
 
 // Each surface is one stylesheet, in cascade order.
 const styles={
-  system:['atlas-type.css','atlas-system.css','atlas-site-nav.css','atlas-finder.css','atlas-page-turn.css'],
+  system:['atlas-type.css','atlas-system.css','atlas-site-nav.css','atlas-finder.css','atlas-page-loading.css'],
   home:['atlas-landing.css'],
   map:['atlas-map-surface.css','atlas-research-layers.css','atlas-site-reference.css','atlas-siloam-comparison.css',
     'atlas-library-references.css','atlas-walk-tools.css','atlas-jericho-walk.css','atlas-walk-touch.css','atlas-ink.css',
@@ -116,9 +116,9 @@ const differs=new Set([
   ...git('diff','--name-only',base,'--','atlas/app').split('\n'),
   ...git('ls-files','--others','--exclude-standard','--','atlas/app').split('\n'),
 ].filter(Boolean).map(f=>basename(f)));
-// The header, home page, router and page turn are always compiled. Their
+// The header, home page, router and loading slip are always compiled. Their
 // published copies were edited by hand and no longer match any one source file.
-const always=['atlas-site-nav.tsx','atlas-landing.tsx','atlas-home.tsx','atlas-page-turn.js'];
+const always=['atlas-site-nav.tsx','atlas-landing.tsx','atlas-home.tsx','atlas-page-loading.js'];
 // Committed source for these is ahead of, or behind, the published modules.
 const frozen=new Set(['atlas-context-evidence.tsx','atlas-workbench.tsx','atlas-landscape.tsx','atlas-survey-evidence.tsx',
   'atlas-dossiers-data.ts','atlas-ancient-ground.ts','atlas-walk-signs.ts','atlas-walk-physics.ts','atlas-model-geometry.ts']);
