@@ -142,7 +142,7 @@ F 2 needs only one described relation, so one matched relation and four matched 
 - An open F has no count.
 - The count does not weigh the relations. "Has a west side" is true of any freestanding monument, and a third course of any built one. A full count is not an F 3: "4 of 4" can still be held at 2 because the crosswalk is uncertain, the feature is built and undated, or the deposit point is unknown. The F basis gives the reason.
 
-At first assignment 80 rows have an F level. The 15 rows at F 2 split: 6 match one relation, 3 match two, 3 match three and 3 match four (all entry 25). Of the 64 rows at F 1, 16 match one relation and 48 match none. The null-site control of 24 December 2026 ([session note](https://drive.google.com/file/d/12StKKcTygCevpPSrhSZQHJFEon34IG9A/view)) is the reason for the count.
+At first assignment 80 rows have an F level. The 15 rows at F 2 split: 6 match one relation, 3 match two, 3 match three and 3 match four (all entry 25). Of the 64 rows at F 1, 16 match one relation and 48 match none. The null-site control of 24 December 2026 ([session note](https://drive.google.com/file/d/1X4WFxw0hx79p8NizhEoPqHMrryYcbKv8/view)) is the reason for the count.
 
 ## F margin over the best rival — 24 December 2026 (owner decision)
 
