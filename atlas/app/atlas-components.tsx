@@ -18,6 +18,9 @@ const levelShort = (level: Level) => level === null ? "open" : `${level}/3`;
 const openNote = (row: ComponentRow) => row.open.length ? ` Open: ${row.open.map(k => names[k]).join(", ")}.` : "";
 const labelText = (row: ComponentRow) => row.label === "open" ? "Open: too little observed to rate" : row.label === "none" ? "None: a recorded contradiction" : `Weakest link: ${row.label}`;
 
+/** How many of the entry's relations the feature meets, and its lead over the best scored rival. Both only describe the F level. */
+const relationsText = (row: ComponentRow) => row.fRelations ? `Relations matched: ${row.fRelations}.${row.fRival ? ` Margin over the best scored rival (${row.fRival}): ${row.fMargin.replace("-", "−")}.` : ""}` : "";
+
 /** Compact strip for candidate lists: R2 P1 F2 D2 · weak (P). */
 export function EvidenceChips({ entryId, placeId }: { entryId: string; placeId: string }) {
   const row = componentsFor(entryId, placeId);
@@ -43,12 +46,12 @@ export function EvidenceComponents({ entryId, placeId }: { entryId: string; plac
   return <section className="ec-panel" aria-label="Evidence components">
     <header><span className="small-caps">Evidence components</span><strong className={`ec-label ec-${row.label}`}>{labelText(row)}{row.limitedBy.length ? ` (${row.limitedBy.map(k => names[k as keyof typeof names].toLowerCase()).join(", ")})` : ""}</strong></header>
     <dl>
-      {keys.map(k => <div key={k} className={`${row.limitedBy.includes(k) ? "limit" : ""} ${row.levels[k] === null ? "open" : ""}`}><dt>{names[k]}<span>{levelShort(row.levels[k])}{row.provisional.includes(k) ? " · provisional" : ""}<Pips level={row.levels[k]} /></span></dt><dd>{row.basis[k]}{k === "R" && row.limitingWord && <em> Limiting word: <span lang="he">{row.limitingWord}</span>.</em>}</dd></div>)}
+      {keys.map(k => <div key={k} className={`${row.limitedBy.includes(k) ? "limit" : ""} ${row.levels[k] === null ? "open" : ""}`}><dt>{names[k]}<span>{levelShort(row.levels[k])}{row.provisional.includes(k) ? " · provisional" : ""}<Pips level={row.levels[k]} /></span></dt><dd>{row.basis[k]}{k === "R" && row.limitingWord && <em> Limiting word: <span lang="he">{row.limitingWord}</span>.</em>}{k === "F" && relationsText(row) && <span className="ec-relations">{relationsText(row)}</span>}</dd></div>)}
       <div><dt>Uniqueness<span>{row.u}</span></dt><dd>{row.basis.U}</dd></div>
     </dl>
     {entryId === "57" && placeId === "gerizim" && <p className="ec-method"><a href="https://github.com/quadrin/CopperScroll/blob/main/research/sources/hexagon_registration_2026-11-11/edit_log_location_grades_and_image_statuses.md#L256-L257" target="_blank" rel="noreferrer">Source review of Magen’s plan and phases (D35–D36)<ExternalLink size={12} aria-hidden="true" /></a></p>}
     {row.next && <p className="ec-next"><strong>Would change it:</strong> {row.next}</p>}
-    <p className="ec-method">Each part is rated 0–3 from the repository’s records, or left open when the record is silent. Open is not a level: it means not observed. “None” is used only for a recorded contradiction. The weakest rated part sets the label; “partial” also needs place, feature and date at 2 or higher. An editor’s placement gives no level. Nothing counts as an identification without all four at 3 and a test against controls. <a href={componentLinks.rubric} target="_blank" rel="noreferrer">Rubric<ExternalLink size={12} aria-hidden="true" /></a> · <a href={componentLinks.table} target="_blank" rel="noreferrer">All ratings<ExternalLink size={12} aria-hidden="true" /></a></p>
+    <p className="ec-method">Each part is rated 0–3 from the repository’s records, or left open when the record is silent. Open is not a level: it means not observed. “None” is used only for a recorded contradiction. The relations matched and the margin over a rival describe the feature grade; they do not set it. The weakest rated part sets the label; “partial” also needs place, feature and date at 2 or higher. An editor’s placement gives no level. Nothing counts as an identification without all four at 3 and a test against controls. <a href={componentLinks.rubric} target="_blank" rel="noreferrer">Rubric<ExternalLink size={12} aria-hidden="true" /></a> · <a href={componentLinks.table} target="_blank" rel="noreferrer">All ratings<ExternalLink size={12} aria-hidden="true" /></a></p>
   </section>;
 }
 
