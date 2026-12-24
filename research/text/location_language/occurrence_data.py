@@ -956,7 +956,7 @@ REG2 = 'research/agent_review_2026-10-07/wave2/W2B_model_v1/registry_v2_entry60.
 PRE = 'research/preregistration/kohlit_rarity_2026-10-08.md'
 WB = 'research/feature_workbench/relationships/model.json'
 TR = 'text/translation_en.json'
-AT = 'research/ACTIVE_TEST.md'
+AT = 'research/ACTIVE_TEST_before_reset_2026-10-30.md'  # the numbered questions, archived 30 October 2026
 DA = 'research/text/deeper_analysis_2026-09-30.md'
 LN = 'research/sites/leads_on_old_plans_2026-09-30.md'
 FC = 'tables/feature_constraints.csv'
@@ -1011,14 +1011,12 @@ RECORDS = [
     AF('24', 'description', 'on the approach from Jericho toward Sekakah', [R('biah', ['approach'], ['V 13'])]),
     AF('26', 'title', 'The facing cave', [R('dir_tsofa', ['faces'], ['VI 8']), R('tsofa_attach', ['head_noun'], ['VI 8'])]),
     AF('36', 'description', 'an underground chamber in Shaveh', [R('tseriah', ['underground_chamber'], ['VIII 11'])]),
-    AF('39', 'description', 'A chamber or tower facing east',
-       [R('dir_tsofa', ['faces'], ['IX 4']), R('tseriah', ['underground_chamber', 'tower'], ['IX 4'])]),
+    AF('39', 'description', 'An underground chamber facing east',
+       [R('dir_tsofa', ['faces'], ['IX 4']), R('tseriah', ['underground_chamber'], ['IX 4'])]),
     AF('40', 'description', 'facing the Sea (west) or south', [R('dir_tsofa', ['faces'], ['IX 7']), R('yam', ['west'], ['IX 7'])]),
     AF('52', 'description', 'A west-facing rock opposite',
        [R('dir_tsofa', ['faces'], ['XI 5']), R('tsofa_attach', ['nearest_noun'], ['XI 5']),
         R('neged', ['opposite_facing', 'east_side_facing_west'], ['XI 6'])]),
-    AF('32', 'description', 'Above a water outlet at Koziba, toward a second landmark',
-       [R('al_pi', ['above_upon'], ['VII 14']), R('ad', ['toward'], ['VII 15'])]),
     AF('38', 'landmark', 'a dovecote (or cave opening) at the spring',
        [R('shovakh', ['dovecote', 'opening'], ['IX 1']),
         R('shulei', ['outlet_end'], ['IX 1'], {'edge_base': '“at the spring” then rests on the name הנטף alone'})]),
@@ -1042,7 +1040,7 @@ RECORDS = [
     AC('4', 'tell_es_sultan', 'possible', [R('kohlit', ['tell_es_sultan'])]),
     AC('11', 'tell_es_sultan', 'possible', [R('kohlit', ['tell_es_sultan'])]),
     AC('15', 'tell_es_sultan', 'possible', [R('kohlit', ['tell_es_sultan'])], note='Depends on the restored name at IV 1.'),
-    AC('16', 'tell_es_sultan', 'possible', [R('kohlit', ['tell_es_sultan']), R('enter_number', ['distance'], ['IV 3'])],
+    AC('16', 'tell_es_sultan', 'eliminated', [R('kohlit', ['tell_es_sultan']), R('enter_number', ['distance'], ['IV 3'])],
        note='A proposed association (Puech); no Koḥlit name in the entry.'),
     AC('16', 'hyrcania', 'possible', [R('enter_number', ['distance'], ['IV 3'])], note='Eshel’s restoration “to Hyrcania”.'),
     AC('19', 'tell_es_sultan', 'possible', [R('kohlit', ['tell_es_sultan'])]),
@@ -1066,7 +1064,7 @@ RECORDS = [
     AC('28', 'jordan_ford', 'preferred', [R('yagar', ['cairn'], None,
                                              {'dam': 'Puech finds a ford and a dam side by side hard to imagine (text/readings.json e28-yagar)'})]),
     AC('35', 'mar_saba', 'preferred', [R('yagar', ['cairn']), R('tsuq', ['gorge']), R('pi', ['mouth_opening'], ['VIII 8'])]),
-    AC('35', 'hyrcania', 'possible', [R('yagar', ['dam'])], note='Eshel’s proposal: the dam where Hyrcania’s southern aqueduct began (text/readings.json e35-yagar).'),
+    AC('35', 'hyrcania', 'eliminated', [R('yagar', ['dam'])], note='Eshel’s proposal: the dam where Hyrcania’s southern aqueduct began (text/readings.json e35-yagar).'),
     AC('36', 'jer_shaveh', 'preferred', [R('shaveh', ['kings_valley'])]),
     AC('36', 'jer_baqa', 'possible', [R('shaveh', ['bethso_baqa'])]),
     AC('36', 'jer_kidron_mon', 'possible', [R('shaveh', ['kings_valley'])]),
@@ -1076,7 +1074,7 @@ RECORDS = [
     AC('43', 'tell_el_ful', 'possible', [R('tsuq', ['peak'], ['IX 14'],
                                             {'gorge': 'Puech objects that there is no gorge near Gibeah (text/readings.json e43-bet-tamar)'})]),
     AC('50', 'jer_se_corner', 'possible', [R('x17_landmark', ['zadok_court']), R('zadok', ['west_bank'], ['XI 3'])]),
-    AC('51', 'jer_se_corner', 'preferred', [R('zadok', ['west_bank']), R('tahat', ['below_foot'], ['XI 2'])]),
+    AC('51', 'jer_se_corner', 'possible', [R('zadok', ['west_bank']), R('tahat', ['below_foot'], ['XI 2'])]),
     AC('51', 'jer_kidron_mon', 'possible', [R('zadok', ['east_bank'])]),
     AC('52', 'jer_kidron_east', 'preferred', [R('dir_tsofa', ['faces'], ['XI 5']), R('zadok', ['west_bank']),
                                              R('neged', ['opposite_facing', 'east_side_facing_west'], ['XI 6'],
@@ -1228,7 +1226,7 @@ RECORDS = [
     REC('workbench:RB-L', 'workbench', WB, {'reading': 'RB-L', 'key': 'label'}, 'Lefkovits: pit at Janoaḥ',
         [R('qevarin', ['tombs'], ['XII 11']), R('al_pi', ['at_beside'], ['XII 11']), R('janoah', ['janoah'])], entry='60', group='workbench:reading'),
 
-    # --- active questions, analyses, tables
+    # --- archived active questions, analyses, tables
     FILE('active_test:Q2', 'active_test', AT, 'a pit north of the site with graves at its mouth (entry 60)',
          [R('dir_sheb', ['external'], ['XII 10']), R('al_pi', ['at_beside'], ['XII 11']), R('qevarin', ['tombs'], ['XII 11'])], entry='60'),
     FILE('active_test:Q3', 'active_test', AT, 'the pool east of the site (entry 11)', [R('dir_sheb', ['external'], ['II 13'])], entry='11'),
@@ -1272,12 +1270,13 @@ RULES = [
      'why': 'Janoaḥ would put the pit at Janoaḥ and make Koḥlit a district.'},
     {'id': 'tower-and-deep-digs', 'kind': 'tension',
      'when': {'tseriah': ['tower'], 'dig_n': ['depth']}, 'then': {}, 'tension': {},
-     'source': 'atlas entries 8 and 39 (“or tower”); registry P36-A measures',
+     'source': 'atlas entry 8 (“or tower”); registry P36-A measures',
      'why': 'Digging 8.5 to 24 cubits “in the chamber” (VIII 11–13, VIII 14–15, IX 4–6, IX 7–8) fits an underground chamber, not a tower.'},
 ]
 
 # Weights for ranking downstream weight (by record kind and candidate status).
-WEIGHTS = {'atlas_candidate:preferred': 3, 'atlas_candidate:possible': 2, 'atlas_candidate:weak': 1, 'rarity': 3,
+WEIGHTS = {'atlas_candidate:preferred': 3, 'atlas_candidate:possible': 2, 'atlas_candidate:weak': 1,
+           'atlas_candidate:eliminated': 0, 'rarity': 3,
            'registry': 2, 'workbench': 2, 'active_test': 2, 'atlas_title': 1, 'atlas_text': 1, 'translation': 1,
            'analysis': 1, 'feature_constraint': 1, 'phase5': 1}
 

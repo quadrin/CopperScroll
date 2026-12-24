@@ -38,7 +38,7 @@ ORDER = {'supports': 0, 'open': 1, 'tension': 2, 'contradicts': 3}
 KIND_LABEL = {
     'atlas_title': 'Atlas titles', 'atlas_text': 'Atlas descriptions and landmarks', 'atlas_candidate': 'Atlas candidate places',
     'registry': 'Exploratory registry branches', 'rarity': 'Koḥlit rarity count (registered conditions)',
-    'workbench': 'Feature workbench relationships', 'active_test': 'Active questions (ACTIVE_TEST.md)',
+    'workbench': 'Feature workbench relationships', 'active_test': 'Former active questions (archived 30 October 2026)',
     'translation': 'Project translation', 'analysis': 'Project analyses', 'feature_constraint': 'Feature constraints table',
     'phase5': 'Phase 5 assessments',
 }

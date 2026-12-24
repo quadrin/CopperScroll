@@ -68,7 +68,7 @@
    "proposed": 11
   },
   "proposed_associations": 11,
-  "records": 166,
+  "records": 165,
   "rules": 5
  },
  "expressions": [
@@ -14584,7 +14584,7 @@
     "entry": "39",
     "field": "description"
    },
-   "quote": "A chamber or tower facing east",
+   "quote": "An underground chamber facing east",
    "entry": "39",
    "place": null,
    "status": null,
@@ -14606,8 +14606,7 @@
     {
      "expr": "tseriah",
      "allowed": [
-      "underground_chamber",
-      "tower"
+      "underground_chamber"
      ],
      "tension": {},
      "at": [
@@ -14701,45 +14700,6 @@
      "tension": {},
      "at": [
       "neged@XI 6"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "atlas:32:description",
-   "kind": "atlas_text",
-   "source": "atlas/app/atlas-data.json",
-   "locator": {
-    "entry": "32",
-    "field": "description"
-   },
-   "quote": "Above a water outlet at Koziba, toward a second landmark",
-   "entry": "32",
-   "place": null,
-   "status": null,
-   "group": null,
-   "note": "",
-   "open": false,
-   "option": null,
-   "requires": [
-    {
-     "expr": "al_pi",
-     "allowed": [
-      "above_upon"
-     ],
-     "tension": {},
-     "at": [
-      "al_pi@VII 14"
-     ]
-    },
-    {
-     "expr": "ad",
-     "allowed": [
-      "toward"
-     ],
-     "tension": {},
-     "at": [
-      "ad@VII 15"
      ]
     }
    ]
@@ -15272,10 +15232,10 @@
     "entry": "16",
     "placeId": "tell_es_sultan"
    },
-   "quote": "possible",
+   "quote": "eliminated",
    "entry": "16",
    "place": "tell_es_sultan",
-   "status": "possible",
+   "status": "eliminated",
    "group": "atlas:16",
    "note": "A proposed association (Puech); no Koḥlit name in the entry.",
    "open": false,
@@ -15994,10 +15954,10 @@
     "entry": "35",
     "placeId": "hyrcania"
    },
-   "quote": "possible",
+   "quote": "eliminated",
    "entry": "35",
    "place": "hyrcania",
-   "status": "possible",
+   "status": "eliminated",
    "group": "atlas:35",
    "note": "Eshel’s proposal: the dam where Hyrcania’s southern aqueduct began (text/readings.json e35-yagar).",
    "open": false,
@@ -16267,10 +16227,10 @@
     "entry": "51",
     "placeId": "jer_se_corner"
    },
-   "quote": "preferred",
+   "quote": "possible",
    "entry": "51",
    "place": "jer_se_corner",
-   "status": "preferred",
+   "status": "possible",
    "group": "atlas:51",
    "note": "",
    "open": false,
@@ -19297,7 +19257,7 @@
   {
    "id": "active_test:Q2",
    "kind": "active_test",
-   "source": "research/ACTIVE_TEST.md",
+   "source": "research/ACTIVE_TEST_before_reset_2026-10-30.md",
    "locator": {},
    "quote": "a pit north of the site with graves at its mouth (entry 60)",
    "entry": "60",
@@ -19343,7 +19303,7 @@
   {
    "id": "active_test:Q3",
    "kind": "active_test",
-   "source": "research/ACTIVE_TEST.md",
+   "source": "research/ACTIVE_TEST_before_reset_2026-10-30.md",
    "locator": {},
    "quote": "the pool east of the site (entry 11)",
    "entry": "11",
@@ -19722,7 +19682,7 @@
    },
    "then": {},
    "tension": {},
-   "source": "atlas entries 8 and 39 (“or tower”); registry P36-A measures",
+   "source": "atlas entry 8 (“or tower”); registry P36-A measures",
    "why": "Digging 8.5 to 24 cubits “in the chamber” (VIII 11–13, VIII 14–15, IX 4–6, IX 7–8) fits an underground chamber, not a tower."
   }
  ],
@@ -19730,6 +19690,7 @@
   "atlas_candidate:preferred": 3,
   "atlas_candidate:possible": 2,
   "atlas_candidate:weak": 1,
+  "atlas_candidate:eliminated": 0,
   "rarity": 3,
   "registry": 2,
   "workbench": 2,
@@ -19767,8 +19728,8 @@
   "22": "kh_qumran",
   "23": "kh_qumran",
   "24": "kuteif",
-  "25": "kh_qumran",
-  "26": "kh_qumran",
+  "25": null,
+  "26": null,
   "27": null,
   "28": "jordan_ford",
   "29": null,
@@ -19793,7 +19754,7 @@
   "48": "jer_kidron_mon",
   "49": "jer_siloam",
   "50": "jer_se_corner",
-  "51": "jer_se_corner",
+  "51": null,
   "52": "jer_kidron_east",
   "53": null,
   "54": null,
@@ -19836,6 +19797,10 @@
    ],
    [
     "nuweimeh",
+    "possible"
+   ],
+   [
+    "machaerus",
     "possible"
    ]
   ],
@@ -19924,7 +19889,7 @@
   "16": [
    [
     "tell_es_sultan",
-    "possible"
+    "eliminated"
    ],
    [
     "hyrcania",
@@ -19993,13 +19958,33 @@
   ],
   "25": [
    [
+    "abu_saraj_iv17",
+    "possible"
+   ],
+   [
     "kh_qumran",
+    "possible"
+   ],
+   [
+    "el_masiya",
+    "possible"
+   ],
+   [
+    "horvat_geres_miqveh",
+    "possible"
+   ],
+   [
+    "xii53",
     "possible"
    ]
   ],
   "26": [
    [
     "kh_qumran",
+    "possible"
+   ],
+   [
+    "x35_cave13",
     "possible"
    ]
   ],
@@ -20010,6 +19995,10 @@
    ],
    [
     "jer_tombs_kings",
+    "possible"
+   ],
+   [
+    "jer_givati",
     "possible"
    ]
   ],
@@ -20090,7 +20079,7 @@
    ],
    [
     "hyrcania",
-    "possible"
+    "eliminated"
    ]
   ],
   "36": [
@@ -20132,7 +20121,7 @@
   "40": [
    [
     "natuf",
-    "possible"
+    "eliminated"
    ],
    [
     "beth_horon",
@@ -20205,7 +20194,7 @@
   "51": [
    [
     "jer_se_corner",
-    "preferred"
+    "possible"
    ],
    [
     "jer_kidron_mon",
@@ -20240,6 +20229,10 @@
    [
     "jer_gethsemane",
     "possible"
+   ],
+   [
+    "jericho_tomb_h",
+    "possible"
    ]
   ],
   "55": [
@@ -20262,6 +20255,10 @@
    [
     "gerizim",
     "preferred"
+   ],
+   [
+    "jericho_gerizim",
+    "possible"
    ]
   ],
   "58": [
@@ -20277,6 +20274,10 @@
    ],
    [
     "kh_salhab",
+    "possible"
+   ],
+   [
+    "jer_wall_drain_cisterns",
     "possible"
    ]
   ],
