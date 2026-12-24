@@ -127,6 +127,18 @@ class ReviewedPages(unittest.TestCase):
                 self.assertNotRegex(before.rsplit('Feature',1)[-1] if 'Feature' in before else '',
                                     r'coordinates"?:',(match[0],str(path.relative_to(ROOT))))
 
+    def test_atlas_data_comes_from_its_builder(self):
+        """A change made only in the JSON would be lost at the next build."""
+        with tempfile.TemporaryDirectory() as tmp:
+            research, app = Path(tmp)/'research', Path(tmp)/'app'
+            app.mkdir()
+            research.mkdir()
+            for path in (ATLAS/'research').iterdir():
+                if path.is_file():
+                    shutil.copyfile(path, research/path.name)
+            subprocess.run([sys.executable,'-B',research/'build_atlas.py'],check=True,stdout=subprocess.DEVNULL)
+            self.assertEqual((app/'atlas-data.json').read_bytes(),(ATLAS/'app/atlas-data.json').read_bytes())
+
     def test_pages_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             subprocess.run([sys.executable,'-B',ATLAS/'scripts/reviewed-inputs.py',tmp],check=True)
