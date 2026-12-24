@@ -129,7 +129,6 @@
       "toward"
      ],
      "records": [
-      "atlas:32:description",
       "constraint:32-above",
       "registry:P32-A:orientation_constraint"
      ],
@@ -150,7 +149,6 @@
       "above_upon"
      ],
      "records": [
-      "atlas:32:description",
       "constraint:32-above"
      ],
      "lines": [
@@ -343,18 +341,15 @@
      "records": [
       "registry:P11-A:feature_type",
       "registry:P19-A:orientation_constraint",
-      "registry:P25-A:orientation_constraint",
       "workbench:pool-north-corner"
      ],
      "lines": [
       "II 14",
-      "IV 11",
-      "VI 3"
+      "IV 11"
      ],
      "entries": [
       "11",
-      "19",
-      "25"
+      "19"
      ]
     }
    ],
@@ -521,7 +516,6 @@
       "atlas:40:description",
       "atlas:52:description",
       "atlas:52:jer_kidron_east",
-      "registry:P25-A:orientation_constraint",
       "registry:P52-A:orientation_constraint",
       "translation:VI 2:dir_tsofa"
      ],
@@ -535,7 +529,6 @@
       "XI 5"
      ],
      "entries": [
-      "25",
       "26",
       "36",
       "39",
@@ -907,9 +900,7 @@
       "atlas:21:kh_qumran",
       "atlas:22:kh_qumran",
       "atlas:23:kh_qumran",
-      "atlas:24:kuteif",
-      "atlas:25:kh_qumran",
-      "atlas:26:kh_qumran"
+      "atlas:24:kuteif"
      ],
      "lines": [
       "IV 13",
@@ -922,9 +913,7 @@
       "21",
       "22",
       "23",
-      "24",
-      "25",
-      "26"
+      "24"
      ]
     }
    ],
@@ -1088,45 +1077,29 @@
    "needs": [
     {
      "allowed": [
-      "below_foot"
-     ],
-     "records": [
-      "atlas:51:jer_se_corner",
-      "registry:P51-A:orientation_constraint"
-     ],
-     "lines": [
-      "XI 2"
-     ],
-     "entries": [
-      "51"
-     ]
-    },
-    {
-     "allowed": [
       "beneath"
      ],
      "records": [
       "atlas:10:landmark",
       "registry:P10-A:feature_type",
       "registry:P49-A:orientation_constraint",
-      "registry:P51-A:feature_type",
       "registry:P57-A:feature_type"
      ],
      "lines": [
       "II 10",
       "X 15",
-      "XI 3",
       "XII 4"
      ],
      "entries": [
       "10",
       "49",
-      "51",
       "57"
      ]
     }
    ],
-   "one_meaning_fits_all": []
+   "one_meaning_fits_all": [
+    "beneath"
+   ]
   },
   "tseriah": {
    "needs": [
@@ -1136,16 +1109,13 @@
       "underground_chamber"
      ],
      "records": [
-      "atlas:39:description",
       "atlas:8:description"
      ],
      "lines": [
-      "II 5",
-      "IX 4"
+      "II 5"
      ],
      "entries": [
-      "8",
-      "39"
+      "8"
      ]
     },
     {
@@ -1153,13 +1123,16 @@
       "underground_chamber"
      ],
      "records": [
-      "atlas:36:description"
+      "atlas:36:description",
+      "atlas:39:description"
      ],
      "lines": [
-      "VIII 11"
+      "VIII 11",
+      "IX 4"
      ],
      "entries": [
-      "36"
+      "36",
+      "39"
      ]
     }
    ],
@@ -1174,15 +1147,12 @@
       "head_noun"
      ],
      "records": [
-      "atlas:26:title",
-      "registry:P25-A:orientation_constraint"
+      "atlas:26:title"
      ],
      "lines": [
-      "VI 2",
       "VI 8"
      ],
      "entries": [
-      "25",
       "26"
      ]
     },
@@ -1379,7 +1349,6 @@
      ],
      "records": [
       "atlas:50:jer_se_corner",
-      "atlas:51:jer_se_corner",
       "atlas:52:jer_kidron_east"
      ],
      "lines": [
@@ -1388,7 +1357,6 @@
      ],
      "entries": [
       "50",
-      "51",
       "52"
      ]
     }
@@ -1579,167 +1547,6 @@
    "same_line": true,
    "level": "hard",
    "relation": "alternatives",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "ad",
-   "a": "atlas:32:description",
-   "b": "constraint:23-endpoints",
-   "a_allowed": [
-    "toward"
-   ],
-   "b_allowed": [
-    "as_far_as"
-   ],
-   "a_lines": [
-    "VII 15"
-   ],
-   "b_lines": [
-    "V 9"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "ad",
-   "a": "atlas:32:description",
-   "b": "registry:P04-A:feature_type",
-   "a_allowed": [
-    "toward"
-   ],
-   "b_allowed": [
-    "as_far_as"
-   ],
-   "a_lines": [
-    "VII 15"
-   ],
-   "b_lines": [
-    "I 12"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "alternative_vs_project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "ad",
-   "a": "atlas:32:description",
-   "b": "registry:P04-B:feature_type",
-   "a_allowed": [
-    "toward"
-   ],
-   "b_allowed": [
-    "as_far_as"
-   ],
-   "a_lines": [
-    "VII 15"
-   ],
-   "b_lines": [
-    "I 12"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "alternative_vs_project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "ad",
-   "a": "atlas:32:description",
-   "b": "registry:P23-A:feature_type",
-   "a_allowed": [
-    "toward"
-   ],
-   "b_allowed": [
-    "as_far_as"
-   ],
-   "a_lines": [
-    "VII 15"
-   ],
-   "b_lines": [
-    "V 9"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "ad",
-   "a": "atlas:32:description",
-   "b": "translation:I 12:ad",
-   "a_allowed": [
-    "toward"
-   ],
-   "b_allowed": [
-    "as_far_as"
-   ],
-   "a_lines": [
-    "VII 15"
-   ],
-   "b_lines": [
-    "I 12"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "ad",
-   "a": "atlas:32:description",
-   "b": "translation:V 9:ad",
-   "a_allowed": [
-    "toward"
-   ],
-   "b_allowed": [
-    "as_far_as"
-   ],
-   "a_lines": [
-    "VII 15"
-   ],
-   "b_lines": [
-    "V 9"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "ad",
-   "a": "atlas:32:description",
-   "b": "translation:VII 15:ad",
-   "a_allowed": [
-    "toward"
-   ],
-   "b_allowed": [
-    "as_far_as"
-   ],
-   "a_lines": [
-    "VII 15"
-   ],
-   "b_lines": [
-    "VII 15"
-   ],
-   "same_line": true,
-   "level": "hard",
-   "relation": "project",
    "strict_only": false,
    "consistent_if": [],
    "soft": false
@@ -2069,29 +1876,6 @@
   {
    "expr": "al_pi",
    "a": "active_test:Q2",
-   "b": "atlas:32:description",
-   "a_allowed": [
-    "at_beside"
-   ],
-   "b_allowed": [
-    "above_upon"
-   ],
-   "a_lines": [
-    "XII 11"
-   ],
-   "b_lines": [
-    "VII 14"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "al_pi",
-   "a": "active_test:Q2",
    "b": "constraint:32-above",
    "a_allowed": [
     "at_beside"
@@ -2108,167 +1892,6 @@
    "same_line": false,
    "level": "hard",
    "relation": "project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "al_pi",
-   "a": "atlas:32:description",
-   "b": "phase5:60",
-   "a_allowed": [
-    "above_upon"
-   ],
-   "b_allowed": [
-    "at_beside"
-   ],
-   "a_lines": [
-    "VII 14"
-   ],
-   "b_lines": [
-    "XII 11"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "al_pi",
-   "a": "atlas:32:description",
-   "b": "rarity:C3",
-   "a_allowed": [
-    "above_upon"
-   ],
-   "b_allowed": [
-    "at_beside"
-   ],
-   "a_lines": [
-    "VII 14"
-   ],
-   "b_lines": [
-    "XII 11"
-   ],
-   "same_line": false,
-   "level": "tension",
-   "relation": "project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "al_pi",
-   "a": "atlas:32:description",
-   "b": "translation:VII 14:al_pi",
-   "a_allowed": [
-    "above_upon"
-   ],
-   "b_allowed": [
-    "at_beside"
-   ],
-   "a_lines": [
-    "VII 14"
-   ],
-   "b_lines": [
-    "VII 14"
-   ],
-   "same_line": true,
-   "level": "hard",
-   "relation": "project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "al_pi",
-   "a": "atlas:32:description",
-   "b": "translation:XII 11:al_pi",
-   "a_allowed": [
-    "above_upon"
-   ],
-   "b_allowed": [
-    "at_beside"
-   ],
-   "a_lines": [
-    "VII 14"
-   ],
-   "b_lines": [
-    "XII 11"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "al_pi",
-   "a": "atlas:32:description",
-   "b": "workbench:RB-L",
-   "a_allowed": [
-    "above_upon"
-   ],
-   "b_allowed": [
-    "at_beside"
-   ],
-   "a_lines": [
-    "VII 14"
-   ],
-   "b_lines": [
-    "XII 11"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "alternative_vs_project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "al_pi",
-   "a": "atlas:32:description",
-   "b": "workbench:RB-M",
-   "a_allowed": [
-    "above_upon"
-   ],
-   "b_allowed": [
-    "at_beside"
-   ],
-   "a_lines": [
-    "VII 14"
-   ],
-   "b_lines": [
-    "XII 11"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "alternative_vs_project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "al_pi",
-   "a": "atlas:32:description",
-   "b": "workbench:RB-P",
-   "a_allowed": [
-    "above_upon"
-   ],
-   "b_allowed": [
-    "at_beside"
-   ],
-   "a_lines": [
-    "VII 14"
-   ],
-   "b_lines": [
-    "XII 11"
-   ],
-   "same_line": false,
-   "level": "hard",
-   "relation": "alternative_vs_project",
    "strict_only": false,
    "consistent_if": [],
    "soft": false
@@ -4231,7 +3854,7 @@
    ],
    "same_line": false,
    "level": "hard",
-   "relation": "project",
+   "relation": "alternative_vs_project",
    "strict_only": true,
    "consistent_if": [
     "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
@@ -4256,7 +3879,7 @@
    ],
    "same_line": false,
    "level": "hard",
-   "relation": "project",
+   "relation": "alternative_vs_project",
    "strict_only": true,
    "consistent_if": [
     "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
@@ -4281,7 +3904,7 @@
    ],
    "same_line": false,
    "level": "hard",
-   "relation": "project",
+   "relation": "alternative_vs_project",
    "strict_only": true,
    "consistent_if": [
     "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
@@ -4306,7 +3929,7 @@
    ],
    "same_line": false,
    "level": "hard",
-   "relation": "project",
+   "relation": "alternative_vs_project",
    "strict_only": true,
    "consistent_if": [
     "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
@@ -4356,7 +3979,7 @@
    ],
    "same_line": false,
    "level": "hard",
-   "relation": "project",
+   "relation": "alternative_vs_project",
    "strict_only": true,
    "consistent_if": [
     "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
@@ -4381,7 +4004,7 @@
    ],
    "same_line": false,
    "level": "hard",
-   "relation": "project",
+   "relation": "alternative_vs_project",
    "strict_only": true,
    "consistent_if": [
     "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
@@ -4406,7 +4029,7 @@
    ],
    "same_line": false,
    "level": "hard",
-   "relation": "project",
+   "relation": "alternative_vs_project",
    "strict_only": true,
    "consistent_if": [
     "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
@@ -4456,7 +4079,7 @@
    ],
    "same_line": false,
    "level": "hard",
-   "relation": "project",
+   "relation": "alternative_vs_project",
    "strict_only": true,
    "consistent_if": [
     "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
@@ -4504,7 +4127,7 @@
    ],
    "same_line": false,
    "level": "hard",
-   "relation": "project",
+   "relation": "alternative_vs_project",
    "strict_only": false,
    "consistent_if": [],
    "soft": true
@@ -4596,7 +4219,7 @@
    ],
    "same_line": false,
    "level": "hard",
-   "relation": "project",
+   "relation": "alternative_vs_project",
    "strict_only": false,
    "consistent_if": [],
    "soft": true
@@ -4642,7 +4265,7 @@
    ],
    "same_line": false,
    "level": "hard",
-   "relation": "project",
+   "relation": "alternative_vs_project",
    "strict_only": false,
    "consistent_if": [],
    "soft": true
@@ -6169,7 +5792,7 @@
     ]
    },
    "against": "atlas:25:kh_qumran",
-   "against_tier": "position",
+   "against_tier": "alternative",
    "against_allowed": [
     "kh_qumran",
     "wadi_qumran"
@@ -6188,7 +5811,7 @@
     ]
    },
    "against": "atlas:26:kh_qumran",
-   "against_tier": "position",
+   "against_tier": "alternative",
    "against_allowed": [
     "kh_qumran",
     "wadi_qumran"
@@ -6378,15 +6001,6 @@
     {
      "expr": "ad",
      "mine": "registry:P04-A:feature_type",
-     "other": "atlas:32:description",
-     "level": "hard",
-     "strict_only": false,
-     "consistent_if": [],
-     "other_entry": "32"
-    },
-    {
-     "expr": "ad",
-     "mine": "registry:P04-A:feature_type",
      "other": "constraint:32-above",
      "level": "hard",
      "strict_only": false,
@@ -6549,36 +6163,11 @@
      "beneath"
     ]
    },
-   "verdict": "consistent only if a conditional member stands apart",
+   "verdict": "consistent with the project’s other records",
    "several": false,
    "conflicting_expressions": [],
-   "conditional_expressions": [
-    "tahat"
-   ],
-   "conflicts": [
-    {
-     "expr": "tahat",
-     "mine": "registry:P10-A:feature_type",
-     "other": "atlas:51:jer_se_corner",
-     "level": "hard",
-     "strict_only": true,
-     "consistent_if": [
-      "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
-     ],
-     "other_entry": "51"
-    },
-    {
-     "expr": "tahat",
-     "mine": "registry:P10-A:feature_type",
-     "other": "registry:P51-A:orientation_constraint",
-     "level": "hard",
-     "strict_only": true,
-     "consistent_if": [
-      "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
-     ],
-     "other_entry": "51"
-    }
-   ]
+   "conditional_expressions": [],
+   "conflicts": []
   },
   {
    "candidate": "atlas:11:tell_es_sultan",
@@ -6776,7 +6365,7 @@
    "candidate": "atlas:16:tell_es_sultan",
    "entry": "16",
    "place": "tell_es_sultan",
-   "status": "possible",
+   "status": "eliminated",
    "tier": "alternative",
    "registry_branch": "P16-A",
    "branches_tried": [
@@ -7225,15 +6814,6 @@
     {
      "expr": "ad",
      "mine": "registry:P23-A:feature_type",
-     "other": "atlas:32:description",
-     "level": "hard",
-     "strict_only": false,
-     "consistent_if": [],
-     "other_entry": "32"
-    },
-    {
-     "expr": "ad",
-     "mine": "registry:P23-A:feature_type",
      "other": "constraint:32-above",
      "level": "hard",
      "strict_only": false,
@@ -7282,7 +6862,7 @@
    "entry": "25",
    "place": "kh_qumran",
    "status": "possible",
-   "tier": "position",
+   "tier": "alternative",
    "registry_branch": "P25-A",
    "branches_tried": [
     "P25-A"
@@ -7317,7 +6897,7 @@
    "entry": "26",
    "place": "kh_qumran",
    "status": "possible",
-   "tier": "position",
+   "tier": "alternative",
    "registry_branch": null,
    "branches_tried": [],
    "bundle": [
@@ -7622,7 +7202,7 @@
    "candidate": "atlas:35:hyrcania",
    "entry": "35",
    "place": "hyrcania",
-   "status": "possible",
+   "status": "eliminated",
    "tier": "alternative",
    "registry_branch": "P35-C",
    "branches_tried": [
@@ -8152,36 +7732,11 @@
      "beneath"
     ]
    },
-   "verdict": "consistent only if a conditional member stands apart",
+   "verdict": "consistent with the project’s other records",
    "several": false,
    "conflicting_expressions": [],
-   "conditional_expressions": [
-    "tahat"
-   ],
-   "conflicts": [
-    {
-     "expr": "tahat",
-     "mine": "registry:P49-A:orientation_constraint",
-     "other": "atlas:51:jer_se_corner",
-     "level": "hard",
-     "strict_only": true,
-     "consistent_if": [
-      "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
-     ],
-     "other_entry": "51"
-    },
-    {
-     "expr": "tahat",
-     "mine": "registry:P49-A:orientation_constraint",
-     "other": "registry:P51-A:orientation_constraint",
-     "level": "hard",
-     "strict_only": true,
-     "consistent_if": [
-      "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
-     ],
-     "other_entry": "51"
-    }
-   ]
+   "conditional_expressions": [],
+   "conflicts": []
   },
   {
    "candidate": "atlas:50:jer_se_corner",
@@ -8288,8 +7843,8 @@
    "candidate": "atlas:51:jer_se_corner",
    "entry": "51",
    "place": "jer_se_corner",
-   "status": "preferred",
-   "tier": "position",
+   "status": "possible",
+   "tier": "alternative",
    "registry_branch": "P51-A",
    "branches_tried": [
     "P51-A"
@@ -8481,36 +8036,11 @@
      "beneath"
     ]
    },
-   "verdict": "consistent only if a conditional member stands apart",
+   "verdict": "consistent with the project’s other records",
    "several": false,
    "conflicting_expressions": [],
-   "conditional_expressions": [
-    "tahat"
-   ],
-   "conflicts": [
-    {
-     "expr": "tahat",
-     "mine": "registry:P57-A:feature_type",
-     "other": "atlas:51:jer_se_corner",
-     "level": "hard",
-     "strict_only": true,
-     "consistent_if": [
-      "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
-     ],
-     "other_entry": "51"
-    },
-    {
-     "expr": "tahat",
-     "mine": "registry:P57-A:feature_type",
-     "other": "registry:P51-A:orientation_constraint",
-     "level": "hard",
-     "strict_only": true,
-     "consistent_if": [
-      "The form is מתחת (with prefixed מ “from”); it may be a distinct expression meaning “below, downslope of”."
-     ],
-     "other_entry": "51"
-    }
-   ]
+   "conditional_expressions": [],
+   "conflicts": []
   },
   {
    "candidate": "atlas:60:tell_es_sultan",
@@ -8550,7 +8080,7 @@
   {
    "expr": "yagar",
    "label": "יגר “cairn / dam”",
-   "score": 26,
+   "score": 24,
    "sensitive_records": 13,
    "entries": 3,
    "occurrences": 3,
@@ -8590,22 +8120,12 @@
   {
    "expr": "kohlit",
    "label": "Koḥlit (כחלת)",
-   "score": 18,
+   "score": 16,
    "sensitive_records": 8,
    "entries": 6,
    "occurrences": 5,
    "meanings": 6,
    "rank": 5
-  },
-  {
-   "expr": "al_pi",
-   "label": "על פי “at / above the mouth of”",
-   "score": 16,
-   "sensitive_records": 10,
-   "entries": 2,
-   "occurrences": 2,
-   "meanings": 2,
-   "rank": 6
   },
   {
    "expr": "dir_tsofa",
@@ -8615,7 +8135,7 @@
    "entries": 6,
    "occurrences": 7,
    "meanings": 2,
-   "rank": 7
+   "rank": 6
   },
   {
    "expr": "migreh",
@@ -8625,17 +8145,17 @@
    "entries": 2,
    "occurrences": 2,
    "meanings": 3,
-   "rank": 8
+   "rank": 7
   },
   {
-   "expr": "ad",
-   "label": "עד before a landmark: “as far as” or “toward”",
-   "score": 14,
-   "sensitive_records": 10,
-   "entries": 3,
-   "occurrences": 3,
+   "expr": "al_pi",
+   "label": "על פי “at / above the mouth of”",
+   "score": 15,
+   "sensitive_records": 9,
+   "entries": 2,
+   "occurrences": 2,
    "meanings": 2,
-   "rank": 9
+   "rank": 8
   },
   {
    "expr": "qevarin",
@@ -8645,12 +8165,22 @@
    "entries": 1,
    "occurrences": 1,
    "meanings": 2,
+   "rank": 9
+  },
+  {
+   "expr": "ad",
+   "label": "עד before a landmark: “as far as” or “toward”",
+   "score": 13,
+   "sensitive_records": 9,
+   "entries": 3,
+   "occurrences": 3,
+   "meanings": 2,
    "rank": 10
   },
   {
    "expr": "tahat",
    "label": "תחת “under / below”",
-   "score": 14,
+   "score": 13,
    "sensitive_records": 7,
    "entries": 18,
    "occurrences": 21,
@@ -8668,16 +8198,6 @@
    "rank": 12
   },
   {
-   "expr": "zadok",
-   "label": "Zadok (צדוק)",
-   "score": 12,
-   "sensitive_records": 5,
-   "entries": 3,
-   "occurrences": 3,
-   "meanings": 3,
-   "rank": 13
-  },
-  {
    "expr": "dir_sheb",
    "label": "“that is in the DIRECTION of X” (ש + ב + direction + place)",
    "score": 11,
@@ -8685,7 +8205,7 @@
    "entries": 5,
    "occurrences": 5,
    "meanings": 2,
-   "rank": 14
+   "rank": 13
   },
   {
    "expr": "melah",
@@ -8695,7 +8215,7 @@
    "entries": 3,
    "occurrences": 3,
    "meanings": 5,
-   "rank": 15
+   "rank": 14
   },
   {
    "expr": "tsuq",
@@ -8705,7 +8225,7 @@
    "entries": 2,
    "occurrences": 2,
    "meanings": 2,
-   "rank": 16
+   "rank": 15
   },
   {
    "expr": "janoah",
@@ -8714,6 +8234,16 @@
    "sensitive_records": 5,
    "entries": 1,
    "occurrences": 1,
+   "meanings": 3,
+   "rank": 16
+  },
+  {
+   "expr": "zadok",
+   "label": "Zadok (צדוק)",
+   "score": 11,
+   "sensitive_records": 5,
+   "entries": 3,
+   "occurrences": 3,
    "meanings": 3,
    "rank": 17
   },
@@ -8758,16 +8288,6 @@
    "rank": 21
   },
   {
-   "expr": "enter_number",
-   "label": "“as you enter … N cubits”: the number after “as you enter”",
-   "score": 8,
-   "sensitive_records": 4,
-   "entries": 3,
-   "occurrences": 3,
-   "meanings": 2,
-   "rank": 22
-  },
-  {
    "expr": "shovakh",
    "label": "שובך “dovecote”",
    "score": 7,
@@ -8775,7 +8295,7 @@
    "entries": 2,
    "occurrences": 2,
    "meanings": 4,
-   "rank": 23
+   "rank": 22
   },
   {
    "expr": "biah",
@@ -8785,7 +8305,7 @@
    "entries": 5,
    "occurrences": 5,
    "meanings": 2,
-   "rank": 24
+   "rank": 23
   },
   {
    "expr": "dir_min",
@@ -8795,7 +8315,7 @@
    "entries": 4,
    "occurrences": 4,
    "meanings": 2,
-   "rank": 25
+   "rank": 24
   },
   {
    "expr": "yam",
@@ -8804,6 +8324,16 @@
    "sensitive_records": 5,
    "entries": 4,
    "occurrences": 4,
+   "meanings": 2,
+   "rank": 25
+  },
+  {
+   "expr": "enter_number",
+   "label": "“as you enter … N cubits”: the number after “as you enter”",
+   "score": 6,
+   "sensitive_records": 4,
+   "entries": 3,
+   "occurrences": 3,
    "meanings": 2,
    "rank": 26
   },
@@ -8838,6 +8368,16 @@
    "rank": 29
   },
   {
+   "expr": "tseriah",
+   "label": "צריח “underground chamber / tower”",
+   "score": 4,
+   "sensitive_records": 3,
+   "entries": 6,
+   "occurrences": 7,
+   "meanings": 2,
+   "rank": 30
+  },
+  {
    "expr": "x17_landmark",
    "label": "the landmark at X 17",
    "score": 4,
@@ -8845,7 +8385,7 @@
    "entries": 1,
    "occurrences": 1,
    "meanings": 3,
-   "rank": 30
+   "rank": 31
   },
   {
    "expr": "amot_unit",
@@ -8855,7 +8395,7 @@
    "entries": 2,
    "occurrences": 2,
    "meanings": 2,
-   "rank": 31
+   "rank": 32
   },
   {
    "expr": "neged",
@@ -8865,7 +8405,7 @@
    "entries": 3,
    "occurrences": 3,
    "meanings": 3,
-   "rank": 32
+   "rank": 33
   },
   {
    "expr": "dir_suffix",
@@ -8875,16 +8415,6 @@
    "entries": 3,
    "occurrences": 4,
    "meanings": 3,
-   "rank": 33
-  },
-  {
-   "expr": "tseriah",
-   "label": "צריח “underground chamber / tower”",
-   "score": 3,
-   "sensitive_records": 2,
-   "entries": 6,
-   "occurrences": 7,
-   "meanings": 2,
    "rank": 34
   },
   {
