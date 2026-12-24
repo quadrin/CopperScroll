@@ -4,13 +4,14 @@ import {isKBRoute} from './atlas-kb-model';
 import {installPageLoading} from './atlas-page-loading.js';
 import './atlas-page-loading.css';
 import {parseAtlasHash} from './atlas-navigation';
-import AtlasSiteNav,{FIELD_NOTES} from './atlas-site-nav';
+import AtlasSiteNav,{FIELD_NOTES,PROTECTED_BUILD} from './atlas-site-nav';
 import Boundary,{Reload} from './atlas-boundary';
 const Atlas=lazy(()=>import('./atlas').then(module=>({default:module.AtlasRoute})));
 const Research=lazy(()=>import('./atlas-research-route').then(module=>({default:module.AtlasRoute})));
 const LegacyEvidence=lazy(()=>import('./atlas-legacy-evidence'));
 const Landing=lazy(()=>import('./atlas-landing'));
-const Introduction=lazy(()=>import('./atlas-introduction'));
+// The introduction is the film. The film is published with the public site only, so the sign-in site keeps the drawn story.
+const Introduction=lazy(()=>PROTECTED_BUILD?import('./atlas-introduction'):import('./atlas-film'));
 const FieldNotes=lazy(()=>import('./atlas-field-notes'));
 const Changelog=lazy(()=>import('./atlas-changelog'));
 const isHome=(hash:string)=>!hash||hash==='#'||hash==='#home';
