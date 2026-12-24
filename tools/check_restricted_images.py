@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Fail if an image that must stay out of this repository is tracked by Git.
+"""Fail if an image or publication scan that must stay out of this repository is tracked by Git.
 
 Usage (repository root):  python3 -I tools/check_restricted_images.py [commit]
 
 A tracked file fails if its path matches a rule below, or if its content is one
 of the images listed in restricted_image_blobs.txt, under any name. The check
 reads only the Git tree, so it needs no file contents. It cannot recognise a
-resized, cropped or re-encoded copy: keep those out by hand.
+resized, cropped or re-encoded copy: keep those out by hand. The scans are listed
+in research/assets/plans/scans_moved.csv.
 """
 import hashlib, re, subprocess, sys
 from pathlib import Path
@@ -26,7 +27,7 @@ def problems(entries, blobs):
     for blob, path in entries:
         reason = next((why for rule, why in RULES if rule.search(path)), None)
         if reason is None and hashlib.sha256(blob.encode()).hexdigest() in blobs:
-            reason = "same content as a restricted image"
+            reason = "same content as a restricted image or scan"
         if reason:
             found.append(f"{path}: {reason}")
     return found

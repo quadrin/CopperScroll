@@ -10,4 +10,4 @@ One new scoped target (Puech pp. 13–14/n. 49) and two bounded checks (northern
 
 All supplied pages used opened. The integrator found a [Feldman NLI/RAMBI catalogue record](https://www.nli.org.il/he/articles/RAMBI990002409330705171/NLI), but the reader could not open it; no full-text access is established. The earlier lecture booklet has no verified digital-copy link. No outreach.
 
-The inspected 1989 pp. 24–26 contain a Roman fountain reconstruction, which is [archived with context](../../assets/plans/aqueducts1989/hirschfeld-pp24-26-routing-check.pdf). This asset is not the missing Sartaba preliminary survey.
+The inspected 1989 pp. 24–26 contain a Roman fountain reconstruction, which is [archived with context](../../assets/plans/aqueducts1989/README.md). This asset is not the missing Sartaba preliminary survey.

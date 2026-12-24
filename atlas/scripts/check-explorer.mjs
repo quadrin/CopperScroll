@@ -50,10 +50,10 @@ for(const [entry,ids] of Object.entries(approved))for(const planId of ids){
  assert.equal(state.representation,'model');
  assert(entries.find(e=>e.id===entry).candidates.some(c=>c.placeId===state.placeId && c.status!=='eliminated'));
 }
-const generic=model.explorerFromHash('#entry-27/site',primary);
-assert.equal(generic?.mode,'site');assert.equal(generic?.placeId,'jericho_area');assert.equal(generic?.planId,null);
-assert.equal(model.explorerFromHash('#entry-27',primary)?.mode,'site');
-assert.equal(model.explorerHash(generic),'#entry-27/site');
+const generic=model.explorerFromHash('#entry-18/site',primary);
+assert.equal(generic?.mode,'site');assert.equal(generic?.placeId,'asla');assert.equal(generic?.planId,null);
+assert.equal(model.explorerFromHash('#entry-18',primary)?.mode,'site');
+assert.equal(model.explorerHash(generic),'#entry-18/site');
 console.log(`Explorer data and routes passed: ${plans.length} source plans, ${roundtrips} feature/view roundtrips, bounded source coordinates, provenance and invalid routes.`);
 
 for(const {id} of entries){
