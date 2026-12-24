@@ -51,7 +51,18 @@
     "registration/digging_up_jericho2020_extracted.md §(b) and §(c) (Taha in Sparks et al. 2020 pp. 277–278)",
     "research/agent_review_2026-10-07/wave2/W2C_kohlit_archaeology/REPORT.txt lines 67, 77 (Taha in Nigro 2011)",
     "research/assessments/entry29_jericho_pools/regional_inventory_2026-10-06.csv J22 (ROSAPAT2011 pp. 154–155)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has steps",
+     "steps go in toward the east",
+     "forty cubits along or below the steps"
+    ],
+    "matched": [
+     "has steps"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -145,7 +156,16 @@
    "sources": [
     "tables/phase5_assessments.csv line 4 (entry 17, buqeia: Milik D3, D7; Eshel p. 103 n. 21; SWP p. 166)",
     "research/regional/haesi_features/summary.md line 24 (check dams, forts; dates unknown)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has steps",
+     "steps go in toward the east",
+     "forty cubits along or below the steps"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": "u",
@@ -230,7 +250,16 @@
    "sources": [
     "tables/phase5_reports.csv lines 4-5 (Sion pp. 46, 80-81; SWP III p. 171)",
     "research/regional/asi_jerusalem/place_summary.csv ain_duk (2 sites within 1 km; no cistern, pool or conduit row)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has steps",
+     "steps go in toward the east",
+     "forty cubits along or below the steps"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -398,7 +427,16 @@
     "research/feature_workbench/edition_predicates_2026-10-13/entries2_26/README.md lines 17-19 (Kloner–Zissu 2003 pp. 142, 144, 146)",
     "research/regional/tombs/README.md line 87 (ASI 102/410 the only strict-window nefesh)",
     "research/assessments/evidence_components/sources/entries02_36_kidron_monuments_review_2026-12-23.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has a third course of stones"
+    ],
+    "matched": [
+     "has a third course of stones"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -492,7 +530,20 @@
     "registration/gibson_jacobson1994_arie2023_extracted.md",
     "research/sources/nli_photos_2026-10-21/gibson_jacobson1996.md",
     "E03 whole-entry test, 23 Dec 2026: https://drive.google.com/file/d/1B0EwRiX1Weic7XAZd-u8i8twvKg1-uIo/view"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "great",
+     "in a court",
+     "court has a peristyle",
+     "sediment in its floor",
+     "has an upper opening"
+    ],
+    "matched": [
+     "great"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -671,7 +722,22 @@
     "Leibner 2020, Qadmoniot 160, pp. 109–111: https://drive.google.com/file/d/1t45vnPil0EPaIXewwh-sikxTstc-2YJY/view",
     "E03 whole-entry test, 23 Dec 2026: https://drive.google.com/file/d/1B0EwRiX1Weic7XAZd-u8i8twvKg1-uIo/view",
     "research/assessments/evidence_components/sources/entry03_machaerus_review_2026-12-23.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "great",
+     "in a court",
+     "court has a peristyle",
+     "sediment in its floor",
+     "has an upper opening"
+    ],
+    "matched": [
+     "great",
+     "in a court",
+     "court has a peristyle"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 3,
@@ -760,7 +826,16 @@
     "tables/phase5_assessments.csv line 15 (entry 4)",
     "tables/phase5_reports.csv lines 84-92 (SWP III pp. 177-179, 222-223; Eshel pp. 99-100; Puech 2015 p. 36)",
     "research/sites/leads_on_old_plans_2026-09-30.md §2 table row 4"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "opening at the edge of a conduit",
+     "opening on the north",
+     "six cubits from the immersion cleft"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -852,7 +927,15 @@
     "registration/gibson_jacobson1994_arie2023_extracted.md",
     "research/sources/nli_photos_2026-10-21/gibson_jacobson1996.md",
     "research/sources/books_usc_2026-10-30/jsp10_sweep_2026-10-30.md §3 (JSP 10 pp. 128-132, 12*-13*)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "belongs to the foundry(?) of Manos",
+     "goes down to the left"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -938,7 +1021,14 @@
    "sources": [
     "research/regional/haesi_features/summary.md lines 19, 81-85 (HAESI138-003, HAESI138-057)",
     "research/feature_workbench/edition_predicates_2026-10-13/entry6/README.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "under steps"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -1027,7 +1117,15 @@
     "tables/phase5_assessments.csv line 31",
     "tables/phase5_reports.csv line 203 (Warren pp. 204 ff.)",
     "E07 whole-entry test, 23 Dec 2026: https://drive.google.com/file/d/1BXoHtxLHTDr47KrlWNKxUHCdYNK1aABS/view"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "belongs to the old House of Washing(?)",
+     "has a third ledge"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -1116,7 +1214,15 @@
     "registration/warren1884_temple_mount_cisterns_extracted.md",
     "registration/gibson_jacobson1994_arie2023_extracted.md",
     "research/sources/nli_photos_2026-10-21/gibson_jacobson1996.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "in the court of Mattiyah",
+     "has a cistern in it"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -1301,7 +1407,17 @@
     "registration/gibson_jacobson1994_arie2023_extracted.md",
     "research/sources/nli_photos_2026-10-21/gibson_jacobson1996.md",
     "E10 whole-entry test, 23 Dec 2026: https://drive.google.com/file/d/1rFRjLLhEVOKMoY9N7NIlEz9_1b46h8PF/view"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "under the wall",
+     "on the east",
+     "in a spur of rock",
+     "entrance under the great threshold"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -1391,7 +1507,17 @@
     "research/assessments/kohlit_chain/README.md 'What the chains show'",
     "atlas/app/atlas-kb.json evaluation/relationships-jericho-quarry-RB-P-extended (pool-east compatible; north-corner unknown)",
     "Dorrell 1993 (PEQ 125) pp. 96, 97, 110-112 and figs 1-2, 20-21, Drive 1ZxW_URsztJxKivDKzDk9p7U5HvgSQ2NK; p. 96 and figs read on page images, pp. 97 and 110-112 on the text layer; session note Drive 1GWZ7pkIS-_7Nvs8xMCrl7ZinRBr7_1py"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "east of Koḥlit",
+     "has a northern corner"
+    ],
+    "matched": [
+     "east of Koḥlit"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -1477,7 +1603,17 @@
     "tables/phase5_assessments.csv line 31",
     "tables/phase5_reports.csv lines 201-202",
     "E12 and E12a whole-entry test, 23 Dec 2026: https://drive.google.com/file/d/1DFTzowcwu9-92_cZ9tkpr4FW14QpFdGo/view"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "south corner",
+     "corner of the named court"
+    ],
+    "matched": [
+     "south corner"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -1567,7 +1703,17 @@
     "tables/phase5_reports.csv line 202 (Warren 1871 pp. 135-159)",
     "tables/phase5_assessments.csv line 22 (Recovery pp. 135-141)",
     "E12 and E12a whole-entry test, 23 Dec 2026: https://drive.google.com/file/d/1DFTzowcwu9-92_cZ9tkpr4FW14QpFdGo/view"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "eastern corner",
+     "corner of the same court as entry 12"
+    ],
+    "matched": [
+     "eastern corner"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -1653,7 +1799,17 @@
    "sources": [
     "tables/phase5_reports.csv line 202 (Warren 1871 pp. 135-159)",
     "E12 and E12a whole-entry test, 23 Dec 2026: https://drive.google.com/file/d/1DFTzowcwu9-92_cZ9tkpr4FW14QpFdGo/view"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "eastern corner",
+     "corner of the same court as entry 12"
+    ],
+    "matched": [
+     "eastern corner"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -1738,7 +1894,15 @@
     "tables/phase5_assessments.csv line 31 (JER; Warren 1871 pp. 204 ff.; Shukron & Reich 2011)",
     "tables/phase5_archaeology_index.csv line 31",
     "E13 whole-entry test, 23 Dec 2026: https://drive.google.com/file/d/1FuzSv-oU61q4dCbPWDBvAY_AxL14IfA2/view"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "on the north side of ha-Melaḥ",
+     "entrance under the western corner"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -1821,7 +1985,15 @@
     "tables/phase5_assessments.csv line 31 (reason: tomb landmarks cannot be checked archaeologically)",
     "research/regional/tombs/README.md table 14-M62 and '102/408' note",
     "E14 whole-entry test, 23 Dec 2026: https://drive.google.com/file/d/18gV8-aNFnPoJpnepA51zXKs-aIttOYtH/view"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "on the east side of ha-Melaḥ",
+     "on its north side"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -1984,7 +2156,15 @@
    "basis": "The spring channels below the tell are undated. SWP dates the aqueducts from ʿAin es-Sultan to Byzantine/Crusader times. Dated Hasmonean–Herodian conduits serve the palaces to the south. Conduits are generic in the oasis, with no specific match.",
    "sources": [
     "tables/phase5_assessments.csv line 18 (SWP III pp. 177, 179, 222–223; Eshel pp. 99–100)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "comes in to the named place",
+     "forty-one cubits in from the entry"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -2071,7 +2251,17 @@
     "registration/patrich1989_hyrcania_extracted.md (p. 251)",
     "registration/patrich_mar_saba_map_extracted.md",
     "research/sources/nli_photos_2026-10-21/aqueducts_ilan_hyrcania_qumran.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "comes in to the named place",
+     "forty-one cubits in from the entry"
+    ],
+    "matched": [
+     "comes in to the named place"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -2158,7 +2348,17 @@
     "research/sites/entry17_cave_pair_review.md lines 52–74",
     "tables/feature_constraints.csv line 24",
     "tables/phase5_assessments.csv line 3"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "two of them",
+     "a fixed midpoint between them"
+    ],
+    "matched": [
+     "two of them"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -2243,7 +2443,17 @@
     "research/regional/asi_jerusalem/README.md 'buqeia' (109/7/91, Iron Age II)",
     "Cross and Milik 1956, BASOR 142, pp. 13–14 (Drive 1Wr1LYHu-G5LdUl6QUx06td6bRJDE94MD)",
     "research/assessments/evidence_components/sources/entry17_achor_pairs_review_2026-12-23.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "two of them",
+     "a fixed midpoint between them"
+    ],
+    "matched": [
+     "two of them"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": "u",
@@ -2330,7 +2540,17 @@
     "research/history/salvage_records/searches.csv lines 21–22 (S20, S21)",
     "tables/phase3_site_index.csv line 19",
     "research/assessments/evidence_components/sources/entry17_achor_pairs_review_2026-12-23.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "two of them",
+     "a fixed midpoint between them"
+    ],
+    "matched": [
+     "two of them"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -2499,7 +2719,17 @@
    "sources": [
     "research/assessments/kohlit_chain/chain.json step 4 R-E60-PIT-N (Kenyon II pp. 276–277, 539–544; III p. 174)",
     "research/agent_review_2026-10-07/followup/C_kenyon_jericho_II_and_kh_yanun.md lines 37–44"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "eastern one of a set",
+     "north of Koḥlit"
+    ],
+    "matched": [
+     "north of Koḥlit"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -2586,7 +2816,14 @@
     "research/sources/nli_photos_2026-10-21/aqueducts_ilan_hyrcania_qumran.md",
     "E20 whole-entry test, 23 Dec 2026: https://drive.google.com/file/d/18lG3mogMPzux3uzlXNLrGmZ5YzJZtPa7/view",
     "research/assessments/evidence_components/sources/entry20_sekakah_cairn_review_2026-12-23.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "in the valley of Secacah"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -2673,7 +2910,14 @@
     "research/sites/ilan_amit_1989_plan_review.md line 36",
     "E20 whole-entry test, 23 Dec 2026: https://drive.google.com/file/d/18lG3mogMPzux3uzlXNLrGmZ5YzJZtPa7/view",
     "research/assessments/evidence_components/sources/entry20_sekakah_cairn_review_2026-12-23.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "in the valley of Secacah"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -2755,7 +2999,20 @@
     "research/sites/entry21_feature_comparison.md 'Ranking and tests'",
     "research/sites/ilan_amit_1989_plan_review.md line 16",
     "research/sources/nli_photos_2026-10-21/aqueducts_ilan_hyrcania_qumran.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "at the head of the conduit",
+     "on the north side",
+     "under the great stone"
+    ],
+    "matched": [
+     "at the head of the conduit"
+    ],
+    "contradicted": [
+     "on the north side"
+    ]
+   }
   },
   "D": {
    "level": 2,
@@ -2844,7 +3101,14 @@
     "research/sites/entry21_feature_comparison.md 'Entry 22: a testable extension' and Schulz paragraph",
     "tables/feature_constraints.csv line 9",
     "tables/phase5_assessments.csv line 8 (Cohen & Porat 2020)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "east of the Reservoir of Solomon"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -2921,7 +3185,15 @@
    "sources": [
     "tables/feature_constraints.csv lines 10–11",
     "research/sites/qumran_reference_review.md row 23"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "runs to the great heap of stones",
+     "sixty cubits between them"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -3003,7 +3275,14 @@
     "tables/phase5_assessments.csv line 9",
     "research/regional/asi_jerusalem/README.md 'kuteif (entry 24)'",
     "research/regional/tombs/README.md 'Entry 24'"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "on the way from Jericho to Secacah"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": "u",
@@ -3088,7 +3367,21 @@
    "basis": "Two openings in the eastern cliff, a rock-cut dividing pillar, and a northern member distinguished on Plan 5. The aperture normals are about 123°/119° (southeast nominal), so the east facing is unresolved but not rejected.",
    "sources": [
     "research/assessments/entry25_iv17/README.md 'Requirements and observations' (Sion 2002 pp. 61–64, Plan 5 p. 63)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "matched": [
+     "has a pillar",
+     "two entrances",
+     "has a northern entrance"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -3169,7 +3462,22 @@
     "research/sites/entry25_twin_cave_followup_2026-10-01.md line 23",
     "research/regional/caves_entry25/README.md lines 9, 86",
     "registration/baradon1989_twin_cave_mizzi2017_extracted.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "matched": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -3251,7 +3559,21 @@
    "basis": "Frumkin (Nikrot Tzurim 13 p. 71) records a large mouth, 4 × 4 m, 'facing east' (A), and north of it a second, lower mouth separated from the main mouth by a pillar (ʿammud). The plan (Fig. 1a, p. 74; north arrow and 10 m bar) draws mouth A opening about 100–140°, so ESE; the pillar and second mouth are not labelled on it. Kind, number, pillar and northern member are reported; facing is unresolved but not contradicted; the deposit point is unknown. Flag: confirm E vs ESE from the MALHAM survey form.",
    "sources": [
     "research/assessments/evidence_components/sources/entry25_el_masiya_2026-12-04.md 'The cave', 'The plan' (Frumkin pp. 71, 74)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "matched": [
+     "has a pillar",
+     "two entrances",
+     "has a northern entrance"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -3333,7 +3655,22 @@
    "basis": "Zissu and Klein 2026 (pp. 46–48, Fig. 18 on the page image) record an immersion chamber (Space A, 3.6 × 2.7 m, visible height 1.6 m) with two entrances in the east wall separated by a rock-cut pier, both plastered. The northern entrance (1, 0.6 m wide) is the open one; the central one (2) was blocked with hydraulic plaster later. With Fig. 18's north arrow (about NNW) the east wall faces about ENE, 65° ± 15°. Kind, number, pier and northern member are reported. The floor, pool and any deposit point are under sediment and no vestibule exists, so whether a deposit three cubits deep (1.35–1.87 m) fits at the foot of Entrance 1 is undetermined. Note: 'cave' read as a rock-cut chamber is admissible but not discussed by the editors.",
    "sources": [
     "research/assessments/evidence_components/sources/entry25_horvat_geres_2026-12-04.md 'Ḥorvat Geres', 'The owner's two tests' (2) (Zissu and Klein 2026 pp. 46–48, Figs. 16–19)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "matched": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -3417,7 +3754,22 @@
     "research/regional/caves_entry25/README.md line 92 (Cohen and Israel pp. 207–210, Plan 3)",
     "research/feature_workbench/available_evidence_2026-10-13/cave_native_check.md 'XII/53' and Gutfeld Fig. 2 lines",
     "research/regional/caves_entry25/coded/plan_measurements.json (Plan 3)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "matched": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -3501,7 +3853,15 @@
    "basis": "Only generic cliff caves are recorded. No cave at the base of a boulder, at a heap corner, or of a sepulcher builder is reported. The XII/53 blocking boulder does not establish that relation.",
    "sources": [
     "research/feature_workbench/edition_predicates_2026-10-13/entries2_26/README.md 'Complete bounded application'"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "at the corner or base of the heap of stones",
+     "facing east"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -3582,7 +3942,17 @@
     "research/assessments/evidence_components/sources/entry26_x35_cave13_2026-12-04.md 'The cave', 'Ratings given'",
     "research/regional/caves_entry25/caves.csv row A41:X/35",
     "research/assessments/evidence_components/sources/entry26_x35_cave13_d_review_2026-12-22.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "at the corner or base of the heap of stones",
+     "facing east"
+    ],
+    "matched": [
+     "facing east"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -3664,7 +4034,15 @@
    "basis": "Generic only. Jericho cemetery Tomb H names 'Queen Agrippina' as a freedman's patron, not as the tomb's owner. No queen's tomb or residence is reported.",
    "sources": [
     "research/regional/tombs/README.md lines 202, 230"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "belongs to a queen",
+     "has a west side to dig"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -3741,7 +4119,17 @@
     "research/regional/asi_jerusalem/README.md 'jer_tombs_kings (entry 27)'",
     "research/regional/tombs/README.md lines 130–131",
     "registration/galor_avni2011_unearthing_extracted.md (ch. 13, p. 238)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "belongs to a queen",
+     "has a west side to dig"
+    ],
+    "matched": [
+     "belongs to a queen"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -3825,7 +4213,15 @@
    "basis": "Under the reading משכן = dwelling: a specific monumental residence of the right kind (vaulted basement, at least two storeys, frescoes, a miqveh wing). The 'queen' attribute is not shown: the excavators' link to the Adiabene buildings rests on size and location and is offered with caution; no find names an owner. The west side is not tested. Between 1 and 2, so 1.",
    "sources": [
     "registration/galor_avni2011_unearthing_extracted.md (ch. 13) pp. 231–239"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "belongs to a queen",
+     "has a west side to dig"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -3994,7 +4390,21 @@
     "research/sources/nli_photos_2026-10-21/yericho1978_pp4-34.md",
     "research/sources/nli_photos_2026-10-21/netzer_garbrecht2002_pp366-377.md",
     "research/sources/nli_photos_2026-10-21/netzer2001_plan_sheets.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "on the named conduit",
+     "great",
+     "northern",
+     "four sides",
+     "twenty-four cubits measured from it"
+    ],
+    "matched": [
+     "northern",
+     "four sides"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -4086,7 +4496,18 @@
     "research/regional/asi_jerusalem/README.md line 118 (ASI 83/12/103: traces of walls, Neolithic sherds)",
     "research/sources/nli_photos_2026-10-21/netzer_garbrecht2002_pp366-377.md",
     "research/sources/nli_photos_2026-10-21/yericho1978_mafjar_maps.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "on the named conduit",
+     "great",
+     "northern",
+     "four sides",
+     "twenty-four cubits measured from it"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -4174,7 +4595,18 @@
    "sources": [
     "research/assessments/entry29_jericho_pools/regional_inventory_2026-10-06.csv J08 (SWP pp. 222-223; ROSAPAT2011 pp. 110-112)",
     "research/assessments/entry29_jericho_pools/regional_inventory_2026-10-06.md line 88 (PADIS0130 Byzantine cisterns)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "on the named conduit",
+     "great",
+     "northern",
+     "four sides",
+     "twenty-four cubits measured from it"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -4264,7 +4696,21 @@
     "registration/patrich1989_hyrcania_extracted.md (p. 255, Fig. 22)",
     "registration/patrich_mar_saba_map_extracted.md",
     "research/sources/nli_photos_2026-10-21/aqueducts_ilan_hyrcania_qumran.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "on the named conduit",
+     "great",
+     "northern",
+     "four sides",
+     "twenty-four cubits measured from it"
+    ],
+    "matched": [
+     "northern",
+     "four sides"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -4353,7 +4799,15 @@
    "sources": [
     "tables/phase5_assessments.csv line 11 (JQ 30 jericho_area)",
     "tables/phase5_reports.csv lines 58-63 (Eshel CSS pp. 99-100; Eshel & Zissu ʿAtiqot 41 pp. 141, 149)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "next to the cool room",
+     "belongs to the House of Haqqoṣ"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -4622,7 +5076,15 @@
    "sources": [
     "tables/phase5_reports.csv line 72 (SWP III pp. 173, 189, 209)",
     "research/measurements/cycle4/puech_30_32.md 'Entry 31'"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "corner of the guard post",
+     "eastern corner"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -4708,7 +5170,14 @@
     "tables/feature_constraints.csv lines 14-16, 27",
     "research/logs/findings_log.md lines 764-766 (F21.1, F21.3)",
     "research/sites/feature_investigation.md lines 58-68"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "row of stones at the outlet"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -5130,7 +5599,14 @@
     "tables/phase5_archaeology_index.csv row 35 ('no cairn reported')",
     "tables/phase5_reports.csv lines 208-212",
     "registration/patrich_mar_saba_map_extracted.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "at the mouth of the Kidron gorge"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -5325,7 +5801,16 @@
    "sources": [
     "tables/phase5_assessments.csv line 23",
     "tables/phase5_reports.csv line 159 (Avni & Greenhut 1996, abstract only)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "ground faces west",
+     "on the south",
+     "chamber faces north"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -5407,7 +5892,16 @@
    "sources": [
     "research/regional/asi_jerusalem/README.md line 93",
     "tables/phase5_assessments.csv line 23"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "ground faces west",
+     "on the south",
+     "chamber faces north"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": "u",
@@ -5489,7 +5983,16 @@
    "basis": "Rock-hewn burial caves and monuments are recorded here (ASI 102/410-415). No chamber is shown to face north on west-facing ground, so these are generic chambers.",
    "sources": [
     "research/regional/asi_jerusalem/README.md line 88"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "ground faces west",
+     "on the south",
+     "chamber faces north"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -5574,7 +6077,14 @@
    "sources": [
     "tables/phase5_assessments.csv line 24",
     "tables/phase5_reports.csv line 160 (Wilson 1871 pp. 21-22)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "chamber inside the enclosure"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -5751,7 +6261,15 @@
     "research/regional/columbaria/README.md lines 4, 116, 146",
     "tables/phase5_archaeology_index.csv row 38 (landmark not at the site)",
     "registration/hirschfeld1985_herodium_natuf_extracted.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "at the edge of the Naṭof",
+     "thirteen cubits from its edge"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -5844,7 +6362,15 @@
     "tables/phase5_assessments.csv row DN 39-45 (line 38)",
     "tables/phase5_reports.csv lines 249-251 (SWP III pp. 296-300, 368-369)",
     "research/schematics/entries/entry_39.py lines 22-26"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "in the second terrace(?)",
+     "facing east"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -5931,7 +6457,15 @@
     "research/sites/entry40_bethhoron_review.md table row 'ʿAin en-Naṭuf'",
     "tables/phase5_reports.csv line 249 (SWP III pp. 368-369, Tekoa tombs)",
     "atlas/app/atlas-data.json entry 40 caution"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "facing the sea (west)",
+     "has a channel(?)"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -6025,7 +6559,15 @@
     "research/OPEN_QUESTIONS.md R04",
     "registration/new_sources_round2_2026-10-17_results.md (U6)",
     "research/sources/books_usc_2026-10-30/bethhoron_entry40_2026-10-30.md (Benjamin survey pp. 43-46, 49, 122-125, 141-143; ASI 1 pp. 153, 180-183, 190-192)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "facing the sea (west)",
+     "has a channel(?)"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -6153,7 +6695,15 @@
     "research/regional/water_systems/README.md lines 76-78, 96",
     "research/schematics/entries/entry_42.py lines 23-27",
     "research/sources/books_usc_2026-10-30/aqueducts_other_chapters_sweep_2026-10-30.md §3.4 (Amit 2002 pp. 261-266, Fig. 11)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "near the bend of the conduit",
+     "on the east"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -6239,7 +6789,17 @@
     "text/readings.json e43-bet-tamar"
    ],
    "previous_level": 0,
-   "a1": "Level 0 kept: the land contradicts the entry's own words. The entry needs the mouth of a gorge; the Survey of Palestine 1:20,000 sheet shows no cliff or scarp within 1 km and the steepest slope within 1 km on the 30 m model is 27 degrees."
+   "a1": "Level 0 kept: the land contradicts the entry's own words. The entry needs the mouth of a gorge; the Survey of Palestine 1:20,000 sheet shows no cliff or scarp within 1 km and the steepest slope within 1 km on the 30 m model is 27 degrees.",
+   "relations": {
+    "described": [
+     "north of the mouth of the gorge",
+     "at the outlet of the Valley of Peleʿ(?)"
+    ],
+    "matched": [],
+    "contradicted": [
+     "north of the mouth of the gorge"
+    ]
+   }
   },
   "D": {
    "level": "u",
@@ -6323,7 +6883,15 @@
     "tables/phase5_assessments.csv row DN 39-45 (line 38)",
     "tables/phase5_reports.csv line 251 (SWP III pp. 357, 361, 375-376, 382)",
     "research/schematics/entries/entry_43.py lines 25-27"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "north of the mouth of the gorge",
+     "at the outlet of the Valley of Peleʿ(?)"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -6495,7 +7063,17 @@
     "Warren 1884, Plans, Elevations, Sections, Pl. XLIII (gs://copper-scroll-cog-1030/open-sources/missing-scans-2026-12-11/warren1884/Warren1884_PES_leaf43.jpg)",
     "Wilson & Warren 1871, Recovery of Jerusalem (New York), pp. 201-206",
     "E45 cistern test, 24 Dec 2026: https://drive.google.com/file/d/1gPNcqVTxTHpyJMWjkzURKpznigbGaR4n/view"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has channels",
+     "watered from the great wadi"
+    ],
+    "matched": [
+     "has channels"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -6578,7 +7156,15 @@
    "sources": [
     "tables/phase5_assessments.csv row DN 39-45 (line 38)",
     "tables/phase5_reports.csv lines 247-249 (SWP III pp. 27, 330-331, 368-369)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has channels",
+     "watered from the great wadi"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -6663,7 +7249,14 @@
     "tables/phase5_reports.csv lines 165-168 (2006-07 report PDF pp. 16-18; INJ 17 pp. 59-60; HA-ESI 137)",
     "tables/phase5_assessments.csv line 25",
     "research/regional/water_systems/README.md lines 84, 98"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "on the left as you go in"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -6753,7 +7346,16 @@
     "research/regional/asi_jerusalem/README.md line 87",
     "research/feature_workbench/edition_predicates_2026-10-13/entries47_50/README.md lines 5, 27",
     "research/schematics/entries/entry_47.py lines 138-141"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "on its west side",
+     "black stone of two cubits",
+     "the stone is the entrance"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -6838,7 +7440,17 @@
     "research/regional/asi_jerusalem/README.md line 89",
     "research/feature_workbench/book_application_2026-10-12/README.md lines 11-12, 19",
     "research/regional/tombs/README.md line 68"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "a place under the monument",
+     "has a west side to dig"
+    ],
+    "matched": [
+     "has a west side to dig"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -6930,7 +7542,15 @@
     "research/progress/outcome_ledger.json conditional_model_exclusions X-L103-HOLLOWED-STONE",
     "research/OPEN_QUESTIONS.md R06 (Perlego read, Reich and Shukron 2011)",
     "research/assessments/evidence_components/sources/entry49_siloam_f_review_2026-12-23.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "belongs to the bathhouse(?)",
+     "has a trough"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -7114,7 +7734,17 @@
     "tables/phase5_reports.csv lines 187-189 (Warren 1871 pp. 135-141; HA-ESI 136; Avni and Greenhut abstract)",
     "research/regional/tombs/README.md line 110, line 150",
     "research/phases/phase5_summary.md line 115"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "below the southern corner of the portico",
+     "tomb of Zadok",
+     "has an exedra",
+     "a pillar in the exedra"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -7207,7 +7837,21 @@
     "research/sources/kloner_zissu2003_targeted_2026-10-12/README.md line 39",
     "research/regional/tombs/README.md lines 113, 129-131",
     "research/sources/nli_photos_2026-10-21/avigad1954.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "below the southern corner of the portico",
+     "tomb of Zadok",
+     "has an exedra",
+     "a pillar in the exedra"
+    ],
+    "matched": [
+     "has an exedra"
+    ],
+    "contradicted": [
+     "tomb of Zadok"
+    ]
+   }
   },
   "D": {
    "level": 2,
@@ -7392,7 +8036,16 @@
     "tables/phase5_assessments.csv line 29 (reason)",
     "research/regional/tombs/README.md lines 112, 147-148",
     "research/regional/asi_jerusalem/README.md line 89 (102/420)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "rock faces west",
+     "opposite the garden of Zadok",
+     "great slab at its base"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": "u",
@@ -7559,7 +8212,14 @@
    "sources": [
     "research/regional/asi_jerusalem/README.md line 89",
     "research/regional/tombs/README.md line 114"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "under the rock “knife”(?)"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": "u",
@@ -7641,7 +8301,15 @@
    "sources": [
     "research/regional/tombs/README.md lines 116-117, 371",
     "research/regional/asi_jerusalem/README.md line 89"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "belongs to the common people",
+     "ritually pure"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": "u",
@@ -7727,7 +8395,15 @@
    "basis": "Only generic tombs are recorded in the district: Dominus Flevit cemetery (Hasmonean and Herodian caves) and the Mount of Olives record 102/407. None is tied to the owner phrase.",
    "sources": [
     "research/regional/asi_jerusalem/README.md line 90"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "belongs to the common people",
+     "ritually pure"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": "u",
@@ -7810,7 +8486,15 @@
    "sources": [
     "Hachlili & Killebrew 1999, Jericho: The Jewish Cemetery of the Second Temple Period (IAA Reports 7), gs://copper-scroll-cog-1030/pdf/Hachlili-and-Killebrew-1999-Jericho-The-Jewish-Cemetery-of-t-de74ec8c/ pp. 37–50 (PDF p0044–p0057), pp. 155, 190–191 (catalogue, PDF p0197–p0198)",
     "Session note four-held-source-checks-e46-reservoir-e44-overlay-e54-goliath-tomb-e33-kypros-road-2026-12-02.md (project knowledge folder), §3"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "belongs to the common people",
+     "ritually pure"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -7893,7 +8577,17 @@
     "tables/phase5_reports.csv lines 197-199",
     "registration/gibson2005_2011_bethesda_extracted.md",
     "research/sources/nli_photos_2026-10-21/probatique_poc31_1981.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "two reservoirs",
+     "on the right as you go in"
+    ],
+    "matched": [
+     "two reservoirs"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -7993,7 +8687,17 @@
     "research/regional/tombs/README.md line 120 (56-M: 0 matches)",
     "registration/gibson2005_2011_bethesda_extracted.md",
     "research/sources/nli_photos_2026-10-21/probatique_poc31_1981.md"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "western chamber",
+     "entrance from the west",
+     "black stone",
+     "threshold of the cistern"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -8083,7 +8787,17 @@
     "research/regional/tombs/README.md lines 145-147",
     "research/sources/kloner_zissu2003_targeted_2026-10-12/README.md lines 41, 55, 73",
     "research/regional/asi_jerusalem/README.md line 89"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "western chamber",
+     "entrance from the west",
+     "black stone",
+     "threshold of the cistern"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": "u",
@@ -8166,7 +8880,17 @@
     "research/sources/nli_photos_2026-10-21/gerizim_I_2004.md",
     "research/sources/books_usc_2026-10-30/gerizim_jsp8_entry57_2026-10-29.md (JSP 8 pp. 55, 62-64, 103-107, 122-126, Figs. 98, 124-128, 226-239)",
     "research/sources/hexagon_registration_2026-11-11/edit_log_location_grades_and_image_statuses.md D35; Magen 2008, JSP 8, fig. 267 (printed p. 143); Puech 2002 p. 78; Fidler table 14.1"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has steps",
+     "upper"
+    ],
+    "matched": [
+     "has steps"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -8267,7 +8991,17 @@
     "research/assessments/evidence_components/sources/entry57_nuseib_stepped_pool_2026-11-15.md (HA 59–60 p. 38 read in full; Netzer 1978 pp. 58–59, Meshel 1978 pp. 45–47, Netzer and Birger 1990 pp. 191–200 and Fig. 7, Netzer 2001 p. 72, read 5 Nov 2026)",
     "research/assessments/entry29_jericho_pools/regional_inventory_2026-10-06.md (Nuseib Uweishira ritual-bath notice; Netzer 2006 p. 207)",
     "research/regional/water_systems/water.csv (HAESI-HA59-038-nuseib-uweishira-reservoir_pool-50)"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has steps",
+     "upper"
+    ],
+    "matched": [
+     "has steps"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -8363,7 +9097,14 @@
     "tables/phase5_reports.csv lines 230-235",
     "atlas/app/atlas-data.json entry 58 caution ('No evidence selects the particular spring')",
     "tables/phase5_assessments.csv line 35"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "has a mouth"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 2,
@@ -8620,7 +9361,19 @@
    "basis": "Warren (Recovery 1871 pp. 80–83) records the rock-cut canal under Robinson's Arch running through a circular rock-cut cistern 16 ft across and 14 ft 4 in high, with a masonry manhole from the pavement and its bottom 3 ft below the passages, and a second pool 12 ft 9 in across with a manhole and its bottom 3 ft below the canal; a third is cut by the Haram wall. Shukron and Reich 2011 (pp. 160–162) give 4.9 m and 3.87 m and read them as older cisterns breached by the drain, holding water only below the channel floor. A specific great drain through specific cisterns, with sumps, is recorded. The deposit point is unknown, and 'the drain of the cistern' is not the same as 'a drain through the cistern'.",
    "sources": [
     "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'The feature'"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "great",
+     "belongs to the cistern",
+     "lies inside the cistern"
+    ],
+    "matched": [
+     "great",
+     "lies inside the cistern"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,
@@ -8710,7 +9463,18 @@
     "research/OPEN_QUESTIONS.md line 174",
     "research/rarity/kohlit/stage2/RESULTS.md line 85 (C2 UNKNOWN)",
     "tables/phase5_assessments.csv line 20 ('No pit is reported')"
-   ]
+   ],
+   "relations": {
+    "described": [
+     "on the north side of Koḥlit",
+     "opening to the north",
+     "tombs at its mouth"
+    ],
+    "matched": [
+     "on the north side of Koḥlit"
+    ],
+    "contradicted": []
+   }
   },
   "D": {
    "level": 1,

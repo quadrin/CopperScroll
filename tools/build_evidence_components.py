@@ -28,6 +28,31 @@ OPEN = "u"  # rubric amendment A1: open, not observed
 DATE_CLASSES = {"A", "A-", "B", "C", "E", "N"}
 
 
+def relation_count(row):
+    """Relations matched and described, e.g. "3 of 4" (RUBRIC.md, "F relation count"). Descriptive only; it does not change F."""
+    rel = (row.get("F") or {}).get("relations")
+    return f"{len(rel['matched'])} of {len(rel['described'])}" if rel else ""
+
+
+def relation_errors(k, f):
+    """A row with an F level needs relations; an open F has none to count."""
+    rel = f.get("relations")
+    if f.get("level") == OPEN:
+        return [f"{k}: F is open but has relations"] if rel else []
+    if not rel or not rel.get("described"):
+        return [f"{k}: F has no described relations"]
+    described, matched, contradicted = (rel.get(n, []) for n in ("described", "matched", "contradicted"))
+    errors = []
+    for name, items in (("described", described), ("matched", matched), ("contradicted", contradicted)):
+        if len(set(items)) != len(items):
+            errors.append(f"{k}: F relations repeat in {name}")
+        if not set(items) <= set(described):
+            errors.append(f"{k}: F relations {name} but not described: {sorted(set(items) - set(described))}")
+    if set(matched) & set(contradicted):
+        errors.append(f"{k}: F relations both matched and contradicted")
+    return errors
+
+
 def key(row):
     return f"{row['entry']}|{row['candidate'] or ''}"
 
@@ -79,6 +104,7 @@ def validate(rows, atlas):
                     errors.append(f"{k}: {c} level {lv!r}")
                 if not r.get(c, {}).get("sources"):
                     errors.append(f"{k}: {c} has no source")
+            errors += relation_errors(k, r.get("F", {}))
             if r["D"].get("date_class") not in DATE_CLASSES:
                 errors.append(f"{k}: D date_class {r['D'].get('date_class')!r}")
             if r.get("U", {}).get("value") not in U_VALUES:
@@ -96,6 +122,9 @@ def validate(rows, atlas):
     for e, rs in by_entry.items():
         if len({r["R"]["level"] for r in rs}) > 1 and len({tuple(r.get("anchor_words") or []) for r in rs}) == 1:
             errors.append(f"entry {e}: R differs between candidates with the same anchor words")
+        # The described relations come from the entry's words, so they are the same for all its candidates.
+        if len({tuple(r["F"]["relations"]["described"]) for r in rs if (r.get("F") or {}).get("relations")}) > 1:
+            errors.append(f"entry {e}: described F relations differ between candidates")
     return errors
 
 
@@ -106,14 +135,14 @@ def entry_order(atlas):
 def render_csv(rows):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["entry", "lines", "candidate", "candidate_name", "R", "P", "F", "D", "D_class", "U", "weakest", "label",
+    w.writerow(["entry", "lines", "candidate", "candidate_name", "R", "P", "F", "F_relations", "D", "D_class", "U", "weakest", "label",
                 "limited_by", "open", "R_basis", "P_basis", "F_basis", "D_basis", "U_basis", "decisive_next",
                 "atlas_status", "atlas_confidence"])
     for r in rows:
         g = lambda c: r[c]["level"] if r.get(c) and r[c].get("level") is not None else ""
         b = lambda c: r[c]["basis"] if r.get(c) else ""
         w.writerow([r["entry"], r["lines"], r["candidate"] or "", r.get("candidate_name") or "", g("R"), g("P"), g("F"),
-                    g("D"), (r.get("D") or {}).get("date_class", ""), r["U"]["value"] if r.get("U") else "", "" if r["weakest"] is None else r["weakest"],
+                    relation_count(r), g("D"), (r.get("D") or {}).get("date_class", ""), r["U"]["value"] if r.get("U") else "", "" if r["weakest"] is None else r["weakest"],
                     r["label"], " ".join(r["limited_by"]), " ".join(r.get("open") or []), b("R"), b("P"), b("F"), b("D"), b("U"),
                     r.get("decisive_next") or "", r.get("atlas_status") or "", r.get("atlas_confidence") or ""])
     return buf.getvalue()
@@ -132,7 +161,7 @@ def render_atlas(rows):
             "levels": {c: (None if r[c]["level"] == OPEN else r[c]["level"]) for c in LEVEL_KEYS},
             "open": r.get("open") or [], "provisional": [c for c in LEVEL_KEYS if r[c].get("provisional")],
             "basis": basis | {"U": r["U"]["basis"]},
-            "dateClass": r["D"].get("date_class", ""),
+            "dateClass": r["D"].get("date_class", ""), "fRelations": relation_count(r),
             "u": r["U"]["value"], "weakest": r["weakest"], "label": r["label"], "limitedBy": r["limited_by"],
             "limitingWord": r["R"].get("limiting_word") or "", "next": r.get("decisive_next") or "",
         }

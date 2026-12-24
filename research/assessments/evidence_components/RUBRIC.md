@@ -132,3 +132,14 @@ D says how strong the date evidence is. `D_class` (stored as `D.date_class`) say
 
 A, A- and B are feature-level dates. C and E are occupation dates. A class is given for open (u) D too, to say what the record holds. At first assignment the 41 D2 rows split A 5, A- 4, B 8, C 23, E 1; the D1 rows B 1, C 3, E 32; the open D rows C 10, E 4, N 3. The audit behind it is in the session note `tell-mugheifir-bar-adon-42-aspect-d-grade-audit-and-zertal-vol5-screen-2026-12-02.md` (project knowledge folder); classes for rows changed by amendment A1 were rechecked against the current D basis.
 
+## F relation count — 24 December 2026 (owner decision)
+
+F 2 needs only one described relation, so one matched relation and four matched relations get the same grade. The relation count shows the difference: relations matched, of the relations described. It is stored as `F.relations` (`described`, `matched`, `contradicted`) and shown as `F_relations` in ratings.csv, for example "3 of 4". It is descriptive. It does not change F, the label or any other level.
+
+- **Described** relations come from the entry's own words, as printed in [the translation](../../../text/translation_en.json): number, part, side, orientation, neighbour, or a stated size or distance of the landmark. The list is the same for every candidate of an entry. The kind of landmark, a place name (rated under P), the depth to dig, the contents and the sums are not counted.
+- **Matched** means that the F basis records the relation for the feature it names. A relation that rests on a reconstruction or on an inferred identity is not matched. The one exception is "four sides" in entry 29, which is inferred from the printed pool dimensions.
+- **Contradicted** relations are listed separately. A relation that is neither matched nor contradicted is silent.
+- An open F has no count.
+- The count does not weigh the relations. "Has a west side" is true of any freestanding monument, and a third course of any built one. A full count is not an F 3: "4 of 4" can still be held at 2 because the crosswalk is uncertain, the feature is built and undated, or the deposit point is unknown. The F basis gives the reason.
+
+At first assignment 80 rows have an F level. The 15 rows at F 2 split: 6 match one relation, 3 match two, 3 match three and 3 match four (all entry 25). Of the 64 rows at F 1, 16 match one relation and 48 match none. The null-site control of 24 December 2026 ([session note](https://drive.google.com/file/d/12StKKcTygCevpPSrhSZQHJFEon34IG9A/view)) is the reason for the count.
