@@ -4534,17 +4534,18 @@
    "a1": "4 Dec 2026 (owner's word, 4 Dec 2026): under the adopted drying-place reading (B380) no drying installation of any kind is recorded at Doq. Under A1 'no feature of the kind is reported' is u, not 1; F 1 was a holdover from the guard-post reading. Same treatment as 35 Hyrcania (F u, no dam recorded at the Kidron intake under the dam reading)."
   },
   "D": {
-   "level": 1,
-   "basis": "Amit 1989 reports Herodian-period remains on the fortress's own north-east spur: a complex of rooms and a corridor found in Netzer's test excavation of December 1982 (pp. 225, 227, nn. 5, 8). He also judges that the Hasmonean water system stayed in use, with no separate Herodian phase (p. 227). So the complex was occupied in the window. The Herodian attribution is second-hand and gives no basis (no pottery or coins), and the summit buildings themselves are not dated, so D stays below 3. 11 Dec 2026 (edit-log row B525, owner's word 11 Dec 2026, 06:19 UTC): D 2→1. Nikrot Tzurim 2–3 (1979–80) give a second field description of the aqueduct and the nine cisterns with no date; 'Hasmonean' is a label only, and Netzer's round columbarium at the foot of the ascent (Davar, 14 May 1982; NT 6) is undated. Amit's continued-use judgement therefore has no dated observation behind it. The only dated phase of the fortress is Hasmonean (1 Macc 16:15), before the window. What remains for the window is one second-hand 'Herodian' attribution of an unpublished test trench with no finds cited: thin, so D 1 (RUBRIC D 1; take the lower level). Netzer's 1982 test-excavation records with Early Roman finds would restore D 2.",
+   "level": 2,
+   "basis": "Amit 1989 reports Herodian-period remains on the fortress's own north-east spur: a complex of rooms and a corridor found in Netzer's test excavation of December 1982 (pp. 225, 227, nn. 5, 8). He also judges that the Hasmonean water system stayed in use, with no separate Herodian phase (p. 227). So the complex was occupied in the window. The Herodian attribution is second-hand and gives no basis (no pottery or coins), and the summit buildings themselves are not dated, so D stays below 3. 11 Dec 2026 (edit-log row B525, owner's word 11 Dec 2026, 06:19 UTC): D 2→1. Nikrot Tzurim 2–3 (1979–80) give a second field description of the aqueduct and the nine cisterns with no date; 'Hasmonean' is a label only, and Netzer's round columbarium at the foot of the ascent (Davar, 14 May 1982; NT 6) is undated. Amit's continued-use judgement therefore has no dated observation behind it. The only dated phase of the fortress is Hasmonean (1 Macc 16:15), before the window. What remains for the window is one second-hand 'Herodian' attribution of an unpublished test trench with no finds cited: thin, so D 1 (RUBRIC D 1; take the lower level). Netzer's 1982 test-excavation records with Early Roman finds would restore D 2. 24 Dec 2026 (edit-log row B548, owner's word 24 Dec 2026, 14:55 UTC): D 1→2. The two sentences above, that the only dated phase is Hasmonean and that only the second-hand attribution remains for the window, are superseded. Meshel 1978 (Yeriḥo, p. 46) reports that the sherds collected at the site belong 'for the most part' to the 1st c. BCE to the 1st c. CE, with no clear Hellenistic sherds. With the excavated rooms on the north-east spur, this shows the site occupied in the window (RUBRIC D 2). Limits: it is a surface collection, without counts, drawings or findspots, so it dates no wall or corner and does not show use of the summit itself. Part of it could be earlier than 50 BCE. The coin of Jannaeus found near the western tower (same page) is earlier than the window and is not used.",
    "sources": [
     "registration/amit1989_doq_extracted.md (pp. 225, 227, nn. 5, 8)",
     "tables/phase5_reports.csv lines 262, 74 (Eisenberg p. 120)",
     "research/measurements/cycle3/doq_anchor.md 'Phase and plan limits'",
     "Drive note 2026-12-11 Nikrot Tzurim 2–7 and 20–22 (https://drive.google.com/file/d/1LmTGqmBaxDpMnHhU7yyQMoCswfqN27Yd/view) §§1a–1b, 1e, 5",
-    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §3"
+    "research/assessments/evidence_components/sources/rescoring_audit_2026-12-11.md §3",
+    "Meshel 1978, in Yeriḥo, p. 46 (https://drive.google.com/file/d/1tFuI47h3vr5NKa-74xB564GkQDeGc2gd/view; page image checked 24 Dec 2026)"
    ],
    "date_class": "C",
-   "previous_level": 2
+   "previous_level": 1
   },
   "U": {
    "value": "untested",
@@ -4557,10 +4558,9 @@
   "weakest": 1,
   "label": "weak",
   "limited_by": [
-   "R",
-   "D"
+   "R"
   ],
-  "decisive_next": "A specialist review of the VII 11 crack on pls. CCCXLV/CCCLXXI: a narrow ר there would restore hmšmrh and raise R. For D 3, a dated phase of a specific summit or corner structure: Meshel 1978 (Jericho, pp. 35-57) or Netzer's 1982 excavation records. Amit 2002 n. 5 (p. 332) names the December 1982 excavation team: E. Netzer with R. Bar Natan, R. Birger and the author; Bar Natan and Birger are the routes to the Netzer records.",
+  "decisive_next": "A specialist review of the VII 11 crack on pls. CCCXLV/CCCLXXI: a narrow ר there would restore hmšmrh and raise R. For D 3, a dated phase of a specific summit or corner structure: Netzer's 1982 excavation records. (Meshel 1978 is held; its sherds on p. 46 date the site, not a structure.) Amit 2002 n. 5 (p. 332) names the December 1982 excavation team: E. Netzer with R. Bar Natan, R. Birger and the author; Bar Natan and Birger are the routes to the Netzer records.",
   "flags": [
    "Atlas period 'in use 1st c. BCE-70 CE (fortress reading)' contradicts its own caution and doq_anchor.md, which says the inspected evidence does not support that feature-phase claim and asked for the field to be corrected; phase5_archaeology_index.csv row 31 keeps the same period.",
    "Plate check round 5 (P127, 30 Nov 2026), second letter of the place name, ד or ר: blind verdict 'leans to ר' (R9 ר probable; R10 ד possible, ר possible). The non-blind check downgraded it to 'cannot decide' (no clear projection and no clear rounding at this resolution). The owner keeps both on record (30 Nov 2026). P 3 unchanged."
@@ -4572,7 +4572,8 @@
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D2, weak. P 3 kept by owner decision: the dispute is in the landmark word, not in the name.",
    "30 Nov 2026: plate check round 5 (P127); owner's word 30 Nov 2026, 22:21 PT: R stays 1; P 3 unchanged; both verdicts recorded in flags.",
    "4 Dec 2026 (owner's word, 4 Dec 2026; edit-log row B464): F 1→u under A1; no drying installation is recorded. Label stays weak, limited by R.",
-   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): D 2→1 (edit-log row B525): the window rests only on Amit's second-hand Herodian attribution; the water system is undated (Nikrot Tzurim 2–3)"
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): D 2→1 (edit-log row B525): the window rests only on Amit's second-hand Herodian attribution; the water system is undated (Nikrot Tzurim 2–3)",
+   "24 Dec 2026 (owner's word 24 Dec 2026, 14:55 UTC): D 1→2 (edit-log row B548) on the surface sherds in Meshel 1978, p. 46, which the 11 Dec review (B525) missed. Class C kept. Label stays weak, now limited by R."
   ],
   "open": [
    "F"
