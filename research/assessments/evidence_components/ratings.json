@@ -457,10 +457,11 @@
    "date_class": "B"
   },
   "U": {
-   "value": "untested",
-   "basis": "No registered comparison against controls or an inventory covers this entry and candidate. The ledger has no record for it and 0 identifications. The 13 Oct exploratory replay of 1159 tomb rows left every full entry-2 test unknown; it discriminates nothing.",
+   "value": "not unique",
+   "basis": "Herod's mausoleum at Herodium, also a built ashlar tomb monument, shows at least three courses in place (Netzer et al. 2010, JRA 23 p. 86, Fig. 4; count read from the photograph), so the third course does not pick out Absalom's monument. The 13 Oct exploratory replay of 1159 tomb rows left every full entry-2 test unknown; it discriminates nothing.",
    "sources": [
-    "research/progress/outcome_ledger.json outcome_counts, candidate_assessments, nonunique_comparator_results (no entry 1-12a record)"
+    "Netzer et al. 2010, JRA 23 pp. 86–90: gs://copper-scroll-cog-1030/copper-scroll-sources/herodium-org/Netzer_JRA_2010.pdf",
+    "E02 rival note, 24 Dec 2026: https://drive.google.com/file/d/1esKsh1yLrBXuBMqn2zu1y-q0Jg5Kkvma/view"
    ]
   },
   "weakest": 2,
@@ -475,7 +476,8 @@
   ],
   "review": [
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P0 F1 D2, none.",
-   "23 Dec 2026 (owner decision, 04:49 UTC): F 1 → 2 on Avigad's course count; D 2, class B, status and label unchanged; limited by F and D (edit-log row B539)."
+   "23 Dec 2026 (owner decision, 04:49 UTC): F 1 → 2 on Avigad's course count; D 2, class B, status and label unchanged; limited by F and D (edit-log row B539).",
+   "24 Dec 2026 (owner decision, 19:40 UTC): U untested → not unique on the scored rival, Herod's mausoleum at Herodium. R, P, F, D, status and label unchanged (edit-log row B548)."
   ],
   "open": [
    "R",
