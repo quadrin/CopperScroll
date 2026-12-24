@@ -151,8 +151,8 @@ Each row pairs two current project records that need different meanings for one 
 | `melah` | hard | same line | analysis:melah-qumran [scroll-wide]: “The ha-Melaḥ entries fit Kh. Qumran better than ʿAin el-Ghuweir.” | place_qumran (II 1, III 8, III 11) | atlas:14:title [entry 14]: “The Millo tomb” | esplanade_temple, millo_tyropoeon (III 11) | — |
 | `melah` | hard | same line | analysis:melah-qumran [scroll-wide]: “The ha-Melaḥ entries fit Kh. Qumran better than ʿAin el-Ghuweir.” | place_qumran (II 1, III 8, III 11) | atlas:6:jer_tyropoeon [entry 6, jer_tyropoeon (possible)]: “possible” | millo_tyropoeon (II 1) | — |
 | `melah` | hard | same line | analysis:melah-qumran [scroll-wide]: “The ha-Melaḥ entries fit Kh. Qumran better than ʿAin el-Ghuweir.” | place_qumran (II 1, III 8, III 11) | atlas:6:title [entry 6]: “The Millo cistern” | esplanade_temple, millo_tyropoeon (II 1) | — |
-| `melah` | tension | different lines | atlas:13:jer_temple [entry 13, jer_temple (possible)]: “possible” | esplanade_temple (III 8) | atlas:6:jer_tyropoeon [entry 6, jer_tyropoeon (possible)]: “possible” | millo_tyropoeon (II 1) | Same word as II 1 only if read with ḥet; Puech reads he (שבמלה) and lists it under another root (index p. 146). |
-| `melah` | tension | different lines | atlas:14:jer_temple [entry 14, jer_temple (possible)]: “possible” | esplanade_temple (III 11) | atlas:6:jer_tyropoeon [entry 6, jer_tyropoeon (possible)]: “possible” | millo_tyropoeon (II 1) | As III 8. |
+| `melah` | tension | different lines | atlas:13:jer_temple [entry 13, jer_temple (possible)]: “possible” | esplanade_temple (III 8) | atlas:6:jer_tyropoeon [entry 6, jer_tyropoeon (possible)]: “possible” | millo_tyropoeon (II 1) | Same word as II 1 if read with ḥet, which the 24 Dec 2026 X-ray checks lean to; Puech reads he (שבמלה) and lists it under another root (index p. 146). |
+| `melah` | tension | different lines | atlas:14:jer_temple [entry 14, jer_temple (possible)]: “possible” | esplanade_temple (III 11) | atlas:6:jer_tyropoeon [entry 6, jer_tyropoeon (possible)]: “possible” | millo_tyropoeon (II 1) | Letter lost in the saw cut; follows III 8 only if the two lines name the same place. |
 | `migreh` | hard | different lines | atlas:30:description [entry 30]: “next to the cool room of a house” | cool_room (VII 8) | translation:I 12:ad [entry 4]: “six cubits as far as the rock cleft” | rock_cleft (I 12) | Same word as VII 8 only on Puech’s reading מקרת; the shown text has ניקרת. |
 | `migreh` | hard | different lines | translation:I 12:ad [entry 4]: “six cubits as far as the rock cleft” | rock_cleft (I 12) | translation:VII 8:migreh [entry 30]: “cool room” | cool_room (VII 8) | Same word as VII 8 only on Puech’s reading מקרת; the shown text has ניקרת. |
 | `shulei` | tension | different lines | atlas:38:landmark [entry 38]: “a dovecote (or cave opening) at the spring” | outlet_end (IX 1) | phase5:4 [entry 4]: “a conduit (אמא), with the opening at its northern edge” | edge_base (I 11) | — |
@@ -887,8 +887,8 @@ Hebrew as shown in `data/scroll-text.js`: [ ] restored, { } cancelled, < > suppl
 | Line | Entry | Hebrew shown | Link | Membership | Project | Puech 2015 | Puech 2006 | Lefkovits 2000 |
 |---|---|---|---|---|---|---|---|---|
 | II 1 | 6 | המלח | explicit | certain | ha-Melaḥ | the salt (p. 39) [המלח] | du sel (p. 209) | salt (p. 103) |
-| III 8 | 13 | שבמלחמ | explicit | conditional: Same word as II 1 only if read with ḥet; Puech reads he (שבמלה) and lists it under another root (index p. 146). | ha-Melaḥ | the embankment (pp. 46, 125) [שבמלה (index p. 146)] | l’Esplanade (p. 209) | Melaḥ (p. 143) |
-| III 11 | 14 | שבמלחמ | explicit | conditional: As III 8. | ha-Melaḥ | the embankment (pp. 46, 125) [שבמלה] | l’Esplanade (p. 209) | Melaḥ (p. 148) |
+| III 8 | 13 | שבמלחמ | explicit | conditional: Same word as II 1 if read with ḥet, which the 24 Dec 2026 X-ray checks lean to; Puech reads he (שבמלה) and lists it under another root (index p. 146). | ha-Melaḥ | the embankment (pp. 46, 125) [שבמלה (index p. 146)] | l’Esplanade (p. 209) | Melaḥ (p. 143) |
+| III 11 | 14 | שבמלחמ | explicit | conditional: Letter lost in the saw cut; follows III 8 only if the two lines name the same place. | ha-Melaḥ | the embankment (pp. 46, 125) [שבמלה] | l’Esplanade (p. 209) | Melaḥ (p. 148) |
 
 ### `zadok`: Zadok (צדוק)
 

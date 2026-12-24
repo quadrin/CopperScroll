@@ -860,10 +860,10 @@ EXPRESSIONS = [
        O('III 8', [1], '13', 'ha-Melaḥ', p15=('the embankment', 'pp. 46, 125', 'שבמלה (index p. 146)'), p06='l’Esplanade',
          lef=('Melaḥ', 'p. 143'), milik=('the Esplanade', 'DJD pp. 272–274 via text/readings.json e13-millo'),
          membership='conditional', reading_status='disputed',
-         condition='Same word as II 1 only if read with ḥet; Puech reads he (שבמלה) and lists it under another root (index p. 146).'),
+         condition='Same word as II 1 if read with ḥet, which the 24 Dec 2026 X-ray checks lean to; Puech reads he (שבמלה) and lists it under another root (index p. 146).'),
        O('III 11', [1], '14', 'ha-Melaḥ', p15=('the embankment', 'pp. 46, 125', 'שבמלה'), p06='l’Esplanade',
          lef=('Melaḥ', 'p. 148'), milik=('by the Temple Esplanade', 'text/readings.json e14-tomb'),
-         membership='conditional', reading_status='disputed', condition='As III 8.')],
+         membership='conditional', reading_status='disputed', condition='Letter lost in the saw cut; follows III 8 only if the two lines name the same place.')],
       search=[r'מלח']),
 
     E('zadok', 'Zadok (צדוק)', 'name', 'צדוק',
