@@ -24,7 +24,7 @@ import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
-const options={out:join(root,'atlas/outputs/interface'),base:'e0ddfaab',all:false};
+const options={out:join(root,'atlas/outputs/interface'),base:'037181cc',all:false};
 for(let words=process.argv.slice(2);words.length;){
   const word=words.shift(),name=word.slice(2);
   if(!word.startsWith('--')||!(name in options))throw Error(`Unknown option ${word}. Use --out DIR, --base REF or --all.`);
@@ -190,7 +190,8 @@ files.set('app/shared-nav.js',`export {default as t,FIELD_NOTES as n,sectionRout
 // The map reads one copy of the place list; the story, the compare sheet and the
 // site records read another. Both follow the reviewed register, so that every page
 // shows the same places with the same doubt. Only the place records change. The
-// entries keep their published text, but for the ones that gain a candidate.
+// entries keep their published text, but for the ones that gain a candidate
+// or whose text was corrected.
 const records='app/atlas-data.json.js',older='atlas-data-BvKWs1zx.js';
 const notes={
   'atlas-components-Cn4PPv7V.js':[],'dist-DikcUaA4.js':[],
@@ -209,6 +210,8 @@ const placing=[
 ];
 // Places the register gained after these copies were published: the entry, and the place.
 const added=[['3','machaerus']];
+// Entry texts the register corrected after these copies were published.
+const corrected=[['45','evidence']];
 const hidden='The Atlas does not show where this place is.';
 const instruction=/^(?:The old anchor|Use|Display|Suppress|Only a coarse)\b/;
 const sentences=(...texts)=>texts.map(text=>text?.trim()).filter(Boolean).map(text=>/[.”]$/.test(text)?text:text+'.').join(' ');
@@ -259,6 +262,11 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
     Object.assign(place,{name,shortName,lat:null,lon:null,precision,note:sentences(place.note,why),source});
   }
   extend(archive,['evidence','caution']);
+  for(const [entryId,key] of corrected){
+    const [entry,source]=[archive,register].map(list=>list.entries.find(item=>item.id===entryId));
+    if(!entry?.[key]||!source?.[key])throw Error(`The ${key} of entry ${entryId} is missing. Check the records before building.`);
+    entry[key]=source[key];
+  }
   if(archive.places.filter(place=>place.lat!==null).length!==20||archive.places.filter(unplaced).length!==17)throw Error('The older place list has changed. Check it before building.');
   files.set('app/'+older,moved(bundle.slice(0,from)+JSON.stringify(archive)+bundle.slice(to)));
 
@@ -278,7 +286,9 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
 const sitePlans='app/atlas-site-plans.json.js',pictures=new Set();
 const newPlans=['tell-es-sultan-1909','choziba-swp-1883','beisan-swp-1882','herodium-swp-1883','haram-south-wall-warren',
   'tyropoeon-warren','herodian-jericho-1909','ain-duk-mosaic-1919','machaerus-court','ramat-rahel-garden','givati-building',
-  'gethsemane-grotto','kidron-reservoir-116'];
+  'gethsemane-grotto','kidron-reservoir-116','tombs-kings-schick-1897','silwan-chapels-schick-1890','tell-el-ful-swp-1883',
+  'bir-ayyub-warren-1884','drain-cisterns-warren-1884','natuf-cave-swp-1883','abu-saraj-iv17','xii53-cave-2002','x35-cave-2002',
+  'el-masiya-cave','horvat-geres-bath','jericho-tomb-h'];
 {
   const prefix='export default ',shown=read(published(map+sitePlans));
   const plans=JSON.parse(shown.slice(shown.indexOf(prefix)+prefix.length).trim().replace(/;$/,''));

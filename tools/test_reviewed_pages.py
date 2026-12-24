@@ -31,7 +31,7 @@ class ReviewedPages(unittest.TestCase):
         builder = runpy.run_path(str(ATLAS/'scripts/build-public-atlas.py'))
         rows = builder['reconciled_inventory']()
         self.assertEqual(builder['inventory_page'](), (ATLAS/'public/inventory.html').read_bytes())
-        self.assertEqual(len(rows),14206)
+        self.assertEqual(len(rows),14217)
         with (ATLAS/'research/map-cave-inventory.csv').open() as f:
             leads = {str(i) for i,x in enumerate(csv.DictReader(f),1) if x['disposition']=='Review lead'}
         with (ATLAS/'research/coverage-review.csv').open() as f:
