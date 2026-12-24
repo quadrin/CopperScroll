@@ -2262,11 +2262,11 @@
   },
   "F": {
    "level": 2,
-   "basis": "A specific recorded feature exists: Hyrcania's northern aqueduct, which leads to the fortress (Patrich 1989 Fig. 1, stations 43–45). Eshel's origin, where the trail meets the northern aqueduct, is not identified. The only documented crossing (station 48) is on the shared course downstream of the junction. Patrich 1989 (read first-hand 17 Oct): junction 43 is not visible in the field, and upstream of it the only trail sign is a black trail-marking on the rock about 50 m from dam 44, with no stated relation to the channel (p. 251). F stays 2 (T3). The Mar Saba map (read 17 Oct) records a path crossing only on the southern aqueduct (Site 82, at 18142 12448), not on the northern one. No level change (U3). Patrich 2002 pp. 343, 350 (read 21 Oct) repeats the 1989 account: dam 44 is 17.5 m long and 4-5 m wide with the black trail-mark c. 50 m below it; passage 49 is c. 11.5 m free length, 1.25 m high, 0.75 m wide, S end blocked. Feldman (Ilan vol. pp. 332-333) prints the dam at grid 1837 1261 (17.50 m long, 1.7-4.00 m wide, curved), the line at c. 1951 m and a catchment of c. 1.2 km² (inference: the source of the guide's '1.2 km'). Same features, no new crossing. No level change.",
+   "basis": "A specific recorded feature exists: the built tunnel at point 49, on the upper southern channel that feeds the fortress cisterns, between cisterns N and A (Patrich 1989 pp. 257, 259, Figs. 22, 25). It has a long barrel vault, 1.25 m high and 0.75 m wide. About 11.5 m is clear of debris. Its north end has a square opening; its south end is blocked and the exact place of that end is not clear. This gives a conduit that comes in to Hyrcania and an opening. Patrich does not call the opening an entrance for people. Forty-one cubits (18.2–21.5 m) from the opening lies about 7–10 m past the clear part. On Fig. 22 the channel is drawn on beyond that distance, but nothing is recorded there, so the distance is not matched. Fourteen cubits (6.2–7.4 m) lies inside the clear part. Eshel's origin, where the trail meets the northern aqueduct (stations 43–45), is a different point and is not identified. Junction 43 is not visible in the field, and upstream of it the only trail sign is a black trail-marking about 50 m from dam 44 (p. 251). The crossing at station 48 is by the present-day path (p. 252: 'the present-day path crosses the aqueduct'), so it is not evidence of an ancient trail crossing. The Mar Saba map records a path crossing only on the southern aqueduct (Site 82, at 18142 12448). Patrich 2002 pp. 343, 350 and Feldman (Ilan vol. pp. 332–333) describe the same features and no other crossing.",
    "sources": [
     "research/measurements/cycle6/entry16_intersection.md (Patrich 1989 pp. 243, 251–252)",
     "tables/phase5_archaeology_index.csv line 30",
-    "registration/patrich1989_hyrcania_extracted.md (p. 251)",
+    "registration/patrich1989_hyrcania_extracted.md (pp. 251–252, 257, 259)",
     "registration/patrich_mar_saba_map_extracted.md",
     "research/sources/nli_photos_2026-10-21/aqueducts_ilan_hyrcania_qumran.md"
    ],
@@ -2291,7 +2291,7 @@
   },
   "D": {
    "level": 2,
-   "basis": "Patrich and the Aqueducts summary make the northern aqueduct Hasmonean, with Second Temple plaster about 300 m from dam 44 (p. 251). Patrich says Hyrcania 'seems to have been abandoned' after Herod. The fortress system was in use in the window under Herod, but the use date of the northern channel itself is not stratified.",
+   "basis": "The tunnel is on the upper channel, which Patrich makes Herodian by phasing: Herod raised bridge 48 and added the upper channel and its cisterns (1989 pp. 244, 255–257). The tunnel itself has no reported finds. Cistern C, fed by the same channel, held mostly Herodian sherds and a Herodian coin, and nothing later (p. 259). That dates use of the cistern, not the building of the tunnel. The northern aqueduct is Hasmonean for Patrich, with Second Temple plaster about 300 m from dam 44 (p. 251). He says Hyrcania 'seems to have been abandoned' after Herod.",
    "sources": [
     "tables/phase5_assessments.csv line 37 (Patrich 2002 p. 336; Aqueducts 2002 p. 17)",
     "research/measurements/cycle6/entry16_intersection.md (p. 251)"
@@ -2300,7 +2300,7 @@
   },
   "U": {
    "value": "not unique",
-   "basis": "Ledger comparator N-SARTABA-HYDRAULICS: the generic fortress hydraulic features occur outside Hyrcania. Within Hyrcania, the station-48 crossing is a named alternative datum.",
+   "basis": "Ledger comparator N-SARTABA-HYDRAULICS: the generic fortress hydraulic features occur outside Hyrcania. The station-48 crossing within Hyrcania is by the present-day path and is not an ancient datum.",
    "sources": [
     "research/progress/outcome_ledger.json nonunique_comparator_results N-SARTABA-HYDRAULICS",
     "research/assessments/sartaba_hydraulic_control/result.json",
@@ -2312,7 +2312,7 @@
   "limited_by": [
    "R"
   ],
-  "decisive_next": "An original measured approach plan or field survey that separates the trail traces across station 45 and junction 43 (Patrich 1989 Fig. 1 / Ilan–Amit 2002), so Eshel's northern-only crossing can be located; the IV 3 lacuna reading remains the limit on R.",
+  "decisive_next": "Clear the blocked south end of tunnel 49, to learn its full length and whether anything lies 41 cubits in. For Eshel's separate northern crossing, an original measured approach plan or field survey of the trail traces across station 45 and junction 43 (Patrich 1989 Fig. 1 / Ilan–Amit 2002). The IV 3 lacuna reading remains the limit on R.",
   "flags": [
    "Puech 2015 n. 193 rejects the Hyrcania restoration on length; the atlas caution for entry 16 mentions only Puech's pool.",
    "B263 superseded by amendment A1 (30 Nov 2026; edit-log row B521, owner's word 11 Dec 2026, 06:19 UTC): P is open. The level that would apply if the reading holds is in P.metadata.level_if_reading_holds."
@@ -2322,7 +2322,8 @@
    "17 Oct 2026: Patrich 1989 read first-hand; no level change (T3)",
    "22 Oct 2026: NLI photo reads of 21 Oct added to the basis; levels kept",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F2 D2, weak.",
-   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed"
+   "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed",
+   "24 Dec 2026: F, D and U basis and next step rewritten around tunnel 49; the station-48 crossing is by the present-day path (https://drive.google.com/file/d/191DdL5WQGXtDAvswLkVrFKWOsYuft5vt/view); no level, label, class, relation count or margin changed"
   ],
   "open": [
    "P"
