@@ -2,9 +2,11 @@
 
 2 October 2026. Reused source target; no new source inspection claimed. Read current AGENTS.md, OPEN_QUESTIONS.md, Hyrcania reading audit and historical primary follow-up before this pass.
 
+*Corrected 24 December 2026 ([note](https://drive.google.com/file/d/191DdL5WQGXtDAvswLkVrFKWOsYuft5vt/view)): Patrich 1989 p. 252 reads השביל של ימינו, "the present-day path", not a path on or from the right. The station-48 crossing is therefore a modern one and is not evidence of an ancient trail junction. The text also puts the west end of the bridge west of the crossing, not at it.*
+
 ## Result
 
-A published trail/channel crossing exists at the western end of the eastern bridge, station 48. Patrich places it 112 m west of the bridge's eastern end (1989 p. 252). This is a source-relative alternative control for investigation. It does not establish Eshel's proposed entry-16 origin on the northern aqueduct: station 48 is downstream of the northern/southern confluence, on their shared approach to the fortress. No unique crossing on the northern-only course has been identified in this pass.
+A published crossing of the channel by the present-day path exists at the eastern bridge, station 48 (1989 p. 252). It lies east of the bridge's western end, at an unstated distance. It does not establish Eshel's proposed entry-16 origin on the northern aqueduct: station 48 is downstream of the northern/southern confluence, on their shared approach to the fortress. No unique crossing on the northern-only course has been identified in this pass.
 
 Eshel's original p. 103 states his restored Hyrcania destination and 41-cubit position from where the trail met the northern aqueduct west of Hyrcania. His page supplies no survey-station number or point annotation. Hyrcania is an editorial/site-association assumption, not a surviving place name. Passage 49 remains an unrelated project comparison.
 
@@ -16,7 +18,7 @@ Patrich, “אמות המים להורקניה”, in *אמות המים הקד�
 - p. 251: station 43 is the meeting of the northern and southern aqueducts near the western end of bridge 46. The precise junction is not recognizable on the ground. This prevents promotion of the drawn symbol to an observed surviving intersection datum.
 - p. 251: northern station 44 dam supplied the channel southward; about 300 m from the dam exposed channel plaster is attributed to the Second Temple period. No Byzantine repairs were recognized along this northern stretch. Patrich infers either survival/reuse in that period or no renewed use. These alternatives leave phase of any trail crossing unresolved.
 - p. 252/Fig. 16: Byzantine aqueduct attaches to the northern side of the older western bridge 46. Downstream two slightly different alignments continue: the earlier channel higher, while the trail follows the lower Byzantine channel. A present trail/aqueduct alignment therefore carries a construction-phase ambiguity.
-- p. 252: bridge 48 carries the approach trail. Its western end, at the point where the trail coming from its right crosses the aqueduct, is 112 m west of the eastern end. This explicitly documented crossing is the most specific current control, labelled **station-48 western crossing, conditional alternative**. The source does not date the trail/channel crossing surface.
+- p. 252: bridge 48 carries the approach trail. The bridge is 112 m long in all, and its western end lies west of the point where the present-day path crosses the aqueduct. This is the only documented crossing, labelled **station-48 crossing, present-day path**. It gives no ancient datum.
 - p. 253/Fig. 17 combines a general view with a reconstruction. The approach depiction cannot establish the ancient trail's surveyed crossing phase.
 - p. 254/Fig. 21 labels a trail beside the western bridge-48 section. It supports recognition of the published approach feature but supplies no excavated dated contact.
 
@@ -30,7 +32,7 @@ The root's separate Puech inspection establishes a 14-cubit distance/pool/Kohlit
 
 For station 48, the 112-m full bridge extent accommodates each horizontal distance along an eastward approach in a purely length-based comparison. That numerical accommodation does not select this crossing or validate any restoration. Directions still require decisions between fortress-bound travel, reverse travel, along the channel and movement from the crossing into an installation. Channel direction and ancient trail direction cannot be replaced with page-up orientation. A depth branch lacks an identified ancient starting surface.
 
-No WGS84 coordinate, radius buffer or deposit point is supplied. Candidate geometry is source-relative: western end of bridge 48 at the explicitly described crossing, with the qualification that this tests a shared-course alternative rather than a demonstrated northern-only Eshel datum.
+No WGS84 coordinate, radius buffer or deposit point is supplied. The only documented crossing, at bridge 48, is by the present-day path, so it supplies no candidate geometry for Eshel's datum.
 
 ## Next discriminating test
 

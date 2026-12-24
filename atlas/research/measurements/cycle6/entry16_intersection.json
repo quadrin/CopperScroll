@@ -5,10 +5,10 @@
   "bounded_check_proposed": 1,
   "question_closures": 0,
   "candidate": {
-    "label": "station-48 western trail crossing",
-    "status": "source-relative conditional alternative",
+    "label": "station-48 crossing by the present-day path",
+    "status": "modern crossing; no ancient datum (corrected 2026-12-24)",
     "source": "Patrich1989 p252",
-    "distance_from_bridge_east_end_m": 112,
+    "distance_from_bridge_east_end_m": null,
     "system": "shared northern/southern downstream course",
     "supports_eshel_northern_only_origin": false,
     "geographic_coordinate": null,
@@ -41,7 +41,7 @@
   "phase_limits": [
     "precise junction43 unrecognizable in field",
     "trail follows lower Byzantine channel downstream46",
-    "crossing48 ancient phase undated"
+    "crossing48 is by the present-day path"
   ],
   "access_failures_new": [],
   "archive_new_required": false
