@@ -74,4 +74,4 @@ On 2 October 2026, complete supplied-page archives replaced the selective covera
 
 [Netzer2001 complete AreaAC chapter and original plan-access context](netzer2001-area-ac/README.md): original pp.50–69, inline Plan13 p.52, title/rights, plan lists and rear folded-label/colour-plate context. The34-page extract preserves original content; all renders/texts match. Plans14/15/23 drawings remain unfolded-image access gaps.
 
-[Plan sheets for rated places, 23 December 2026](site-plan-sheets-2026-12-23/README.md): thirteen plans for places that had none. Eight published figures that are out of copyright and five simplified project drawings after modern plans. No plan is registered to the map.
+[Plan sheets for rated places, 23 December 2026](site-plan-sheets-2026-12-23/README.md): twenty-four plans for places that had none. Fourteen published figures that are out of copyright, two cave plans under CC BY-NC 4.0 and eight simplified project drawings after modern plans. No plan is registered to the map.

@@ -236,6 +236,206 @@
       ],
       "registration": "none",
       "limit": "No geographic registration. Outlines are read off the published figure and are approximate. This is one surveyed water installation in the Kidron district, not the mouth of the gorge. Its position is left out on purpose, and the survey gives it no date."
+    },
+    {
+      "plan_id": "tombs-kings-schick-1897",
+      "place_ids": [
+        "jer_tombs_kings"
+      ],
+      "source": "C. Schick, Palestine Exploration Fund Quarterly Statement 1897, p. 185, Plan No. 1",
+      "held_copy": "gs://copper-scroll-cog-1030/open-sources/pef/qs/1897/palestine-exploration-quarterly_1897.pdf (PDF page 221)",
+      "made": "Crop of the figure. The road outside the wall is left out.",
+      "credit": "Palestine Exploration Fund · public domain. Cropped to the figure.",
+      "frame": [
+        1031,
+        1143
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The plan is shown as it was published, with its own scale and north arrow. It draws the court and its approach, not the burial rooms. Garden walls and the guard house are modern.",
+      "image": "atlas/public/dossiers/pefqs1897-tombs-of-the-kings-p185.webp",
+      "bytes": 81112,
+      "sha256": "10d8b9b35bd743849a3313a02b081f3599f5af3bee9346e3e7a51b6c5c931564"
+    },
+    {
+      "plan_id": "silwan-chapels-schick-1890",
+      "place_ids": [
+        "jer_kidron_east"
+      ],
+      "source": "C. Schick, “Discovery of Rock-Hewn Chapels at Silwân”, Palestine Exploration Fund Quarterly Statement, January 1890, plate at p. 16",
+      "held_copy": "gs://copper-scroll-cog-1030/open-sources/pef/qs/1890/palestine-exploration-quarterly_1890-01.pdf (PDF page 33)",
+      "made": "Crop of the ground plan from the plate.",
+      "credit": "Palestine Exploration Fund · public domain. Cropped to the ground plan.",
+      "frame": [
+        1092,
+        878
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The plan is shown as it was published. East is at the top and north at the left. It records one group of chambers, not the whole slope, and no rock on it matches the landmarks of entries 52–56.",
+      "image": "atlas/public/dossiers/pefqs1890-silwan-chapels.webp",
+      "bytes": 121074,
+      "sha256": "a03e8fafdecf4cd485270cf635c0e8d2efbe7c1dac8e68dca9c8c4dbbc17fc51"
+    },
+    {
+      "plan_id": "tell-el-ful-swp-1883",
+      "place_ids": [
+        "tell_el_ful"
+      ],
+      "source": "Conder & Kitchener, Survey of Western Palestine, Memoirs III (1883), p. 159, plan and section",
+      "held_copy": "https://drive.google.com/file/d/1o1DD_z-Au88t-wKN1dFfFyyWqY95wz9H/view (PDF page 181)",
+      "made": "Crop of the plan and section.",
+      "credit": "Palestine Exploration Fund · public domain.",
+      "frame": [
+        960,
+        1520
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The figure is shown as it was published, with the plan above and the section below. It has no north arrow. Later excavation dated the building and changed its outline. The survey draws no gorge and no pit of the scroll’s period.",
+      "image": "atlas/public/dossiers/swp1883-tell-el-ful-p159.webp",
+      "bytes": 38334,
+      "sha256": "8bc39dc026e3c56cc7af2b803f69e0d29cb07aafdb5e4b6649d664c3d7fbfdc1"
+    },
+    {
+      "plan_id": "bir-ayyub-warren-1884",
+      "place_ids": [
+        "jer_bir_ayyub"
+      ],
+      "source": "C. Warren, Plans, Elevations, Sections, &c., Shewing the Results of the Excavations at Jerusalem, 1867–70 (1884), plate XLIII",
+      "held_copy": "gs://copper-scroll-cog-1030/open-sources/missing-scans-2026-12-11/warren1884/Warren1884_PES_leaf43.jpg",
+      "made": "Crop of the plan and section of Bir Ayyub. The other figures on the plate are left out.",
+      "credit": "Palestine Exploration Fund · public domain. Cropped to the plan and section of Bir Ayyub.",
+      "frame": [
+        1360,
+        1988
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The plate is shown as it was published, with the plan above, north to the left, and the section below. Heights are in feet as Warren printed them. The plate dates none of the works.",
+      "image": "atlas/public/dossiers/warren1884-pl43-bir-ayyub.webp",
+      "bytes": 154788,
+      "sha256": "c0500239c6efa5b50adb72d0db5b83632e494d7cb7939972c575cf47f5862b5e"
+    },
+    {
+      "plan_id": "drain-cisterns-warren-1884",
+      "place_ids": [
+        "jer_wall_drain_cisterns"
+      ],
+      "source": "C. Warren, Plans, Elevations, Sections, &c., Shewing the Results of the Excavations at Jerusalem, 1867–70 (1884), plate XXX",
+      "held_copy": "gs://copper-scroll-cog-1030/planselevationss00warr.pdf · https://drive.google.com/file/d/1aWqMxmEdupl6LfbmgKEaOf9oDAVdeUn2/view (plate XXX)",
+      "made": "Crop of the canal and cisterns. The corner of the wall and the title are left out. The scale bar is computed from the scale printed on the plate.",
+      "credit": "Palestine Exploration Fund · public domain. Cropped to the canal and the two cisterns.",
+      "frame": [
+        1395,
+        383
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. Only part of the plate is shown. North is to the left. The canal cut through cisterns that were already there. Entry 59 fits them only under the minority reading “the pit”.",
+      "image": "atlas/public/dossiers/warren1884-pl30-drain-cisterns.webp",
+      "bytes": 84670,
+      "sha256": "36e97561a06551d12ab05e1fb225e5d6da520d0149cc2fd6519a265e0800ae33"
+    },
+    {
+      "plan_id": "natuf-cave-swp-1883",
+      "place_ids": [
+        "natuf"
+      ],
+      "source": "Conder & Kitchener, Survey of Western Palestine, Memoirs III (1883), p. 375, plan of Mughâret Mâsa",
+      "held_copy": "https://drive.google.com/file/d/1o1DD_z-Au88t-wKN1dFfFyyWqY95wz9H/view (PDF page 425)",
+      "made": "Crop of the figure.",
+      "credit": "Palestine Exploration Fund · public domain.",
+      "frame": [
+        1004,
+        688
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The plan is shown as it was published. Its arrow points to the upper left. The surveyors made it with tape and compass in November 1873 and judged that none of the cave was cut by hand. Entry 38 names a dovecote or an opening at Naṭuf. The plan shows neither with certainty.",
+      "image": "atlas/public/dossiers/swp1883-natuf-cave-p375.webp",
+      "bytes": 38980,
+      "sha256": "e25496ca5dbf03700fa8ecb10b58280bcc88b0801e5329b990ec01d600d23e9e"
+    },
+    {
+      "plan_id": "xii53-cave-2002",
+      "place_ids": [
+        "xii53"
+      ],
+      "source": "R. Cohen & Y. Yisrael 2002, ʿAtiqot 41, Plan 3, p. 209 · Cave XII/53",
+      "held_copy": "https://doi.org/10.70967/2948-040X.2567 (PDF page 4)",
+      "made": "Crop of the complete Plan 3, under CC BY-NC 4.0.",
+      "credit": "Rudolf Cohen and Yigal Yisrael / Israel Antiquities Authority · CC BY-NC 4.0. Complete Plan 3; source caption, scale and north arrow retained.",
+      "frame": [
+        808,
+        1004
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The plan is shown as it was published. The two pillars are built of stone, not cut from the rock, and neither is dated.",
+      "image": "atlas/public/dossiers/cohen-yisrael2002-plan3-xii53.webp",
+      "bytes": 44798,
+      "sha256": "d22bf0d7ef2fb6c5cca89306fcfee44571636e7264cbf1be92b585ae3eb8391c"
+    },
+    {
+      "plan_id": "x35-cave-2002",
+      "place_ids": [
+        "x35_cave13"
+      ],
+      "source": "M. Itah, Y. Kam & R. Ben-Haim 2002, ʿAtiqot 41, Region X, Plan 1, p. 180 · Cave X/35",
+      "held_copy": "https://doi.org/10.70967/2948-040X.2561 (PDF page 8)",
+      "made": "Crop of the ground plan of Plan 1, under CC BY-NC 4.0.",
+      "credit": "Michel Itah, Yoni Kam and Ronny Ben-Haim / Israel Antiquities Authority · CC BY-NC 4.0. Ground plan of Plan 1; the section below it is left out.",
+      "frame": [
+        810,
+        865
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The plan is shown as it was published. Its printed caption says “X/57”, but the text and the numbered rocks show that it is X/35. When the rocks fell is not known.",
+      "image": "atlas/public/dossiers/itah2002-plan1-x35.webp",
+      "bytes": 48770,
+      "sha256": "1dfe648ccc7eeee5998e8ed5e7e00d615ebced2aeba5b42b5e6d800f8f10af04"
+    },
+    {
+      "plan_id": "el-masiya-cave",
+      "place_ids": [
+        "el_masiya"
+      ],
+      "source": "Redrawn from E. Zeidner & A. Frumkin 1984, in Nikrot Tzurim 13, Fig. 1a, p. 74",
+      "held_copy": "https://drive.google.com/file/d/1_10bpB2_GVj88E7_s7gYbt6FU_Xt3rlM/view (PDF page 75)",
+      "made": "Redrawn by hand from Fig. 1a.",
+      "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+      "frame": [
+        1220,
+        1440
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. Outlines are read off the published figure and are approximate. The cave sections and small structures in the passages are left out. The text reports a second mouth and a pillar that the published plan does not label."
+    },
+    {
+      "plan_id": "horvat-geres-bath",
+      "place_ids": [
+        "horvat_geres_miqveh"
+      ],
+      "source": "Redrawn from E. Klein, Hadashot Arkheologiyot – Excavations and Surveys in Israel 125 (2013), Ḥorbat Geres, Fig. 1",
+      "held_copy": "https://drive.google.com/file/d/1FV-AIJR1Tm8Gko7-Gjig7OQymky7DRgB/view",
+      "made": "Redrawn by hand from Fig. 1. The section is left out.",
+      "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+      "frame": [
+        1120,
+        1240
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. Outlines are read off the published figure and are approximate. The lower part of the bath is full of soil, so its floor and steps are not known. This is a rock-cut ritual bath, not a natural cave."
+    },
+    {
+      "plan_id": "jericho-tomb-h",
+      "place_ids": [
+        "jericho_tomb_h"
+      ],
+      "source": "Redrawn from E. Netzer in R. Hachlili & A. Killebrew, Jericho: The Jewish Cemetery of the Second Temple Period (IAA Reports 7, 1999), Fig. II.68, p. 39",
+      "held_copy": "https://drive.google.com/file/d/12TbE11wi8LrWRRF0fNv6Me1QT8HOevMo/view (p. 39)",
+      "made": "Redrawn by hand from Fig. II.68. Stones, levels and loci are left out.",
+      "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+      "frame": [
+        1166,
+        1640
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. Outlines are read off the published figure and are approximate. The dashed outline is the tomb, which lies underground. Its inscriptions name the Goliath family. None names a public tomb or the owner in entry 54."
     }
   ]
 }
