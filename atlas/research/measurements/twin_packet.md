@@ -4,7 +4,7 @@ Prepared 2 October 2026 UTC / 1 October 2026 Los Angeles. R02, project entry 25.
 
 ## Source readiness
 
-Read the baseline `AGENTS.md`, [direct Bar-Adon review](https://github.com/quadrin/CopperScroll/blob/bb2fde4c76dbbe34b4c7345646acee049e875229/research/sources/baradon1989_capture_direct_review_2026-10-01.md) and [direction review](https://github.com/quadrin/CopperScroll/blob/bb2fde4c76dbbe34b4c7345646acee049e875229/research/sources/entry25_direction_review_2026-10-02.md).
+Read the baseline `AGENTS.md`, [direct Bar-Adon review](https://github.com/quadrin/CopperScroll/blob/d679e53f7208df5e5b0ff9e534b6219a7374812e/research/sources/baradon1989_capture_direct_review_2026-10-01.md) and [direction review](https://github.com/quadrin/CopperScroll/blob/d679e53f7208df5e5b0ff9e534b6219a7374812e/research/sources/entry25_direction_review_2026-10-02.md).
 
 The supplied `upload/screencapture-jstor-org-stable-23456199-2026-10-01-18_24_24.pdf` remains available: 194,165,136 bytes, 97 PDF pages, no text layer on target pages. Existing embedded-image extraction `tmp/baradon-capture/capture-24.jpeg` was visually rechecked for printed p. [15], description, note 1, Fig. B1 and caption. The earlier direct inspection covers capture pp. 24–26 / printed pp. [15]–17. This setup pass does not claim a fresh complete rereading of all three pages.
 

@@ -8,10 +8,10 @@ R08 asks how directions and measurements should be applied. This workstream test
 
 Current instructions and baseline were read at the pinned commit:
 
-- [AGENTS.md](https://github.com/quadrin/CopperScroll/blob/bb2fde4c76dbbe34b4c7345646acee049e875229/AGENTS.md).
-- [Registration note](https://github.com/quadrin/CopperScroll/blob/bb2fde4c76dbbe34b4c7345646acee049e875229/research/sites/hyrcania_plan_registration_2026-09-30.md).
-- [Registration JSON](https://github.com/quadrin/CopperScroll/blob/bb2fde4c76dbbe34b4c7345646acee049e875229/registration/hyrcania_plan_registration_2026-09-30.json).
-- [R08 tracker](https://github.com/quadrin/CopperScroll/blob/bb2fde4c76dbbe34b4c7345646acee049e875229/research/OPEN_QUESTIONS.md).
+- [AGENTS.md](https://github.com/quadrin/CopperScroll/blob/d679e53f7208df5e5b0ff9e534b6219a7374812e/AGENTS.md).
+- [Registration note](https://github.com/quadrin/CopperScroll/blob/d679e53f7208df5e5b0ff9e534b6219a7374812e/research/sites/hyrcania_plan_registration_2026-09-30.md).
+- [Registration JSON](https://github.com/quadrin/CopperScroll/blob/d679e53f7208df5e5b0ff9e534b6219a7374812e/registration/hyrcania_plan_registration_2026-09-30.json).
+- [R08 tracker](https://github.com/quadrin/CopperScroll/blob/d679e53f7208df5e5b0ff9e534b6219a7374812e/research/OPEN_QUESTIONS.md).
 
 Original cited locators: Patrich 1989 p. 243 Fig. 1 and p. 256 Fig. 22 in [Kotar volume 6765980](https://kotar.cet.ac.il/KotarApp/Viewer.aspx?nBookID=6765980); guide vol. 13 pp. 176–177 in [Kotar volume 75901013](https://kotar.cet.ac.il/KotarApp/Viewer.aspx?nBookID=75901013). This setup reads existing project records. It makes no new claim of original-page inspection.
 

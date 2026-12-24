@@ -46,7 +46,7 @@ No first-century construction date follows from the modern survey. Keep reading,
 
 - [Schulz 1960](https://www.jstor.org/stable/27930608), Fig. 2 / p. 53 and pp. 54–57. Supplied capture: `screencapture-jstor-org-stable-27930608-2026-10-01-18_59_28.pdf`; SHA-256 `113325858c68fb341d2942aca6fa136f89785626cf4567659160454301bdd773`. Original close-up plates remain unread.
 - [Strobel 1972](https://www.jstor.org/stable/27930927), Fig. 1 / p. 56; gorge text pp. 65–68 and plates 7–10. Supplied capture: `screencapture-jstor-org-stable-27930927-2026-10-01-19_01_05.pdf`; SHA-256 `861c63c2ba96563c8644df8770b211dfc3be4cb1b10da04a92911d7b5f053ebb`. Repeated Schulz dimensions do not establish an independent survey.
-- [Existing inspected-source review](https://github.com/quadrin/CopperScroll/blob/bb2fde4c76dbbe34b4c7345646acee049e875229/research/sources/qumran_supplied_originals_review_2026-10-01.md).
-- [Existing machine-readable source observations](https://github.com/quadrin/CopperScroll/blob/bb2fde4c76dbbe34b4c7345646acee049e875229/registration/qumran_waterworks_originals_2026-10-01.json).
+- [Existing inspected-source review](https://github.com/quadrin/CopperScroll/blob/d679e53f7208df5e5b0ff9e534b6219a7374812e/research/sources/qumran_supplied_originals_review_2026-10-01.md).
+- [Existing machine-readable source observations](https://github.com/quadrin/CopperScroll/blob/d679e53f7208df5e5b0ff9e534b6219a7374812e/registration/qumran_waterworks_originals_2026-10-01.json).
 
 Ready output: measurement definitions and source-native scalar record. Pending output: new measured coordinates, calibrated gorge-image distances, individual-opening correspondence and construction-phase test. Counts stay unchanged.

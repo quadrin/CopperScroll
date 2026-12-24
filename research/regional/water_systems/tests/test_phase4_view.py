@@ -23,7 +23,7 @@ LANE = os.path.dirname(HERE)
 REPO = os.path.abspath(os.path.join(LANE, '..', '..', '..'))
 AMEND = 'research/regional/water_systems/PLAN_AMENDMENT_PHASE4_2026-10-12.md'
 AMEND_SHA = '3112926d89e6197ae704b43a05672c8c7e96fe28f64a5100dfb577af11a5f977'
-AMEND_COMMIT = '9ff2bc18e4497f74b1c3e94a269ae210ab01a3fa'
+AMEND_COMMIT = 'f5cfc2a860e04eefcbf071650a7c0f6d1be66490'
 VIEW_OUT = ['phase4_survey_rows.csv', 'phase4_counts.csv', 'phase4_headline.csv', 'phase4_view_2026-10-12.csv',
             'phase4_scores.csv', 'phase4_summary.json']
 UNTOUCHED = ['water.csv', 'scores.csv', 'merged_units.csv', 'merged_scores.csv', 'counts.csv', 'headline.csv',

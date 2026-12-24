@@ -41,7 +41,7 @@ class TestFreeze(unittest.TestCase):
 
     def test_plan_is_the_frozen_commit_version(self):
         try:
-            out = subprocess.run(['git', 'show', 'c0bb61b:research/regional/water_systems/PLAN.md'], cwd=REPO,
+            out = subprocess.run(['git', 'show', 'd9b3999:research/regional/water_systems/PLAN.md'], cwd=REPO,
                                  capture_output=True, check=True).stdout
         except (subprocess.CalledProcessError, FileNotFoundError):
             self.skipTest('git history not available')

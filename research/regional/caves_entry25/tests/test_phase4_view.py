@@ -21,7 +21,7 @@ LANE = Path(__file__).resolve().parents[1]
 REPO = LANE.parents[2]
 AMEND = "research/regional/caves_entry25/PLAN_AMENDMENT_PHASE4_2026-10-12.md"
 AMEND_SHA = "50e7a8762cc08e065251dde9e7bb248225ff1ef43a4a4d5ea0cec61885a6d8c1"
-AMEND_COMMIT = "dc2be45fc3d1da625ac100346795d898c1300f2a"
+AMEND_COMMIT = "c22568208643f22093285d88c0d60628bc2e69e2"
 VIEW_OUT = ["phase4_units.csv", "phase4_excluded.csv", "phase4_unplaced.csv", "phase4_scores.csv",
             "phase4_summary.json", "phase4_view_2026-10-12.csv"]
 OTHER_OUT = ["caves.csv", "scores.csv", "aspect.csv", "summary.json", "excluded.csv", "duplicates.csv",
