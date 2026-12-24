@@ -9,6 +9,8 @@ export type ComponentRow = {
   levels: Record<Key, Level | null>;
   open: Key[]; provisional: Key[];
   basis: Record<Key | "U", string>;
+  /** "3 of 5", or empty where F is open. The margin and the rival are empty where no rival is scored. */
+  fRelations: string; fMargin: string; fRival: string;
   u: string; weakest: Level | null; label: string; limitedBy: string[]; limitingWord: string; next: string;
 };
 const rows = components.rows as unknown as Record<string, ComponentRow>;

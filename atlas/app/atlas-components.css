@@ -26,6 +26,7 @@
 .ec-panel dt>span{display:flex;flex-wrap:wrap;align-items:center;gap:0 .45rem;color:var(--ink-2);font-size:var(--t-note);font-weight:400;font-variant-numeric:tabular-nums}
 .ec-panel .open>dt>span{font-style:italic}
 .ec-panel .limit>dt,.ec-panel .limit>dt>span{color:var(--alert)}
+.ec-relations{display:block;margin-top:.35rem;color:var(--ink-2);font-size:var(--t-note);line-height:1.45;font-variant-numeric:tabular-nums}
 .ec-panel dd em{font-style:normal;font-weight:600}
 .ec-panel dd [lang=he]{font-size:1.3em;line-height:1}
 .ec-next{padding:.7rem 0;border-top:1px solid var(--rule)}
