@@ -15,6 +15,8 @@ const env=(import.meta.env as unknown as Record<string,string|undefined>|undefin
 // Field notes live on the access-controlled site (Cloudflare Pages behind Cloudflare Access). The public build links there.
 export const PROTECTED_BUILD=env.VITE_PROTECTED_BUILD==='1';
 export const PHOTO_SITE=env.VITE_WSRP_PHOTO_SITE||'https://copper-scroll-photos.pages.dev/';
+// The film lives only on the public site.
+export const FILM=PROTECTED_BUILD?'https://quadrin.github.io/CopperScroll/atlas-site/film/':(env.BASE_URL??'/')+'film/';
 export const FIELD_NOTES=PROTECTED_BUILD?'#field-notes':PHOTO_SITE+'#field-notes';
 export type AtlasSection='home'|'map'|'scroll'|'introduction'|'notes';
 export function sectionRoutes(entry:string,place?:string|null){const query=place?'?'+new URLSearchParams({place}).toString():'';return {introduction:'#what-is-the-copper-scroll',map:entryHash(entry,'2d')+query,scroll:entryHash(entry,'scroll')+query,compare:contextHash(entry,'compare',place),notes:FIELD_NOTES};}
@@ -104,6 +106,8 @@ export default function AtlasSiteNav({entry,active,record,place,onSelect,opening
    ? [['compare','Compare candidates'],['assessment','Candidate assessment'],['sources','Survey evidence and sources']]
    : [['graph','Connection graph'],['tests','Saved tests'],['impact','Change impact'],['sources','Source catalogue'],['names','Names & attestations']];
  const intro=<a className="atlas-intro-link" href={routes.introduction} aria-current={here(section==='introduction')}>What is the Copper Scroll?</a>;
+ // The same introduction as a film, a page of its own beside the Atlas.
+ const film=<a className="atlas-film-link" href={FILM}>Watch the film</a>;
  const notes=<a className="atlas-notes-link" href={routes.notes} aria-current={here(section==='notes')}
   title={routes.notes.startsWith('#')?undefined:'Field notes require sign-in'}>Field notes{!routes.notes.startsWith('#')&&<ArrowUpRight aria-hidden size={15}/>}</a>;
  return <header ref={bar} className={'atlas-site-nav'+(active==='home'?' landing-header':'')}>
@@ -115,14 +119,14 @@ export default function AtlasSiteNav({entry,active,record,place,onSelect,opening
    <span>Copper Scroll <span>Atlas</span></span>
   </a>
   <nav aria-label="Atlas sections">
-   {intro}
+   {intro}{section==='introduction'&&film}
    {(['map','scroll'] as const).map(id=><a key={id} href={siloam?.reading ? (id==='map' ? siloam.mapHref : siloam.scrollHref) : id==='scroll'&&active==='home' ? entryHash('1','scroll') : routes[id]} onClick={event=>{if(!siloam?.reading || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button!==0)return;event.preventDefault();if(id==='map')siloam.inspect();else siloam.read();}} aria-current={here(section===id)}>{id==='map'?'Map':'Scroll'}</a>)}
    {notes}
   </nav>
   <details ref={menu} className="atlas-research-menu" onToggle={event=>{early.menu=!!opening&&event.currentTarget.open;}}>
    <summary aria-label="Menu and research tools" aria-current={tool&&tool!=='compare'?'true':undefined}><Menu size={24} aria-hidden/><span>Research tools</span><ChevronDown size={16} aria-hidden/></summary>
    <div onClick={event=>{if(menu.current&&(event.target as Element).closest('a'))menu.current.open=false;}}>
-    <div className="atlas-menu-pages">{intro}{notes}<strong>Research tools</strong></div>
+    <div className="atlas-menu-pages">{intro}{film}{notes}<strong>Research tools</strong></div>
     {tools.map(([view,label])=><a key={view} href={contextHash(entry,view,place,view==='impact'?record:null,view==='names'?'scroll':active==='scroll'?'scroll':'2d')} aria-current={here(tool===view)}>{label}</a>)}
     {!limited&&<a href={'#workbench/relationships?entry='+entry} aria-current={here(tool==='workbench')}>Feature workbench</a>}
     {!limited&&<a href="#changelog" aria-current={here(tool==='changelog')}>Changelog</a>}
