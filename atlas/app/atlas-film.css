@@ -1,0 +1,4 @@
+/* The film fills the window below the header, whose broken edge hangs over it. */
+.atlas-film{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--loss)}
+.atlas-film main{flex:1;min-height:0}
+.atlas-film iframe{display:block;width:100%;height:100%;border:0}

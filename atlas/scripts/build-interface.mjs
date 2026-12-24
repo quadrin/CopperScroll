@@ -63,10 +63,10 @@ const bundles={
 };
 // The page each route opens, and the stylesheets that must arrive before it appears.
 const routes={
-  './atlas':'map','./atlas-landing':'home','./atlas-introduction':'story',
+  './atlas':'map','./atlas-landing':'home','./atlas-film':'film',
   './atlas-field-notes':'notes','./atlas-changelog':'notes','./atlas-research-route':'workbench',
 };
-const surfaces={map:['map','evidence'],home:['home'],story:['story'],notes:['notes'],workbench:['evidence','workbench']};
+const surfaces={map:['map','evidence'],home:['home'],film:['film'],notes:['notes'],workbench:['evidence','workbench']};
 // Packages resolve to the copies already published with the map.
 const packages={
   react:map+'deps/react.js','react-dom':map+'deps/react-dom.js',
@@ -83,7 +83,7 @@ const styles={
   evidence:['atlas-kb.css','atlas-kb-filters.css','atlas-components.css','atlas-context-evidence.css','atlas-evidence-dossier.css','atlas-dossiers.css','atlas-context-sheet.css'],
   workbench:['atlas-workbench-shell.css','atlas-workbench.css'],
   notes:['atlas-field-notes.css'],
-  story:['atlas-introduction.css','atlas-story-plates.css','atlas-story-guide.css','atlas-entry-investigation.css'],
+  film:['atlas-film.css'],
   models:['atlas-models-page.css'],
 };
 // Rule sets the old loader would otherwise append after ours. A disabled link
@@ -383,7 +383,7 @@ function askFor(page){
 askFor('shell');
 {
   const at=location.hash;
-  askFor(!at||at==='#'||at==='#home'?'home':at==='#what-is-the-copper-scroll'?'story':at==='#changelog'?'notes':
+  askFor(!at||at==='#'||at==='#home'?'home':at==='#what-is-the-copper-scroll'?'film':at==='#changelog'?'notes':
     at.startsWith('#workbench/')?'workbench':at.includes('/scroll')?'scroll':'map');
 }
 </script>
