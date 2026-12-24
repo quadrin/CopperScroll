@@ -436,6 +436,12 @@
      "has a third course of stones"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": null,
+    "candidate": null,
+    "matched": [],
+    "basis": "No rival is scored in the record. Any built monument of three or more courses would meet the one relation (F basis)."
    }
   },
   "D": {
@@ -737,6 +743,16 @@
      "court has a peristyle"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Upper Herodium",
+    "candidate": null,
+    "matched": [
+     "in a court",
+     "court has a peristyle",
+     "has an upper opening"
+    ],
+    "basis": "A shaft from the peristyle court into a cistern (Netzer 2006 pp. 187–188, as cited in the U basis). The cistern's size is not in the record, so \"great\" is silent."
    }
   },
   "D": {
@@ -2261,6 +2277,14 @@
      "comes in to the named place"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Sartaba",
+    "candidate": null,
+    "matched": [
+     "comes in to the named place"
+    ],
+    "basis": "An aqueduct that leads to a fortress (ledger N-SARTABA-HYDRAULICS). The name on the scroll is lost, so any such aqueduct meets this."
    }
   },
   "D": {
@@ -3381,6 +3405,17 @@
      "has a northern entrance"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Twin Cave",
+    "candidate": "kh_qumran",
+    "matched": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "basis": "F basis of the kh_qumran row. Cave XII/53 scores the same."
    }
   },
   "D": {
@@ -3477,6 +3512,17 @@
      "has a northern entrance"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Cave XII/53",
+    "candidate": "xii53",
+    "matched": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "basis": "F basis of the xii53 row. Ḥorvat Geres scores the same."
    }
   },
   "D": {
@@ -3573,6 +3619,17 @@
      "has a northern entrance"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Twin Cave",
+    "candidate": "kh_qumran",
+    "matched": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "basis": "F basis of the kh_qumran row. Cave XII/53 scores the same."
    }
   },
   "D": {
@@ -3670,6 +3727,17 @@
      "has a northern entrance"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Twin Cave",
+    "candidate": "kh_qumran",
+    "matched": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "basis": "F basis of the kh_qumran row. Cave XII/53 scores the same."
    }
   },
   "D": {
@@ -3769,6 +3837,17 @@
      "has a northern entrance"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Twin Cave",
+    "candidate": "kh_qumran",
+    "matched": [
+     "has a pillar",
+     "two entrances",
+     "facing east",
+     "has a northern entrance"
+    ],
+    "basis": "F basis of the kh_qumran row. Ḥorvat Geres scores the same."
    }
   },
   "D": {
@@ -3952,6 +4031,14 @@
      "facing east"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Cave X/42",
+    "candidate": null,
+    "matched": [
+     "facing east"
+    ],
+    "basis": "Fig. 12 is captioned \"looking west\" into the mouth (ʿAtiqot 41 p. 182, as cited in the U basis). Its ceiling collapse is not counted as the heap of stones, by the standard used for the boulder in X/35. If it were counted, the margin would be -1."
    }
   },
   "D": {
@@ -4129,6 +4216,12 @@
      "belongs to a queen"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Jericho Tomb H",
+    "candidate": "jericho_area",
+    "matched": [],
+    "basis": "An ossuary names Queen Agrippina as a freedman's patron; it is not her tomb, so \"belongs to a queen\" is not matched. The U basis counts it under a looser name clause; on that clause the margin would be 0."
    }
   },
   "D": {
@@ -4404,6 +4497,15 @@
      "four sides"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Hyrcania double pool, northern basin",
+    "candidate": "hyrcania",
+    "matched": [
+     "northern",
+     "four sides"
+    ],
+    "basis": "F basis of the hyrcania row."
    }
   },
   "D": {
@@ -4710,6 +4812,15 @@
      "four sides"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Jericho Pools Complex, northern pool",
+    "candidate": "jericho_palaces",
+    "matched": [
+     "northern",
+     "four sides"
+    ],
+    "basis": "F basis of the jericho_palaces row."
    }
   },
   "D": {
@@ -7450,6 +7561,14 @@
      "has a west side to dig"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Silwan monoliths (\"Pharaoh's Daughter\")",
+    "candidate": null,
+    "matched": [
+     "has a west side to dig"
+    ],
+    "basis": "A free-standing Kidron monument with a west side (Barkay 2000 pp. 251–255, as cited in the U basis)."
    }
   },
   "D": {
@@ -8587,6 +8706,14 @@
      "two reservoirs"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Givati Area 60",
+    "candidate": null,
+    "matched": [
+     "two reservoirs"
+    ],
+    "basis": "Two plastered pools divided by a wall, in use in the window (Shalom et al. 2021, as cited in the U basis)."
    }
   },
   "D": {
@@ -9373,6 +9500,14 @@
      "lies inside the cistern"
     ],
     "contradicted": []
+   },
+   "rival": {
+    "name": "Cistern near Bir Eyyub",
+    "candidate": null,
+    "matched": [
+     "lies inside the cistern"
+    ],
+    "basis": "Fed by two aqueducts that enter above its floor; undated (Warren, Recovery pp. 202–205, as cited in the U basis). \"Great\" is not recorded, so the margin rests on that word alone."
    }
   },
   "D": {

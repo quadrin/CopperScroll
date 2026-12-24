@@ -34,6 +34,37 @@ def relation_count(row):
     return f"{len(rel['matched'])} of {len(rel['described'])}" if rel else ""
 
 
+def rival_margin(row):
+    """Relations matched here minus those matched by the best recorded rival (RUBRIC.md, "F margin"). Descriptive only."""
+    f = row.get("F") or {}
+    if "rival" not in f:
+        return ""
+    if f["rival"]["name"] is None:
+        return "no rival scored"
+    n = len(f["relations"]["matched"]) - len(f["rival"]["matched"])
+    return f"{n:+d}" if n else "0"
+
+
+def rival_errors(k, row, rows):
+    """F 2 or 3 needs a rival, or a reason why none is scored. A rival that is also a row must score as in that row."""
+    f = row.get("F") or {}
+    rival = f.get("rival")
+    if f.get("level") not in (2, 3):
+        return [f"{k}: F rival given below F 2"] if rival else []
+    if not rival or not rival.get("basis"):
+        return [f"{k}: F has no rival or no rival basis"]
+    errors = []
+    if not set(rival["matched"]) <= set(f["relations"]["described"]):
+        errors.append(f"{k}: F rival matches a relation that is not described")
+    others = {r["candidate"]: r["F"]["relations"]["matched"] for r in rows
+              if r["entry"] == row["entry"] and r is not row and (r.get("F") or {}).get("relations")}
+    if rival.get("candidate") and set(others.get(rival["candidate"], ["missing"])) != set(rival["matched"]):
+        errors.append(f"{k}: F rival {rival['candidate']} does not match its own row")
+    if any(len(m) > len(rival["matched"]) for m in others.values()):
+        errors.append(f"{k}: another candidate of the entry matches more relations than the F rival")
+    return errors
+
+
 def relation_errors(k, f):
     """A row with an F level needs relations; an open F has none to count."""
     rel = f.get("relations")
@@ -115,6 +146,9 @@ def validate(rows, atlas):
         errors.append(f"missing row {k}")
     for k in sorted(set(seen) - expected):
         errors.append(f"row not in atlas {k}")
+    if not errors:
+        for r in rows:
+            errors += rival_errors(key(r), r, rows)
     # R may differ between candidates of one entry only when they rely on different anchor words.
     by_entry = {}
     for r in rows:
@@ -135,14 +169,14 @@ def entry_order(atlas):
 def render_csv(rows):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["entry", "lines", "candidate", "candidate_name", "R", "P", "F", "F_relations", "D", "D_class", "U", "weakest", "label",
+    w.writerow(["entry", "lines", "candidate", "candidate_name", "R", "P", "F", "F_relations", "F_margin", "F_rival", "D", "D_class", "U", "weakest", "label",
                 "limited_by", "open", "R_basis", "P_basis", "F_basis", "D_basis", "U_basis", "decisive_next",
                 "atlas_status", "atlas_confidence"])
     for r in rows:
         g = lambda c: r[c]["level"] if r.get(c) and r[c].get("level") is not None else ""
         b = lambda c: r[c]["basis"] if r.get(c) else ""
         w.writerow([r["entry"], r["lines"], r["candidate"] or "", r.get("candidate_name") or "", g("R"), g("P"), g("F"),
-                    relation_count(r), g("D"), (r.get("D") or {}).get("date_class", ""), r["U"]["value"] if r.get("U") else "", "" if r["weakest"] is None else r["weakest"],
+                    relation_count(r), rival_margin(r), ((r.get("F") or {}).get("rival") or {}).get("name") or "", g("D"), (r.get("D") or {}).get("date_class", ""), r["U"]["value"] if r.get("U") else "", "" if r["weakest"] is None else r["weakest"],
                     r["label"], " ".join(r["limited_by"]), " ".join(r.get("open") or []), b("R"), b("P"), b("F"), b("D"), b("U"),
                     r.get("decisive_next") or "", r.get("atlas_status") or "", r.get("atlas_confidence") or ""])
     return buf.getvalue()
@@ -162,6 +196,7 @@ def render_atlas(rows):
             "open": r.get("open") or [], "provisional": [c for c in LEVEL_KEYS if r[c].get("provisional")],
             "basis": basis | {"U": r["U"]["basis"]},
             "dateClass": r["D"].get("date_class", ""), "fRelations": relation_count(r),
+            "fMargin": rival_margin(r), "fRival": (r["F"].get("rival") or {}).get("name") or "",
             "u": r["U"]["value"], "weakest": r["weakest"], "label": r["label"], "limitedBy": r["limited_by"],
             "limitingWord": r["R"].get("limiting_word") or "", "next": r.get("decisive_next") or "",
         }
