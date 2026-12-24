@@ -42,7 +42,7 @@ Next discriminating record: Augustinović pp. 89–92 and a phase-specific plan/
 - [Palmer original public PDF](https://archive.org/download/surveyofwesternp00conduoft/surveyofwesternp00conduoft.pdf): newly recovered 21,181,972 bytes; SHA-256 `c65f8dbdc8339b72b0a0ec6244201da837908dce7706eeb8f97b3302c30413ba`; PDF 361 bears printed 351. Public Archive metadata confirms the advertised filename; ordinary download, no access restriction bypass.
 - [PADIS Tell el-Qos record](https://sites.google.com/uniroma1.it/sapienza-padis-project/archaeological-sites/qos-tell-el): complete record read; catalog synthesis.
 - **Unread:** Augustinović, *Gerico e dintorni* (Jerusalem, 1951), pp. 89–92. [Publisher catalog](https://www.tsedizioni.it/wp-content/uploads/2017/12/catalogo-FPP-2005.pdf) confirms the title; the focused route recovered no page images. PADIS cites pp. 89–91; retain Milik's pp. 89–92 locator pending inspection.
-- **Unread original map this pass:** [project Phase 3 provenance](https://github.com/quadrin/CopperScroll/blob/fed5a529c7d3987c4a8eebaf2274e49f59b7f4ed/research/sources/sources.md) records the supplied Rumsey Sheet XVIII image and earlier label inspection.
+- **Unread original map this pass:** [project Phase 3 provenance](https://github.com/quadrin/CopperScroll/blob/899d84656478aabe103f5460d0ecb79467d7ed8d/research/sources/sources.md) records the supplied Rumsey Sheet XVIII image and earlier label inspection.
 
 Two focused routes covered the SWP survey/name-list family and the Augustinović bibliography/PADIS catalog family. Stop retrieval here.
 

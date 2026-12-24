@@ -103,7 +103,7 @@
       "id": "displayed_corpus",
       "title": "ETCBC-derived displayed ancient text",
       "path": "data/scroll-text.js",
-      "url": "https://github.com/quadrin/CopperScroll/blob/09e045de120c4954fc0bd2ab14f475d9106e6de4/data/scroll-text.js",
+      "url": "https://github.com/quadrin/CopperScroll/blob/569e6a378b8ce68d2ee725f0ad05a895d64d52f4/data/scroll-text.js",
       "basis": "ETCBC DSS Text-Fabric2.0.1; Abegg, Bowley and Cook; display conversion Jacobs,Naaijer,Roorda",
       "licence": "CC BY-NC4.0; changes listed in tools/build_scroll_text.py",
       "scope": "rendered segments, surface-morphology fields and numeric tokens; one derivative transcription"
@@ -111,7 +111,7 @@
     {
       "id": "readings",
       "path": "text/readings.json",
-      "url": "https://github.com/quadrin/CopperScroll/blob/09e045de120c4954fc0bd2ab14f475d9106e6de4/text/readings.json",
+      "url": "https://github.com/quadrin/CopperScroll/blob/569e6a378b8ce68d2ee725f0ad05a895d64d52f4/text/readings.json",
       "scope": "existing edition records e22-solomon,e46-bet-hakerem,e46-left-depth,e46-feet,e55-bethesda",
       "limits": "record-derived claims only unless explicitly verified against native edition pages"
     },

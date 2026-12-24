@@ -22,7 +22,7 @@ import build_part_c  # noqa: E402
 
 PHASE2_PLAN_SHA256 = "5b1a5c082b41333a472a1d676066a5d377a24de72bd03c837025baf45eb7b3be"
 PHASE3_PLAN_SHA256 = "312c27332bbc4d9b9d3405d88cb8d9d40e8e361714cdd5582997467593055cf2"
-TIER1_COMMIT = "5ff4f19"
+TIER1_COMMIT = "4d7cc8b"
 OUTPUTS = ["features.csv", "reports.csv", "screen.csv", "candidates_checkoff.csv", "summary.md", "summary.json"]
 CLASSES = set(build_part_c.CLASSES)
 

@@ -9,7 +9,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
-BASE = '9afbc3fe08aaf6678ae1e50fe7beb94d7a7bf6be'
+BASE = 'e10ae10b5e935fd1e5658f897993db3e40379425'
 CAVES = 'research/regional/caves_entry25/'
 TOMBS = 'research/regional/tombs/'
 IAA = 'research/sources/iaa_gis_2026-10-30/spatial/data/'

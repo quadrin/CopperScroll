@@ -20,7 +20,7 @@ HAESI = LANE.parent
 OLD = HAESI / "merged_2026-10-11"
 REPO = LANE.parents[3]
 EXT_SHA256 = "bedae3bf7ead121f84790d6346723c5e42bcf8e2aa9e00d833234a781803c3cf"
-EXT_FREEZE_COMMIT = "f4cb8d7"
+EXT_FREEZE_COMMIT = "49a7091"
 PLAN_SHA256 = "ff13b357ae37c558bf5cebba0db01541cc0d17db0d2b12e1c7b8fe0710be676f"
 OUTPUTS = ["features_all.csv", "report_groups.csv", "sites.csv", "conflicts.csv", "pair_candidates.csv", "site_review.csv",
            "ha_esi_volume_map.csv", "summary.json", "summary.md"]

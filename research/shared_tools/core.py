@@ -16,7 +16,7 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CACHE = HERE / 'cache'
-BASE = '26871df2e5e673f590b6fdf031489791dd88c38b'
+BASE = '556a4754ac96c790f5a3103720e0142a2913b6ef'
 URL = 'https://github.com/quadrin/CopperScroll/blob/'
 
 
