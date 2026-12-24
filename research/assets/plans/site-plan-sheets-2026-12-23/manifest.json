@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-23",
+  "asset": "atlas/app/atlas-site-plans.json",
+  "purpose": "Plan sheets for places that had none. No geographic registration and no identification is claimed.",
+  "sources": [
+    {
+      "plan_id": "tell-es-sultan-1909",
+      "place_ids": [
+        "tell_es_sultan"
+      ],
+      "source": "Mitteilungen der Deutschen Orient-Gesellschaft 41 (December 1909), fold-out plan “Jericho 1909”",
+      "held_copy": "gs://copper-scroll-cog-1030/open-sources/missing-scans-2026-12-11/mdog41_1909/ (scan leaf 190)",
+      "made": "Complete fold-out, resized to 2300 px wide.",
+      "credit": "Deutsche Orient-Gesellschaft, Sellin and Watzinger expedition · public domain in the United States (published before 1931). Complete plan, with its own scale and north arrow.",
+      "frame": [
+        2300,
+        3159
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The plan is shown as it was published, and heights on it are measured from the north rim of the spring basin. The town walls and houses are far older than the scroll. The plan shows what stood on the mound, not what was in use in the 1st century.",
+      "image": "atlas/public/dossiers/mdog41-1909-tell-es-sultan.webp",
+      "bytes": 1002150,
+      "sha256": "340f941f4b77eb7f6710eedb5a992bbc7fe2ffe0a72dd3e7337e40704e0fa2f8"
+    },
+    {
+      "plan_id": "choziba-swp-1883",
+      "place_ids": [
+        "choziba"
+      ],
+      "source": "Conder & Kitchener, Survey of Western Palestine, Memoirs III (1883), p. 192, plan of Deir el Kelt",
+      "held_copy": "https://drive.google.com/file/d/1o1DD_z-Au88t-wKN1dFfFyyWqY95wz9H/view (PDF page 218)",
+      "made": "Crop of the figure from the line-art layer of the scan.",
+      "credit": "Palestine Exploration Fund · public domain.",
+      "frame": [
+        1259,
+        642
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The plan is shown as it was published. Its north arrow points to the upper right. It records the monastery’s ruins, which are later than the scroll, and draws no water installation.",
+      "image": "atlas/public/dossiers/swp1883-choziba-p192.png",
+      "bytes": 16659,
+      "sha256": "011fdb8e95801b0f9bf0b9d277f4816c63b8b78666a5647ce822a64a17953b3d"
+    },
+    {
+      "plan_id": "beisan-swp-1882",
+      "place_ids": [
+        "beth_shean"
+      ],
+      "source": "Conder & Kitchener, Survey of Western Palestine, Memoirs II (1882), plan of Beisan facing p. 105, 7 inches to a mile",
+      "held_copy": "https://drive.google.com/file/d/1lC93xOnkCI_cL99AqlK3MD1pBLMKSpCp/view (PDF page 126)",
+      "made": "Complete plan from the line-art layer, turned so that north is up.",
+      "credit": "Palestine Exploration Fund · public domain. Turned so that north is up.",
+      "frame": [
+        2414,
+        2048
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The plan is shown as it was published. It records the springs and ruins of the 1870s, not the Roman town as later excavated. No spring mouth on it is dated.",
+      "image": "atlas/public/dossiers/swp1882-beisan-p105.png",
+      "bytes": 105824,
+      "sha256": "f370b6cffb0acc1435ddf5bbdba0c7f8ca1fe0cfb4b5fe13462dffa0534d4fed"
+    },
+    {
+      "plan_id": "herodium-swp-1883",
+      "place_ids": [
+        "tekoa_herodium"
+      ],
+      "source": "Conder & Kitchener, Survey of Western Palestine, Memoirs III (1883), p. 330, plans of Jebel Fureidis",
+      "held_copy": "https://drive.google.com/file/d/1o1DD_z-Au88t-wKN1dFfFyyWqY95wz9H/view (PDF page 370)",
+      "made": "Crop of both figures from the line-art layer.",
+      "credit": "Palestine Exploration Fund · public domain.",
+      "frame": [
+        1554,
+        761
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The sheet holds two plans with different scales and different directions: the whole site at left, with north to the right, and the summit at right, with north up. Both are earlier than the excavations. The sector stretches from Tekoa to Herodium, and Herodium is only its best recorded building.",
+      "image": "atlas/public/dossiers/swp1883-herodium-p330.png",
+      "bytes": 23340,
+      "sha256": "7857fea19e3e549caaa316c30fa3e77eecd4391d8862f8bc7f805f281e41a8a0"
+    },
+    {
+      "plan_id": "haram-south-wall-warren",
+      "place_ids": [
+        "jer_south_wall",
+        "jer_se_corner"
+      ],
+      "source": "C. Warren, Plans, Elevations, Sections, &c. (PEF 1884), Pl. V, southern part of the enclosure",
+      "held_copy": "gs://copper-scroll-cog-1030/planselevationss00warr.pdf (PDF page 4) · https://drive.google.com/file/d/1aWqMxmEdupl6LfbmgKEaOf9oDAVdeUn2/view",
+      "made": "Crop of the line-art layer. The tombs at Silwan are cropped out because the Atlas does not show where they are.",
+      "credit": "Palestine Exploration Fund · public domain (BYU Library scan, Internet Archive). Crop of the plate.",
+      "frame": [
+        2981,
+        1719
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The plan is shown as it was published. It mixes the Herodian enclosure wall with medieval gates and vaults and with Warren’s own shafts and galleries.",
+      "image": "atlas/public/dossiers/warren1884-pl5-south-wall.png",
+      "bytes": 145435,
+      "sha256": "4eb906ccc83ee82dcfe258ae267c9c51f3ac4fe15aaba802dcb8a50bc6d65ec7"
+    },
+    {
+      "plan_id": "tyropoeon-warren",
+      "place_ids": [
+        "jer_tyropoeon"
+      ],
+      "source": "C. Warren, Plans, Elevations, Sections, &c. (PEF 1884), Pl. V, western part along the enclosure wall",
+      "held_copy": "gs://copper-scroll-cog-1030/planselevationss00warr.pdf (PDF page 4) · https://drive.google.com/file/d/1aWqMxmEdupl6LfbmgKEaOf9oDAVdeUn2/view",
+      "made": "Crop of the line-art layer.",
+      "credit": "Palestine Exploration Fund · public domain (BYU Library scan, Internet Archive). Crop of the plate.",
+      "frame": [
+        1839,
+        2631
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The plan is shown as it was published. It records arches, shafts and cisterns on the west side of the enclosure. None of them is identified as the Millo or as the place in entry 6.",
+      "image": "atlas/public/dossiers/warren1884-pl5-tyropoeon.png",
+      "bytes": 153007,
+      "sha256": "5ecccefc6cb54814947cf412b8e21d80ad3b3d4a0159dd208508f6a6fd4e6646"
+    },
+    {
+      "plan_id": "herodian-jericho-1909",
+      "place_ids": [
+        "jericho_gerizim",
+        "jericho_area"
+      ],
+      "source": "Mitteilungen der Deutschen Orient-Gesellschaft 41 (December 1909), “Planskizze des Herodianischen Jericho”, surveyed by A. Nöldeke and O. Schultze, March 1909",
+      "held_copy": "gs://copper-scroll-cog-1030/open-sources/missing-scans-2026-12-11/mdog41_1909/ (scan leaf 192)",
+      "made": "Complete fold-out, resized to 2200 px wide.",
+      "credit": "Deutsche Orient-Gesellschaft · public domain in the United States (published before 1931). Complete plan, with its own scale and north arrow.",
+      "frame": [
+        2200,
+        2191
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. This is a surface sketch from before the main excavations of the palaces. It shows mounds and walls that could be seen in 1909, so it is not a plan of the palaces.",
+      "image": "atlas/public/dossiers/mdog41-1909-herodian-jericho.webp",
+      "bytes": 392638,
+      "sha256": "39ee8dde626f41d16d2314f62afcd728ac810b39fd8f81e83161276302cdf984"
+    },
+    {
+      "plan_id": "ain-duk-mosaic-1919",
+      "place_ids": [
+        "ain_duk"
+      ],
+      "source": "L.-H. Vincent, Revue Biblique 28 (1919), Fig. 1, “La mosaïque d’Aïn Douq. Schéma d’ensemble”",
+      "held_copy": "https://drive.google.com/file/d/11_STlmUoZtX4LfDacG_78yKlK4w-MemW/view (PDF pages 6–7)",
+      "made": "The two printed halves joined and turned so that the lettering reads upright.",
+      "credit": "L.-H. Vincent, Revue Biblique · public domain in the United States (published before 1931). The two printed halves are joined. North points right.",
+      "frame": [
+        2521,
+        1718
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. The mosaic belongs to a synagogue some centuries later than the scroll. It shows that the place near the springs was important later. It is not a scroll landmark, and the plan does not show the springs.",
+      "image": "atlas/public/dossiers/vincent1919-ain-duq-fig1.webp",
+      "bytes": 279380,
+      "sha256": "231da0eb1f8c721e7f76907837e6f48f99aa81ddda5d8d2ecddb414843030d46"
+    },
+    {
+      "plan_id": "machaerus-court",
+      "place_ids": [
+        "machaerus"
+      ],
+      "source": "Redrawn from G. Vörös, Annual of the Department of Antiquities of Jordan 59 (2018), Fig. 20, p. 448",
+      "held_copy": "gs://copper-scroll-cog-1030/open-sources/doa-jordan-publications-2026-12-18/DoA43_ADAJ_2018_59.pdf (p. 448)",
+      "made": "Redrawn by hand from Fig. 20.",
+      "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+      "frame": [
+        1620,
+        2200
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. Outlines are read off the published figure and are approximate. The columns are restored in the publication from one base in place and the imprints of ten more. The excavator has the palace demolished in 36 CE, so use of the court in the years before 70 is not shown."
+    },
+    {
+      "plan_id": "ramat-rahel-garden",
+      "place_ids": [
+        "ramat_rahel"
+      ],
+      "source": "Redrawn from O. Lipschits, M. Oeming & Y. Gadot, Ramat Raḥel IV (2020), Fig. 18.1, p. 461 (Gross, Gadot & Lipschits)",
+      "held_copy": "https://drive.google.com/file/d/1Mxj89gr0ZAmIx01C0swMx85iB7KSmHp-/view (PDF page 472)",
+      "made": "Redrawn by hand from Fig. 18.1.",
+      "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+      "frame": [
+        720,
+        1200
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. Outlines are read off the published figure and are approximate. The garden and its pools belong to the Iron Age and Persian period, and the garden soil went out of use in the Hellenistic period, before the scroll. In the scroll’s period the village here had at least 13 ritual baths and several cisterns, which this plan does not show."
+    },
+    {
+      "plan_id": "givati-building",
+      "place_ids": [
+        "jer_givati"
+      ],
+      "source": "Redrawn from D. Ben-Ami & Y. Tchekhanovets, BASOR 364 (2011), Fig. 2, p. 64",
+      "held_copy": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view (PDF page 4)",
+      "made": "Redrawn by hand from Fig. 2.",
+      "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+      "frame": [
+        1140,
+        2520
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. Outlines are read off the published figure and are approximate. Only the north-eastern part of the building had been excavated. Dashed lines continue walls that the excavators restored. The building dates to the 1st century CE and was destroyed in 70 CE."
+    },
+    {
+      "plan_id": "gethsemane-grotto",
+      "place_ids": [
+        "jer_gethsemane"
+      ],
+      "source": "Redrawn from V. C. Corbo, Ricerche archeologiche al Monte degli Olivi (1965), pl. I, as reproduced by E. Alliata, Topografia cristiana della Palestina I, Fig. 60",
+      "held_copy": "https://drive.google.com/file/d/1QqpxvxEBEmw1OrxYVtylcilQY6KybTJZ/view (PDF page 40)",
+      "made": "Redrawn by hand from Fig. 60. Corbo 1965 itself is not held. The later graves are left out.",
+      "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+      "frame": [
+        1400,
+        1210
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. Outlines are read off the reproduced figure and are approximate. The original report was not available. Most of the graves are Byzantine or Crusader and are left out. No tomb of the scroll’s period is identified in the grotto."
+    },
+    {
+      "plan_id": "kidron-reservoir-116",
+      "place_ids": [
+        "mar_saba"
+      ],
+      "source": "Redrawn from J. Patrich, Map of Deir Mar Saba (109/7), Archaeological Survey of Israel, site 116, Fig. 116, p. 195",
+      "held_copy": "https://drive.google.com/file/d/1Fi9YtdH3-x9nndAniPW6uGvOxOANo2wz/view (p. 195)",
+      "made": "Redrawn by hand from Fig. 116. The site coordinates are left out.",
+      "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+      "frame": [
+        900,
+        640
+      ],
+      "registration": "none",
+      "limit": "No geographic registration. Outlines are read off the published figure and are approximate. This is one surveyed water installation in the Kidron district, not the mouth of the gorge. Its position is left out on purpose, and the survey gives it no date."
+    }
+  ]
+}

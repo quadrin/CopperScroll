@@ -45,7 +45,7 @@ Confidence remains separately low for site association, individual target and po
 
 ## Spatial archive
 
-[Original page subset](../../assets/plans/netzer2001-cycle14/netzer2001-joined-pool-and-outlet-pp73-89-93-98-100-131-133.pdf) retains 27 original scanned pages and their figure captions: pp. 73–89, 93–98, 100 and 131–133. [Manifest](../../assets/plans/netzer2001-cycle14/figure_manifest.json) records source hashes, page mapping, figure numbers and credits. Original page objects remain unchanged; this is a selected-page extract of the supplied book, not a new survey or a rasterized diagram. Repeated phase plans supply page context and add no fresh target. Plan 22 on p. 99 remains in the earlier archive. Archive retention does not claim every contextual figure has been measured.
+[Original page subset](../../assets/plans/netzer2001-cycle14/README.md) retains 27 original scanned pages and their figure captions: pp. 73–89, 93–98, 100 and 131–133. [Manifest](../../assets/plans/netzer2001-cycle14/figure_manifest.json) records source hashes, page mapping, figure numbers and credits. Original page objects remain unchanged; this is a selected-page extract of the supplied book, not a new survey or a rasterized diagram. Repeated phase plans supply page context and add no fresh target. Plan 22 on p. 99 remains in the earlier archive. Archive retention does not claim every contextual figure has been measured.
 
 
 ## Hydraulic-direction follow-up — 3 October 2026 UTC

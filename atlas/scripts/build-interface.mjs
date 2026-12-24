@@ -6,7 +6,8 @@
 // full rebuild would change what the public site says. This script leaves every
 // published data, story and evidence file byte for byte as it is. It compiles
 // only the interface modules that differ from the published commit, together
-// with the stylesheets, and points the page at them with an import map.
+// with the stylesheets, and points the page at them with an import map. The place
+// records and the site plans it adds to travel as new copies beside them.
 //
 //   ATLAS_ESBUILD=/path/to/node_modules/esbuild node atlas/scripts/build-interface.mjs
 //     --out DIR     where to write (default: atlas/outputs/interface, git-ignored)
@@ -125,7 +126,9 @@ const frozen=new Set(['atlas-context-evidence.tsx','atlas-workbench.tsx','atlas-
 
 // The line that left the survey notes on 22 December 2026 was never in their published
 // copy. This one version of the source needs no new build; any other still stops here.
-const settled={'atlas-survey-evidence.tsx':'a074bed584ab3f2b1538134d07173d3bdabe22b2'};
+const settled={'atlas-survey-evidence.tsx':'a074bed584ab3f2b1538134d07173d3bdabe22b2',
+  // The Gerizim link that changed that week is not in the published map's copy, which holds only Siloam.
+  'atlas-dossiers-data.ts':'e67d745993bf3f0c25428ddad8a49c07a474af95'};
 for(const [name,blob] of Object.entries(settled))if(differs.has(name)&&git('hash-object',join(app,name)).trim()===blob)differs.delete(name);
 
 const compile=new Map();
@@ -270,6 +273,26 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
   }
 }
 
+// Site plans drawn after the map was published. The published plans stay as they
+// are, and the new ones follow them, so a place that had a plan still opens on it.
+const sitePlans='app/atlas-site-plans.json.js',pictures=new Set();
+const newPlans=['tell-es-sultan-1909','choziba-swp-1883','beisan-swp-1882','herodium-swp-1883','haram-south-wall-warren',
+  'tyropoeon-warren','herodian-jericho-1909','ain-duk-mosaic-1919','machaerus-court','ramat-rahel-garden','givati-building',
+  'gethsemane-grotto','kidron-reservoir-116'];
+{
+  const prefix='export default ',shown=read(published(map+sitePlans));
+  const plans=JSON.parse(shown.slice(shown.indexOf(prefix)+prefix.length).trim().replace(/;$/,''));
+  const drawn=new Map(JSON.parse(read(join(app,'atlas-site-plans.json'))).map(plan=>[plan.id,plan]));
+  const models=new Set(Object.values(JSON.parse(read(join(app,'atlas-public-models.json')))).flat());
+  for(const id of newPlans){
+    const plan=drawn.get(id);
+    if(!plan||plans.some(item=>item.id===id))throw Error(`The plan ${id} cannot be added. Check the plans before building.`);
+    plans.push({...plan,supplementary:!models.has(id)});
+    if(plan.image)pictures.add(plan.image);
+  }
+  files.set(sitePlans,prefix+JSON.stringify(plans)+';\n');
+}
+
 const media=new Set();
 for(const [name,list] of Object.entries(styles)){
   const css=list.map(file=>`/* ${file} */\n`+read(join(app,file)).replace(/url\((['"]?)\.\/(fonts|textures)\/([^'")]+)\1\)/g,(_,q,dir,file)=>{
@@ -288,6 +311,7 @@ for(const file of media)files.set(file,readFileSync(join(app,file)));
 const redirects={[chunk.router]:UI+'app/atlas-home.tsx.js',[chunk.nav]:UI+'app/shared-nav.js',[chunk.landing]:UI+'app/atlas-landing.tsx.js'};
 for(const name of compile.keys())if(mapModules.has(name))redirects[`${map}app/${name}.js`]=`${UI}app/${name}.js`;
 redirects[map+records]=UI+records;
+redirects[map+sitePlans]=UI+sitePlans;
 for(const name of [older,...Object.keys(notes)])redirects[assets+name]=UI+'app/'+name;
 
 // Everything a module imports, at any depth. Asking for the whole list at once
@@ -395,6 +419,7 @@ rmSync(out,{recursive:true,force:true});
 const write=(path,data)=>{mkdirSync(dirname(path),{recursive:true});writeFileSync(path,data);};
 for(const [name,data] of files)write(join(out,ui.replace('/CopperScroll/',''),name),place(data));
 for(const file of readdirSync(join(root,'atlas/public/licenses')))write(join(out,'atlas-site/licenses',file),readFileSync(join(root,'atlas/public/licenses',file)));
+for(const file of pictures)write(join(out,'atlas-site',file),readFileSync(join(root,'atlas/public',file)));
 write(join(out,'index.html'),html);
 write(join(out,'atlas-site/index.html'),html);
 write(join(out,'atlas-site/models.html'),models);

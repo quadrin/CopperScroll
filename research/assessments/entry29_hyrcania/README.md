@@ -8,7 +8,7 @@
 
 The specific archaeological comparison is the **northern member of the rock-cut double pool north of bridge 48**, west of the summit. Patrich 1989 p. 255 describes its unequal sides and approximately 5 m depth; the southern member is about 2.6 m deep. Typological plaster dating and fortress-period assignments supply no sealed pool-edge construction date.
 
-[Archived Fig. 22](../../assets/plans/aqueducts1989/patrich-fig22-p256.png) and [complete Patrich chapter](../../assets/plans/aqueducts1989/patrich-hyrcania-pp243-260.pdf) identify the double pool separately from the filled southern pool, passage 49 and summit cisterns. The Garbrecht–Yehuda Peleg summary of three similarly sized pools is not independent confirmation of each member’s dimensions or phase.
+[Archived Fig. 22](../../assets/plans/aqueducts1989/README.md) and [complete Patrich chapter](../../assets/plans/aqueducts1989/README.md) identify the double pool separately from the filled southern pool, passage 49 and summit cisterns. The Garbrecht–Yehuda Peleg summary of three similarly sized pools is not independent confirmation of each member’s dimensions or phase.
 
 ## Explicit spatial test
 

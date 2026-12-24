@@ -43,7 +43,7 @@ Archival recovery alone does not increment decisive tests or close research ques
 
 ## Figure coverage rule
 
-Archive every potentially useful figure, table and chart encountered during research, including supplied sources, when reproduction is permitted. Include every map, plan, layout, section, aerial image, and photograph of terrain or ruins, even without an immediate research application. Preserve captions and surrounding context, retain source identity and printed/PDF page mapping, and mirror assets under `atlas/`. Where copying is restricted, retain the source link and a retrieval/access note. If coverage is incomplete, state the specific scope rather than claiming all figures.
+Archive every potentially useful figure, table and chart encountered during research, including supplied sources, when reproduction is permitted. **Since 23 December 2026, publication scans without an open licence go to the private bucket, not here: [what moved and where](SCANS_MOVED.md).** Include every map, plan, layout, section, aerial image, and photograph of terrain or ruins, even without an immediate research application. Preserve captions and surrounding context, retain source identity and printed/PDF page mapping, and mirror assets under `atlas/`. Where copying is restricted, retain the source link and a retrieval/access note. If coverage is incomplete, state the specific scope rather than claiming all figures.
 
 On 2 October 2026, complete supplied-page archives replaced the selective coverage of Sion’s 42-page report and Manasseh survey volumes II (809 supplied pages), III (615) and IV (780). These 2,246 pages retain all their figures. Earlier selected extracts remain convenience links. [Coverage and file manifest](complete-figure-coverage-2026-10-02.json).
 
@@ -73,3 +73,5 @@ On 2 October 2026, complete supplied-page archives replaced the selective covera
 
 
 [Netzer2001 complete AreaAC chapter and original plan-access context](netzer2001-area-ac/README.md): original pp.50–69, inline Plan13 p.52, title/rights, plan lists and rear folded-label/colour-plate context. The34-page extract preserves original content; all renders/texts match. Plans14/15/23 drawings remain unfolded-image access gaps.
+
+[Plan sheets for rated places, 23 December 2026](site-plan-sheets-2026-12-23/README.md): thirteen plans for places that had none. Eight published figures that are out of copyright and five simplified project drawings after modern plans. No plan is registered to the map.

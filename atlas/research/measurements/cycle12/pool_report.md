@@ -6,7 +6,7 @@ Nahshon Szanton, Filip Vukosavović and Itamar Berko, *New archaeological discov
 
 ## Page mapping and retained figures
 
-PDF pages 1–5 contain conference front matter. PDF 6 is the article opening, unnumbered printed [23*]; PDF 7–25 visibly bear 24*–42*. Thus article PDF page = printed numeric page minus 17. [Unchanged original PDF](../../assets/plans/birket2024-cycle12/birket-al-hamra2024-original.pdf) and [figure inventory](../../assets/plans/birket2024-cycle12/figure_manifest.json) retain all captions, original credits and production discrepancies.
+PDF pages 1–5 contain conference front matter. PDF 6 is the article opening, unnumbered printed [23*]; PDF 7–25 visibly bear 24*–42*. Thus article PDF page = printed numeric page minus 17. [Unchanged original PDF](../../assets/plans/birket2024-cycle12/README.md) and [figure inventory](../../assets/plans/birket2024-cycle12/figure_manifest.json) retain all captions, original credits and production discrepancies.
 
 | Printed / PDF | Figures | Content retained |
 |---|---|---|

@@ -1143,7 +1143,7 @@
     "width": 650,
     "height": 650,
     "source": "Magen 2008, NEAEHL 5 p. 1743 site plan; pp. 1745–1747",
-    "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/neaehl-vol5/gerizim-extract.pdf",
+    "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/neaehl-vol5/README.md",
     "credit": "Original project diagram of selected published structural relations. Simplified outlines; omitted walls are not absent remains.",
     "limit": "Placed by imagery: Magen's site plan (p. 1743) and precinct plan (p. 1746) were registered to 2023 satellite imagery (stated accuracy 5 m; the plans agree within 1–2 m), and the model's parts stand at their drawn places. The precinct core follows the precinct plan's walls; the other parts are reported envelopes. Selected Hellenistic precinct and Area P envelopes only; the source also includes Persian, Byzantine and later remains. Staircases elsewhere and the courtyard cistern are described separately. The cistern and P5178 are not located by this overview. The Persian view follows the description in Magen et al. 2004 p. 3*.",
     "shapes": [
@@ -2581,5 +2581,2219 @@
       }
     ],
     "terrain": "wide"
+  },
+  {
+    "id": "tell-es-sultan-1909",
+    "placeIds": [
+      "tell_es_sultan"
+    ],
+    "label": "Tell es-Sultan · excavations of 1909",
+    "width": 2300,
+    "height": 3159,
+    "image": "dossiers/mdog41-1909-tell-es-sultan.webp",
+    "source": "Mitteilungen der Deutschen Orient-Gesellschaft 41 (December 1909), fold-out plan “Jericho 1909”",
+    "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse",
+    "credit": "Deutsche Orient-Gesellschaft, Sellin and Watzinger expedition · public domain in the United States (published before 1931). Complete plan, with its own scale and north arrow.",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "limit": "No geographic registration. The plan is shown as it was published, and heights on it are measured from the north rim of the spring basin. The town walls and houses are far older than the scroll. The plan shows what stood on the mound, not what was in use in the 1st century.",
+    "features": [
+      {
+        "id": "spring",
+        "label": "ʿAin es-Sultan basin",
+        "x": 1660,
+        "y": 1960,
+        "kind": "Reported remains",
+        "entryIds": [
+          "4",
+          "11",
+          "15",
+          "16",
+          "19",
+          "29",
+          "60"
+        ],
+        "description": "The plan draws the walled basin of the spring at the eastern foot of the mound. Its rim is the zero point for the heights.",
+        "limit": "The basin is drawn as it stood in 1909. The plan does not date it.",
+        "sources": [
+          "MDOG 41 (1909), fold-out plan “Jericho 1909”, scan leaf 190"
+        ],
+        "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse"
+      },
+      {
+        "id": "outer-wall",
+        "label": "Outer town wall",
+        "x": 650,
+        "y": 2150,
+        "kind": "Reported remains",
+        "entryIds": [
+          "4",
+          "11",
+          "15",
+          "16",
+          "19",
+          "29",
+          "60"
+        ],
+        "description": "The expedition followed the outer wall and its sloping stone base along the western side of the mound.",
+        "limit": "The wall belongs to a town many centuries older than the scroll. No scroll landmark is identified in it.",
+        "sources": [
+          "MDOG 41 (1909), fold-out plan “Jericho 1909”, scan leaf 190"
+        ],
+        "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse"
+      },
+      {
+        "id": "inner-wall",
+        "label": "Inner mudbrick wall",
+        "x": 1290,
+        "y": 940,
+        "kind": "Reported remains",
+        "entryIds": [
+          "4",
+          "11",
+          "15",
+          "16",
+          "19",
+          "29",
+          "60"
+        ],
+        "description": "An inner wall of mudbrick runs inside the outer line in the north and west.",
+        "limit": "The dates given in 1909 were later revised. In every scheme the wall is older than the scroll.",
+        "sources": [
+          "MDOG 41 (1909), fold-out plan “Jericho 1909”, scan leaf 190"
+        ],
+        "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse"
+      },
+      {
+        "id": "north-houses",
+        "label": "Northern houses",
+        "x": 1350,
+        "y": 740,
+        "kind": "Reported remains",
+        "entryIds": [
+          "4",
+          "11",
+          "15",
+          "16",
+          "19",
+          "29",
+          "60"
+        ],
+        "description": "The excavators exposed a group of buildings at the north end of the mound.",
+        "limit": "Older than the scroll. The plan names no owner or function that matches an entry.",
+        "sources": [
+          "MDOG 41 (1909), fold-out plan “Jericho 1909”, scan leaf 190"
+        ],
+        "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse"
+      },
+      {
+        "id": "trench",
+        "label": "East–west trench",
+        "x": 1300,
+        "y": 1445,
+        "kind": "Reported remains",
+        "entryIds": [
+          "4",
+          "11",
+          "15",
+          "16",
+          "19",
+          "29",
+          "60"
+        ],
+        "description": "A trench cuts across the middle of the mound.",
+        "limit": "Ground outside the trenches was not excavated in 1909, so blank areas are not evidence of absence.",
+        "sources": [
+          "MDOG 41 (1909), fold-out plan “Jericho 1909”, scan leaf 190"
+        ],
+        "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse"
+      },
+      {
+        "id": "south-building",
+        "label": "Southern building",
+        "x": 1240,
+        "y": 2600,
+        "kind": "Reported remains",
+        "entryIds": [
+          "4",
+          "11",
+          "15",
+          "16",
+          "19",
+          "29",
+          "60"
+        ],
+        "description": "A large building was partly exposed near the south end.",
+        "limit": "Its outline alone does not date it or tie it to an entry.",
+        "sources": [
+          "MDOG 41 (1909), fold-out plan “Jericho 1909”, scan leaf 190"
+        ],
+        "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse"
+      }
+    ]
+  },
+  {
+    "id": "choziba-swp-1883",
+    "placeIds": [
+      "choziba"
+    ],
+    "label": "Choziba monastery · SWP 1883",
+    "width": 1259,
+    "height": 642,
+    "image": "dossiers/swp1883-choziba-p192.png",
+    "source": "Conder & Kitchener, Survey of Western Palestine, Memoirs III (1883), p. 192, plan of Deir el Kelt",
+    "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft",
+    "credit": "Palestine Exploration Fund · public domain.",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "limit": "No geographic registration. The plan is shown as it was published. Its north arrow points to the upper right. It records the monastery’s ruins, which are later than the scroll, and draws no water installation.",
+    "features": [
+      {
+        "id": "approach",
+        "label": "Approach along the ledge",
+        "x": 900,
+        "y": 430,
+        "kind": "Reported remains",
+        "entryIds": [
+          "32"
+        ],
+        "description": "The survey describes a narrow plateau, 120 ft by 30 ft, that leads to the buildings.",
+        "limit": "The plateau is natural ground. No use of it in the scroll’s period is reported.",
+        "sources": [
+          "SWP Memoirs III, pp. 192–197, plan on p. 192"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      },
+      {
+        "id": "chapel",
+        "label": "Main chapel",
+        "x": 450,
+        "y": 160,
+        "kind": "Reported remains",
+        "entryIds": [
+          "32"
+        ],
+        "description": "The chapel measured 36 ft by 17 ft inside, with an apse on a bearing of 45°.",
+        "limit": "The chapel is Christian and later than the scroll.",
+        "sources": [
+          "SWP Memoirs III, pp. 192–197, plan on p. 192"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      },
+      {
+        "id": "rock-chapel",
+        "label": "Vault and rock-cut chapel",
+        "x": 590,
+        "y": 250,
+        "kind": "Reported remains",
+        "entryIds": [
+          "32"
+        ],
+        "description": "A vault and a small chapel cut in the rock stand beside the main chapel.",
+        "limit": "The survey does not date the cutting. An older cave behind it is not reported.",
+        "sources": [
+          "SWP Memoirs III, pp. 192–197, plan on p. 192"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      },
+      {
+        "id": "hall",
+        "label": "Entrance and vaulted range",
+        "x": 420,
+        "y": 400,
+        "kind": "Reported remains",
+        "entryIds": [
+          "32"
+        ],
+        "description": "A range of vaulted rooms stands below the chapel on the side of the gorge.",
+        "limit": "The rooms belong to the monastery as the survey found it.",
+        "sources": [
+          "SWP Memoirs III, pp. 192–197, plan on p. 192"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      }
+    ]
+  },
+  {
+    "id": "beisan-swp-1882",
+    "placeIds": [
+      "beth_shean"
+    ],
+    "label": "Beisan · SWP 1882",
+    "width": 2414,
+    "height": 2048,
+    "image": "dossiers/swp1882-beisan-p105.png",
+    "source": "Conder & Kitchener, Survey of Western Palestine, Memoirs II (1882), plan of Beisan facing p. 105, 7 inches to a mile",
+    "sourceUrl": "https://archive.org/details/surveyofwesternp02conduoft",
+    "credit": "Palestine Exploration Fund · public domain. Turned so that north is up.",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "limit": "No geographic registration. The plan is shown as it was published. It records the springs and ruins of the 1870s, not the Roman town as later excavated. No spring mouth on it is dated.",
+    "features": [
+      {
+        "id": "melab",
+        "label": "ʿAin el Melab",
+        "x": 1130,
+        "y": 1270,
+        "kind": "Reported remains",
+        "entryIds": [
+          "58"
+        ],
+        "description": "A spring beside the theatre.",
+        "limit": "Entry 58 names the mouth of a spring but gives nothing that selects this one.",
+        "sources": [
+          "SWP Memoirs II, pp. 102–107, plan facing p. 105"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp02conduoft"
+      },
+      {
+        "id": "malthah",
+        "label": "ʿAin el Malthah",
+        "x": 855,
+        "y": 1440,
+        "kind": "Reported remains",
+        "entryIds": [
+          "58"
+        ],
+        "description": "A spring south-west of the theatre.",
+        "limit": "Same limit: no detail in entry 58 selects this spring.",
+        "sources": [
+          "SWP Memoirs II, pp. 102–107, plan facing p. 105"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp02conduoft"
+      },
+      {
+        "id": "tineh",
+        "label": "ʿAin et Tineh",
+        "x": 1750,
+        "y": 870,
+        "kind": "Reported remains",
+        "entryIds": [
+          "58"
+        ],
+        "description": "A spring in the valley on the east side.",
+        "limit": "Same limit: no detail in entry 58 selects this spring.",
+        "sources": [
+          "SWP Memoirs II, pp. 102–107, plan facing p. 105"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp02conduoft"
+      },
+      {
+        "id": "hosn",
+        "label": "Tell el Hosn",
+        "x": 1220,
+        "y": 890,
+        "kind": "Reported remains",
+        "entryIds": [
+          "58"
+        ],
+        "description": "The high mound of the ancient city.",
+        "limit": "The mound holds many periods. The survey plan does not separate them.",
+        "sources": [
+          "SWP Memoirs II, pp. 102–107, plan facing p. 105"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp02conduoft"
+      },
+      {
+        "id": "theatre",
+        "label": "Theatre (El Akud)",
+        "x": 1045,
+        "y": 1300,
+        "kind": "Reported remains",
+        "entryIds": [
+          "58"
+        ],
+        "description": "The Roman theatre, the best preserved ruin in the survey.",
+        "limit": "The theatre stands later than the scroll’s most likely date.",
+        "sources": [
+          "SWP Memoirs II, pp. 102–107, plan facing p. 105"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp02conduoft"
+      },
+      {
+        "id": "hippodrome",
+        "label": "Hippodrome",
+        "x": 1065,
+        "y": 1725,
+        "kind": "Reported remains",
+        "entryIds": [
+          "58"
+        ],
+        "description": "The outline of a hippodrome on the southern side.",
+        "limit": "Roman and later. It has no link to entry 58.",
+        "sources": [
+          "SWP Memoirs II, pp. 102–107, plan facing p. 105"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp02conduoft"
+      },
+      {
+        "id": "bridge",
+        "label": "Jisr el Maktuʿ",
+        "x": 1690,
+        "y": 770,
+        "kind": "Reported remains",
+        "entryIds": [
+          "58"
+        ],
+        "description": "A ruined bridge over the stream.",
+        "limit": "The survey does not date the bridge securely.",
+        "sources": [
+          "SWP Memoirs II, pp. 102–107, plan facing p. 105"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp02conduoft"
+      },
+      {
+        "id": "hammam",
+        "label": "El Hammam cistern",
+        "x": 1975,
+        "y": 490,
+        "kind": "Reported remains",
+        "entryIds": [
+          "58"
+        ],
+        "description": "A cistern marked at the ruin called El Hammam.",
+        "limit": "A cistern is not a spring mouth. Its date is not given.",
+        "sources": [
+          "SWP Memoirs II, pp. 102–107, plan facing p. 105"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp02conduoft"
+      }
+    ]
+  },
+  {
+    "id": "herodium-swp-1883",
+    "placeIds": [
+      "tekoa_herodium"
+    ],
+    "label": "Herodium · SWP 1883",
+    "width": 1554,
+    "height": 761,
+    "image": "dossiers/swp1883-herodium-p330.png",
+    "source": "Conder & Kitchener, Survey of Western Palestine, Memoirs III (1883), p. 330, plans of Jebel Fureidis",
+    "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft",
+    "credit": "Palestine Exploration Fund · public domain.",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "limit": "No geographic registration. The sheet holds two plans with different scales and different directions: the whole site at left, with north to the right, and the summit at right, with north up. Both are earlier than the excavations. The sector stretches from Tekoa to Herodium, and Herodium is only its best recorded building.",
+    "features": [
+      {
+        "id": "hill",
+        "label": "Fortress hill",
+        "x": 210,
+        "y": 505,
+        "kind": "Reported remains",
+        "entryIds": [
+          "44",
+          "39",
+          "42",
+          "43",
+          "45"
+        ],
+        "description": "The cone of Jebel Fureidis in the plan of the whole site.",
+        "limit": "No text on the plan or in the scroll joins the hill to a named entry.",
+        "sources": [
+          "SWP Memoirs III, pp. 330–332, plans on p. 330"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      },
+      {
+        "id": "pool",
+        "label": "Lower pool (El Birkeh)",
+        "x": 615,
+        "y": 275,
+        "kind": "Reported remains",
+        "entryIds": [
+          "44",
+          "39",
+          "42",
+          "43",
+          "45"
+        ],
+        "description": "The large reservoir at the foot of the hill, once filled by an aqueduct from Urtas.",
+        "limit": "The pool stands in the open, not in a ravine as entry 45 asks.",
+        "sources": [
+          "SWP Memoirs III, pp. 330–332, plans on p. 330"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      },
+      {
+        "id": "lower-building",
+        "label": "Lower terrace and building",
+        "x": 465,
+        "y": 480,
+        "kind": "Reported remains",
+        "entryIds": [
+          "44",
+          "39",
+          "42",
+          "43",
+          "45"
+        ],
+        "description": "Platforms and walls between the pool and the hill.",
+        "limit": "Later excavation recovered far more than the survey saw. This is not a full plan of Lower Herodium.",
+        "sources": [
+          "SWP Memoirs III, pp. 330–332, plans on p. 330"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      },
+      {
+        "id": "east-tower",
+        "label": "Round eastern tower",
+        "x": 1445,
+        "y": 335,
+        "kind": "Reported remains",
+        "entryIds": [
+          "44",
+          "39",
+          "42",
+          "43",
+          "45"
+        ],
+        "description": "The survey gives this tower a diameter of 60 ft.",
+        "limit": "No dovecote is recorded in it. Entry 44 needs one.",
+        "sources": [
+          "SWP Memoirs III, pp. 330–332, plans on p. 330"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      },
+      {
+        "id": "north-tower",
+        "label": "Northern half-round tower",
+        "x": 1230,
+        "y": 160,
+        "kind": "Reported remains",
+        "entryIds": [
+          "44",
+          "39",
+          "42",
+          "43",
+          "45"
+        ],
+        "description": "One of three half-round towers that project from the circular wall.",
+        "limit": "The plan gives no upper rooms.",
+        "sources": [
+          "SWP Memoirs III, pp. 330–332, plans on p. 330"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      },
+      {
+        "id": "west-tower",
+        "label": "Western half-round tower",
+        "x": 1000,
+        "y": 445,
+        "kind": "Reported remains",
+        "entryIds": [
+          "44",
+          "39",
+          "42",
+          "43",
+          "45"
+        ],
+        "description": "The second of the half-round towers.",
+        "limit": "The plan gives no upper rooms.",
+        "sources": [
+          "SWP Memoirs III, pp. 330–332, plans on p. 330"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      },
+      {
+        "id": "south-tower",
+        "label": "Southern half-round tower",
+        "x": 1335,
+        "y": 615,
+        "kind": "Reported remains",
+        "entryIds": [
+          "44",
+          "39",
+          "42",
+          "43",
+          "45"
+        ],
+        "description": "The third of the half-round towers.",
+        "limit": "The plan gives no upper rooms.",
+        "sources": [
+          "SWP Memoirs III, pp. 330–332, plans on p. 330"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      },
+      {
+        "id": "court",
+        "label": "Interior",
+        "x": 1240,
+        "y": 400,
+        "kind": "Reported remains",
+        "entryIds": [
+          "44",
+          "39",
+          "42",
+          "43",
+          "45"
+        ],
+        "description": "Two circular walls, 5 ft thick and 18 ft apart, enclose the interior.",
+        "limit": "The palace rooms, court and cisterns inside were found later and are not drawn here.",
+        "sources": [
+          "SWP Memoirs III, pp. 330–332, plans on p. 330"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      },
+      {
+        "id": "stairs",
+        "label": "Stair to the summit",
+        "x": 1420,
+        "y": 115,
+        "kind": "Reported remains",
+        "entryIds": [
+          "44",
+          "39",
+          "42",
+          "43",
+          "45"
+        ],
+        "description": "The survey records a flight of steps about 22 ft wide.",
+        "limit": "The scroll does not describe this stair.",
+        "sources": [
+          "SWP Memoirs III, pp. 330–332, plans on p. 330"
+        ],
+        "sourceUrl": "https://archive.org/details/surveyofwesternp03conduoft"
+      }
+    ]
+  },
+  {
+    "id": "haram-south-wall-warren",
+    "placeIds": [
+      "jer_south_wall",
+      "jer_se_corner"
+    ],
+    "label": "South wall & corner · Warren Pl. V",
+    "width": 2981,
+    "height": 1719,
+    "image": "dossiers/warren1884-pl5-south-wall.png",
+    "source": "C. Warren, Plans, Elevations, Sections, &c. (PEF 1884), Pl. V, southern part of the enclosure",
+    "sourceUrl": "https://archive.org/details/planselevationss00warr",
+    "credit": "Palestine Exploration Fund · public domain (BYU Library scan, Internet Archive). Crop of the plate.",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "limit": "No geographic registration. The plan is shown as it was published. It mixes the Herodian enclosure wall with medieval gates and vaults and with Warren’s own shafts and galleries.",
+    "features": [
+      {
+        "id": "se-corner",
+        "label": "South-east corner",
+        "x": 2325,
+        "y": 620,
+        "kind": "Reported remains",
+        "entryIds": [
+          "51",
+          "53",
+          "12a",
+          "50"
+        ],
+        "description": "The corner of the enclosure above the Kidron, which Warren followed down to bedrock.",
+        "limit": "A corner is present here, but so are three others. The scroll’s description does not select this one by itself.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "single-gate",
+        "label": "Single Gate",
+        "x": 2065,
+        "y": 645,
+        "kind": "Reported remains",
+        "entryIds": [
+          "51",
+          "53",
+          "12a",
+          "50"
+        ],
+        "description": "A blocked gate in the south wall near the corner.",
+        "limit": "The gate is medieval. Warren found a passage below it.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "stables",
+        "label": "Vaults (“Solomon’s Stables”)",
+        "x": 2100,
+        "y": 350,
+        "kind": "Reported remains",
+        "entryIds": [
+          "51",
+          "53",
+          "12a",
+          "50"
+        ],
+        "description": "Rows of piers carry the vaults inside the south-east corner.",
+        "limit": "The standing vaults are largely medieval rebuilding. They do not show the plan of a court in the scroll’s period.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "triple-gate",
+        "label": "Triple Gate",
+        "x": 1610,
+        "y": 660,
+        "kind": "Reported remains",
+        "entryIds": [
+          "51",
+          "53",
+          "12a",
+          "50"
+        ],
+        "description": "One of the two ancient entrances through the south wall.",
+        "limit": "The visible arches are later than the ancient gate.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "double-gate",
+        "label": "Double Gate",
+        "x": 985,
+        "y": 680,
+        "kind": "Reported remains",
+        "entryIds": [
+          "51",
+          "53",
+          "12a",
+          "50"
+        ],
+        "description": "The western ancient entrance, with a passage that climbs under the platform.",
+        "limit": "No tomb or gallery that matches entries 51 or 53 is recorded at the gate.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "cistern-x",
+        "label": "Cistern X",
+        "x": 1490,
+        "y": 535,
+        "kind": "Reported remains",
+        "entryIds": [
+          "51",
+          "53",
+          "12a",
+          "50"
+        ],
+        "description": "A cistern inside the south wall.",
+        "limit": "The plate gives no date for the cistern.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "aqueduct",
+        "label": "Aqueduct",
+        "x": 2065,
+        "y": 740,
+        "kind": "Reported remains",
+        "entryIds": [
+          "51",
+          "53",
+          "12a",
+          "50"
+        ],
+        "description": "A channel is drawn outside the south wall, near the Single Gate.",
+        "limit": "The plate does not date the channel.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "ophel-cave",
+        "label": "Cave and drain on Ophel",
+        "x": 1580,
+        "y": 1110,
+        "kind": "Reported remains",
+        "entryIds": [
+          "51",
+          "53",
+          "12a",
+          "50"
+        ],
+        "description": "Warren drew a cave and a drain on the slope south of the wall.",
+        "limit": "The cave is not described as a tomb with a porch or a gallery.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      }
+    ]
+  },
+  {
+    "id": "tyropoeon-warren",
+    "placeIds": [
+      "jer_tyropoeon"
+    ],
+    "label": "Tyropoeon valley · Warren Pl. V",
+    "width": 1839,
+    "height": 2631,
+    "image": "dossiers/warren1884-pl5-tyropoeon.png",
+    "source": "C. Warren, Plans, Elevations, Sections, &c. (PEF 1884), Pl. V, western part along the enclosure wall",
+    "sourceUrl": "https://archive.org/details/planselevationss00warr",
+    "credit": "Palestine Exploration Fund · public domain (BYU Library scan, Internet Archive). Crop of the plate.",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "limit": "No geographic registration. The plan is shown as it was published. It records arches, shafts and cisterns on the west side of the enclosure. None of them is identified as the Millo or as the place in entry 6.",
+    "features": [
+      {
+        "id": "wilson",
+        "label": "Wilson’s Arch",
+        "x": 895,
+        "y": 235,
+        "kind": "Reported remains",
+        "entryIds": [
+          "6"
+        ],
+        "description": "The arch that carried the causeway to the enclosure wall.",
+        "limit": "The arch marks a crossing of the valley, not a cistern with steps.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "causeway",
+        "label": "Great Causeway",
+        "x": 640,
+        "y": 240,
+        "kind": "Reported remains",
+        "entryIds": [
+          "6"
+        ],
+        "description": "The line of vaults that crosses the valley to the west of the wall.",
+        "limit": "The vaults were built in several periods. The plate does not separate them.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "barclay",
+        "label": "Barclay’s Gate",
+        "x": 960,
+        "y": 1035,
+        "kind": "Reported remains",
+        "entryIds": [
+          "6"
+        ],
+        "description": "An ancient gate in the west wall, now largely below ground.",
+        "limit": "The gate is a passage into the enclosure. It is not evidence for the reading Millo.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "robinson",
+        "label": "Robinson’s Arch",
+        "x": 970,
+        "y": 1480,
+        "kind": "Reported remains",
+        "entryIds": [
+          "6"
+        ],
+        "description": "The spring of an arch near the south-west corner. Later excavation showed that it carried a stair.",
+        "limit": "A stair here does not by itself make the steps of entry 6.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "shafts",
+        "label": "Shafts below the arch",
+        "x": 945,
+        "y": 1590,
+        "kind": "Reported remains",
+        "entryIds": [
+          "6"
+        ],
+        "description": "Warren sank shafts to the pavement and the rock-cut channel under it.",
+        "limit": "The channel is a drain. The entry’s cistern is not identified in it.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "cistern",
+        "label": "Cistern west of the wall",
+        "x": 720,
+        "y": 1330,
+        "kind": "Reported remains",
+        "entryIds": [
+          "6"
+        ],
+        "description": "A cistern is labelled in the houses west of the enclosure.",
+        "limit": "The plate gives it no date and no steps.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      },
+      {
+        "id": "dung-gate",
+        "label": "Dung Gate",
+        "x": 545,
+        "y": 2310,
+        "kind": "Reported remains",
+        "entryIds": [
+          "6"
+        ],
+        "description": "The gate in the later city wall where the valley leaves the city.",
+        "limit": "The gate belongs to the later city wall.",
+        "sources": [
+          "Warren 1884, Pl. V (PDF page 4)"
+        ],
+        "sourceUrl": "https://archive.org/details/planselevationss00warr"
+      }
+    ]
+  },
+  {
+    "id": "herodian-jericho-1909",
+    "placeIds": [
+      "jericho_gerizim",
+      "jericho_area"
+    ],
+    "label": "Herodian Jericho · sketch plan 1909",
+    "width": 2200,
+    "height": 2191,
+    "image": "dossiers/mdog41-1909-herodian-jericho.webp",
+    "source": "Mitteilungen der Deutschen Orient-Gesellschaft 41 (December 1909), “Planskizze des Herodianischen Jericho”, surveyed by A. Nöldeke and O. Schultze, March 1909",
+    "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse",
+    "credit": "Deutsche Orient-Gesellschaft · public domain in the United States (published before 1931). Complete plan, with its own scale and north arrow.",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "limit": "No geographic registration. This is a surface sketch from before the main excavations of the palaces. It shows mounds and walls that could be seen in 1909, so it is not a plan of the palaces.",
+    "features": [
+      {
+        "id": "south-mound",
+        "label": "Mound south of Wadi Qelt",
+        "x": 905,
+        "y": 1025,
+        "kind": "Reported remains",
+        "entryIds": [
+          "57",
+          "27",
+          "30",
+          "33",
+          "34"
+        ],
+        "description": "A steep conical mound beside the wadi.",
+        "limit": "Tradition once placed a Gerizim near Jericho. The plan does not name this mound Gerizim, and no upper pit is drawn.",
+        "sources": [
+          "MDOG 41 (1909), “Planskizze des Herodianischen Jericho”, scan leaf 192"
+        ],
+        "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse"
+      },
+      {
+        "id": "north-mound",
+        "label": "Northern mound",
+        "x": 420,
+        "y": 290,
+        "kind": "Reported remains",
+        "entryIds": [
+          "57",
+          "27",
+          "30",
+          "33",
+          "34"
+        ],
+        "description": "A second mound at the north-west edge of the plan.",
+        "limit": "The plan gives no name or feature that ties the mound to an entry.",
+        "sources": [
+          "MDOG 41 (1909), “Planskizze des Herodianischen Jericho”, scan leaf 192"
+        ],
+        "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse"
+      },
+      {
+        "id": "pool",
+        "label": "Large pool (Birket Musa)",
+        "x": 1620,
+        "y": 1615,
+        "kind": "Reported remains",
+        "entryIds": [
+          "30",
+          "27",
+          "33",
+          "34"
+        ],
+        "description": "The great walled reservoir in the south-east part of the plan.",
+        "limit": "The scroll entries placed in this district do not describe a pool of this size.",
+        "sources": [
+          "MDOG 41 (1909), “Planskizze des Herodianischen Jericho”, scan leaf 192"
+        ],
+        "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse"
+      },
+      {
+        "id": "wadi",
+        "label": "Wadi Qelt",
+        "x": 1200,
+        "y": 850,
+        "kind": "Reported remains",
+        "entryIds": [
+          "34",
+          "27",
+          "30",
+          "33"
+        ],
+        "description": "The stream bed between the two groups of ruins.",
+        "limit": "The bed has moved since antiquity.",
+        "sources": [
+          "MDOG 41 (1909), “Planskizze des Herodianischen Jericho”, scan leaf 192"
+        ],
+        "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse"
+      },
+      {
+        "id": "enclosure",
+        "label": "Rectangular enclosure",
+        "x": 840,
+        "y": 1570,
+        "kind": "Reported remains",
+        "entryIds": [
+          "27",
+          "30",
+          "33",
+          "34"
+        ],
+        "description": "A rectangular outline south of the wadi.",
+        "limit": "Its function and date are not given on the sketch.",
+        "sources": [
+          "MDOG 41 (1909), “Planskizze des Herodianischen Jericho”, scan leaf 192"
+        ],
+        "sourceUrl": "https://archive.org/details/mitteilungenderd3842unse"
+      }
+    ]
+  },
+  {
+    "id": "ain-duk-mosaic-1919",
+    "placeIds": [
+      "ain_duk"
+    ],
+    "label": "ʿAin Duq · synagogue mosaic 1919",
+    "width": 2521,
+    "height": 1718,
+    "image": "dossiers/vincent1919-ain-duq-fig1.webp",
+    "source": "L.-H. Vincent, Revue Biblique 28 (1919), Fig. 1, “La mosaïque d’Aïn Douq. Schéma d’ensemble”",
+    "sourceUrl": "https://drive.google.com/file/d/11_STlmUoZtX4LfDacG_78yKlK4w-MemW/view",
+    "credit": "L.-H. Vincent, Revue Biblique · public domain in the United States (published before 1931). The two printed halves are joined. North points right.",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "limit": "No geographic registration. The mosaic belongs to a synagogue some centuries later than the scroll. It shows that the place near the springs was important later. It is not a scroll landmark, and the plan does not show the springs.",
+    "features": [
+      {
+        "id": "pillars",
+        "label": "Pillar bases",
+        "x": 1360,
+        "y": 930,
+        "kind": "Reported remains",
+        "entryIds": [
+          "31",
+          "1",
+          "17",
+          "29"
+        ],
+        "description": "A row of pillar bases divides the hall.",
+        "limit": "They belong to the later synagogue.",
+        "sources": [
+          "Vincent 1919, Revue Biblique 28, Fig. 1"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/11_STlmUoZtX4LfDacG_78yKlK4w-MemW/view"
+      },
+      {
+        "id": "medallions",
+        "label": "Medallions and animals",
+        "x": 1700,
+        "y": 380,
+        "kind": "Reported remains",
+        "entryIds": [
+          "31",
+          "1",
+          "17",
+          "29"
+        ],
+        "description": "The figured part of the floor.",
+        "limit": "Late antique. It says nothing about buildings of the scroll’s period.",
+        "sources": [
+          "Vincent 1919, Revue Biblique 28, Fig. 1"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/11_STlmUoZtX4LfDacG_78yKlK4w-MemW/view"
+      },
+      {
+        "id": "geometric",
+        "label": "Geometric floor",
+        "x": 1100,
+        "y": 1200,
+        "kind": "Reported remains",
+        "entryIds": [
+          "31",
+          "1",
+          "17",
+          "29"
+        ],
+        "description": "Patterned floor in the side aisle.",
+        "limit": "Late antique.",
+        "sources": [
+          "Vincent 1919, Revue Biblique 28, Fig. 1"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/11_STlmUoZtX4LfDacG_78yKlK4w-MemW/view"
+      },
+      {
+        "id": "door",
+        "label": "Doorway",
+        "x": 1820,
+        "y": 1655,
+        "kind": "Reported remains",
+        "entryIds": [
+          "31",
+          "1",
+          "17",
+          "29"
+        ],
+        "description": "An entrance on the edge of the excavated floor.",
+        "limit": "Late antique. No steps, ruin or water collection named in the entries is drawn.",
+        "sources": [
+          "Vincent 1919, Revue Biblique 28, Fig. 1"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/11_STlmUoZtX4LfDacG_78yKlK4w-MemW/view"
+      }
+    ]
+  },
+  {
+    "id": "machaerus-court",
+    "placeIds": [
+      "machaerus"
+    ],
+    "label": "Machaerus · royal court & cisterns",
+    "width": 1620,
+    "height": 2200,
+    "source": "Redrawn from G. Vörös, Annual of the Department of Antiquities of Jordan 59 (2018), Fig. 20, p. 448",
+    "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/site-plan-sheets-2026-12-23/README.md",
+    "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+    "limit": "No geographic registration. Outlines are read off the published figure and are approximate. The columns are restored in the publication from one base in place and the imprints of ten more. The excavator has the palace demolished in 36 CE, so use of the court in the years before 70 is not shown.",
+    "annotations": [
+      {
+        "x": 1080,
+        "y": 2020,
+        "text": "North follows the source arrow"
+      }
+    ],
+    "north": {
+      "x": 1330,
+      "y": 1900,
+      "dx": 65,
+      "dy": 60
+    },
+    "scale": {
+      "x": 60,
+      "y": 2070,
+      "length": 300,
+      "label": "10 m"
+    },
+    "shapes": [
+      {
+        "d": "M370 100 L370 240 L760 240 L1080 330 L1280 520 L1400 930 L1350 1080 L1135 1710 L1080 1830 L1030 1820 L1100 1700 L1300 1070 L1350 920 L1235 550 L1055 380 L750 300 L330 300 L330 150 L20 150 L20 100Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M30 930 L840 930 L840 962 L30 962Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M30 150 L60 150 L60 1680 L30 1680Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M30 1670 L930 1670 L930 1700 L30 1700Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M830 470 L900 470 L1050 1070 L1120 1710 L1080 1710 L990 1070 L930 950Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M30 620 L840 620 L840 650 L30 650Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M345 650 L370 650 L370 930 L345 930Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M525 460 L552 460 L552 930 L525 930Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M30 430 L840 430 L840 460 L30 460Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M270 460 L295 460 L295 620 L270 620Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M870 1200 L915 1200 L915 1670 L870 1670Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M1090 1350 L915 1350 L915 1380 L1090 1380Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M1100 1510 L915 1510 L915 1535 L1100 1535Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M260 1760 L830 1800 L870 2120 L450 2195 L410 1960 L450 1950 L480 2150 L820 2085 L790 1840 L260 1800Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M170 1065 L810 1065 L810 1555 L170 1555Z",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M460 1135 L625 1135 L640 1488 L470 1490Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M75 1050 L195 1050 L195 1165 L75 1165Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M88 1290 L168 1290 L168 1358 L88 1358Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M100 455 L185 455 L185 565 L100 565Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M670 1460 L740 1460 L740 1512 L670 1512Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M805 1695 L872 1695 L872 1790 L805 1790Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M660 1895 L775 1875 L785 2092 L675 2095Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M482 1915 L580 1900 L610 2115 L510 2127Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M192 1055 L935 960 L820 1068 L820 1488 L740 1488",
+        "kind": "channel"
+      },
+      {
+        "d": "M178 1560 L710 1560 L710 1512",
+        "kind": "channel"
+      },
+      {
+        "d": "M735 1512 L780 1570 L810 1695",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M845 1790 L840 1860 L775 1900",
+        "kind": "reconstruction"
+      }
+    ],
+    "features": [
+      {
+        "id": "court",
+        "label": "Peristyle court",
+        "x": 300,
+        "y": 1320,
+        "path": "M60 962 L870 962 L870 1670 L60 1670Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "3"
+        ],
+        "description": "A paved court of about 23 × 28 m, porticoes included. The dashed line marks the inner edge of the porticoes.",
+        "limit": "It fits a colonnaded court, but other Herodian palaces have one too. The entry does not name Machaerus.",
+        "sources": [
+          "Vörös, ADAJ 59 (2018), Fig. 20, p. 448; pp. 437, 448–449"
+        ],
+        "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/site-plan-sheets-2026-12-23/README.md"
+      },
+      {
+        "id": "cistern5",
+        "label": "Great cistern (no. 5)",
+        "x": 550,
+        "y": 1310,
+        "path": "M460 1135 L625 1135 L640 1488 L470 1490Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "3"
+        ],
+        "description": "A Herodian cistern of 570 m³ lies under the middle of the court.",
+        "limit": "A great cistern under a court fits the entry’s setting. No hoard is reported from it, and the name in the entry is not found here.",
+        "sources": [
+          "Vörös, ADAJ 59 (2018), Fig. 20, p. 448; pp. 437, 448–449"
+        ],
+        "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/site-plan-sheets-2026-12-23/README.md"
+      },
+      {
+        "id": "cistern2",
+        "label": "Older cistern (no. 2)",
+        "x": 135,
+        "y": 1110,
+        "path": "M75 1050 L195 1050 L195 1165 L75 1165Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "3"
+        ],
+        "description": "A Hasmonean cistern of 110 m³ under the southern portico. It stayed in use in the Herodian phase, and its round stone mouth was found in place.",
+        "limit": "It is the smaller of the two cisterns by the court.",
+        "sources": [
+          "Vörös, ADAJ 59 (2018), Fig. 20, p. 448; pp. 437, 448–449"
+        ],
+        "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/site-plan-sheets-2026-12-23/README.md"
+      },
+      {
+        "id": "basin4",
+        "label": "Settling basin (no. 4)",
+        "x": 705,
+        "y": 1486,
+        "path": "M670 1460 L740 1460 L740 1512 L670 1512Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "3"
+        ],
+        "description": "A small basin of 7 m³ that cleaned the water before the cisterns.",
+        "limit": "The publication labels it as a sediment basin.",
+        "sources": [
+          "Vörös, ADAJ 59 (2018), Fig. 20, p. 448; pp. 437, 448–449"
+        ],
+        "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/site-plan-sheets-2026-12-23/README.md"
+      },
+      {
+        "id": "bath1",
+        "label": "Older ritual bath (no. 1)",
+        "x": 128,
+        "y": 1324,
+        "path": "M88 1290 L168 1290 L168 1358 L88 1358Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "3"
+        ],
+        "description": "A Hasmonean ritual bath, buried and out of use in later periods.",
+        "limit": "Out of use before the scroll’s most likely date.",
+        "sources": [
+          "Vörös, ADAJ 59 (2018), Fig. 20, p. 448; pp. 437, 448–449"
+        ],
+        "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/site-plan-sheets-2026-12-23/README.md"
+      },
+      {
+        "id": "bath3",
+        "label": "Ritual bath (no. 3)",
+        "x": 142,
+        "y": 510,
+        "path": "M100 455 L185 455 L185 565 L100 565Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "3"
+        ],
+        "description": "A Herodian ritual bath of 12 m³.",
+        "limit": "Not mentioned in the entry.",
+        "sources": [
+          "Vörös, ADAJ 59 (2018), Fig. 20, p. 448; pp. 437, 448–449"
+        ],
+        "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/site-plan-sheets-2026-12-23/README.md"
+      },
+      {
+        "id": "tank6",
+        "label": "Cistern or bath (no. 6)",
+        "x": 838,
+        "y": 1742,
+        "path": "M805 1695 L872 1695 L872 1790 L805 1790Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "3"
+        ],
+        "description": "A Herodian tank that was not fully excavated.",
+        "limit": "The publication leaves its function open.",
+        "sources": [
+          "Vörös, ADAJ 59 (2018), Fig. 20, p. 448; pp. 437, 448–449"
+        ],
+        "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/site-plan-sheets-2026-12-23/README.md"
+      },
+      {
+        "id": "cistern7",
+        "label": "Outer cistern (no. 7)",
+        "x": 725,
+        "y": 1985,
+        "path": "M660 1895 L775 1875 L785 2092 L675 2095Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "3"
+        ],
+        "description": "A Herodian cistern of 170 m³ outside the court.",
+        "limit": "It does not lie in the colonnaded court.",
+        "sources": [
+          "Vörös, ADAJ 59 (2018), Fig. 20, p. 448; pp. 437, 448–449"
+        ],
+        "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/site-plan-sheets-2026-12-23/README.md"
+      },
+      {
+        "id": "bath8",
+        "label": "Large ritual bath (no. 8)",
+        "x": 546,
+        "y": 2015,
+        "path": "M482 1915 L580 1900 L610 2115 L510 2127Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "3"
+        ],
+        "description": "A Herodian ritual bath of 50 m³ beside cistern 7.",
+        "limit": "Not mentioned in the entry.",
+        "sources": [
+          "Vörös, ADAJ 59 (2018), Fig. 20, p. 448; pp. 437, 448–449"
+        ],
+        "sourceUrl": "https://github.com/quadrin/CopperScroll/blob/main/research/assets/plans/site-plan-sheets-2026-12-23/README.md"
+      }
+    ]
+  },
+  {
+    "id": "ramat-rahel-garden",
+    "placeIds": [
+      "ramat_rahel"
+    ],
+    "label": "Ramat Raḥel · garden & pools",
+    "width": 720,
+    "height": 1200,
+    "source": "Redrawn from O. Lipschits, M. Oeming & Y. Gadot, Ramat Raḥel IV (2020), Fig. 18.1, p. 461 (Gross, Gadot & Lipschits)",
+    "sourceUrl": "https://drive.google.com/file/d/1Mxj89gr0ZAmIx01C0swMx85iB7KSmHp-/view",
+    "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+    "limit": "No geographic registration. Outlines are read off the published figure and are approximate. The garden and its pools belong to the Iron Age and Persian period, and the garden soil went out of use in the Hellenistic period, before the scroll. In the scroll’s period the village here had at least 13 ritual baths and several cisterns, which this plan does not show.",
+    "north": {
+      "x": 60,
+      "y": 1130,
+      "dx": 0,
+      "dy": -55
+    },
+    "scale": {
+      "x": 100,
+      "y": 1150,
+      "length": 133,
+      "label": "10 m"
+    },
+    "shapes": [
+      {
+        "d": "M110 60 L495 92 L497 200",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M110 60 L80 330 L65 790 L310 820",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M130 85 L470 112 L455 360 L475 360 L492 93 L115 62 L75 785 L310 810 L310 795 L95 770Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M160 363 L532 385 L500 755 L128 735Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M180 390 L330 398 L305 720 L155 712Z",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M342 400 L470 406 L465 490 L337 484Z",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M330 650 L445 657 L440 730 L322 725Z",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M535 250 L715 262 L715 275 L545 264 L532 385 L518 385Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M590 302 L715 312 L715 326 L603 316 L556 830 L715 842 L715 855 L495 840 L497 826 L542 829Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M585 530 L715 540 L715 550 L585 542Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M580 606 L715 616 L715 630 L580 620Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M485 870 L715 892 L715 908 L485 886Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M480 930 L715 950 L715 963 L480 943Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M472 1090 L715 1115 L715 1128 L472 1104Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M475 755 L505 760 L465 1192 L435 1190Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M310 780 L470 800 L465 910 L302 900Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M243 188 L426 188 L426 310 L243 310Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M348 806 L428 806 L428 878 L348 878Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M435 765 L480 765 L480 800 L435 800Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M430 205 L495 200 L665 215",
+        "kind": "channel"
+      },
+      {
+        "d": "M322 790 L322 895 L455 905 L455 805",
+        "kind": "channel"
+      },
+      {
+        "d": "M455 1005 L420 1005 L365 1150",
+        "kind": "channel"
+      }
+    ],
+    "features": [
+      {
+        "id": "pool6",
+        "label": "Pool 6",
+        "x": 334,
+        "y": 249,
+        "path": "M243 188 L426 188 L426 310 L243 310Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "46"
+        ],
+        "description": "The largest pool of the garden, about 14 × 9 m on the plan’s scale.",
+        "limit": "Entry 46 asks for a pool or reservoir at Beth ha-Kerem. This pool is centuries older than the scroll.",
+        "sources": [
+          "Ramat Raḥel IV (2020), ch. 18, pp. 459–465, Fig. 18.1"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1Mxj89gr0ZAmIx01C0swMx85iB7KSmHp-/view"
+      },
+      {
+        "id": "pool2",
+        "label": "Pool 2",
+        "x": 388,
+        "y": 842,
+        "path": "M348 806 L428 806 L428 878 L348 878Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "46"
+        ],
+        "description": "A small pool with channels around it, south of the tower.",
+        "limit": "Part of the older garden.",
+        "sources": [
+          "Ramat Raḥel IV (2020), ch. 18, pp. 459–465, Fig. 18.1"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1Mxj89gr0ZAmIx01C0swMx85iB7KSmHp-/view"
+      },
+      {
+        "id": "pool1",
+        "label": "Pool 1",
+        "x": 457,
+        "y": 782,
+        "path": "M435 765 L480 765 L480 800 L435 800Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "46"
+        ],
+        "description": "A small pool between the tower and the palace wall.",
+        "limit": "Part of the older garden.",
+        "sources": [
+          "Ramat Raḥel IV (2020), ch. 18, pp. 459–465, Fig. 18.1"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1Mxj89gr0ZAmIx01C0swMx85iB7KSmHp-/view"
+      },
+      {
+        "id": "tower",
+        "label": "Tower",
+        "x": 235,
+        "y": 560,
+        "kind": "Reported remains",
+        "entryIds": [
+          "46"
+        ],
+        "description": "The building that stood on the raised rock in the middle of the garden.",
+        "limit": "Part of the older palace.",
+        "sources": [
+          "Ramat Raḥel IV (2020), ch. 18, pp. 459–465, Fig. 18.1"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1Mxj89gr0ZAmIx01C0swMx85iB7KSmHp-/view"
+      },
+      {
+        "id": "garden-edge",
+        "label": "Edge of the garden",
+        "x": 75,
+        "y": 500,
+        "kind": "Reported remains",
+        "entryIds": [
+          "46"
+        ],
+        "description": "The rock was cut and levelled, and garden soil was laid to this line.",
+        "limit": "The soil was no longer in use in the scroll’s period.",
+        "sources": [
+          "Ramat Raḥel IV (2020), ch. 18, pp. 459–465, Fig. 18.1"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1Mxj89gr0ZAmIx01C0swMx85iB7KSmHp-/view"
+      },
+      {
+        "id": "channel",
+        "label": "Northern channel",
+        "x": 590,
+        "y": 208,
+        "kind": "Reported remains",
+        "entryIds": [
+          "46"
+        ],
+        "description": "A channel brings water to Pool 6 from the east.",
+        "limit": "No spring feeds the site. The channel carried collected rain.",
+        "sources": [
+          "Ramat Raḥel IV (2020), ch. 18, pp. 459–465, Fig. 18.1"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1Mxj89gr0ZAmIx01C0swMx85iB7KSmHp-/view"
+      },
+      {
+        "id": "palace",
+        "label": "Palace",
+        "x": 620,
+        "y": 700,
+        "kind": "Reported remains",
+        "entryIds": [
+          "46"
+        ],
+        "description": "The palace stood on an artificial platform east of the garden.",
+        "limit": "Older than the scroll. The later village is not drawn here.",
+        "sources": [
+          "Ramat Raḥel IV (2020), ch. 18, pp. 459–465, Fig. 18.1"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1Mxj89gr0ZAmIx01C0swMx85iB7KSmHp-/view"
+      }
+    ]
+  },
+  {
+    "id": "givati-building",
+    "placeIds": [
+      "jer_givati"
+    ],
+    "label": "Givati · building & baths",
+    "width": 1140,
+    "height": 2520,
+    "source": "Redrawn from D. Ben-Ami & Y. Tchekhanovets, BASOR 364 (2011), Fig. 2, p. 64",
+    "sourceUrl": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view",
+    "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+    "limit": "No geographic registration. Outlines are read off the published figure and are approximate. Only the north-eastern part of the building had been excavated. Dashed lines continue walls that the excavators restored. The building dates to the 1st century CE and was destroyed in 70 CE.",
+    "north": {
+      "x": 120,
+      "y": 320,
+      "dx": 0,
+      "dy": -230
+    },
+    "scale": {
+      "x": 100,
+      "y": 2440,
+      "length": 251,
+      "label": "4 m"
+    },
+    "shapes": [
+      {
+        "d": "M767 1505 L730 1513 L642 2280 L550 2256 L580 2010 L660 1579Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M574 1487 L767 1505 L762 1579 L578 1567Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M359 1653 L660 1702 L648 1788 L359 1708Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M359 1960 L568 2003 L562 2096 L359 2059Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M304 2280 L562 2305 L562 2335 L304 2317Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M365 1585 L420 1591 L402 1653 L350 1653Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M298 2059 L347 2059 L316 2280 L285 2268Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M414 1192 L703 1265 L697 1327 L414 1247Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M199 1376 L353 1407 L341 1450 L205 1431Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M623 1038 L691 1038 L679 1222 L617 1222Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M689 29 L734 35 L697 297 L654 294Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M734 146 L817 146 L796 534 L716 527Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M885 152 L1017 177 L1013 226 L931 214 L915 331 L878 331Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M796 306 L968 331 L962 376 L796 367Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M642 398 L679 404 L660 681 L611 675Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M691 755 L984 780 L980 823 L691 804Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M654 798 L771 804 L753 939 L636 933Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M654 952 L882 952 L839 1112 L666 1099Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M826 1321 L900 1321 L876 1579 L820 1579Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M765 1524 L1109 1542 L1115 1628 L765 1579Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M863 1634 L931 1634 L869 1954 L792 1948Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M703 1265 L814 1272 L808 1339 L703 1327Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M544 1286 L701 1331 L669 1490 L504 1451Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M767 562 L969 579 L947 745 L701 723 L706 666 L762 671Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M435 1062 L539 1083 L513 1200 L412 1176Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M221 1284 L305 1286 L289 1385 L209 1376Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M796 371 L931 380 L931 534 L796 527Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M578 1057 L623 1057 L611 1228 L563 1228Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M17 1351 L574 1487",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M17 1401 L390 1487",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M21 1570 L359 1653",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M17 1618 L359 1708",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M17 1877 L359 1960",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M21 1973 L359 2059",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M17 2200 L304 2280",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M17 2241 L304 2317",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M660 2280 L636 2409",
+        "kind": "reconstruction"
+      }
+    ],
+    "features": [
+      {
+        "id": "hall740",
+        "label": "North hall (L740)",
+        "x": 537,
+        "y": 1610,
+        "kind": "Reported remains",
+        "entryIds": [
+          "27"
+        ],
+        "description": "A vaulted basement hall about 2.5 m wide.",
+        "limit": "The excavators think the basement was used for storage. Nothing in it names a queen.",
+        "sources": [
+          "Ben-Ami & Tchekhanovets 2011, BASOR 364, pp. 61–67, Fig. 2"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view"
+      },
+      {
+        "id": "hall760",
+        "label": "Middle hall (L760)",
+        "x": 464,
+        "y": 1852,
+        "kind": "Reported remains",
+        "entryIds": [
+          "27"
+        ],
+        "description": "A vaulted basement hall 3.8 m wide.",
+        "limit": "Its western part was not excavated.",
+        "sources": [
+          "Ben-Ami & Tchekhanovets 2011, BASOR 364, pp. 61–67, Fig. 2"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view"
+      },
+      {
+        "id": "hall783",
+        "label": "South hall (L783)",
+        "x": 451,
+        "y": 2221,
+        "kind": "Reported remains",
+        "entryIds": [
+          "27"
+        ],
+        "description": "A hall as wide as the middle hall, on the other side of wall 958.",
+        "limit": "Its western part was not excavated.",
+        "sources": [
+          "Ben-Ami & Tchekhanovets 2011, BASOR 364, pp. 61–67, Fig. 2"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view"
+      },
+      {
+        "id": "wall940",
+        "label": "East wall (W940)",
+        "x": 716,
+        "y": 1751,
+        "kind": "Reported remains",
+        "entryIds": [
+          "27"
+        ],
+        "description": "The massive outer wall, about 1.5 m thick and more than 5 m high where preserved.",
+        "limit": "The size suggests a rich house. It does not identify the owner.",
+        "sources": [
+          "Ben-Ami & Tchekhanovets 2011, BASOR 364, pp. 61–67, Fig. 2"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view"
+      },
+      {
+        "id": "cistern702",
+        "label": "Water cistern (L702)",
+        "x": 603,
+        "y": 1388,
+        "path": "M544 1286 L701 1331 L669 1490 L504 1451Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "27"
+        ],
+        "description": "A plastered cistern, 2.8 × 2.6 m, built against the north wall.",
+        "limit": "The entry as Puech reads it speaks of a queen’s tomb or dwelling, not of this cistern.",
+        "sources": [
+          "Ben-Ami & Tchekhanovets 2011, BASOR 364, pp. 61–67, Fig. 2"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view"
+      },
+      {
+        "id": "miqveh704",
+        "label": "Ritual bath (L704)",
+        "x": 254,
+        "y": 1333,
+        "path": "M221 1284 L305 1286 L289 1385 L209 1376Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "27"
+        ],
+        "description": "A stepped ritual bath west of the cistern.",
+        "limit": "Not mentioned in the entry.",
+        "sources": [
+          "Ben-Ami & Tchekhanovets 2011, BASOR 364, pp. 61–67, Fig. 2"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view"
+      },
+      {
+        "id": "miqveh719",
+        "label": "Ritual bath (L719)",
+        "x": 476,
+        "y": 1130,
+        "path": "M435 1062 L539 1083 L513 1200 L412 1176Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "27"
+        ],
+        "description": "A second ritual bath, which shares a wall with the first.",
+        "limit": "Only its eastern part was excavated.",
+        "sources": [
+          "Ben-Ami & Tchekhanovets 2011, BASOR 364, pp. 61–67, Fig. 2"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view"
+      },
+      {
+        "id": "bath714",
+        "label": "Bath (L714)",
+        "x": 593,
+        "y": 1142,
+        "path": "M578 1057 L623 1057 L611 1228 L563 1228Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "27"
+        ],
+        "description": "A plastered tub of about 2.7 × 0.8 m.",
+        "limit": "Not mentioned in the entry.",
+        "sources": [
+          "Ben-Ami & Tchekhanovets 2011, BASOR 364, pp. 61–67, Fig. 2"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view"
+      },
+      {
+        "id": "miqveh2042",
+        "label": "Northern ritual bath (L2042)",
+        "x": 863,
+        "y": 454,
+        "path": "M796 371 L931 380 L931 534 L796 527Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "27"
+        ],
+        "description": "A third ritual bath, with five of its stairs preserved.",
+        "limit": "Its pool runs on beyond the edge of the excavation.",
+        "sources": [
+          "Ben-Ami & Tchekhanovets 2011, BASOR 364, pp. 61–67, Fig. 2"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view"
+      },
+      {
+        "id": "cistern1689",
+        "label": "Northern cistern (L1689)",
+        "x": 863,
+        "y": 650,
+        "path": "M767 562 L969 579 L947 745 L701 723 L706 666 L762 671Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "27"
+        ],
+        "description": "A cistern beside the northern bath, joined to it by a stone channel.",
+        "limit": "It was rebuilt in the Late Roman period, so not all of it is of the scroll’s time.",
+        "sources": [
+          "Ben-Ami & Tchekhanovets 2011, BASOR 364, pp. 61–67, Fig. 2"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1PW-IiWANy-BQGz_eE84GPou0BsOML6v4/view"
+      }
+    ]
+  },
+  {
+    "id": "gethsemane-grotto",
+    "placeIds": [
+      "jer_gethsemane"
+    ],
+    "label": "Gethsemane · grotto",
+    "width": 1400,
+    "height": 1210,
+    "source": "Redrawn from V. C. Corbo, Ricerche archeologiche al Monte degli Olivi (1965), pl. I, as reproduced by E. Alliata, Topografia cristiana della Palestina I, Fig. 60",
+    "sourceUrl": "https://drive.google.com/file/d/1QqpxvxEBEmw1OrxYVtylcilQY6KybTJZ/view",
+    "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+    "limit": "No geographic registration. Outlines are read off the reproduced figure and are approximate. The original report was not available. Most of the graves are Byzantine or Crusader and are left out. No tomb of the scroll’s period is identified in the grotto.",
+    "north": {
+      "x": 1282,
+      "y": 760,
+      "dx": 0,
+      "dy": -90
+    },
+    "scale": {
+      "x": 60,
+      "y": 1120,
+      "length": 272,
+      "label": "4 m"
+    },
+    "shapes": [
+      {
+        "d": "M265 122 L370 122 L448 145 L540 132 L655 117 L728 140 L728 95 L775 95 L778 150 L885 172 L900 125 L1045 130 L1060 175 L1095 200 L1335 195 L1370 450 L1180 495 L1180 515 L1105 620 L1045 825 L900 880 L785 910 L755 970 L635 900 L630 842 L540 840 L415 805 L230 705 L205 560 L212 485 L155 430 L140 320 L162 265 L135 230 L50 207Z",
+        "kind": "rock"
+      },
+      {
+        "d": "M945 875 L1020 855 L1130 860 L1155 920 L1150 1010 L1120 1040 L985 1040 L950 970Z",
+        "kind": "rock"
+      },
+      {
+        "d": "M313 432 a63 63 0 1 0 126 0 a63 63 0 1 0 -126 0",
+        "kind": "wall"
+      },
+      {
+        "d": "M845 629 a48 48 0 1 0 96 0 a48 48 0 1 0 -96 0",
+        "kind": "wall"
+      },
+      {
+        "d": "M540 615 L655 615 L655 685 L535 675Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M700 320 L735 302 L765 320 L750 410 L728 435 L705 405 L680 340Z",
+        "kind": "wall"
+      },
+      {
+        "d": "M262 280 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0",
+        "kind": "basin"
+      },
+      {
+        "d": "M150 20 L145 145 L15 130",
+        "kind": "reconstruction"
+      },
+      {
+        "d": "M195 50 L218 140 L265 138",
+        "kind": "reconstruction"
+      }
+    ],
+    "features": [
+      {
+        "id": "grotto",
+        "label": "Grotto",
+        "x": 720,
+        "y": 250,
+        "kind": "Reported remains",
+        "entryIds": [
+          "54"
+        ],
+        "description": "A natural cave, enlarged by cutting, about 18 × 14 m.",
+        "limit": "The cave became a church in late antiquity. Its use in the scroll’s period is not shown on the plan.",
+        "sources": [
+          "Corbo 1965, pl. I, via Alliata Fig. 60 (PDF page 40)"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1QqpxvxEBEmw1OrxYVtylcilQY6KybTJZ/view"
+      },
+      {
+        "id": "entrance",
+        "label": "Northern entrance",
+        "x": 340,
+        "y": 145,
+        "kind": "Reported remains",
+        "entryIds": [
+          "54"
+        ],
+        "description": "The way in from the north-west.",
+        "limit": "The entrance was altered more than once.",
+        "sources": [
+          "Corbo 1965, pl. I, via Alliata Fig. 60 (PDF page 40)"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1QqpxvxEBEmw1OrxYVtylcilQY6KybTJZ/view"
+      },
+      {
+        "id": "recess",
+        "label": "Eastern recess",
+        "x": 1230,
+        "y": 330,
+        "kind": "Reported remains",
+        "entryIds": [
+          "54"
+        ],
+        "description": "A squared recess on the east side.",
+        "limit": "Its purpose is not settled by the plan.",
+        "sources": [
+          "Corbo 1965, pl. I, via Alliata Fig. 60 (PDF page 40)"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1QqpxvxEBEmw1OrxYVtylcilQY6KybTJZ/view"
+      },
+      {
+        "id": "mouth",
+        "label": "Cistern mouth M",
+        "x": 282,
+        "y": 280,
+        "kind": "Reported remains",
+        "entryIds": [
+          "54"
+        ],
+        "description": "The mouth of a cistern that was later used as a tomb.",
+        "limit": "The later tomb is Byzantine. It is not a tomb of people from Jericho.",
+        "sources": [
+          "Corbo 1965, pl. I, via Alliata Fig. 60 (PDF page 40)"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1QqpxvxEBEmw1OrxYVtylcilQY6KybTJZ/view"
+      },
+      {
+        "id": "pillars",
+        "label": "Pillars",
+        "x": 376,
+        "y": 432,
+        "kind": "Reported remains",
+        "entryIds": [
+          "54"
+        ],
+        "description": "Four main pillars hold up the roof.",
+        "limit": "The plan alone does not date them.",
+        "sources": [
+          "Corbo 1965, pl. I, via Alliata Fig. 60 (PDF page 40)"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1QqpxvxEBEmw1OrxYVtylcilQY6KybTJZ/view"
+      },
+      {
+        "id": "south-chamber",
+        "label": "Southern chamber",
+        "x": 1050,
+        "y": 950,
+        "path": "M945 875 L1020 855 L1130 860 L1155 920 L1150 1010 L1120 1040 L985 1040 L950 970Z",
+        "kind": "Reported remains",
+        "entryIds": [
+          "54"
+        ],
+        "description": "A separate chamber cut south of the grotto, reached by a narrow opening.",
+        "limit": "Its date is not given on the plan.",
+        "sources": [
+          "Corbo 1965, pl. I, via Alliata Fig. 60 (PDF page 40)"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1QqpxvxEBEmw1OrxYVtylcilQY6KybTJZ/view"
+      }
+    ]
+  },
+  {
+    "id": "kidron-reservoir-116",
+    "placeIds": [
+      "mar_saba"
+    ],
+    "label": "Kidron gorge · rock-cut reservoir",
+    "width": 900,
+    "height": 640,
+    "source": "Redrawn from J. Patrich, Map of Deir Mar Saba (109/7), Archaeological Survey of Israel, site 116, Fig. 116, p. 195",
+    "sourceUrl": "https://drive.google.com/file/d/1Fi9YtdH3-x9nndAniPW6uGvOxOANo2wz/view",
+    "credit": "Original project drawing of selected structures. Simplified outlines; omitted walls are not absent remains.",
+    "limit": "No geographic registration. Outlines are read off the published figure and are approximate. This is one surveyed water installation in the Kidron district, not the mouth of the gorge. Its position is left out on purpose, and the survey gives it no date.",
+    "north": {
+      "x": 110,
+      "y": 500,
+      "dx": -61,
+      "dy": 34
+    },
+    "scale": {
+      "x": 200,
+      "y": 600,
+      "length": 416,
+      "label": "5 m"
+    },
+    "shapes": [
+      {
+        "d": "M523 25 L560 43 L645 40 L700 52 L775 70 L800 130 L812 210 L800 257 L742 265 L742 315 L770 340 L870 350 L885 365 L875 480 L845 500 L800 550 L705 540 L680 553 L570 485 L470 415 L470 257 L440 257 L440 268 L330 268 L240 290 L130 332 L130 215 L185 208 L220 175 L330 167 L460 175 L500 197Z",
+        "kind": "basin"
+      },
+      {
+        "d": "M250 150 L275 122 L255 85 L270 75 L350 100 L330 165 L220 175Z",
+        "kind": "basin"
+      }
+    ],
+    "features": [
+      {
+        "id": "chamber",
+        "label": "Reservoir",
+        "x": 640,
+        "y": 150,
+        "kind": "Reported remains",
+        "entryIds": [
+          "35"
+        ],
+        "description": "A chamber of about 6 × 5 m and 1.75 m high, cut in the chalk.",
+        "limit": "Entry 35 names a cairn or marker at the mouth of the Kidron. This chamber is neither.",
+        "sources": [
+          "Patrich, Map of Deir Mar Saba (109/7), site 116, pp. 194–196"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1Fi9YtdH3-x9nndAniPW6uGvOxOANo2wz/view"
+      },
+      {
+        "id": "pier",
+        "label": "Rock pier",
+        "x": 800,
+        "y": 300,
+        "kind": "Reported remains",
+        "entryIds": [
+          "35"
+        ],
+        "description": "A pier of rock was left standing and divides the inside.",
+        "limit": "It is part of the rock cutting, not a marker.",
+        "sources": [
+          "Patrich, Map of Deir Mar Saba (109/7), site 116, pp. 194–196"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1Fi9YtdH3-x9nndAniPW6uGvOxOANo2wz/view"
+      },
+      {
+        "id": "conduit",
+        "label": "Rock-cut conduit",
+        "x": 330,
+        "y": 220,
+        "kind": "Reported remains",
+        "entryIds": [
+          "35"
+        ],
+        "description": "A conduit 4.5 m long leads flood water to the opening.",
+        "limit": "It shows how the reservoir was filled. It is not dated.",
+        "sources": [
+          "Patrich, Map of Deir Mar Saba (109/7), site 116, pp. 194–196"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1Fi9YtdH3-x9nndAniPW6uGvOxOANo2wz/view"
+      },
+      {
+        "id": "recess",
+        "label": "Settling recess",
+        "x": 300,
+        "y": 125,
+        "kind": "Reported remains",
+        "entryIds": [
+          "35"
+        ],
+        "description": "A recess at the side of the conduit where silt could settle.",
+        "limit": "Its function follows from its position.",
+        "sources": [
+          "Patrich, Map of Deir Mar Saba (109/7), site 116, pp. 194–196"
+        ],
+        "sourceUrl": "https://drive.google.com/file/d/1Fi9YtdH3-x9nndAniPW6uGvOxOANo2wz/view"
+      }
+    ]
   }
 ]
