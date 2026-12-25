@@ -163,7 +163,7 @@ uniform float down,turn,roll,pitch,slots,worn,plain,bias;
 vec2 spin(vec2 p,vec2 a){return vec2(a.x*p.x-a.y*p.y,a.y*p.x+a.x*p.y);}
 vec2 back(vec2 p,vec2 a){return vec2(a.x*p.x+a.y*p.y,-a.y*p.x+a.x*p.y);}
 
-// How far the words being read have gone from dots to whole letters here.
+// How far the words being read have gone to letters with an edge between them.
 float melt=0.;
 // Strips live in a ring.
 vec2 ring(vec2 p){return vec2(p.x/span.x,fract(p.y/pitch/slots));}
@@ -311,7 +311,7 @@ void main(){
   }
   // Lost letters are dotted on, not cut: dark on the copper, pale over a hole.
   float bare=onRoll>.5?0.:1.-smoothstep(.1,.5,c.g);
-  // Halfway to whole letters both are there at half strength, so that the
+  // Halfway to parted letters both are there at half strength, so that the
   // light never dips between them.
   vec4 before=cut(p),after=before,deepest=c,whole=c;
   if(melt>0.){
@@ -454,11 +454,8 @@ export function copperSheet(canvas,{preserve=false}={}){
     pen.fillStyle='#0f0';gaps(pen,layout,from-MARGIN,from+layout.band+MARGIN);
     pen.globalCompositeOperation='lighter';
     pen.strokeStyle='#00f';
-    let next=0;
-    for(const [start,end] of [...spans,[Infinity,0]]){ghosts(pen,layout,from-MARGIN,from+layout.band+MARGIN,next,start-1);next=end+1;}
-    // A lost letter may stand over a hole, so only the cut gives way around it.
-    for(const span of spans)parted(pen,layout,...span,()=>{pen.globalCompositeOperation='multiply';pen.strokeStyle='#0ff';},
-      ()=>{pen.globalCompositeOperation='lighter';pen.strokeStyle='#f00';},layout.filled);
+    // Lost letters stay dots while they are read: nothing of them is cut here.
+    ghosts(pen,layout,from-MARGIN,from+layout.band+MARGIN);
     bind(3,raw);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,strip);
     gl.useProgram(cut.p);gl.uniform1i(cut.at('source'),3);
@@ -496,7 +493,7 @@ export function copperSheet(canvas,{preserve=false}={}){
     return true;
   }
   // Which letters are lit: red follows their strokes, green is the calm around
-  // them. Blue is how far their lost letters have gone from dots to strokes.
+  // them. Blue is how far the words being read show an edge between touching letters.
   function shine(down,spans,filled){
     const key=spans.length||filled.length?JSON.stringify([down,spans,filled]):'none';
     if(key===was)return;
