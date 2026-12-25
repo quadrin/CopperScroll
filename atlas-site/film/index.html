@@ -163,7 +163,7 @@ cite{font-style:normal;color:var(--cream)}
   <p>Which letters stand where on the lines we set: transcription by Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, <a href="https://github.com/ETCBC/dss">ETCBC DSS 2.0.1</a>, converted by Jarod Jacobs, Martijn Naaijer and Dirk Roorda, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, as in the Atlas.</p>
   <p>Elevation: <a href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1">GEM-15 v1.1</a>. This dataset is produced by Google. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; ledges and gullies added by us. Rock scans: <a href="https://polyhaven.com">Poly&nbsp;Haven</a>, CC0.</p>
   <p>Elevation of the copper landscape: <a href="https://mapterhorn.com/attribution/">Mapterhorn</a>, from Copernicus GLO-30 (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved) and a 10-metre model of Israel (ASTER GDEM, courtesy METI and NASA, processed by 4cast LTD); heights doubled, details added by us.</p>
-  <p>Music: Gustav Holst, <cite>The Planets</cite>, “Neptune”, slightly shortened. The composer conducts the London Symphony Orchestra, recorded on 6 November 1923 for Columbia; <a href="https://archive.org/details/1923-the-planets-holst-acoustic-vresion-with-marching-song-holst-conducting-uk-c">transfer at the Internet Archive</a>, cut, cleaned and brightened by us. Sounds: Joseph Sardin, <a href="https://bigsoundbank.com/">BigSoundBank</a>, CC0; cut, slowed and softened by us.</p>
+  <p>Music: Gustav Holst, <cite>The Planets</cite>, “Neptune”. Our own performance by computer for this film, shortened, from the <a href="https://archive.org/details/Holst_ThePlanets">score of 1921</a>; the women’s chorus is sampled voices. Instruments: <a href="https://github.com/peastman/sso">Sonatina Symphonic Orchestra</a> by Mattias Westlund, CC Sampling Plus 1.0, and MuseScore General by S. Christian Collins and others. Sounds: Joseph Sardin, <a href="https://bigsoundbank.com/">BigSoundBank</a>, CC0; cut, slowed and softened by us.</p>
   <p>Sources for the find: R. de Vaux, <cite>Discoveries in the Judaean Desert of Jordan</cite> III (1962), pp.&nbsp;7 and 201. For the cutting: H.&nbsp;Wright Baker, <cite>Bulletin of the John Rylands Library</cite> 39 (1956), pp.&nbsp;45–56.</p>
   <p>Hebrew and reading of Entry 25: É.&nbsp;Puech, <cite>The Copper Scroll Revisited</cite> (2015), pp.&nbsp;59–60 and 130–131, alongside the project’s own. The English is the project’s.</p>
   <p>Cave IV/17: O.&nbsp;Sion, <a href="https://publications.iaa.org.il/atiqot/vol41/iss1/6/"><cite>ʿAtiqot</cite> 41 (2002)</a>, Plan&nbsp;5, p.&nbsp;63. Cave IV/11: N.&nbsp;Feig, <a href="https://publications.iaa.org.il/atiqot/vol41/iss1/7/">the same volume</a>, Plan&nbsp;1, p.&nbsp;85. Both <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; redrawn and built up by us. Twin Cave: P.&nbsp;Bar-Adon, <cite>ʿAtiqot</cite>, Hebrew Series 9 (1989), pp.&nbsp;15–17.</p>
@@ -501,8 +501,7 @@ if (still) {
   const LOOP = {wind: [.25, 14.25], cave: [.25, 14.25], drips: [.25, 14.25], bowllow: [.25, 11.25], bowl: [.25, 6.75]};
   // Single sounds: at which number, which one, how loud, how far to the left or right.
   const CUES = [[12, 'steps', .8, -.2], [66, 'rocks', .7, .3], [112, 'drip', .7, .4], [150, 'touch', .5, -.1], [176, 'touch', .6, 0], [280, 'gonglow', .35, 0], ...[0, 1, 2, 3, 4, 5, 6, 7, 5, 6, 7, 7].map((n, i) => [292 + i * 8, 'note' + n, .15, (i % 2 ? .6 : -.6) * (1 - i / 14)]), [434, 'gong', .35, 0], [600, 'drip', .7, -.3], [690, 'touch', .5, .2], [966, 'rocks', .6, .3], [1100, 'touch', .5, 0], [1414, 'steps', .7, -.2], [1668, 'gong', .3, 0]];
-  // The music is one piece that runs through at its own pace, whatever the viewer does; only its loudness follows the film, slowly: at which number, how loud.
-  const SWELL = [[0, .75], [30, .9], [92, .9], [112, .6], [150, .95], [178, .8], [250, .65], [274, .5], [300, .6], [434, 1], [463, .9], [505, .65], [576, .65], [712, .95], [750, 1], [764, .7], [806, .65], [920, .8], [1084, .6], [1120, .6], [1229, .9], [1270, .65], [1396, .95], [1412, .7], [1600, .95], [1666, 1]];
+  // The music is one piece, performed to the length and the scenes of this film: its tempo and loudness are in the recording.
   const clips = {}, beds = {}; let air, effects, music, master, tune, begun = false, until = 0, sounding = false, resting = 0, on = true, heard = 0, loud = 0;
   const wanted = () => { try { return localStorage.getItem(CHOICE) !== 'off'; } catch { return true; } };
   function fetchClip(name) {
@@ -532,13 +531,13 @@ if (still) {
     heard = now; for (const n of new Set(['neptune', ...Object.keys(LOOP), ...CUES.map(c => c[1])])) fetchClip(n);
   }
   function setSound(yes) { on = yes; speaker.setAttribute('aria-pressed', on); if (on && playing) tuneIn(); linger(0); wake(); }
-  const due = () => Math.min((at[Math.floor(now)] - at[0]) / RATE, clips.neptune.sound.duration - 20);      // where the music is when the two end together
+  const due = () => Math.min((at[Math.floor(now)] - at[0]) / RATE, clips.neptune.sound.duration - 20);      // where the music is when it keeps to the picture
   function score(t) {
     if (!clips.neptune || !clips.neptune.sound) return;
     if (!tune) {      // it begins where the film is, so that the two end together; after that it begins again from its start
       const from = begun ? 0 : due(); begun = true; const mine = tune = {...start('neptune', 0, music, null, from), zero: t - from, v: 0}; mine.source.onended = () => { if (tune === mine) { tune = null; wake(); } };
     }
-    const v = along(SWELL, now); if (Math.abs(tune.v - v) > .01) { tune.v = v; tune.level.gain.setTargetAtTime(v, t, 1.5); }
+    if (!tune.v) { tune.v = 1; tune.level.gain.setTargetAtTime(1, t, .3); }
   }
   function cue() {      // at Play: the music goes on from its note, unless the visitor has moved the film well away from it
     if (tune && Math.abs(air.currentTime - tune.zero - due()) < 20) return; begun = false;
