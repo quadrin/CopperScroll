@@ -12,7 +12,7 @@ try{
  await page.locator('.story-opening-copy .story-line').first().waitFor({state:'attached'});
  const count=Number(await page.locator('.entry-investigation').getAttribute('data-cue-count'));
  const privateBuild=await page.locator('.investigation-radiographs img').count()===3;
- assert.equal(count,36);const opening=await page.locator('.story-opening-copy .story-line').allTextContents();assert.equal(opening.length,8);assert.match(opening[0],/^In 1952.*Judean Desert/);assert.match(opening[6],/1955–56.*23 strips/);const inventory=await page.locator('.story-sequence-inventory .story-line').allTextContents();assert.deepEqual(inventory,['What did they say?','They described hidden valuables—and gave instructions for finding them.','Editors divide the writing into more than sixty entries.']);
+ assert.equal(count,36);const opening=await page.locator('.story-opening-copy .story-line').allTextContents();assert.equal(opening.length,8);assert.match(opening[0],/^In 1952.*Judean Desert/);assert.match(opening[6],/1955–56.*23 strips/);const inventory=await page.locator('.story-sequence-inventory .story-line').allTextContents();assert.deepEqual(inventory,['What did they say?','They described hidden valuables—and gave instructions for finding them.','Scholars divide the writing into more than sixty entries.']);
  async function seek(index,settle=true){
   await page.locator('.entry-investigation').evaluate((el,index)=>{const r=el.getBoundingClientRect(),h=el.firstElementChild.offsetHeight,n=Number(el.dataset.cueCount);scrollTo(0,scrollY+r.top+(index+.35)/n*(r.height-h))},index);
   await page.waitForFunction(index=>Number(document.querySelector('.entry-investigation').dataset.index)===index,index);
