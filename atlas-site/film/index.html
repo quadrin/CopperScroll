@@ -431,7 +431,7 @@ if (still) {
   const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
   const top = () => film.getBoundingClientRect().top + scrollY;
   addEventListener('scroll', () => {
-    if (playing && Math.abs(scrollY - top() - pos) > 4) set_(false);      // anything else that moves the page stops Play
+    if (Math.abs(scrollY - top() - pos) > 4) { if (on) linger(REST); if (playing) set_(false); }      // anything else that moves the page stops Play
     const g = frameAt(clamp(scrollY - top(), 0, LONG)); if (g !== want) { want = g; moved = performance.now(); awake = true; leave(); } feed(); fetchReel(); wake();
   }, {passive: true});
   addEventListener('online', () => { for (const k in tries) if (!blobs.has(+k)) { delete tries[k]; asked.delete(+k); } feed(); fetchReel(); wake(); });
@@ -458,7 +458,7 @@ if (still) {
     [1410, 1620, 'hill', [[1410, .4], [1448, .6], [1524, .8], [1600, 1], [1619, 0]]],
     [1622, 1717, 'end', [[1622, .8], [1666, 1]]],
   ];
-  const clips = {}, beds = {}; let air, effects, music, tune, turned = 0, on = false, heard = 0, loud = 0;
+  const clips = {}, beds = {}; let air, effects, music, master, tune, turned = 0, until = 0, sounding = false, resting = 0, on = false, heard = 0, loud = 0;
   const wanted = () => { try { return localStorage.getItem(CHOICE) !== 'off'; } catch { return true; } };
   function fetchClip(name) {
     if (clips[name]) return; const c = clips[name] = {};
@@ -468,16 +468,26 @@ if (still) {
     const source = air.createBufferSource(), level = air.createGain(); source.buffer = clips[name].sound; level.gain.value = gain; source.connect(level).connect(to);
     if (loop) { source.loop = true; [source.loopStart, source.loopEnd] = loop; } source.start(0, loop ? loop[0] : from); return {source, level};
   }
+  // Sound belongs to a moving film. Pause stops it at once, and it goes on from the same note. For a visitor who scrolls, it fades when the picture has stood still for a while.
+  const REST = 8000;
+  function breathe() {
+    if (!air) return; const left = until - performance.now(), yes = on && !document.hidden && (playing || left > 0); clearTimeout(resting);
+    if (yes && !playing) resting = setTimeout(breathe, left + 20);
+    if (yes === sounding) { if (!yes) resting = setTimeout(() => air.suspend(), 1000); return; }
+    sounding = yes; if (yes) { air.resume(); wake(); } else resting = setTimeout(() => air.suspend(), 1000);
+    master.gain.setTargetAtTime(yes ? 1 : 0, air.currentTime, playing || until ? .3 : .12);
+  }
+  function linger(time) { until = time ? performance.now() + time : 0; breathe(); }
   function setSound(yes) {
     if (yes === on) return;
     if (yes && !air) {
       try { air = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
-      const limit = air.createDynamicsCompressor(); limit.threshold.value = -10; limit.ratio.value = 6; limit.connect(air.destination);
+      const limit = air.createDynamicsCompressor(); limit.threshold.value = -10; limit.ratio.value = 6; master = air.createGain(); master.gain.value = 0; limit.connect(master).connect(air.destination);
       [effects, music] = [0, 1].map(() => { const g = air.createGain(); g.gain.value = 0; g.connect(limit); return g; });
     }
     on = yes; speaker.setAttribute('aria-pressed', on);
-    if (on) { heard = now; if (!document.hidden) air.resume(); for (const n of new Set([...SCORE.map(m => m[2]), ...Object.keys(LOOP), ...CUES.map(c => c[1])])) fetchClip(n); }
-    effects.gain.setTargetAtTime(on ? FX : 0, air.currentTime, .15); wake();
+    if (on) { heard = now; for (const n of new Set([...SCORE.map(m => m[2]), ...Object.keys(LOOP), ...CUES.map(c => c[1])])) fetchClip(n); }
+    effects.gain.setTargetAtTime(on ? FX : 0, air.currentTime, .15); linger(on ? REST : 0); wake();
   }
   // The passage of the present scene. It runs at its own pace. When the viewer is well ahead of it, or it is over, it is taken up again at the place that belongs to the picture.
   function score(t) {
@@ -509,21 +519,22 @@ if (still) {
     if (key && key.getAttribute('aria-pressed') !== String(yes)) key.click(); else try { localStorage.setItem(CHOICE, yes ? 'on' : 'off'); } catch {}
   });
   addEventListener('storage', e => { if (e.key === CHOICE && air) setSound(e.newValue !== 'off'); });
-  document.addEventListener('visibilitychange', () => { if (air) document.hidden ? air.suspend() : on && air.resume(); });
+  document.addEventListener('visibilitychange', breathe);
 
   // ---- playing --------------------------------------------------------------
   const ready = () => { if (reel.on) { const {s, j} = spot(now); return has(s, Math.min(j + (dry > 1 ? 160 : 70), s.n - 1)); } const e = Math.min(N - 1, now + (dry > 1 ? 46 : 26)); return set.pics.every(i => i < now - 4 || i > e || blobs.has(i) || tries[i] > 3); };
-  function set_(on) { playing = on; play.dataset.on = on; play.setAttribute('aria-label', on ? 'Pause the film' : 'Play the film'); if (!on) play.dataset.wait = false; wake(); }
-  function run(dt) { const ok = ready(); dry = ok ? 1 : dry && 2; play.dataset.wait = !ok; if (!ok) return; pos += RATE * dt / 1000; if (pos >= LONG) { pos = LONG; set_(false); } scrollTo(0, top() + pos); want = frameAt(pos); }
-  play.addEventListener('click', () => { if (playing) return set_(false); if (wanted()) setSound(true); pos = clamp(scrollY - top(), 0, LONG); if (frameAt(pos) >= N - 1) { pos = 0; now = want = 0; scrollTo(0, top()); } awake = true; dry = 0; set_(true); feed(); fetchReel(); });
-  const stop = () => { if (playing) set_(false); };
+  function set_(on) { playing = on; play.dataset.on = on; play.setAttribute('aria-label', on ? 'Pause the film' : 'Play the film'); if (!on) play.dataset.wait = false; breathe(); wake(); }
+  function run(dt) { const ok = ready(); dry = ok ? 1 : dry && 2; play.dataset.wait = !ok; if (!ok) return; pos += RATE * dt / 1000; if (pos >= LONG) { pos = LONG; linger(REST); set_(false); }      // the last chord may end
+     scrollTo(0, top() + pos); want = frameAt(pos); }
+  play.addEventListener('click', () => { if (playing) { until = 0; return set_(false); } if (wanted()) setSound(true); pos = clamp(scrollY - top(), 0, LONG); if (frameAt(pos) >= N - 1) { pos = 0; now = want = 0; scrollTo(0, top()); } awake = true; dry = 0; set_(true); feed(); fetchReel(); });
+  const stop = () => { if (playing) { if (on) linger(REST); set_(false); } };
   addEventListener('wheel', stop, {passive: true}); addEventListener('touchmove', e => { if (!play.contains(e.target)) stop(); }, {passive: true});
   addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key) || (e.key === ' ' && e.target !== play)) stop(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 
   view.addEventListener('contextrestored', () => { shown = ''; wake(); });
   const sizer = new ResizeObserver(size); sizer.observe(view); want = now = frameAt(clamp(scrollY - top(), 0, LONG)); size(); text(); wake();
-  window.__film = {go: g => scrollTo(0, top() + end(Math.round(g))), state: () => ({now, want, blobs: blobs.size, bits: bits.size, reel: reel.on, goal: reel.goal, cache: reel.cache.size, sent: reel.sent.size, faults: reel.faults, exact: reel.cache.has(reel.goal), rest, sound: {on, loud, music: tune && [tune.m[2], +(air.currentTime - tune.zero).toFixed(1), +tune.v.toFixed(2)], beds: Object.fromEntries(Object.entries(beds).map(([n, b]) => [n, b.v])), state: air && air.state}, sharp: sharp.className ? sharp.dataset.key : '', parts: reel.files.map(p => p.state + ':' + Math.round(p.got / 1e4) / 100), set: set.key, LONG, playing})};
+  window.__film = {go: g => scrollTo(0, top() + end(Math.round(g))), state: () => ({now, want, blobs: blobs.size, bits: bits.size, reel: reel.on, goal: reel.goal, cache: reel.cache.size, sent: reel.sent.size, faults: reel.faults, exact: reel.cache.has(reel.goal), rest, sound: {on, loud, music: tune && [tune.m[2], +(air.currentTime - tune.zero).toFixed(1), +tune.v.toFixed(2)], beds: Object.fromEntries(Object.entries(beds).map(([n, b]) => [n, b.v])), state: air && air.state, sounding}, sharp: sharp.className ? sharp.dataset.key : '', parts: reel.files.map(p => p.state + ':' + Math.round(p.got / 1e4) / 100), set: set.key, LONG, playing})};
 }
 }
 </script>
