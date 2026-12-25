@@ -5,7 +5,7 @@ import {AnimatedWords} from './atlas-intro-words';
 const inventory=[
  'What did they say?',
  'They described hidden valuables—and gave instructions for finding them.',
- 'Editors divide the writing into more than sixty entries.',
+ 'Scholars divide the writing into more than sixty entries.',
 ];
 export function StorySequence({chapter}:{chapter:'inventory'}){
  const {ref,value,reduced}=useScrollScene('inventory'),timing=beatTiming(value,inventory.length);
