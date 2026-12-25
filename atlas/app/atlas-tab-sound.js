@@ -1,6 +1,6 @@
 // The tabs in the header sound like paper: a sheet is shuffled when one is chosen,
 // and when the research tools open or close. The logo and Search are silent. The
-// clips are recordings (atlas-tab-sounds.json names the sources).
+// clip is a recording (atlas-tab-sounds.json names the source).
 import {mountCopperSound} from './atlas-copper-sound.js';
 import clips from './atlas-tab-sounds.json';
 
