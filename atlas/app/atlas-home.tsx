@@ -28,6 +28,12 @@ function Opening({hash,failed,children='Opening the atlas…'}:{hash:string;fail
 export default function AtlasHome(){
  // The loading slip is an extra. If it cannot start, the pages still open.
  useEffect(()=>{try{return installPageLoading();}catch{}},[]);
+ // The tabs rustle like paper on every page. The sound outlives the header that was pressed.
+ useEffect(()=>{
+  let gone=false,stop:(()=>void)|undefined;
+  void import('./atlas-tab-sound').then(({mountTabSound})=>{if(!gone)stop=mountTabSound();}).catch(()=>{});
+  return()=>{gone=true;stop?.();};
+ },[]);
  const [hash,setHash]=useState<string|null>(null);
  useEffect(()=>{const restore=()=>setHash(location.hash);restore();window.addEventListener('hashchange',restore);window.addEventListener('popstate',restore);return()=>{window.removeEventListener('hashchange',restore);window.removeEventListener('popstate',restore)};},[]);
  // The workbench bundle carries its own older copy of the map. Leaving the
