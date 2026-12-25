@@ -233,6 +233,9 @@ void main(){
   }
   green=max(green,rim*.75*smoothstep(.35,.65,speck+.25*(growth-.5)));
   green*=1.-worn;brown*=1.-.86*worn;
+  // A chosen word is seen as if its cuts were rubbed clean: bare, bright copper.
+  float clean=onRoll>.5?0.:texture2D(light,uv).r*smoothstep(.10,.75,c.g);
+  green*=1.-.95*clean;brown*=1.-.80*clean;
 
   vec3 eye=normalize(vec3((.5-uv)*vec2(.55,.34),1.));
   vec3 toLamp=vec3(lamp-at,150.);
@@ -243,10 +246,10 @@ void main(){
   // The near wall of a cut shades its floor.
   float shade=1.-.72*c.g*(1.-cut(q+normalize(L.xy+1e-4)*2.6).g);
   float open=(1.-.5*c.g)*(1.-.42*smoothstep(.45,.95,deep));
-  // The lamp gives way a little around a chosen word, so its letters are the
-  // light. The halo has no edge: it thins out with distance from the strokes.
+  // The lamp gives way a little around a chosen word, to a second one held low
+  // over it. The halo has no edge: it thins out with distance from the strokes.
   float halo=onRoll>.5?0.:1.-exp(-2.4*texture2D(light,uv).g);
-  float calm=1.-.72*halo;
+  float calm=1.-.80*halo;
 
   float nl=max(0.,dot(n,L)),nv=max(.08,dot(n,eye));
   vec3 h=normalize(L+eye);
@@ -265,12 +268,15 @@ void main(){
   float pool=calm*(1.-plain)*.0796/(w*w)*max(0.,dot(n,high))/(1.+dot(off,off)/130000.);
   metal+=f0*vec3(1.,.80,.56)*(pool*1.3+plain*nl*.2)*shade;
   if(halo>0.){
-    // Their light falls on the copper too, and dents that face them catch it.
-    vec2 far_=vec2(14.)/view;
-    vec2 toward=vec2(texture2D(light,uv+vec2(far_.x,0.)).g-texture2D(light,uv-vec2(far_.x,0.)).g,
-      texture2D(light,uv+vec2(0.,far_.y)).g-texture2D(light,uv-vec2(0.,far_.y)).g);
-    float caught=max(0.,dot(n,normalize(vec3(toward*3.2,.62))));
-    metal+=f0*vec3(1.,.50,.15)*halo*halo*caught*caught*.42;
+    // The second lamp rakes the sheet from the upper left. One wall of each cut
+    // catches it, the other stays in shadow, and the floor keeps its dents.
+    vec3 low=normalize(vec3(-.52,-.66,.62)),mid=normalize(low+eye);
+    float face=max(0.,dot(n,low)),peak=max(0.,dot(n,mid)),wide=mix(.42,.34,clean);
+    float wa=wide*wide,wk=peak*peak*(wa*wa-1.)+1.,glint=wa*wa/(3.1416*wk*wk)*.25/mix(nv*face+.12,1.,.5);
+    float hid=1.-.92*c.g*(1.-cut(q+normalize(low.xy)*2.6).g);
+    // Bounced light warms the shadowed wall, so the cut never goes dead.
+    vec3 bare=mix(f0,vec3(1.,.325,.058),clean);
+    metal+=bare*((glint*face*1.5+face*face*.62)*hid*mix(.08,6.,clean)+.09*clean*(1.-.5*deep))*halo;
   }
   metal*=1.-.34*c.g;
 
@@ -319,14 +325,8 @@ void main(){
   color=mix(color,mix(color*.07,vec3(.26,.21,.16),lost),dots*mix(.92,.75,lost));
   float on=onRoll>.5?0.:texture2D(light,uv).r;
   if(on>0.){
-    // Light standing in the cut: hot at the bottom, amber up its walls, and the
-    // edge left dark so the letters keep their shape on bright metal.
-    vec2 pair=vec2(1.-melt,melt),g=vec2(deepest.g,whole.g),b=vec2(deepest.b,whole.b);
-    float lit=dot(pair,smoothstep(.30,1.,g)),core=dot(pair,smoothstep(.35,1.05,b)*smoothstep(.70,1.,g));
-    // The floor of the cut is uneven, and its own dents shade the glow.
-    vec3 flame=mix(vec3(.62,.115,.010),vec3(2.8,.98,.14),core)*(.50+.95*(1.-deep))*(.55+.50*max(0.,dot(n,normalize(vec3(-.35,-.45,1.)))));
-    color=mix(color,color*.24,on*smoothstep(.02,.45,c.g));
-    color+=on*(flame*lit+vec3(.34,.12,.025)*c.b*(1.-c.g)*.5+vec3(2.,.90,.20)*dots);
+    // The lost letters have no cut to light, so their dots turn pale instead.
+    color+=on*vec3(1.1,.52,.17)*dots;
   }
   color=color*(1.+color*.10)/(1.+color*.62);
   color=pow(color,vec3(1./2.2));
