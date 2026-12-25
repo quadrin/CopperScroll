@@ -114,7 +114,7 @@ cite{font-style:normal;color:var(--cream)}
    <h1>What is the <br>Copper Scroll?</h1>
   </div>
   <noscript><style>.film .stage{position:relative}.home{position:absolute}</style></noscript>
-  <button id="sound" type="button" aria-label="Sound" aria-pressed="false" title="Sound">
+  <button id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Sound">
    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20.500h4.500l6-5v17l-6-5H14z"/><path class="wave" d="M29 20a6 6 0 0 1 0 8M32.500 16.500a11 11 0 0 1 0 15"/><path class="mute" d="M29.500 20.500l7 7m0-7l-7 7"/></svg>
   </button>
   <button id="play" type="button" aria-label="Play the film" data-on="false">
@@ -485,7 +485,7 @@ if (still) {
   const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
   const top = () => film.getBoundingClientRect().top + scrollY;
   addEventListener('scroll', () => {
-    if (Math.abs(scrollY - top() - pos) > 4) { if (on) linger(REST); if (playing) set_(false); }      // anything else that moves the page stops Play
+    if (Math.abs(scrollY - top() - pos) > 4) { if (sounding) linger(FADE); if (playing) set_(false); }      // anything else that moves the page stops Play
     const g = frameAt(clamp(scrollY - top(), 0, LONG)); if (g !== want) { want = g; moved = performance.now(); awake = true; leave(); } feed(); fetchReel(); wake();
   }, {passive: true});
   addEventListener('online', () => { for (const k in tries) if (!blobs.has(+k)) { delete tries[k]; asked.delete(+k); } feed(); fetchReel(); wake(); });
@@ -493,7 +493,8 @@ if (still) {
   let playing = false, pos = 0, dry = 0; const RATE = 250;      // Play: distance on the screen in a second
 
   // ---- sound ----------------------------------------------------------------
-  // Nothing sounds, and nothing is fetched, before the visitor presses Play or the sound key. The choice is the one the whole Atlas keeps.
+  // Sound is on unless the visitor has turned it off, and it is heard only while the film plays: nothing is fetched before Play, and scrolling is silent.
+  // The sound key only says whether Play is heard. The choice is the one the whole Atlas keeps.
   const FX = .106, CHOICE = 'atlas-copper-sound';
   // Beds: from, to, loudness of each loop; and where the loops repeat, in seconds.
   const BEDS = [[0, 96, {wind: 1}], [97, 169, {cave: .9, drips: .7}], [278, 393, {bowllow: .55}], [394, 572, {bowl: .35}], [576, 650, {cave: .9, drips: .7}], [654, 754, {cave: .5}], [758, 802, {wind: .6}], [928, 994, {wind: .5}], [998, 1036, {cave: .4}], [1272, 1330, {bowl: .35}], [1334, 1404, {bowllow: .4}], [1408, 1618, {wind: .8}], [1622, 1716, {bowl: .35}]];
@@ -502,7 +503,7 @@ if (still) {
   const CUES = [[12, 'steps', .8, -.2], [66, 'rocks', .7, .3], [112, 'drip', .7, .4], [150, 'touch', .5, -.1], [176, 'touch', .6, 0], [280, 'gonglow', .35, 0], ...[0, 1, 2, 3, 4, 5, 6, 7, 5, 6, 7, 7].map((n, i) => [292 + i * 8, 'note' + n, .15, (i % 2 ? .6 : -.6) * (1 - i / 14)]), [434, 'gong', .35, 0], [600, 'drip', .7, -.3], [690, 'touch', .5, .2], [966, 'rocks', .6, .3], [1100, 'touch', .5, 0], [1414, 'steps', .7, -.2], [1668, 'gong', .3, 0]];
   // The music is one piece that runs through at its own pace, whatever the viewer does; only its loudness follows the film, slowly: at which number, how loud.
   const SWELL = [[0, .75], [30, .9], [92, .9], [112, .6], [150, .95], [178, .8], [250, .65], [274, .5], [300, .6], [434, 1], [463, .9], [505, .65], [576, .65], [712, .95], [750, 1], [764, .7], [806, .65], [920, .8], [1084, .6], [1120, .6], [1229, .9], [1270, .65], [1396, .95], [1412, .7], [1600, .95], [1666, 1]];
-  const clips = {}, beds = {}; let air, effects, music, master, tune, begun = false, until = 0, sounding = false, resting = 0, on = false, heard = 0, loud = 0;
+  const clips = {}, beds = {}; let air, effects, music, master, tune, begun = false, until = 0, sounding = false, resting = 0, on = true, heard = 0, loud = 0;
   const wanted = () => { try { return localStorage.getItem(CHOICE) !== 'off'; } catch { return true; } };
   function fetchClip(name) {
     if (clips[name]) return; const c = clips[name] = {};
@@ -512,8 +513,8 @@ if (still) {
     const source = air.createBufferSource(), level = air.createGain(); source.buffer = clips[name].sound; level.gain.value = gain; source.connect(level).connect(to);
     if (loop) { source.loop = true; [source.loopStart, source.loopEnd] = loop; } source.start(0, loop ? loop[0] : from); return {source, level};
   }
-  // Sound belongs to a moving film. Pause stops it at once, and it goes on from the same note. For a visitor who scrolls, it fades when the picture has stood still for a long while.
-  const REST = 20000, END = 10000;
+  // Pause stops the sound at once, and Play goes on from the same note. A visitor who takes over by scrolling hears it fade; the last chord may end after the film.
+  const FADE = 300, END = 10000;
   function breathe() {
     if (!air) return; const left = until - performance.now(), yes = on && !document.hidden && (playing || left > 0); clearTimeout(resting);
     if (yes && !playing) resting = setTimeout(breathe, left + 20);
@@ -522,31 +523,33 @@ if (still) {
     master.gain.setTargetAtTime(yes ? 1 : 0, air.currentTime, yes ? .2 : until ? 1 : .12);
   }
   function linger(time) { until = time ? performance.now() + time : 0; breathe(); }
-  function setSound(yes) {
-    if (yes === on) return;
-    if (yes && !air) {
+  function tuneIn() {      // called by a press, or the browser keeps it silent
+    if (!air) {
       try { air = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
       const limit = air.createDynamicsCompressor(); limit.threshold.value = -10; limit.ratio.value = 6; master = air.createGain(); master.gain.value = 0; limit.connect(master).connect(air.destination);
-      [effects, music] = [0, 1].map(() => { const g = air.createGain(); g.gain.value = 0; g.connect(limit); return g; });
+      [effects, music] = [FX, 0].map(v => { const g = air.createGain(); g.gain.value = v; g.connect(limit); return g; });
     }
-    on = yes; speaker.setAttribute('aria-pressed', on);
-    if (on) { heard = now; for (const n of new Set(['neptune', ...Object.keys(LOOP), ...CUES.map(c => c[1])])) fetchClip(n); }
-    effects.gain.setTargetAtTime(on ? FX : 0, air.currentTime, .15); linger(on ? REST : 0); wake();
+    heard = now; for (const n of new Set(['neptune', ...Object.keys(LOOP), ...CUES.map(c => c[1])])) fetchClip(n);
   }
+  function setSound(yes) { on = yes; speaker.setAttribute('aria-pressed', on); if (on && playing) tuneIn(); linger(0); wake(); }
+  const due = () => Math.min((at[Math.floor(now)] - at[0]) / RATE, clips.neptune.sound.duration - 20);      // where the music is when the two end together
   function score(t) {
-    if (!on || !clips.neptune || !clips.neptune.sound) return;
+    if (!clips.neptune || !clips.neptune.sound) return;
     if (!tune) {      // it begins where the film is, so that the two end together; after that it begins again from its start
-      const due = begun ? 0 : Math.min((at[Math.floor(now)] - at[0]) / RATE, clips.neptune.sound.duration - 20); begun = true; const mine = tune = {...start('neptune', 0, music, null, due), zero: t - due, v: 0}; mine.source.onended = () => { if (tune === mine) { tune = null; wake(); } };
+      const from = begun ? 0 : due(); begun = true; const mine = tune = {...start('neptune', 0, music, null, from), zero: t - from, v: 0}; mine.source.onended = () => { if (tune === mine) { tune = null; wake(); } };
     }
     const v = along(SWELL, now); if (Math.abs(tune.v - v) > .01) { tune.v = v; tune.level.gain.setTargetAtTime(v, t, 1.5); }
   }
-  function again() { if (tune) { const old = tune, t = air.currentTime; tune = null; old.level.gain.setTargetAtTime(0, t, .4); old.source.stop(t + 3); } }      // the film starts over, and the music with it
+  function cue() {      // at Play: the music goes on from its note, unless the visitor has moved the film well away from it
+    if (tune && Math.abs(air.currentTime - tune.zero - due()) < 20) return; begun = false;
+    if (tune) { const old = tune, t = air.currentTime; tune = null; old.level.gain.setTargetAtTime(0, t, .1); old.source.stop(t + 1); }
+  }
   function follow() {
     if (!air) return; const t = air.currentTime, left = clamp(1 - (scrollY - top() - LONG) / innerHeight * 1.6, 0, 1);      // all of it fades as the notes come up
     const full = on ? left : 0; if (Math.abs(full - loud) > .002 || (!full && loud)) { loud = full; music.gain.setTargetAtTime(full, t, .25); }
-    score(t);
-    if (on && now > heard && now - heard < 14) for (const [g, name, gain, side] of CUES) if (g > heard && g <= now && clips[name] && clips[name].sound) { const pan = air.createStereoPanner(); pan.pan.value = side; pan.connect(effects); start(name, gain, pan); }      // only forward, and not after a jump
-    heard = now; if (!on) return;
+    if (!sounding) { heard = now; return; } score(t);
+    if (now > heard && now - heard < 14) for (const [g, name, gain, side] of CUES) if (g > heard && g <= now && clips[name] && clips[name].sound) { const pan = air.createStereoPanner(); pan.pan.value = side; pan.connect(effects); start(name, gain, pan); }      // only forward, and not after a jump
+    heard = now;
     for (const name in LOOP) {
       let v = 0; for (const [a, b, mix] of BEDS) if (mix[name]) v = Math.max(v, mix[name] * clamp((now - a) / 8 + .5, 0, 1) * clamp((b - now) / 8 + .5, 0, 1)); v *= left;
       let bed = beds[name]; if (!bed) { if (!v || !clips[name] || !clips[name].sound) continue; bed = beds[name] = {...start(name, 0, effects, LOOP[name]), v: 0}; }
@@ -554,11 +557,12 @@ if (still) {
     }
   }
   speaker.addEventListener('click', () => {
-    const yes = !on; setSound(yes); if (on !== yes) return;
+    const yes = !on; setSound(yes);
     let key; try { key = parent !== self && parent.document.getElementById('paper-sound'); } catch {}      // the switch in the menu of the Atlas
     if (key && key.getAttribute('aria-pressed') !== String(yes)) key.click(); else try { localStorage.setItem(CHOICE, yes ? 'on' : 'off'); } catch {}
   });
-  addEventListener('storage', e => { if (e.key === CHOICE && air) setSound(e.newValue !== 'off'); });
+  addEventListener('storage', e => { if (e.key === CHOICE && on !== wanted()) setSound(wanted()); });
+  if (!wanted()) setSound(false);
   document.addEventListener('visibilitychange', breathe);
 
   // ---- playing --------------------------------------------------------------
@@ -566,8 +570,8 @@ if (still) {
   function set_(on) { playing = on; play.dataset.on = on; play.setAttribute('aria-label', on ? 'Pause the film' : 'Play the film'); if (!on) play.dataset.wait = false; breathe(); wake(); }
   function run(dt) { const ok = ready(); dry = ok ? 1 : dry && 2; play.dataset.wait = !ok; if (!ok) return; pos += RATE * dt / 1000; if (pos >= LONG) { pos = LONG; linger(END); set_(false); }      // the last chord may end
      scrollTo(0, top() + pos); want = frameAt(pos); }
-  play.addEventListener('click', () => { if (playing) { until = 0; return set_(false); } if (wanted()) setSound(true); pos = clamp(scrollY - top(), 0, LONG); if (frameAt(pos) >= N - 1) { pos = 0; now = want = 0; scrollTo(0, top()); again(); } awake = true; dry = 0; set_(true); feed(); fetchReel(); });
-  const stop = () => { if (playing) { if (on) linger(REST); set_(false); } };
+  play.addEventListener('click', () => { if (playing) { until = 0; return set_(false); } pos = clamp(scrollY - top(), 0, LONG); if (frameAt(pos) >= N - 1) { pos = 0; now = want = 0; scrollTo(0, top()); } awake = true; if (on) { tuneIn(); if (air) cue(); } dry = 0; set_(true); feed(); fetchReel(); });
+  const stop = () => { if (playing) { if (on) linger(FADE); set_(false); } };
   addEventListener('wheel', stop, {passive: true}); addEventListener('touchmove', e => { if (!play.contains(e.target)) stop(); }, {passive: true});
   addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key) || (e.key === ' ' && e.target !== play)) stop(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
