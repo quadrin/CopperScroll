@@ -163,7 +163,7 @@ cite{font-style:normal;color:var(--cream)}
   <p>Which letters stand where on the lines we set: transcription by Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, <a href="https://github.com/ETCBC/dss">ETCBC DSS 2.0.1</a>, converted by Jarod Jacobs, Martijn Naaijer and Dirk Roorda, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, as in the Atlas.</p>
   <p>Elevation: <a href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1">GEM-15 v1.1</a>. This dataset is produced by Google. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; ledges and gullies added by us. Rock scans: <a href="https://polyhaven.com">Poly&nbsp;Haven</a>, CC0.</p>
   <p>Elevation of the copper landscape: <a href="https://mapterhorn.com/attribution/">Mapterhorn</a>, from Copernicus GLO-30 (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved) and a 10-metre model of Israel (ASTER GDEM, courtesy METI and NASA, processed by 4cast LTD); heights doubled, details added by us.</p>
-  <p>Music: Gustav Holst, <cite>The Planets</cite>, passages from “Venus”, “Saturn” and “Neptune”. The composer conducts the London Symphony Orchestra, recorded from August to November 1923 for Columbia; <a href="https://archive.org/details/1923-the-planets-holst-acoustic-vresion-with-marching-song-holst-conducting-uk-c">transfer at the Internet Archive</a>, cut, cleaned and brightened by us. Sounds: Joseph Sardin, <a href="https://bigsoundbank.com/">BigSoundBank</a>, CC0; cut, slowed and softened by us.</p>
+  <p>Music: Gustav Holst, <cite>The Planets</cite>, “Neptune”, slightly shortened. The composer conducts the London Symphony Orchestra, recorded on 6 November 1923 for Columbia; <a href="https://archive.org/details/1923-the-planets-holst-acoustic-vresion-with-marching-song-holst-conducting-uk-c">transfer at the Internet Archive</a>, cut, cleaned and brightened by us. Sounds: Joseph Sardin, <a href="https://bigsoundbank.com/">BigSoundBank</a>, CC0; cut, slowed and softened by us.</p>
   <p>Sources for the find: R. de Vaux, <cite>Discoveries in the Judaean Desert of Jordan</cite> III (1962), pp.&nbsp;7 and 201. For the cutting: H.&nbsp;Wright Baker, <cite>Bulletin of the John Rylands Library</cite> 39 (1956), pp.&nbsp;45–56.</p>
   <p>Hebrew and reading of Entry 25: É.&nbsp;Puech, <cite>The Copper Scroll Revisited</cite> (2015), pp.&nbsp;59–60 and 130–131, alongside the project’s own. The English is the project’s.</p>
   <p>Cave IV/17: O.&nbsp;Sion, <a href="https://publications.iaa.org.il/atiqot/vol41/iss1/6/"><cite>ʿAtiqot</cite> 41 (2002)</a>, Plan&nbsp;5, p.&nbsp;63. Cave IV/11: N.&nbsp;Feig, <a href="https://publications.iaa.org.il/atiqot/vol41/iss1/7/">the same volume</a>, Plan&nbsp;1, p.&nbsp;85. Both <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; redrawn and built up by us. Twin Cave: P.&nbsp;Bar-Adon, <cite>ʿAtiqot</cite>, Hebrew Series 9 (1989), pp.&nbsp;15–17.</p>
@@ -445,20 +445,10 @@ if (still) {
   const BEDS = [[0, 96, {wind: 1}], [97, 169, {cave: .9, drips: .7}], [278, 393, {bowllow: .55}], [394, 572, {bowl: .35}], [576, 650, {cave: .9, drips: .7}], [654, 754, {cave: .5}], [758, 802, {wind: .6}], [928, 994, {wind: .5}], [998, 1036, {cave: .4}], [1272, 1330, {bowl: .35}], [1334, 1404, {bowllow: .4}], [1408, 1618, {wind: .8}], [1622, 1716, {bowl: .35}]];
   const LOOP = {wind: [.25, 14.25], cave: [.25, 14.25], drips: [.25, 14.25], bowllow: [.25, 11.25], bowl: [.25, 6.75]};
   // Single sounds: at which number, which one, how loud, how far to the left or right.
-  const CUES = [[12, 'steps', .8, -.2], [66, 'rocks', .7, .3], [112, 'drip', .7, .4], [150, 'touch', .5, -.1], [176, 'touch', .6, 0], [280, 'gonglow', .6, 0], ...[0, 1, 2, 3, 4, 5, 6, 7, 5, 6, 7, 7].map((n, i) => [292 + i * 8, 'note' + n, .38, (i % 2 ? .6 : -.6) * (1 - i / 14)]), [434, 'gong', .6, 0], [600, 'drip', .7, -.3], [690, 'touch', .5, .2], [966, 'rocks', .6, .3], [1100, 'touch', .5, 0], [1414, 'steps', .7, -.2], [1668, 'gong', .5, 0]];
-  // The music: from, to, the passage, and how loud it is at which number. Each passage is cut so that it rises and falls with the pictures when the film plays at its own pace; between the passages there is silence.
-  const SCORE = [
-    [0, 272, 'desert', [[0, .5], [20, 1], [88, .85], [97, .25], [118, .3], [150, 1], [170, 1], [178, .6], [246, .5], [268, 0]]],
-    [283, 506, 'cutting', [[283, .35], [364, .6], [420, .85], [434, 1], [463, 1], [490, .5], [505, 0]]],
-    [577, 755, 'entry', [[577, .6], [624, .8], [690, .9], [712, 1], [748, 1], [754, 0]]],
-    [764, 1085, 'search', [[764, .7], [800, .8], [806, .4], [830, .7], [897, .9], [923, .9], [928, .4], [960, .7], [992, .6], [1000, .4], [1036, .6], [1042, .5], [1076, .5], [1084, 0]]],
-    [1118, 1187, 'alone', [[1118, .4], [1150, .8], [1176, .7], [1186, 0]]],
-    [1192, 1270, 'temple', [[1192, .6], [1229, 1], [1236, .6], [1262, .5], [1269, 0]]],
-    [1274, 1406, 'letters', [[1274, .5], [1300, .8], [1328, .5], [1337, .6], [1368, .9], [1396, 1], [1405, 0]]],
-    [1410, 1620, 'hill', [[1410, .4], [1448, .6], [1524, .8], [1600, 1], [1619, 0]]],
-    [1622, 1717, 'end', [[1622, .8], [1666, 1]]],
-  ];
-  const clips = {}, beds = {}; let air, effects, music, master, tune, turned = 0, until = 0, sounding = false, resting = 0, on = false, heard = 0, loud = 0;
+  const CUES = [[12, 'steps', .8, -.2], [66, 'rocks', .7, .3], [112, 'drip', .7, .4], [150, 'touch', .5, -.1], [176, 'touch', .6, 0], [280, 'gonglow', .35, 0], ...[0, 1, 2, 3, 4, 5, 6, 7, 5, 6, 7, 7].map((n, i) => [292 + i * 8, 'note' + n, .15, (i % 2 ? .6 : -.6) * (1 - i / 14)]), [434, 'gong', .35, 0], [600, 'drip', .7, -.3], [690, 'touch', .5, .2], [966, 'rocks', .6, .3], [1100, 'touch', .5, 0], [1414, 'steps', .7, -.2], [1668, 'gong', .3, 0]];
+  // The music is one piece that runs through at its own pace, whatever the viewer does; only its loudness follows the film, slowly: at which number, how loud.
+  const SWELL = [[0, .75], [30, .9], [92, .9], [112, .6], [150, .95], [178, .8], [250, .65], [274, .5], [300, .6], [434, 1], [463, .9], [505, .65], [576, .65], [712, .95], [750, 1], [764, .7], [806, .65], [920, .8], [1084, .6], [1120, .6], [1229, .9], [1270, .65], [1396, .95], [1412, .7], [1600, .95], [1666, 1]];
+  const clips = {}, beds = {}; let air, effects, music, master, tune, begun = false, until = 0, sounding = false, resting = 0, on = false, heard = 0, loud = 0;
   const wanted = () => { try { return localStorage.getItem(CHOICE) !== 'off'; } catch { return true; } };
   function fetchClip(name) {
     if (clips[name]) return; const c = clips[name] = {};
@@ -468,14 +458,14 @@ if (still) {
     const source = air.createBufferSource(), level = air.createGain(); source.buffer = clips[name].sound; level.gain.value = gain; source.connect(level).connect(to);
     if (loop) { source.loop = true; [source.loopStart, source.loopEnd] = loop; } source.start(0, loop ? loop[0] : from); return {source, level};
   }
-  // Sound belongs to a moving film. Pause stops it at once, and it goes on from the same note. For a visitor who scrolls, it fades when the picture has stood still for a while.
-  const REST = 8000;
+  // Sound belongs to a moving film. Pause stops it at once, and it goes on from the same note. For a visitor who scrolls, it fades when the picture has stood still for a long while.
+  const REST = 20000, END = 10000;
   function breathe() {
     if (!air) return; const left = until - performance.now(), yes = on && !document.hidden && (playing || left > 0); clearTimeout(resting);
     if (yes && !playing) resting = setTimeout(breathe, left + 20);
-    if (yes === sounding) { if (!yes) resting = setTimeout(() => air.suspend(), 1000); return; }
-    sounding = yes; if (yes) { air.resume(); wake(); } else resting = setTimeout(() => air.suspend(), 1000);
-    master.gain.setTargetAtTime(yes ? 1 : 0, air.currentTime, playing || until ? .3 : .12);
+    if (yes === sounding) { if (!yes) resting = setTimeout(() => air.suspend(), until ? 4000 : 1000); return; }
+    sounding = yes; if (yes) { air.resume(); wake(); } else resting = setTimeout(() => air.suspend(), until ? 4000 : 1000);
+    master.gain.setTargetAtTime(yes ? 1 : 0, air.currentTime, yes ? .2 : until ? 1 : .12);
   }
   function linger(time) { until = time ? performance.now() + time : 0; breathe(); }
   function setSound(yes) {
@@ -486,21 +476,17 @@ if (still) {
       [effects, music] = [0, 1].map(() => { const g = air.createGain(); g.gain.value = 0; g.connect(limit); return g; });
     }
     on = yes; speaker.setAttribute('aria-pressed', on);
-    if (on) { heard = now; for (const n of new Set([...SCORE.map(m => m[2]), ...Object.keys(LOOP), ...CUES.map(c => c[1])])) fetchClip(n); }
+    if (on) { heard = now; for (const n of new Set(['neptune', ...Object.keys(LOOP), ...CUES.map(c => c[1])])) fetchClip(n); }
     effects.gain.setTargetAtTime(on ? FX : 0, air.currentTime, .15); linger(on ? REST : 0); wake();
   }
-  // The passage of the present scene. It runs at its own pace. When the viewer is well ahead of it, or it is over, it is taken up again at the place that belongs to the picture.
   function score(t) {
-    const m = on && SCORE.find(([a, b]) => now >= a && now < b), c = m && clips[m[2]];
-    if (tune && (!m || tune.m !== m)) { const old = tune; tune = null; old.level.gain.setTargetAtTime(0, t, .35); old.source.stop(t + 2.5); }
-    if (!m || !c.sound) return;
-    const due = Math.max(0, (at[Math.floor(now)] - at[m[0]]) / RATE), length = c.sound.duration;
-    if ((!tune || (due - (t - tune.zero) > 5 && t - turned > 3)) && due < length - 1) {
-      if (tune) { tune.level.gain.setTargetAtTime(0, t, .5); tune.source.stop(t + 3); }
-      const mine = tune = {...start(m[2], 0, music, null, due), m, zero: t - due, v: 0}; turned = t; mine.source.onended = () => { if (tune === mine) { tune = null; wake(); } };
+    if (!on || !clips.neptune || !clips.neptune.sound) return;
+    if (!tune) {      // it begins where the film is, so that the two end together; after that it begins again from its start
+      const due = begun ? 0 : Math.min((at[Math.floor(now)] - at[0]) / RATE, clips.neptune.sound.duration - 20); begun = true; const mine = tune = {...start('neptune', 0, music, null, due), zero: t - due, v: 0}; mine.source.onended = () => { if (tune === mine) { tune = null; wake(); } };
     }
-    const v = along(m[3], now); if (tune && Math.abs(tune.v - v) > .004) { tune.v = v; tune.level.gain.setTargetAtTime(v, t, .4); }
+    const v = along(SWELL, now); if (Math.abs(tune.v - v) > .01) { tune.v = v; tune.level.gain.setTargetAtTime(v, t, 1.5); }
   }
+  function again() { if (tune) { const old = tune, t = air.currentTime; tune = null; old.level.gain.setTargetAtTime(0, t, .4); old.source.stop(t + 3); } }      // the film starts over, and the music with it
   function follow() {
     if (!air) return; const t = air.currentTime, left = clamp(1 - (scrollY - top() - LONG) / innerHeight * 1.6, 0, 1);      // all of it fades as the notes come up
     const full = on ? left : 0; if (Math.abs(full - loud) > .002 || (!full && loud)) { loud = full; music.gain.setTargetAtTime(full, t, .25); }
@@ -524,9 +510,9 @@ if (still) {
   // ---- playing --------------------------------------------------------------
   const ready = () => { if (reel.on) { const {s, j} = spot(now); return has(s, Math.min(j + (dry > 1 ? 160 : 70), s.n - 1)); } const e = Math.min(N - 1, now + (dry > 1 ? 46 : 26)); return set.pics.every(i => i < now - 4 || i > e || blobs.has(i) || tries[i] > 3); };
   function set_(on) { playing = on; play.dataset.on = on; play.setAttribute('aria-label', on ? 'Pause the film' : 'Play the film'); if (!on) play.dataset.wait = false; breathe(); wake(); }
-  function run(dt) { const ok = ready(); dry = ok ? 1 : dry && 2; play.dataset.wait = !ok; if (!ok) return; pos += RATE * dt / 1000; if (pos >= LONG) { pos = LONG; linger(REST); set_(false); }      // the last chord may end
+  function run(dt) { const ok = ready(); dry = ok ? 1 : dry && 2; play.dataset.wait = !ok; if (!ok) return; pos += RATE * dt / 1000; if (pos >= LONG) { pos = LONG; linger(END); set_(false); }      // the last chord may end
      scrollTo(0, top() + pos); want = frameAt(pos); }
-  play.addEventListener('click', () => { if (playing) { until = 0; return set_(false); } if (wanted()) setSound(true); pos = clamp(scrollY - top(), 0, LONG); if (frameAt(pos) >= N - 1) { pos = 0; now = want = 0; scrollTo(0, top()); } awake = true; dry = 0; set_(true); feed(); fetchReel(); });
+  play.addEventListener('click', () => { if (playing) { until = 0; return set_(false); } if (wanted()) setSound(true); pos = clamp(scrollY - top(), 0, LONG); if (frameAt(pos) >= N - 1) { pos = 0; now = want = 0; scrollTo(0, top()); again(); } awake = true; dry = 0; set_(true); feed(); fetchReel(); });
   const stop = () => { if (playing) { if (on) linger(REST); set_(false); } };
   addEventListener('wheel', stop, {passive: true}); addEventListener('touchmove', e => { if (!play.contains(e.target)) stop(); }, {passive: true});
   addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key) || (e.key === ' ' && e.target !== play)) stop(); });
@@ -534,7 +520,7 @@ if (still) {
 
   view.addEventListener('contextrestored', () => { shown = ''; wake(); });
   const sizer = new ResizeObserver(size); sizer.observe(view); want = now = frameAt(clamp(scrollY - top(), 0, LONG)); size(); text(); wake();
-  window.__film = {go: g => scrollTo(0, top() + end(Math.round(g))), state: () => ({now, want, blobs: blobs.size, bits: bits.size, reel: reel.on, goal: reel.goal, cache: reel.cache.size, sent: reel.sent.size, faults: reel.faults, exact: reel.cache.has(reel.goal), rest, sound: {on, loud, music: tune && [tune.m[2], +(air.currentTime - tune.zero).toFixed(1), +tune.v.toFixed(2)], beds: Object.fromEntries(Object.entries(beds).map(([n, b]) => [n, b.v])), state: air && air.state, sounding}, sharp: sharp.className ? sharp.dataset.key : '', parts: reel.files.map(p => p.state + ':' + Math.round(p.got / 1e4) / 100), set: set.key, LONG, playing})};
+  window.__film = {go: g => scrollTo(0, top() + end(Math.round(g))), state: () => ({now, want, blobs: blobs.size, bits: bits.size, reel: reel.on, goal: reel.goal, cache: reel.cache.size, sent: reel.sent.size, faults: reel.faults, exact: reel.cache.has(reel.goal), rest, sound: {on, loud, music: tune && ['neptune', +(air.currentTime - tune.zero).toFixed(1), +tune.v.toFixed(2)], beds: Object.fromEntries(Object.entries(beds).map(([n, b]) => [n, b.v])), state: air && air.state, sounding}, sharp: sharp.className ? sharp.dataset.key : '', parts: reel.files.map(p => p.state + ':' + Math.round(p.got / 1e4) / 100), set: set.key, LONG, playing})};
 }
 }
 </script>
