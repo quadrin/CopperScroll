@@ -154,7 +154,7 @@ cite{font-style:normal;color:var(--cream)}
    <dt>The Temple and the vessels</dt><dd>The model is ours and much simplified. Its measures follow the Mishnah; Josephus gives others. Columns, cornice and battlements follow the large modern model in the Israel Museum. The vessels are invented and stand for no particular community. That the Temple is shown does not mean that the valuables came from it.</dd>
    <dt>Copper and leather</dt><dd>An illustration of how long each may last. It depends on the place: in the dry caves near Qumran, leather scrolls survived as well. Neither band is a find. The width of the copper and its roll follow the scroll, but the scroll was riveted together from three shorter sheets, and when it was found it could no longer be unrolled. The writing on the copper is the scroll’s own text: columns I to VII in their places, in the traced letters, without the dents and the modern cuts, and blank where the original is torn. How sharp and dark the letters looked when new is our guess.</dd>
    <dt>The hill, the survey and the trench</dt><dd>All invented: the place, the path, the instruments, and the older floor in the wall of the trench. No one has dug there.</dd>
-   <dt>The sound</dt><dd>The wind, steps, falling stones, dripping water, bowls and gongs are recordings of other things in other places. They set a mood and are not sounds of the scroll, the cave or the cutting.</dd>
+   <dt>The sound</dt><dd>The wind, steps, falling stones and dripping water are recordings of other things in other places. They set a mood and are not sounds of the scroll, the cave or the cutting.</dd>
    <dt>The land</dt><dd>We added the plants, and ledges and gullies too small to appear in the data. The rocks and cliff faces near the caves are 3D scans of rocks from other places. Some of them appear in more than one scene; that does not make them the same place.</dd>
   </dl>
  </div>
@@ -497,10 +497,10 @@ if (still) {
   // The sound key only says whether Play is heard. The choice is the one the whole Atlas keeps.
   const FX = .106, CHOICE = 'atlas-copper-sound';
   // Beds: from, to, loudness of each loop; and where the loops repeat, in seconds.
-  const BEDS = [[0, 96, {wind: 1}], [97, 169, {cave: .9, drips: .7}], [278, 393, {bowllow: .55}], [394, 572, {bowl: .35}], [576, 650, {cave: .9, drips: .7}], [654, 754, {cave: .5}], [758, 802, {wind: .6}], [928, 994, {wind: .5}], [998, 1036, {cave: .4}], [1272, 1330, {bowl: .35}], [1334, 1404, {bowllow: .4}], [1408, 1618, {wind: .8}], [1622, 1716, {bowl: .35}]];
-  const LOOP = {wind: [.25, 14.25], cave: [.25, 14.25], drips: [.25, 14.25], bowllow: [.25, 11.25], bowl: [.25, 6.75]};
+  const BEDS = [[0, 96, {wind: 1}], [97, 169, {cave: .9, drips: .7}], [576, 650, {cave: .9, drips: .7}], [654, 754, {cave: .5}], [758, 802, {wind: .6}], [928, 994, {wind: .5}], [998, 1036, {cave: .4}], [1408, 1618, {wind: .8}]];
+  const LOOP = {wind: [.25, 14.25], cave: [.25, 14.25], drips: [.25, 14.25]};
   // Single sounds: at which number, which one, how loud, how far to the left or right.
-  const CUES = [[12, 'steps', .8, -.2], [66, 'rocks', .7, .3], [112, 'drip', .7, .4], [150, 'touch', .5, -.1], [176, 'touch', .6, 0], [280, 'gonglow', .35, 0], ...[0, 1, 2, 3, 4, 5, 6, 7, 5, 6, 7, 7].map((n, i) => [292 + i * 8, 'note' + n, .15, (i % 2 ? .6 : -.6) * (1 - i / 14)]), [434, 'gong', .35, 0], [600, 'drip', .7, -.3], [690, 'touch', .5, .2], [966, 'rocks', .6, .3], [1100, 'touch', .5, 0], [1414, 'steps', .7, -.2], [1668, 'gong', .3, 0]];
+  const CUES = [[12, 'steps', .8, -.2], [66, 'rocks', .7, .3], [112, 'drip', .7, .4], [150, 'touch', .5, -.1], [176, 'touch', .6, 0], [600, 'drip', .7, -.3], [690, 'touch', .5, .2], [966, 'rocks', .6, .3], [1100, 'touch', .5, 0], [1414, 'steps', .7, -.2]];
   // The music is one piece, performed to the length and the scenes of this film: its tempo and loudness are in the recording.
   const clips = {}, beds = {}; let air, effects, music, master, tune, begun = false, until = 0, sounding = false, resting = 0, on = true, heard = 0, loud = 0;
   const wanted = () => { try { return localStorage.getItem(CHOICE) !== 'off'; } catch { return true; } };
