@@ -35,7 +35,7 @@ export function layout(lines,viewport){
   const first=(viewport.roll||0)/scale;
   // The columns follow one another on one sheet, a line apart.
   const gap=62*k;
-  const targets=[],columns=[],strokes=[],apart=[],lost=[],filled=[],holes=[],cracks=[];
+  const targets=[],columns=[],strokes=[],apart=[],lost=[],holes=[],cracks=[];
   let top=first+(phone?34:46);
   for(const source of letters){
     const [,y0,x1,y1]=source.box;
@@ -81,11 +81,10 @@ export function layout(lines,viewport){
       collect(apart,[line,word_,letter].join(' '),stroke);
     }
     // Not traced: shapes of the scroll's own clear letters, set where one is lost.
-    for(const [line,word_,p,letter] of source.lost){
+    for(const [line,word_,p] of source.lost){
       const mark=place(p),word=of.get(line+' '+word_);
       targets[word].ink.push(mark.points);
-      const stroke={...mark,force:1,word};
-      lost.push(stroke);collect(filled,['lost',line,word_,letter].join(' '),stroke);
+      lost.push({...mark,force:1,word});
     }
     for(const p of source.holes){
       const points=p.map((v,i)=>i%2?down(v/TRACE):across(v/TRACE));
@@ -109,7 +108,7 @@ export function layout(lines,viewport){
   // to bring the last lines above them.
   const length=Math.max(H,top+(phone?250:50));
   strokes.sort((a,b)=>a.low-b.low);
-  return {W,H,targets,columns,strokes,apart,lost,filled,marks:[...strokes,...lost],holes,cracks,right,limit,first,phone,k,
+  return {W,H,targets,columns,strokes,apart,lost,marks:[...strokes,...lost],holes,cracks,right,limit,first,phone,k,
     band:BAND,pitch:113*k,reach:46*k,stroke:GROOVE*k,crack:CRACK*k,edge:Math.max(1,EDGE*k),dots:Math.max(phone?1.55:1.9,DOTS*k),length};
 }
 
@@ -149,8 +148,7 @@ export function ghosts(pen,view,from,to,start=0,end=Infinity,width=view.dots){
   for(const s of view.lost)if(s.high>from-width&&s.low<to+width&&s.word>=start&&s.word<=end)path(pen,s.points);
   pen.stroke();pen.setLineDash([]);
 }
-// The letters of some words, and a soft patch around each. Given the lost
-// letters instead, it draws those as whole strokes.
+// The letters of some words, and a soft patch around each.
 export function words(pen,view,start,end,width,marks=view.strokes){
   pen.lineCap=pen.lineJoin='round';pen.lineWidth=width;pen.beginPath();
   for(const s of marks)if(s.word>=start&&s.word<=end)path(pen,s.points);

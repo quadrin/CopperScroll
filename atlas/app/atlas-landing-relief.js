@@ -32,15 +32,12 @@ function plainSheet(canvas){
       pen.globalAlpha=on;lit();
       words(pen,view,start,end,view.stroke);ghosts(pen,view,from,to,start,end);
     }
-    // The words being read have their lost letters filled in.
+    // Letters that touch show an edge between them while their words are read.
     for(const {start,end,level} of filled)if(level>0){
-      pen.globalAlpha=level;lit();
-      words(pen,view,start,end,view.stroke,view.lost);
       pen.shadowBlur=0;
       // Letters that were lit already stay as bright while the edges come and go.
       const bright=Math.max(level,range&&range[0]===start&&range[1]===end?shown:0,word&&word.index>=start&&word.index<=end?glow:0);
-      for(const [letters,on] of [[view.filled,level],[view.apart,bright]])parted(pen,view,start,end,
-        ()=>{pen.globalAlpha=level;pen.strokeStyle='#4a2210';},()=>{pen.globalAlpha=on;pen.strokeStyle='#ffcf8a';},letters);
+      parted(pen,view,start,end,()=>{pen.globalAlpha=level;pen.strokeStyle='#4a2210';},()=>{pen.globalAlpha=bright;pen.strokeStyle='#ffcf8a';});
     }
     pen.shadowBlur=0;pen.globalAlpha=1;
     return true;
@@ -74,7 +71,7 @@ export function mountCopperPlate(canvas,lines,on){
   let touch=null,gesture=null,ignoreClick=false,active=null,card=null,left;
   // The lit word fades in while the one before it fades out.
   const light={word:null,glow:0,was:null,ember:0,range:null,level:0,filled:[]};
-  // Lost letters go from dots to strokes and back in this time, in milliseconds.
+  // The edges between touching letters come and go in this time, in milliseconds.
   const MELT=340;
   let cut=false;
 
@@ -143,7 +140,7 @@ export function mountCopperPlate(canvas,lines,on){
     light.ember=ease(light.ember,0,170);
     light.level=ease(light.level,active?1:0,active?90:170);
 
-    // Words keep their place in the list after they have gone back to dots, so
+    // Words keep their place in the list after their edges have gone, so
     // that nothing has to be cut again until another word is opened.
     let melting=false;
     for(const f of light.filled){
