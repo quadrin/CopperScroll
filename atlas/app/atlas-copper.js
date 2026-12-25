@@ -12,7 +12,7 @@
 //
 // Positions are in sheet units with y pointing down.
 
-import {cracks,gaps,ghosts,inscribe,parted,patches,words} from './atlas-landing-metal.js';
+import {cracks,gaps,ghosts,inscribe,parted,words} from './atlas-landing-metal.js';
 
 export const GRAIN=512,BROAD=1024;
 
@@ -243,8 +243,10 @@ void main(){
   // The near wall of a cut shades its floor.
   float shade=1.-.72*c.g*(1.-cut(q+normalize(L.xy+1e-4)*2.6).g);
   float open=(1.-.5*c.g)*(1.-.42*smoothstep(.45,.95,deep));
-  // The lamp gives way around a chosen word, so its letters are the light.
-  float calm=onRoll>.5?1.:1.-.74*texture2D(light,uv).g;
+  // The lamp gives way a little around a chosen word, so its letters are the
+  // light. The halo has no edge: it thins out with distance from the strokes.
+  float halo=onRoll>.5?0.:1.-exp(-2.4*texture2D(light,uv).g);
+  float calm=1.-.72*halo;
 
   float nl=max(0.,dot(n,L)),nv=max(.08,dot(n,eye));
   vec3 h=normalize(L+eye);
@@ -262,6 +264,14 @@ void main(){
   float nw=max(0.,dot(n,normalize(high+eye))),w=1.-.75*nw*nw;
   float pool=calm*(1.-plain)*.0796/(w*w)*max(0.,dot(n,high))/(1.+dot(off,off)/130000.);
   metal+=f0*vec3(1.,.80,.56)*(pool*1.3+plain*nl*.2)*shade;
+  if(halo>0.){
+    // Their light falls on the copper too, and dents that face them catch it.
+    vec2 far_=vec2(14.)/view;
+    vec2 toward=vec2(texture2D(light,uv+vec2(far_.x,0.)).g-texture2D(light,uv-vec2(far_.x,0.)).g,
+      texture2D(light,uv+vec2(0.,far_.y)).g-texture2D(light,uv-vec2(0.,far_.y)).g);
+    float caught=max(0.,dot(n,normalize(vec3(toward*3.2,.62))));
+    metal+=f0*vec3(1.,.50,.15)*halo*halo*caught*caught*.42;
+  }
   metal*=1.-.34*c.g;
 
   // Green copper salts are chalky and uneven, never one colour.
@@ -312,10 +322,11 @@ void main(){
     // Light standing in the cut: hot at the bottom, amber up its walls, and the
     // edge left dark so the letters keep their shape on bright metal.
     vec2 pair=vec2(1.-melt,melt),g=vec2(deepest.g,whole.g),b=vec2(deepest.b,whole.b);
-    float lit=dot(pair,smoothstep(.45,.95,g)),core=dot(pair,smoothstep(.55,1.,b)*smoothstep(.75,1.,g));
-    vec3 flame=mix(vec3(.60,.095,.007),vec3(2.6,1.08,.20),core)*(.72+.56*(1.-deep));
-    color=mix(color,color*.22,on*smoothstep(.02,.35,c.g));
-    color+=on*(flame*lit+vec3(.42,.12,.02)*c.b*(1.-c.g)*.8+vec3(2.,.90,.20)*dots);
+    float lit=dot(pair,smoothstep(.30,1.,g)),core=dot(pair,smoothstep(.35,1.05,b)*smoothstep(.70,1.,g));
+    // The floor of the cut is uneven, and its own dents shade the glow.
+    vec3 flame=mix(vec3(.62,.115,.010),vec3(2.8,.98,.14),core)*(.50+.95*(1.-deep))*(.55+.50*max(0.,dot(n,normalize(vec3(-.35,-.45,1.)))));
+    color=mix(color,color*.24,on*smoothstep(.02,.45,c.g));
+    color+=on*(flame*lit+vec3(.34,.12,.025)*c.b*(1.-c.g)*.5+vec3(2.,.90,.20)*dots);
   }
   color=color*(1.+color*.10)/(1.+color*.62);
   color=pow(color,vec3(1./2.2));
@@ -421,7 +432,9 @@ export function copperSheet(canvas,{preserve=false}={}){
     for(const t of [ring,second,raw,half])if(t){gl.deleteTexture(t);textures.splice(textures.indexOf(t),1);}
     ring=texture(w,h*slots,{down:modern?gl.REPEAT:gl.CLAMP_TO_EDGE});second=texture(w,h*slots,{down:modern?gl.REPEAT:gl.CLAMP_TO_EDGE});raw=texture(w,tall);half=texture(w,tall);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    spot.width=spare.width=Math.round(next.W*.6);spot.height=spare.height=Math.round(next.H*.6);
+    spot.width=Math.round(next.W*.6);spot.height=Math.round(next.H*.6);
+    // The halo is all blur, so half of that is enough.
+    spare.width=Math.ceil(spot.width/2);spare.height=Math.ceil(spot.height/2);
   }
   // Cut a strip. Given spans of words, cut it with their lost letters like the
   // rest, and with an edge between letters that meet.
@@ -488,12 +501,17 @@ export function copperSheet(canvas,{preserve=false}={}){
     const key=spans.length||filled.length?JSON.stringify([down,spans,filled]):'none';
     if(key===was)return;
     was=key;
-    const k=spot.width/layout.W;
-    for(const p of [brush,soft]){p.setTransform(1,0,0,1,0,0);p.globalCompositeOperation='source-over';p.fillStyle='#000';p.fillRect(0,0,spot.width,spot.height);p.globalCompositeOperation='lighter';p.setTransform(k,0,0,k,0,-down*k);}
+    const k=spot.width/layout.W,fine=spare.width/layout.W,away=spare.width*2;
+    for(const p of [brush,soft]){p.shadowColor='transparent';p.setTransform(1,0,0,1,0,0);p.globalCompositeOperation='source-over';p.fillStyle='#000';p.fillRect(0,0,spot.width,spot.height);}
+    brush.globalCompositeOperation='lighter';brush.setTransform(k,0,0,k,0,-down*k);
+    // The halo is the shadow of strokes drawn off the canvas, because Safari
+    // has no other blur here. A word lit twice is no brighter than once.
+    soft.globalCompositeOperation='lighten';soft.setTransform(fine,0,0,fine,-away,-down*fine);
+    soft.shadowOffsetX=away;soft.shadowBlur=layout.reach*2*fine;soft.strokeStyle='#000';
     for(const [start,end,level] of spans){
       const v=Math.round(255*level);
-      soft.fillStyle='rgb(0 '+Math.round(v/6)+' 0)';
-      for(let i=0;i<6;i++)patches(soft,layout,start,end,i*7);
+      soft.shadowColor='rgb(0 '+v+' 0)';
+      words(soft,layout,start,end,layout.reach*1.3,layout.marks);
       brush.strokeStyle='rgb('+v+' 0 0)';
       words(brush,layout,start,end,layout.stroke*1.9,layout.marks);
     }
@@ -501,7 +519,7 @@ export function copperSheet(canvas,{preserve=false}={}){
       brush.strokeStyle='rgb(0 0 '+Math.round(255*level)+')';
       words(brush,layout,start,end,layout.stroke*2.2,layout.marks);
     }
-    brush.setTransform(1,0,0,1,0,0);brush.drawImage(spare,0,0);
+    brush.setTransform(1,0,0,1,0,0);brush.drawImage(spare,0,0,spot.width,spot.height);
     bind(4,glowing);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,spot);
   }

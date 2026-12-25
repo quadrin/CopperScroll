@@ -168,14 +168,6 @@ export function parted(pen,view,start,end,rub,ink,letters=view.apart){
     }
   }
 }
-export function patches(pen,view,start,end,grow=0){
-  const h=view.reach+grow;pen.beginPath();
-  for(let i=start;i<=end;i++){
-    const t=view.targets[i];
-    pen.moveTo(t.left-grow,t.yl-h);pen.lineTo(t.right+grow,t.yr-h);pen.lineTo(t.right+grow,t.yr+h);pen.lineTo(t.left-grow,t.yl+h);pen.closePath();
-  }
-  pen.fill();
-}
 // How far a point is from a word: from its letters, or from the box around them.
 export function reach(word,x,y,view){
   const half=view.pitch*.3,dy=Math.abs(y-lineAt(word,x));
