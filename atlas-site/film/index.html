@@ -57,6 +57,12 @@ h1{font-weight:500;font-size:min(clamp(3rem,8.4vw,7.25rem),24vmin);line-height:.
 button{font:inherit;color:inherit}
 #play{position:absolute;right:var(--edge);bottom:calc(var(--edge)*.86 + var(--bar));width:68px;height:68px;padding:0;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 36% 28%,#4a3526,#1b120c 72%);box-shadow:0 1px 0 rgb(255 220 180/.22) inset,0 -2px 5px rgb(0 0 0/.55) inset,0 6px 18px rgb(0 0 0/.45);display:none;touch-action:manipulation}
 .js #play{display:block}
+#sound{position:absolute;right:calc(var(--edge) + 10px);bottom:calc(var(--edge)*.86 + var(--bar) + 82px);width:48px;height:48px;padding:0;border:0;border-radius:50%;cursor:pointer;background:rgb(20 13 8/.62);display:none}
+.js #sound{display:block}
+#sound:hover{background:rgb(58 41 28/.85)}
+#sound:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#sound svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--cream);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .wave{display:none}
 #play:hover{background:radial-gradient(circle at 36% 28%,#5e4430,#241810 72%)}
 #play:active{transform:translateY(1px)}
 #play:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
@@ -90,7 +96,7 @@ cite{font-style:normal;color:var(--cream)}
 .stills img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:3px;background:#17100b}
 .stills figcaption{font-size:clamp(1.45rem,2.6vw,2.1rem);line-height:1.2;margin-top:.55em;text-wrap:balance}
 @media(max-aspect-ratio:4/5){.shade{background:linear-gradient(to top,rgb(9 6 3/.9),rgb(9 6 3/.62) 22%,rgb(9 6 3/.2) 42%,transparent 56%)}.words p,.words p:nth-of-type(7),.words p:nth-of-type(10){font-size:min(clamp(1.7rem,4.9vw,3.2rem),13vmin);max-width:19ch}.words p[data-fit=mid]{font-size:min(clamp(1.5rem,4.1vw,2.7rem),12vmin);max-width:23ch}.words p[data-fit=long]{font-size:min(clamp(1.32rem,3.4vw,2.3rem),10vmin);max-width:27ch}h1{font-size:min(clamp(3rem,10.5vw,7.25rem),24vmin)}}
-@media(max-width:760px){.notes{grid-template-columns:minmax(0,1fr)}.words{right:calc(var(--edge) + 68px);bottom:calc(var(--edge) + var(--bar))}.words h1{margin:0 -68px 92px 0;font-size:min(13.3vw,24vmin)}#play{width:60px;height:60px;right:var(--edge);bottom:calc(var(--edge) + var(--bar))}}
+@media(max-width:760px){.notes{grid-template-columns:minmax(0,1fr)}.words{right:calc(var(--edge) + 68px);bottom:calc(var(--edge) + var(--bar))}.words h1{margin:0 -68px 148px 0;font-size:min(13.3vw,24vmin)}#play{width:60px;height:60px;right:var(--edge);bottom:calc(var(--edge) + var(--bar))}#sound{right:calc(var(--edge) + 6px);bottom:calc(var(--edge) + var(--bar) + 72px)}}
 @media(max-height:480px){h1{font-size:min(clamp(2.4rem,7vw,4rem),24vmin)}.words p,.words p:nth-of-type(7),.words p:nth-of-type(10){font-size:min(1.6rem,13vmin)}.words p[data-fit=mid],.words p[data-fit=long]{font-size:min(1.3rem,11vmin);max-width:46ch}}
 </style>
 </head>
@@ -108,6 +114,9 @@ cite{font-style:normal;color:var(--cream)}
    <h1>What is the <br>Copper Scroll?</h1>
   </div>
   <noscript><style>.film .stage{position:relative}.home{position:absolute}</style></noscript>
+  <button id="sound" type="button" aria-label="Sound" aria-pressed="false" title="Sound">
+   <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20.500h4.500l6-5v17l-6-5H14z"/><path class="wave" d="M29 20a6 6 0 0 1 0 8M32.500 16.500a11 11 0 0 1 0 15"/><path class="mute" d="M29.500 20.500l7 7m0-7l-7 7"/></svg>
+  </button>
   <button id="play" type="button" aria-label="Play the film" data-on="false">
    <svg viewBox="0 0 68 68" aria-hidden="true"><circle class="ring" cx="34" cy="34" r="31.5"/><circle class="done" id="done" cx="34" cy="34" r="31.5" pathLength="100" stroke-dasharray="0 100"/><path class="glyph go" d="M28 22.5v23a1.2 1.2 0 0 0 1.85 1L47 35a1.2 1.2 0 0 0 0-2L29.850 21.500a1.2 1.2 0 0 0-1.850 1z"/><path class="glyph pause" d="M25 22h6.500v24H25zM36.500 22H43v24h-6.500z"/></svg>
   </button>
@@ -145,6 +154,7 @@ cite{font-style:normal;color:var(--cream)}
    <dt>The Temple and the vessels</dt><dd>The model is ours and much simplified. Its measures follow the Mishnah; Josephus gives others. Columns, cornice and battlements follow the large modern model in the Israel Museum. The vessels are invented and stand for no particular community. That the Temple is shown does not mean that the valuables came from it.</dd>
    <dt>Copper and leather</dt><dd>An illustration of how long each may last. It depends on the place: in the dry caves near Qumran, leather scrolls survived as well. Neither band is a find. The width of the copper and its roll follow the scroll, but the scroll was riveted together from three shorter sheets, and when it was found it could no longer be unrolled. The writing on the copper is the scroll’s own text: columns I to VII in their places, in the traced letters, without the dents and the modern cuts, and blank where the original is torn. How sharp and dark the letters looked when new is our guess.</dd>
    <dt>The hill, the survey and the trench</dt><dd>All invented: the place, the path, the instruments, and the older floor in the wall of the trench. No one has dug there.</dd>
+   <dt>The sound</dt><dd>The wind, steps, falling stones, dripping water, bowls and gongs are recordings of other things in other places. They set a mood and are not sounds of the scroll, the cave or the cutting.</dd>
    <dt>The land</dt><dd>We added the plants, and ledges and gullies too small to appear in the data. The rocks and cliff faces near the caves are 3D scans of rocks from other places. Some of them appear in more than one scene; that does not make them the same place.</dd>
   </dl>
  </div>
@@ -153,6 +163,7 @@ cite{font-style:normal;color:var(--cream)}
   <p>Which letters stand where on the lines we set: transcription by Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, <a href="https://github.com/ETCBC/dss">ETCBC DSS 2.0.1</a>, converted by Jarod Jacobs, Martijn Naaijer and Dirk Roorda, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, as in the Atlas.</p>
   <p>Elevation: <a href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1">GEM-15 v1.1</a>. This dataset is produced by Google. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; ledges and gullies added by us. Rock scans: <a href="https://polyhaven.com">Poly&nbsp;Haven</a>, CC0.</p>
   <p>Elevation of the copper landscape: <a href="https://mapterhorn.com/attribution/">Mapterhorn</a>, from Copernicus GLO-30 (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved) and a 10-metre model of Israel (ASTER GDEM, courtesy METI and NASA, processed by 4cast LTD); heights doubled, details added by us.</p>
+  <p>Music: Gustav Holst, <cite>The Planets</cite>, “Neptune”, the first part. The composer conducts the London Symphony Orchestra, recorded on 6 November 1923 for Columbia; <a href="https://archive.org/details/1923-the-planets-holst-acoustic-vresion-with-marching-song-holst-conducting-uk-c">transfer at the Internet Archive</a>, cleaned and evened out by us. Sounds: Joseph Sardin, <a href="https://bigsoundbank.com/">BigSoundBank</a>, CC0; cut, slowed and softened by us.</p>
   <p>Sources for the find: R. de Vaux, <cite>Discoveries in the Judaean Desert of Jordan</cite> III (1962), pp.&nbsp;7 and 201. For the cutting: H.&nbsp;Wright Baker, <cite>Bulletin of the John Rylands Library</cite> 39 (1956), pp.&nbsp;45–56.</p>
   <p>Hebrew and reading of Entry 25: É.&nbsp;Puech, <cite>The Copper Scroll Revisited</cite> (2015), pp.&nbsp;59–60 and 130–131, alongside the project’s own. The English is the project’s.</p>
   <p>Cave IV/17: O.&nbsp;Sion, <a href="https://publications.iaa.org.il/atiqot/vol41/iss1/6/"><cite>ʿAtiqot</cite> 41 (2002)</a>, Plan&nbsp;5, p.&nbsp;63. Cave IV/11: N.&nbsp;Feig, <a href="https://publications.iaa.org.il/atiqot/vol41/iss1/7/">the same volume</a>, Plan&nbsp;1, p.&nbsp;85. Both <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; redrawn and built up by us. Twin Cave: P.&nbsp;Bar-Adon, <cite>ʿAtiqot</cite>, Hebrew Series 9 (1989), pp.&nbsp;15–17.</p>
@@ -230,7 +241,7 @@ const SETS = {w: {w: 1920, h: 1080, pics: lay([[0, 256, 4], [264, 488, 4], [30, 
 const FOCUS = {w: [[0, 0.6], [60, 0.5], [97, 0.45], [113, 0.4], [125, 0.42], [137, 0.46], [149, 0.52], [162, 0.6], [170, 0.62], [226, 0.6], [252, 0.58], [264, 0.5], [434, 0.52], [458, 0.5], [490, 0.47], [496, 0.5], [572, 0.5], [576, 0.55], [648, 0.55], [656, 0.6], [752, 0.6], [760, 0.5], [800, 0.5], [808, 0.5], [924, 0.5], [928, 0.5], [992, 0.5], [1000, 0.55], [1036, 0.55], [1040, 0.5], [1080, 0.5], [1088, 0.47], [1184, 0.47], [1192, 0.5], [1268, 0.5], [1272, 0.5], [1328, 0.5], [1336, 0.55], [1404, 0.55], [1408, 0.58], [1616, 0.58], [1624, 0.5], [1716, 0.5]], t: [[0, .5], [490, .5]]};
 
 const $ = id => document.getElementById(id), root = document.documentElement;
-const film = $('film'), view = $('view'), ctx = view.getContext('2d', {alpha: false}), words = $('words'), shade = $('shade'), play = $('play'), done = $('done'), sharp = $('sharp');
+const film = $('film'), view = $('view'), ctx = view.getContext('2d', {alpha: false}), words = $('words'), shade = $('shade'), play = $('play'), speaker = $('sound'), done = $('done'), sharp = $('sharp');
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const along = (table, g) => { let i = 0; while (i < table.length - 2 && g > table[i + 1][0]) i++; const [a, p] = table[i], [b, q] = table[i + 1]; return p + (q - p) * clamp((g - a) / (b - a), 0, 1); };
 
@@ -392,7 +403,7 @@ if (still) {
   }
   const marks = MARKS.map(m => $('marks').appendChild(mark(m, 'w')));
   function names() {      // they keep to their things while the camera moves
-    const cw = view.clientWidth, ch = view.clientHeight, s = Math.max(cw / set.w, ch / set.h), near = Math.abs(seen - now) < 2, g = near ? seen : now, x0 = clamp(along(FOCUS[set.key], g) * set.w - cw / s / 2, 0, set.w - cw / s), y0 = (set.h - ch / s) / 2, bx = play.offsetLeft - 16, by = play.offsetTop - 14;
+    const cw = view.clientWidth, ch = view.clientHeight, s = Math.max(cw / set.w, ch / set.h), near = Math.abs(seen - now) < 2, g = near ? seen : now, x0 = clamp(along(FOCUS[set.key], g) * set.w - cw / s / 2, 0, set.w - cw / s), y0 = (set.h - ch / s) / 2, bx = play.offsetLeft - 16, by = speaker.offsetTop - 14;
     MARKS.forEach((m, i) => {
       const e = marks[i], t = m[set.key], b = t.b || m.b; let on = near && now >= m.a && now < b;
       if (now > m.a - 3 && now < b + 9) { const [x, y] = spotOf(t, m.a, g), w = e.offsetWidth, h = e.offsetHeight, X = (x - x0) * s, Y = (y - y0) * s; const l = clamp(X - t.x * w, 14, cw - w - 14), o = clamp(Y - t.y * h, 12, ch - h - 12); if (X < -24 || X > cw + 24 || (l + w > bx && o + h > by)) on = false; e.style.textAlign = ['left', 'center', 'right'][t.x * 2]; e.style.transform = `translate(${l.toFixed(1)}px,${o.toFixed(1)}px)`; }
@@ -413,7 +424,7 @@ if (still) {
     // Once everything is still, the finished picture of this moment takes over from the film frame.
     if (reel.on && !playing && now === goal && time - moved > 220 && set.own.has(goal)) { if (!blobs.has(goal)) { if (!asked.has(goal) && navigator.onLine !== false) load(goal); } else if (!bits.has(goal)) decode(goal); else rest = Math.min(1, rest + dt / 260); } else rest = 0;
     const settling = rest > 0 && rest < 1;
-    draw(); finer(); text(); if (settling || playing || now !== want || busy.size || reel.sent.size || time - moved < 260) wake();
+    draw(); finer(); text(); follow(); if (settling || playing || now !== want || busy.size || reel.sent.size || time - moved < 260) wake();
     if (now === goal && !playing && time - moved > 260 && !busy.size && !reel.sent.size && !settling && raf) { cancelAnimationFrame(raf); raf = 0; }
     if (!raf) last = 0;
   }
@@ -425,12 +436,61 @@ if (still) {
   }, {passive: true});
   addEventListener('online', () => { for (const k in tries) if (!blobs.has(+k)) { delete tries[k]; asked.delete(+k); } feed(); fetchReel(); wake(); });
 
+  // ---- sound ----------------------------------------------------------------
+  // Nothing sounds, and nothing is fetched, before the visitor presses Play or the sound key. The choice is the one the whole Atlas keeps.
+  const FX = .053, MUSIC = .33, CHOICE = 'atlas-copper-sound';
+  // Beds: from, to, loudness of each loop; and where the loops repeat, in seconds.
+  const BEDS = [[0, 96, {wind: 1}], [97, 169, {cave: .9, drips: .7}], [278, 393, {bowllow: .55}], [394, 572, {bowl: .35}], [576, 650, {cave: .9, drips: .7}], [654, 754, {cave: .5}], [758, 802, {wind: .6}], [928, 994, {wind: .5}], [998, 1036, {cave: .4}], [1272, 1330, {bowl: .35}], [1334, 1404, {bowllow: .4}], [1408, 1618, {wind: .8}], [1622, 1716, {bowl: .35}]];
+  const LOOP = {wind: [.25, 14.25], cave: [.25, 14.25], drips: [.25, 14.25], bowllow: [.25, 11.25], bowl: [.25, 6.75]};
+  // Single sounds: at which number, which one, how loud, how far to the left or right.
+  const CUES = [[12, 'steps', .8, -.2], [66, 'rocks', .7, .3], [112, 'drip', .7, .4], [150, 'touch', .5, -.1], [176, 'touch', .6, 0], [280, 'gonglow', .6, 0], ...[0, 1, 2, 3, 4, 5, 6, 7, 5, 6, 7, 7].map((n, i) => [292 + i * 8, 'note' + n, .38, (i % 2 ? .6 : -.6) * (1 - i / 14)]), [434, 'gong', .6, 0], [600, 'drip', .7, -.3], [690, 'touch', .5, .2], [966, 'rocks', .6, .3], [1100, 'touch', .5, 0], [1414, 'steps', .7, -.2], [1668, 'gong', .5, 0]];
+  const clips = {}, beds = {}; let air, effects, music, tune, on = false, heard = 0, loud = 0;
+  const wanted = () => { try { return localStorage.getItem(CHOICE) !== 'off'; } catch { return true; } };
+  function fetchClip(name) {
+    if (clips[name]) return; const c = clips[name] = {};
+    fetch('a/' + name + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => air.decodeAudioData(b)).then(b => { c.sound = b; wake(); }).catch(() => { delete clips[name]; });      // tried again the next time sound is turned on
+  }
+  function start(name, gain, to, loop) {
+    const source = air.createBufferSource(), level = air.createGain(); source.buffer = clips[name].sound; level.gain.value = gain; source.connect(level).connect(to);
+    if (loop) { source.loop = true; [source.loopStart, source.loopEnd] = loop; } source.start(0, loop ? loop[0] : 0); return {source, level};
+  }
+  function setSound(yes) {
+    if (yes === on) return;
+    if (yes && !air) {
+      try { air = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
+      const limit = air.createDynamicsCompressor(); limit.threshold.value = -10; limit.ratio.value = 6; limit.connect(air.destination);
+      [effects, music] = [0, 1].map(() => { const g = air.createGain(); g.gain.value = 0; g.connect(limit); return g; });
+    }
+    on = yes; speaker.setAttribute('aria-pressed', on);
+    if (on) { heard = now; if (!document.hidden) air.resume(); for (const n of new Set(['neptune', ...Object.keys(LOOP), ...CUES.map(c => c[1])])) fetchClip(n); }
+    effects.gain.setTargetAtTime(on ? FX : 0, air.currentTime, .15); wake();
+  }
+  function follow() {
+    if (!air) return; const t = air.currentTime, left = clamp(1 - (scrollY - top() - LONG) / innerHeight * 1.6, 0, 1);      // all of it fades as the notes come up
+    const full = on ? MUSIC * left : 0; if (Math.abs(full - loud) > .002 || (!full && loud)) { loud = full; music.gain.setTargetAtTime(full, t, full ? .8 : .25); }
+    if (on && !tune && clips.neptune && clips.neptune.sound) { tune = start('neptune', 1, music); tune.source.onended = () => { tune = null; wake(); }; }      // the music keeps its own pace and begins again when it ends
+    if (on && now > heard && now - heard < 14) for (const [g, name, gain, side] of CUES) if (g > heard && g <= now && clips[name] && clips[name].sound) { const pan = air.createStereoPanner(); pan.pan.value = side; pan.connect(effects); start(name, gain, pan); }      // only forward, and not after a jump
+    heard = now; if (!on) return;
+    for (const name in LOOP) {
+      let v = 0; for (const [a, b, mix] of BEDS) if (mix[name]) v = Math.max(v, mix[name] * clamp((now - a) / 8 + .5, 0, 1) * clamp((b - now) / 8 + .5, 0, 1)); v *= left;
+      let bed = beds[name]; if (!bed) { if (!v || !clips[name] || !clips[name].sound) continue; bed = beds[name] = {...start(name, 0, effects, LOOP[name]), v: 0}; }
+      if (Math.abs(bed.v - v) > .004 || (!v && bed.v)) { bed.v = v; bed.level.gain.setTargetAtTime(v, t, .25); }
+    }
+  }
+  speaker.addEventListener('click', () => {
+    const yes = !on; setSound(yes); if (on !== yes) return;
+    let key; try { key = parent !== self && parent.document.getElementById('paper-sound'); } catch {}      // the switch in the menu of the Atlas
+    if (key && key.getAttribute('aria-pressed') !== String(yes)) key.click(); else try { localStorage.setItem(CHOICE, yes ? 'on' : 'off'); } catch {}
+  });
+  addEventListener('storage', e => { if (e.key === CHOICE && air) setSound(e.newValue !== 'off'); });
+  document.addEventListener('visibilitychange', () => { if (air) document.hidden ? air.suspend() : on && air.resume(); });
+
   // ---- playing --------------------------------------------------------------
   let playing = false, pos = 0, dry = 0; const RATE = 250;
   const ready = () => { if (reel.on) { const {s, j} = spot(now); return has(s, Math.min(j + (dry > 1 ? 160 : 70), s.n - 1)); } const e = Math.min(N - 1, now + (dry > 1 ? 46 : 26)); return set.pics.every(i => i < now - 4 || i > e || blobs.has(i) || tries[i] > 3); };
   function set_(on) { playing = on; play.dataset.on = on; play.setAttribute('aria-label', on ? 'Pause the film' : 'Play the film'); if (!on) play.dataset.wait = false; wake(); }
   function run(dt) { const ok = ready(); dry = ok ? 1 : dry && 2; play.dataset.wait = !ok; if (!ok) return; pos += RATE * dt / 1000; if (pos >= LONG) { pos = LONG; set_(false); } scrollTo(0, top() + pos); want = frameAt(pos); }
-  play.addEventListener('click', () => { if (playing) return set_(false); pos = clamp(scrollY - top(), 0, LONG); if (frameAt(pos) >= N - 1) { pos = 0; now = want = 0; scrollTo(0, top()); } awake = true; dry = 0; set_(true); feed(); fetchReel(); });
+  play.addEventListener('click', () => { if (playing) return set_(false); if (wanted()) setSound(true); pos = clamp(scrollY - top(), 0, LONG); if (frameAt(pos) >= N - 1) { pos = 0; now = want = 0; scrollTo(0, top()); } awake = true; dry = 0; set_(true); feed(); fetchReel(); });
   const stop = () => { if (playing) set_(false); };
   addEventListener('wheel', stop, {passive: true}); addEventListener('touchmove', e => { if (!play.contains(e.target)) stop(); }, {passive: true});
   addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key) || (e.key === ' ' && e.target !== play)) stop(); });
@@ -438,7 +498,7 @@ if (still) {
 
   view.addEventListener('contextrestored', () => { shown = ''; wake(); });
   const sizer = new ResizeObserver(size); sizer.observe(view); want = now = frameAt(clamp(scrollY - top(), 0, LONG)); size(); text(); wake();
-  window.__film = {go: g => scrollTo(0, top() + end(Math.round(g))), state: () => ({now, want, blobs: blobs.size, bits: bits.size, reel: reel.on, goal: reel.goal, cache: reel.cache.size, sent: reel.sent.size, faults: reel.faults, exact: reel.cache.has(reel.goal), rest, sharp: sharp.className ? sharp.dataset.key : '', parts: reel.files.map(p => p.state + ':' + Math.round(p.got / 1e4) / 100), set: set.key, LONG, playing})};
+  window.__film = {go: g => scrollTo(0, top() + end(Math.round(g))), state: () => ({now, want, blobs: blobs.size, bits: bits.size, reel: reel.on, goal: reel.goal, cache: reel.cache.size, sent: reel.sent.size, faults: reel.faults, exact: reel.cache.has(reel.goal), rest, sound: {on, loud, music: !!tune, beds: Object.fromEntries(Object.entries(beds).map(([n, b]) => [n, b.v])), state: air && air.state}, sharp: sharp.className ? sharp.dataset.key : '', parts: reel.files.map(p => p.state + ':' + Math.round(p.got / 1e4) / 100), set: set.key, LONG, playing})};
 }
 }
 </script>
