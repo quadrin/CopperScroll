@@ -190,9 +190,9 @@ export default function AtlasLanding({entry='21'}:{entry?:string}){
       <details className="copper-credit" ref={credit}>
         <summary id="copper-note">Letters traced from the scroll</summary>
         <p>The letters follow the scroll's own strokes in all twelve columns. They were traced from photographs and
-          X-rays of the scroll. Of 2,792 letters, 2,358 are read on the metal and 184 are finished by hand from strokes
+          X-rays of the scroll. Of 2,792 letters, 2,359 are read on the metal and 184 are finished by hand from strokes
           that survive there. Another 93 survive only on the electrotype copy, and 55 of those are finished by hand. The
-          other 157 are lost. Dots stand for them and for the letters and numbers the editors restore, and are not traced from the metal. Holes, cracks and saw cuts
+          other 156 are lost. Dots stand for them and for the letters and numbers the editors restore, and are not traced from the metal. Holes, cracks and saw cuts
           follow the X-rays taken after treatment. The columns stand one below the other here on a single sheet; on the scroll they run side by side. The cut segments of
           columns I, XI and XII are drawn closed up, and worn outer edges are filled in. The copper is a modern illustration.
           Readings adapted from Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, ETCBC DSS 2.0.1,
