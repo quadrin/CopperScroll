@@ -9,6 +9,7 @@
   .atlas-shell:has(.map-surface[data-walking=true]) > .atlas-site-nav {
     display: none;
   }
+  .map-surface[data-walking=true] > .map-canvas { top: 0; }
   .map-surface[data-walking=true] {
     --walk-top: calc(10px + env(safe-area-inset-top, 0px));
     --walk-right: calc(10px + env(safe-area-inset-right, 0px));

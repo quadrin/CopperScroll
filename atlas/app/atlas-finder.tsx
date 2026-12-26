@@ -76,7 +76,7 @@ export default function AtlasFinder({active,entry,place,onSelect,onClose}:Props)
   onClick={event=>{
    if(event.target!==event.currentTarget)return;
    dismiss();
-   // The header stays lit above the sheet, so a press on one of its links counts.
+   // A press on the header beside the sheet counts.
    document.elementFromPoint(event.clientX,event.clientY)?.closest('.atlas-site-nav a,.atlas-site-nav summary')
     ?.dispatchEvent(new MouseEvent('click',event.nativeEvent));
   }}>

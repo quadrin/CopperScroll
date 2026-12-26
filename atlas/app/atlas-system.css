@@ -1,7 +1,7 @@
 /* Shared materials and controls.
 
    Two metals carry the meaning of the interface. Patina is structure: map
-   pins and primary actions. The header is where metal is missing. Worn copper is your place in it: the
+   pins and primary actions. The menu is a torn corner of the scroll. Worn copper is your place in it: the
    current page, the selected entry, the word under the lamp. Reading happens
    on plain sheets, in ink. A control never uses copper for decoration. */
 :root{
@@ -145,14 +145,14 @@ select.at-field{
 
 .atlas-startup{
   display:grid;place-content:center;gap:12px;min-height:100dvh;margin:0;padding:24px;
-  background:url('./textures/loss-edge.svg') 100% calc(var(--nav-h) - 1px)/1600px 10px repeat-x,linear-gradient(var(--loss) 0 0) 0 0/100% var(--nav-h) no-repeat,var(--sheet);
+  background:var(--sheet);
   color:var(--ink-2);font:var(--t-body)/1.5 var(--atlas-text);text-align:center
 }
 .atlas-opening{background:var(--sheet)}
 .atlas-opening .atlas-startup{min-height:calc(100dvh - var(--nav-h));background:none}
 /* The home page starts as the still picture of the metal it is about to draw. */
 .opening-home :not(.atlas-opening)>.atlas-startup{
-  background:url('./textures/loss-edge.svg') 100% calc(var(--nav-h) - 1px)/1600px 10px repeat-x,linear-gradient(var(--loss) 0 0) 0 0/100% var(--nav-h) no-repeat,#8a5a3c url('./textures/sheet.webp') 50% 0/1024px;
+  background:#8a5a3c url('./textures/sheet.webp') 50% 0/1024px;
 }
 .on-copper{background:#8a5a3c url('./textures/sheet.webp') 50% 0/1024px}
 :is(.opening-home :not(.atlas-opening),.on-copper)>.atlas-startup{color:var(--on-patina);text-shadow:0 1px 2px #2b140a}

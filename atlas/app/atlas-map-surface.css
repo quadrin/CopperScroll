@@ -45,6 +45,12 @@
   height:100%;
   min-height:0;
 }
+/* The map runs up behind the header, to the edge of the window. Its sheets and
+   keys keep their place below. On the Scroll the header is part of the page. */
+.unified-atlas>.unified-surface{overflow:clip visible}
+.unified-atlas:not([data-mode=scroll],[data-mode=scene]){background:#e6d5b7}
+.unified-surface>.map-surface{overflow:visible}
+.map-surface>.map-canvas{top:calc(-1*var(--nav-h));height:auto}
 .map-canvas .maplibregl-canvas:focus-visible{outline:3px solid var(--copper);outline-offset:-5px}
 .ground-mode>.map-canvas>.maplibregl-control-container{display:none}
 
