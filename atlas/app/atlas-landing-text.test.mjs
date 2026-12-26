@@ -79,10 +79,11 @@ test('Every word of the edition, and every mark on the sheet, can be opened',()=
   assert.equal(original('I 3','{ארוה}'),'{ארוה}');
   assert.equal(tokens.find(t=>t.ref==='VI 1').letters.map(([part])=>part).join(''),'[במ]ערת');
   assert.equal(original('II 2','41'),'');
+  assert.equal(original('X 17','\u2002\u2002\u2002ק'),'[צדו]ק');
   // Letters lost from the metal stand in brackets, never in two pairs.
   assert.equal(original('I 3','ארבעין'),'ארב[ע]ין');
   assert.equal(original('IV 1','\u2002חלת'),'[כחלת]');
-  assert.equal([...missing.values()].flat().length,155);
+  assert.equal([...missing.values()].flat().length,154);
   for(const t of tokens){
     const plain=t.letters.map(([part])=>part).join('');
     assert.doesNotMatch(plain,/\]\[|\[[^\]]*[\[⟨{]/u,t.ref);

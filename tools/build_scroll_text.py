@@ -4,7 +4,8 @@ Source: the ETCBC `dss` Text-Fabric dataset, version 2.0.1 (transcriptions and
 morphology by Martin G. Abegg Jr., with James E. Bowley and Edward M. Cook;
 converted by Jarod Jacobs, Martijn Naaijer and Dirk Roorda). Licence: CC BY-NC 4.0.
 This is the only complete 3Q15 text the repository may publish: the Puech,
-Lefkovits and Milik texts are kept out of it (see README.md).
+Lefkovits and Milik texts are kept out of it (see README.md). Single readings are
+cited, and X 17 shows one (below).
 
 Get the data first:
     git clone --filter=blob:none --sparse https://github.com/ETCBC/dss
@@ -21,6 +22,9 @@ Changes made to the source, as the licence asks us to state them:
   the dataset stores them.
 - Text-critical marks are turned into classes for display; the source keeps
   them as bracket characters.
+- X 17, words 1-2: the dataset restores [בברכא] [העליונ]ה, "in the upper pool".
+  Shown here as [בגנת] [צדו]ק, "in the court of Zadok" (reading: Puech 2015
+  pp. 94, 139), with ק marked damaged. This is a project choice, not Abegg's text.
 """
 import json, sys, os, unicodedata
 from tf.fabric import Fabric
@@ -46,6 +50,26 @@ def sign_class(s, F):
     if F.unc.v(s):
         return 'u'                              # damaged, uncertain letter
     return ''
+
+
+# Lines where the reader shows another reading than the dataset. The dataset's own
+# words are checked first, so a new dataset version cannot be overwritten unseen.
+OVERRIDES = {
+    (10, 17): (
+        [[['בברכא', 'r']], [['העליונ', 'r'], ['ה', '']]],
+        [{'h': [['בגנת', 'r']], 'm': [['ב', 'בְּ', 'ptcl'], ['גנת', 'גַּנָּה', 'subs']]},
+         {'h': [['צדו', 'r'], ['ק', 'u']], 'm': [['צדוק', 'צָדֹוק', 'subs']]}],
+    ),
+}
+
+
+def override(col, line, words):
+    if (col, line) not in OVERRIDES:
+        return words
+    expected, shown = OVERRIDES[(col, line)]
+    if [w['h'] for w in words[:len(expected)]] != expected:
+        sys.exit(f'column {col} line {line}: the dataset text has changed; review OVERRIDES')
+    return shown + words[len(expected):]
 
 
 def numeral_value(glyphs):
@@ -130,11 +154,12 @@ def main():
             flush()
             # a final letter in the middle of a word shows where the transcription
             # breaks a word across two lines; nothing to do, kept as written
-            lines.append({'l': int(F.line.v(ln)), 'w': words})
+            lines.append({'l': int(F.line.v(ln)), 'w': override(col, int(F.line.v(ln)), words)})
         columns.append({'c': col, 'lines': lines})
 
     data = {
-        'source': 'ETCBC dss 2.0.1, scroll 3Q15 (Abegg, Bowley and Cook; CC BY-NC 4.0)',
+        'source': 'ETCBC dss 2.0.1, scroll 3Q15 (Abegg, Bowley and Cook; CC BY-NC 4.0). '
+                  'Changed: X 17, words 1-2 (Puech 2015 for the restored “in the upper pool”)',
         'columns': columns,
     }
     with open(OUT, 'w', encoding='utf-8') as f:
@@ -142,7 +167,8 @@ def main():
                 '   Transcription and morphology: Martin G. Abegg Jr., James E. Bowley and Edward M. Cook.\n'
                 '   Conversion: Jarod Jacobs, Martijn Naaijer and Dirk Roorda. Licence: CC BY-NC 4.0,\n'
                 '   https://creativecommons.org/licenses/by-nc/4.0/ . Changed for display by\n'
-                '   tools/build_scroll_text.py, which lists the changes. */\n')
+                '   tools/build_scroll_text.py, which lists the changes. X 17, words 1-2, is not\n'
+                '   Abegg\'s text: it follows Puech 2015. */\n')
         f.write('window.SCROLL_TEXT = ')
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
         f.write(';\n')

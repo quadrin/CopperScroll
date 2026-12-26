@@ -8566,15 +8566,15 @@
       0
      ],
      "also": [],
-     "hebrew_shown": "[בברכא]",
-     "hebrew_letters": "בברכא",
-     "translation_project": "[In the upper pool]",
+     "hebrew_shown": "[בגנת]",
+     "hebrew_letters": "בגנת",
+     "translation_project": "[In the court of Zadok](?)",
      "link": "restored",
-     "proposer": "Milik 1962 Addenda; the shown text",
+     "proposer": "Milik 1962 Addenda; Wise (reported by Lefkovits)",
      "link_note": "",
      "reading_status": "agreed",
      "membership": "conditional",
-     "condition": "Exists only in Milik’s restoration, which the shown text follows.",
+     "condition": "Exists only in the restorations of Milik and Wise; the shown text follows Puech’s court.",
      "editions": {
       "puech2015": {
        "rendering": "In the courtyard (of the tomb) of Ṣadoq",
@@ -8632,12 +8632,6 @@
    "search_coverage": [
     {
      "line": "II 13",
-     "word": 0,
-     "letters": "בברכא",
-     "state": "listed"
-    },
-    {
-     "line": "X 17",
      "word": 0,
      "letters": "בברכא",
      "state": "listed"
@@ -13304,15 +13298,15 @@
       1
      ],
      "also": [],
-     "hebrew_shown": "[בברכא] [העליונ]ה",
-     "hebrew_letters": "בברכא העליונה",
-     "translation_project": "[In the upper pool]",
+     "hebrew_shown": "[בגנת] [צדו]ק°",
+     "hebrew_letters": "בגנת צדוק",
+     "translation_project": "[In the court of Zadok](?)",
      "link": "restored",
      "proposer": "Puech 2006 p. 214; Puech 2015 p. 139 (read where others see a lacuna)",
      "link_note": "",
      "reading_status": "disputed",
      "membership": "conditional",
-     "condition": "The name exists only in Puech’s reading; the shown text and Lefkovits restore other words.",
+     "condition": "The name exists only in Puech’s reading, which the shown text follows as a restoration; Lefkovits and Milik restore other words.",
      "editions": {
       "puech2015": {
        "rendering": "the courtyard (of the tomb) of Ṣadoq",
@@ -13408,6 +13402,12 @@
    ],
    "search_coverage": [
     {
+     "line": "X 17",
+     "word": 1,
+     "letters": "צדוק",
+     "state": "listed"
+    },
+    {
      "line": "XI 3",
      "word": 1,
      "letters": "צדוק",
@@ -13428,7 +13428,7 @@
    "id": "x17_landmark",
    "label": "the landmark at X 17",
    "category": "name",
-   "hebrew": "[בברכא] [העליונ]ה (shown) / בגנת צדוק (Puech)",
+   "hebrew": "[בגנת] [צדו]ק (shown, Puech) / [בברכא העליונ]ה (Wise)",
    "meanings": [
     {
      "id": "zadok_court",
@@ -13441,6 +13441,10 @@
       {
        "who": "Puech 2015",
        "where": "pp. 86, 139"
+      },
+      {
+       "who": "project translation",
+       "where": "X 17"
       }
      ],
      "note": ""
@@ -13454,8 +13458,8 @@
        "where": "pp. 299–301 (via text/readings.json e50-pool-or-court)"
       },
       {
-       "who": "project translation",
-       "where": "X 17"
+       "who": "Wise",
+       "where": "reported by Lefkovits (via text/readings.json e50-pool-or-court)"
       }
      ],
      "note": ""
@@ -13483,9 +13487,9 @@
       1
      ],
      "also": [],
-     "hebrew_shown": "[בברכא] [העליונ]ה",
-     "hebrew_letters": "בברכא העליונה",
-     "translation_project": "[In the upper pool]",
+     "hebrew_shown": "[בגנת] [צדו]ק°",
+     "hebrew_letters": "בגנת צדוק",
+     "translation_project": "[In the court of Zadok](?)",
      "link": "restored",
      "proposer": "each edition restores or reads differently",
      "link_note": "",
@@ -14141,9 +14145,9 @@
       0
      ],
      "also": [],
-     "hebrew_shown": "[בברכא]",
-     "hebrew_letters": "בברכא",
-     "translation_project": "[In the upper pool]",
+     "hebrew_shown": "[בגנת]",
+     "hebrew_letters": "בגנת",
+     "translation_project": "[In the court of Zadok](?)",
      "link": "restored",
      "proposer": "Milik 1962 Addenda",
      "link_note": "",
@@ -18563,7 +18567,7 @@
    "locator": {
     "line": "X 17"
    },
-   "quote": "In the upper pool",
+   "quote": "In the court of Zadok",
    "entry": "50",
    "place": null,
    "status": null,
@@ -18575,7 +18579,7 @@
     {
      "expr": "x17_landmark",
      "allowed": [
-      "upper_pool"
+      "zadok_court"
      ],
      "tension": {},
      "at": [
