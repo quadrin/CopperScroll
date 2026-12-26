@@ -591,6 +591,8 @@ export default function AtlasMap(props:Props) {
   // counts as it is at rest: the map stays put while it unrolls.
   function length(name:string){return surface.current?parseFloat(getComputedStyle(surface.current).getPropertyValue(name))||0:0;}
   function sheets(){return [...surface.current?.parentElement?.querySelectorAll<HTMLElement>(".flow-dock,.research-layer-panel,.atlas-context-sheet")??[]];}
+  // How much of the map lies behind the header.
+  function underHeader(map:LibreMap){return Math.max(0,map.getContainer().clientHeight-(surface.current?.clientHeight??0));}
   function covered(){
     const width=surface.current?.clientWidth??0,height=surface.current?.clientHeight??0,strip=length("--strip"),edges={left:strip,right:0,bottom:0};
     for(const sheet of sheets()){
@@ -671,13 +673,14 @@ export default function AtlasMap(props:Props) {
   }
 
   function mapPadding(map:LibreMap){
-    const {clientWidth:width,clientHeight:height}=map.getContainer(),{left,right,bottom}=covered();
+    const {clientWidth:width,clientHeight:height}=map.getContainer(),{left,right,bottom}=covered(),behind=underHeader(map);
     // The view from the air fills a wide window. In a small one it makes way for the card.
     if(inAir.current)return {top:0,right:0,bottom:0,left:Math.max(length("--strip"),2*(left+135)-width)};
     // Clear of the tools on the right, the scale and credits, and a pin's own height.
     const padding=bottom?{top:(bottom>height/2?20:64)+length("--strip-top"),right:60,bottom:bottom+48,left:36}:{top:44,right:right+72,bottom:52,left:left+44};
+    padding.top+=behind;
     // Leave space to fit a site even where the sheets take most of the window.
-    padding.top=Math.min(padding.top,height*.2);
+    padding.top=Math.min(padding.top,behind+height*.2);
     padding.bottom=Math.min(padding.bottom,Math.max(0,height-padding.top-150));
     const over=padding.left+padding.right+150-width,side=right>left?"right":"left";
     if(over>0)padding[side]=Math.max(0,padding[side]-over);
@@ -750,7 +753,7 @@ export default function AtlasMap(props:Props) {
     const map=mapRef.current;
     if(!map||!ready)return;
     function layout(){
-      const {clientWidth:width,clientHeight:height}=map!.getContainer(),{left,right,bottom}=covered();
+      const {clientWidth:width,clientHeight:height}=map!.getContainer(),{left,right,bottom}=covered(),behind=underHeader(map!);
       for(const {button,place,marker} of markers.current){
         if(button.hasAttribute("data-rim")){button.removeAttribute("data-rim");marker.setLngLat([place.lon!,place.lat!]);}
         const x=map!.project([place.lon!,place.lat!]).x,name=place.shortName.length*8.6+16;
@@ -773,7 +776,7 @@ export default function AtlasMap(props:Props) {
         .filter(box=>box.width).map(box=>[box.left-frame.left-4,box.top-frame.top-4,box.right-frame.left+4,box.bottom-frame.top+4]);
       const names=[...keys];
       const pins=markers.current.filter(m=>mine(m)?!area(m):everySite).map(m=>({m,...at(m)}));
-      const free=(m:Pin,a:number,b:number,w:number)=>a>left+4&&a+w<width-right-4&&b>4&&b+28<height-bottom-4&&
+      const free=(m:Pin,a:number,b:number,w:number)=>a>left+4&&a+w<width-right-4&&b>behind+4&&b+28<height-bottom-4&&
         names.every(n=>a+w<n[0]||a>n[2]||b+28<n[1]||b>n[3])&&
         pins.every(q=>q.m===m||q.x<a-9||q.x>a+w+9||q.y<b-9||q.y>b+37);
       for(const m of own){

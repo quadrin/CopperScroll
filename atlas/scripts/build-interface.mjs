@@ -414,9 +414,11 @@ ${[...list.matchAll(/<(?:meta|title)[^>]*>(?:[^<]*<\/title>)?/g)].map(m=>m[0]).j
 <link rel="stylesheet" href="${ui}models.css">
 </head>
 <body>
-<header class="atlas-site-nav">
+<header class="atlas-site-nav" style="--tab-rem:8rem">
 <a class="atlas-site-brand" href="./#home" aria-label="Copper Scroll home"><svg viewBox="0 0 34 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M16 16a2.5 2.5 0 0 1 5 0a5 5 0 0 1-10 0a7.5 7.5 0 0 1 15 0a10 10 0 0 1-20 0A12.5 12.5 0 0 1 18.5 3.5H32"/></svg><span>Copper Scroll <span>Atlas</span></span></a>
-<nav aria-label="Atlas sections"><a class="atlas-intro-link" href="./#what-is-the-copper-scroll">What is the Copper Scroll?</a><a href="./#entry-21/2d">Map</a><a href="./#entry-21/scroll">Scroll</a></nav>
+<details class="atlas-research-menu"><summary><span>Menu</span><svg class="atlas-menu-close" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></summary>
+<div><nav aria-label="Atlas sections"><a class="atlas-intro-link" href="./#what-is-the-copper-scroll" title="What is the Copper Scroll?">What is it?</a><a href="./#entry-21/2d">Map</a><a href="./#entry-21/scroll">Scroll</a></nav></div></details>
+<i class="atlas-corner" aria-hidden="true"></i>
 </header>
 <main class="models">
 ${list.slice(list.indexOf('<h1>')).replace(step,'choose Site for').replace(estimates,reviewed).replace('</html>','')}

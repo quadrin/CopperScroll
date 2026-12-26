@@ -1,10 +1,10 @@
-/* Search: an index sheet drawn down from under the header. */
+/* Search: an index sheet along the right side of the window. */
 body:has(dialog.atlas-finder[open]){overflow:hidden}
 
 dialog.atlas-finder{
   --margin:1.75rem;
   position:fixed;
-  inset:var(--nav-h) 0 0 auto;
+  inset:0 0 0 auto;
   width:min(40rem,100vw);
   height:auto;
   max-width:none;
@@ -18,15 +18,13 @@ dialog.atlas-finder{
   font:400 var(--t-ui)/1.35 var(--atlas-text);
   text-align:left;
 }
-/* The header stays lit. A press on one of its links closes the sheet and follows it. */
 .atlas-finder::backdrop{
-  background:linear-gradient(transparent var(--nav-h,64px),#0f1f1a94 var(--nav-h,64px));
+  background:#0f1f1a94;
 }
 .finder-inner{
   display:flex;
   flex-direction:column;
   height:100%;
-  box-shadow:inset 0 9px 9px -9px #0b1a158c;
 }
 
 .finder-input{
