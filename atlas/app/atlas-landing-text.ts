@@ -68,16 +68,26 @@ const breaks: Record<string,[number,string,string]>={
 const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 const unavailable='Translation unavailable';
 
+// Words whose letters the printed editions read differently, by line and place in the
+// line. One dictionary sense would hide the dispute. The readings are in text/readings.json.
+const disputed=new Set([
+  'II 3 2','III 8 1','III 11 1','V 9 2','VI 8 1','VIII 3 3','VIII 4 2','VIII 4 3','VIII 14 0',
+  'XI 5 0','XI 8 2','XI 13 1','XII 4 5','XII 8 3','XII 8 5'
+]);
+// No edition reads the letters of the transcription here, so its sense is not given.
+const rival=new Map([['IV 6 2','disputed: “cavities” (Puech), “tamarisks” (Milik) or “buildings” (Lefkovits)']]);
+
 // The glossary entry as it stands. Its other senses and doubts are what
 // reconcile a word with the translation of its line.
-function meaning(word:Word,glossary:TextData['gloss']){
+function meaning(word:Word,glossary:TextData['gloss'],place:string){
+  if(rival.has(place))return rival.get(place)!;
   if(word.n!=null){
     const signs=word.ns?.split('+').map(Number)??[];
     // The signs for a hundred multiply, so only a plain sum is spelled out.
     return word.n+(signs.length>1&&signs.reduce((a,b)=>a+b,0)===word.n?` (${signs.join(' + ')})`:'');
   }
   const note=editorial[whole(word)],sense=senses(word,glossary);
-  if(!note)return sense;
+  if(!note)return disputed.has(place)?`${sense===unavailable?'Meaning uncertain':sense}; the editions read this word differently`:sense;
   if(word.h.every(([part])=>part==='…'))return 'A gap in the text';
   return sense===unavailable?note[0].toUpperCase()+note.slice(1):`${sense}; ${note}`;
 }
@@ -143,7 +153,7 @@ export function landingText({entries,gloss:glossary}:TextData,missing=new Map<st
         const shown=inscription(word);
         // Two entries can share a line. The next one starts with its second sentence.
         const entry=owners.get(ref)!;
-        const token:LandingWord={gloss:meaning(word,glossary),quoted:false,ref,entry:entry[part]??entry[0],shown,label:label(word),letters:letters(word,missing.get([line.column,line.line,start+i].join(' '))),index:tokens.length,sentence:null};
+        const token:LandingWord={gloss:meaning(word,glossary,[ref,start+i].join(' ')),quoted:false,ref,entry:entry[part]??entry[0],shown,label:label(word),letters:letters(word,missing.get([line.column,line.line,start+i].join(' '))),index:tokens.length,sentence:null};
         tokens.push(token);
         // The terminal Greek groups are not translated by the edition.
         if(!word.greek)members.push(token);
