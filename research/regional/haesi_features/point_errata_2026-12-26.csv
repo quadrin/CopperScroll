@@ -1,0 +1,6 @@
+report_id,field,value_in_tables,corrected_value,basis,approved
+HAESI-26493,map_ref_used,(blank; the point came from the printed 242030/621054),242056/621058,"Centre of the slipway: 242055/621057 on the grid of Traubman 2024, HA-ESI 136, Fig. 1; 242057/621060 on the GeoMOLG 2023 orthophoto; good to about 10 m","Alex, 26 Dec 2026"
+HAESI-26493,lat,31.68175,31.68179,pyproj EPSG:2039 -> EPSG:4326,"Alex, 26 Dec 2026"
+HAESI-26493,lon,35.44251,35.44279,as above,"Alex, 26 Dec 2026"
+HAESI-26493,distance_km (to ein_feshkha),3.776,3.765,scripts/geo.py distances(),"Alex, 26 Dec 2026"
+HAESI-26493,dist_to_nearest_place_km,3.776,3.765,as above,"Alex, 26 Dec 2026"
