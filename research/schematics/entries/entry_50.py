@@ -1,4 +1,4 @@
-"""Entry 50 (X 17–XI 1): [the upper pool], at its four corners.
+"""Entry 50 (X 17–XI 1): [the court of Zadok](?), at its four corners.
 
 Sources: text/translation_en.json X 17–XI 1; text/readings.json e50-pool-or-court, e50-four-corners, e50-gold,
 g-ktbn; tables/landmark_lexicon_index.csv (miqtsoa, ganah, siloam, zadok); research/logs/findings_log.md
@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 import schematic as S  # noqa: E402
 
 P = S.P
-c, L = S.page("50", "the upper pool, at its four corners", "X 17–XI 1", height=1100,
+c, L = S.page("50", "the court of Zadok(?), at its four corners", "X 17–XI 1", height=1100,
               subtitle="Schematic plan; the text gives no direction, so no north arrow. "
                        "One arrangement the text allows; not a reconstruction of any real site.")
 mx, my, mw, mh = L["main"]
@@ -37,8 +37,8 @@ def corners(c, x0, y0, w, h, inset=14, rec=True, size=5):
 
 # ---------------- main panel ----------------
 ix, iy, iw, ih = S.panel(
-    c, mx, my, mw, mh, "Text shown: the restored “upper pool”, a deposit at each of its four corners",
-    ["“Upper pool” is a restoration, hence the brackets. One deposit per corner, as Lefkovits counts;",
+    c, mx, my, mw, mh, "Text shown: the restored “court of Zadok”, a deposit at each of its four corners",
+    ["“Court of Zadok” is Puech’s reading; only the damaged ק survives. One deposit per corner, as Lefkovits counts;",
      "Schiffman: מקצוע is an inner corner, so each sits inside an angle. Size and orientation not given."],
     "Project text", "counted")
 
@@ -48,12 +48,11 @@ c.text(px0 + 12, py0 + 22, "PLAN", 12, P["ink"], 700)
 c.text(px0 + 56, py0 + 22, "orientation arbitrary", 11, P["muted"], italic=True)
 
 qx, qy, qw, qh = px0 + 60, py0 + 110, 350, 320
-c.rect(qx - 10, qy - 10, qw + 20, qh + 20, fill=P["stone"], stroke=P["stone_d"], width=1.2)
-c.rect(qx, qy, qw, qh, fill=P["water"], stroke=P["water_d"], width=1.8)
-c.path(f"M{qx + 40},{qy + qh * 0.6} q20,-5 40,0 t40,0 t40,0 t40,0 t40,0 t40,0", stroke="#5d8fb3", width=0.9)
+c.rect(qx, qy, qw, qh, fill="#f4efe6")
+S.wall(c, [(qx + qw / 2, qy), (qx + qw, qy), (qx + qw, qy + qh), (qx, qy + qh), (qx, qy), (qx + qw / 2, qy)], width=8)
 corners(c, qx, qy, qw, qh, inset=18, size=6)
-S.label(c, qx + qw / 2, qy - 46, ["[upper pool] · בברכא העליונה", "restored; what it is “upper” to is not said"],
-        P["water_d"], 12, 700, anchor="middle")
+S.label(c, qx + qw / 2, qy - 46, ["[court of Zadok](?) · בגנת צדוק", "restored; the walls are assumed"],
+        P["ink"], 12, 700, anchor="middle")
 S.label(c, qx + qw / 2, qy + qh / 2 - 14, ["at each corner:", "gold, vessels of offering;", "their record beside them"],
         P["red_d"], 11.5, 700, anchor="middle")
 S.label(c, qx + qw / 2, qy + qh + 34, ["four corners · ארבעת מקצועות", "four deposits, one per corner"],
@@ -79,7 +78,8 @@ S.label(c, bx_ + 130, by_ + 30, ["outer corner · פנה", "not this word"], P["
 
 ny = dy0 + dh0 + 26
 c.text(dx0, ny, "Reading the words", 12.5, P["ink"], 700)
-ny = c.wrap(dx0, ny + 20, "Milik's Addenda read מקצועותיהם, “their corners”. Lefkovits counts four "
+ny = c.wrap(dx0, ny + 20, "גנת is “court” here, after Puech, and “garden” at XI 6; the meaning is disputed "
+            "in both. Milik's Addenda read מקצועותיהם, “their corners”. Lefkovits counts four "
             "deposits here; Beyer joins entries 49 and 50 into one unit.", 40, 11.5)
 c.wrap(dx0, ny + 6, "“Their record beside them”: with כ, a written record lies with the deposit; "
        "the letter, כ or ב, is open (Q5).", 40, 11.5)
@@ -97,17 +97,16 @@ gap = 10
 ph1 = ph2 = ph3 = 192
 ph4 = sh - ph1 - ph2 - ph3 - 3 * gap
 
-# V1: Puech, court of Zadok
-ix, iy, iw, ih = S.panel(c, sx, sy, sw, ph1, "Puech 2006: the court of Zadok",
-                         ["Puech names Zadok on this line, the only place the name rests",
-                          "on his reading alone. A court, not a pool; gold included."],
-                         "Alternative reading (Puech)", "neutral")
+# V1: Wise, the upper pool (the text shown before 26 December 2026)
+ix, iy, iw, ih = S.panel(c, sx, sy, sw, ph1, "Wise: the [upper pool]",
+                         ["Wise’s conjecture, reported by Lefkovits, and Abegg’s text;",
+                          "shown here until 26 December 2026. A pool, not a court."],
+                         "Alternative reading (Wise)", "neutral")
 x0, y0, w0, h0 = ix + 40, iy + 8, 170, ih - 16
-c.rect(x0, y0, w0, h0, fill="#f4efe6")
-S.wall(c, [(x0, y0), (x0 + w0, y0), (x0 + w0, y0 + h0), (x0, y0 + h0), (x0, y0)], width=5)
+c.rect(x0, y0, w0, h0, fill=P["water"], stroke=P["water_d"], width=1.6)
 corners(c, x0, y0, w0, h0, inset=12, rec=False, size=4.5)
-c.text(x0 + w0 / 2, y0 + h0 / 2 + 4, "court", 11, P["sub"], anchor="middle", italic=True)
-S.label(c, x0 + w0 + 20, y0 + 20, ["court of Zadok,", "four corners;", "his letters are not", "given in the files"], P["sub"], 11.5)
+c.text(x0 + w0 / 2, y0 + h0 / 2 + 4, "pool", 11, P["sub"], anchor="middle", italic=True)
+S.label(c, x0 + w0 + 20, y0 + 20, ["one basin, four corners;", "“upper” to what", "is not said"], P["sub"], 11.5)
 
 # V2: Lefkovits, inner court
 ix, iy, iw, ih = S.panel(c, sx, sy + ph1 + gap, sw, ph2, "Lefkovits: the [inner court]",
@@ -146,10 +145,10 @@ for s in ("• Gold: in Puech's text, not in Lefkovits's. The text shown has ז�
 
 # ---------------- footer ----------------
 S.footer(c, L["footer_y"], [
-    ("Text (X 17–XI 1)", "“[In the upper pool], at its four corners: gold, vessels of offering; "
+    ("Text (X 17–XI 1)", "“[In the court of Zadok](?), at its four corners: gold, vessels of offering; "
      "their record beside them.”"),
-    ("What the plan assumes", "The restored “upper pool” as one basin with four inner corners and one deposit at "
-     "each, with its record. Size, depth, orientation and what the pool is “upper” to are not given."),
+    ("What the plan assumes", "The restored “court of Zadok” as one walled court with four inner corners and one "
+     "deposit at each, with its record. Its size, orientation, walls and entrance are not given."),
     ("Project placement", "Possible only, low; atlas title “Zadok's court”. Candidate: the south-east corner of the "
      "Temple enclosure (Solomon's Stables) or the Kidron slope just below it. No landmark identified."),
     ("What the records show", "No phase-5 assessment or feature-constraint row is recorded for this entry; the atlas "

@@ -56,7 +56,7 @@ records='''1|Valley of Achor|עמק עכור|A ruin and a flight of steps in the
 47|The spring basin|מעין|A spring, basin and chamber in a valley whose name is disputed.
 48|Absalom's monument|יד אבשלום|A freestanding monument associated with Absalom.
 49|Siloam?|שלוח|A water installation and a trough; the reading that names Siloam is disputed.
-50|Zadok's court|צדוק|The four corners of a court associated with Zadok (Puech), an inner court (Lefkovits) or a pool (the Text tab).
+50|Zadok's court|צדוק|The four corners of a court associated with Zadok (Puech; the Text tab), an inner court (Lefkovits) or a pool (Wise, Milik).
 51|Zadok's tomb setting|צדוק|A tomb with a vestibule and pillar, associated with Zadok's surroundings.
 52|The rock opposite Zadok|צדוק|A west-facing rock opposite Zadok's court or garden.
 53|The gallery tomb|סבין|A tomb associated with galleries.
@@ -225,7 +225,7 @@ reading_notes={
 '46':'The description’s large reservoir follows Milik’s gloss (C70), which has not been rechecked; Puech reads a pool or basin (2015 p. 85), Lefkovits a pool or a deep pit (p. 331).',
 '47':'The spring and chamber follow Puech’s “underground (near) its spring” (2015 p. 85); the Text tab reads “on its west side”, as Milik and Lefkovits.',
 '49':'The title and the water outlet follow Puech’s “spring (?) of Siloam waters” (2015 p. 86); the Text tab shows Milik’s letters, “basin(?) of the bathhouse(?) of Raḥil(?)”.',
-'50':'The title and its Hebrew follow Puech’s “courtyard (of the tomb) of Ṣadoq” (2015 p. 139); no other edition reads Zadok at X 17. Lefkovits restores an inner court; the Text tab restores “In the upper pool”, Wise’s conjecture.',
+'50':'The title, its Hebrew and the Text tab follow Puech’s “courtyard (of the tomb) of Ṣadoq” (2015 p. 139). The words are restored: only a damaged last letter survives. Kuhn read part of the name on the closed roll in 1954. Lefkovits restores an inner court; Wise and Milik restore a pool.',
 '53':'The title and its Hebrew follow Puech’s “colonnades” (2015 p. 94); the Text tab shows הסכין, translated “rock ‘knife’(?)”.',
 '56':'The cave and recesses follow Puech’s restoration and his burial niche (2015 pp. 94, 107); the Text tab leaves the cave unread and reads “the cistern”.',
 }

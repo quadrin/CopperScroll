@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { EDITORS, entryPage, sharers, signed, type Editor, type Remark } from "./atlas-entry-page-model";
-import { plain, ReadingCard, script, Segments, Translation, type Selection, type TextData, type Word } from "./atlas-text";
+import { departures, plain, ReadingCard, script, Segments, Translation, type Selection, type TextData, type Word } from "./atlas-text";
 import type { Entry } from "./atlas-types";
 import "./atlas-entry-page.css";
 
@@ -101,6 +101,8 @@ export default function EntryPage({ data, entry, english, sel, teach, onSelect, 
       : <p className="silent"><strong className="speaker">{name}</strong> {sharers(page, name).length ? `with ${sharers(page, name).join(" and ")}, below the text` : "no reading of this entry noted"}</p>}
   </section>;
 
+  const changed = page.lines.find(l => departures[l.ref]?.words.some(i => i >= l.from && i < l.to));
+
   return <article ref={frame} className="entry-page" data-starts={entry.id} aria-labelledby="entry-page-title">
     <header>
       <span>{entry.lines.replace(/\s*-\s*/g, "–")}</span>
@@ -108,8 +110,8 @@ export default function EntryPage({ data, entry, english, sel, teach, onSelect, 
       <span>Entry <span className="entry-number">{entry.id}</span></span>
     </header>
     <div className="page-field" data-voices={!page.others.length ? "none" : page.others.length > 4 ? "many" : undefined}>
-      <section className="page-text" aria-label="Abegg’s text">
-        <strong className="speaker">Abegg’s text</strong>
+      <section className="page-text" aria-label={changed ? `Abegg’s text, changed at ${changed.ref}` : "Abegg’s text"}>
+        <strong className="speaker">Abegg’s text{changed && `, changed at ${changed.ref}`}</strong>
         <div className="page-he" lang="he" dir="rtl" style={{ "--longest": longest } as CSSProperties} onKeyDown={along}>{page.lines.map(line => <p key={line.ref}>
           <span className="page-no" lang="en" dir="ltr"><span className="sr-only">Line </span>{line.no}</span>
           {line.w.map((w, i) => {
@@ -123,6 +125,7 @@ export default function EntryPage({ data, entry, english, sel, teach, onSelect, 
               {w.n != null ? <>{w.n}{w.h.length > 0 && <> <Segments w={w}/></>}</> : <Segments w={w}/>}</button></Fragment>;
           })}
         </p>)}</div>
+        {changed && <p className="st-small">Two words at {changed.ref} are not Abegg’s: they follow {departures[changed.ref].who}, “in the court of Zadok”.</p>}
         {english && <p className="page-en"><Translation tr={page.english} on={note => held.includes(note)} onPhrase={(note, from) => choose({ line: lineOf(note), note }, from)}/></p>}
         <div aria-live="polite">
           {sel && <ReadingCard around data={data} line={{ ref: sel.line, w: lineWords[sel.line] ?? [] }} sel={sel} notesFor={notesFor} lineWords={lineWords} onClose={onClose}>

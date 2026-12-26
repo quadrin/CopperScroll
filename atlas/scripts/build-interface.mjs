@@ -211,7 +211,7 @@ const placing=[
 // Places the register gained after these copies were published: the entry, and the place.
 const added=[['3','machaerus']];
 // Entry texts the register corrected after these copies were published.
-const corrected=[['45','evidence']];
+const corrected=[['45','evidence'],['50','description'],['50','caution']];
 const hidden='The Atlas does not show where this place is.';
 const instruction=/^(?:The old anchor|Use|Display|Suppress|Only a coarse)\b/;
 const sentences=(...texts)=>texts.map(text=>text?.trim()).filter(Boolean).map(text=>/[.”]$/.test(text)?text:text+'.').join(' ');
@@ -242,8 +242,13 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
     Object.assign(place,{lat,lon,precision,locationStatus,note});
   }
   if(earlier.length!==9||withheld.length!==17||data.places.filter(unplaced).length!==17)throw Error('The place records have changed. Check them before building.');
-  // This copy leaves the evidence to the other one.
+  // This copy leaves the evidence and the cautions to the other one.
   extend(data,[]);
+  for(const [entryId,key] of corrected.filter(([,key])=>key==='description')){
+    const [entry,source]=[data,register].map(list=>list.entries.find(item=>item.id===entryId));
+    if(!entry?.[key]||!source?.[key])throw Error(`The ${key} of entry ${entryId} is missing. Check the records before building.`);
+    entry[key]=source[key];
+  }
   files.set(records,prefix+JSON.stringify(data)+';\n');
 
   // The older copy sits in a bundle with two icons. Its map can only draw pins,

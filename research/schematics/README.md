@@ -96,7 +96,7 @@ The scripts in `entries/` draw with the shared kit `lib/schematic.py`, which use
 | 47 | X 8-11 | the basin in the valley | [entry_47.svg](entry_47.svg) · [png](png/entry_47.png) |
 | 48 | X 12-14 | Absalom's monument | [entry_48.svg](entry_48.svg) · [png](png/entry_48.png) |
 | 49 | X 15-16 | the basin of the bathhouse (Siloam?) | [entry_49.svg](entry_49.svg) · [png](png/entry_49.png) |
-| 50 | X 17 - XI 1 | the upper pool, at its four corners | [entry_50.svg](entry_50.svg) · [png](png/entry_50.png) |
+| 50 | X 17 - XI 1 | the court of Zadok(?), at its four corners | [entry_50.svg](entry_50.svg) · [png](png/entry_50.png) |
 | 51 | XI 2-4 | the tomb of Zadok, below the portico | [entry_51.svg](entry_51.svg) · [png](png/entry_51.png) |
 | 52 | XI 5-7 | the rock opposite Zadok | [entry_52.svg](entry_52.svg) · [png](png/entry_52.png) |
 | 53 | XI 8 | the gallery tomb | [entry_53.svg](entry_53.svg) · [png](png/entry_53.png) |

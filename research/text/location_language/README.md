@@ -1,6 +1,6 @@
 # Recurring location language: one meaning for every occurrence
 
-8 October 2026; project records brought up to date 24 December 2026 (see the last section). Exploratory. Nothing here identifies a place, scores a candidate or changes a registered result.
+8 October 2026; project records brought up to date 24 and 26 December 2026 (see the last sections). Exploratory. Nothing here identifies a place, scores a candidate or changes a registered result.
 
 ## What this is
 
@@ -51,7 +51,8 @@ python3 -I -m unittest discover -s research/text/location_language -p 'test_*.py
 2. **עד, "as far as" or "toward" (I 12, V 9, VII 15).** Entry 32's registry branch P32-A and constraint row read "toward". Puech 2015 p. 68 argues this from the other lines, and Lefkovits (p. 86) reads "toward" at all three. The translation (all three lines), registry P04-A and P04-B ("6 cubits from a rock cleft"), registry P23-A and the entry-23 constraint ("both endpoints") read "as far as". Under "toward", the six cubits of entry 4 and the sixty cubits of entry 23 run toward the landmark and do not end at it.
 3. **ha-Melaḥ (II 1, III 8, III 11).** The project gives one word four referents. The atlas places entry 6 in the Tyropoeon as "the Millo". It places entries 13 and 14 on the Temple platform as "the Esplanade". The translation keeps a name. The deeper analysis and the leads note take it as a place in the Jericho district, perhaps Kh. Qumran. Puech 2015 splits the word: "the salt" at II 1 (ḥet, p. 39) and "the embankment" at III 8 and III 11 (he, p. 46; index p. 146). One meaning for all three needs the ḥet reading at III 8 and III 11. Then entries 6, 13 and 14 share one referent, and the Tyropoeon and Temple placements disagree. If the place is Kh. Qumran, Sekakah cannot also be Kh. Qumran. That choice contradicts eight placements in entries 20–26. Reading Sekakah as the whole Wadi Qumran only lessens the conflict.
 4. **שולי, "edge" or "outlet" (I 11, IV 9, IX 1, XI 7).** Both registry branches for entry 38 put the dovecote "at the spring emergence", Milik's outlet sense, and the atlas landmark says "at the spring". The translation, the phase 5 table and registry P04 read "edge" at I 11, IV 9 and IX 1. Puech 2006's French varies ("au bout du canal", "à la sortie", "dans la cuvette", "base"). Under "edge", entry 38's spring rests on the name הנטף alone.
-5. **X 17.** The atlas title of entry 50 follows Puech's "court of Zadok"; the translation restores "the upper pool". The atlas caution already says so.
+
+5. **X 17: resolved 26 December 2026.** The atlas title of entry 50 followed Puech's "court of Zadok" while the translation restored "the upper pool". The translation now follows Puech too. The same word, גנת, is still rendered "court" at X 17 and "garden" at XI 6; the reading note says so.
 
 ### Consistent only if a stated reading holds
 
@@ -135,3 +136,7 @@ The build stops at the first quote that no longer matches its source. Seven reco
 | Former active questions 2 and 3 | quoted from `research/ACTIVE_TEST.md` | quoted from `research/ACTIVE_TEST_before_reset_2026-10-30.md` | 30 October reset |
 
 Eliminated candidates stay listed, because the dependency is still true, but they have weight 0 in the ranking. No expression's verdict changed. Places added to the atlas since 8 October have no records here yet.
+
+## X 17, 26 December 2026
+
+The shown text of X 17 changed from Wise's restored "in the upper pool" to Puech's "in the court of Zadok", still marked as restored. The four X 17 occurrences and the translation record follow it. The word for "pool" at X 17 now exists only in the restorations of Milik and Wise. `x17_landmark` is no longer inconsistent. No grade, status or coordinate changed.

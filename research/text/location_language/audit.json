@@ -50,7 +50,7 @@
   "achor": "positions consistent; some alternatives conflict",
   "melah": "inconsistent",
   "zadok": "positions consistent; some alternatives conflict",
-  "x17_landmark": "inconsistent",
+  "x17_landmark": "consistent",
   "janoah": "positions consistent; some alternatives conflict",
   "jericho": "no project record depends on it",
   "solomon": "no project record depends on it",
@@ -1206,25 +1206,12 @@
    "needs": [
     {
      "allowed": [
-      "upper_pool"
-     ],
-     "records": [
-      "translation:X 17:x17_landmark"
-     ],
-     "lines": [
-      "X 17"
-     ],
-     "entries": [
-      "50"
-     ]
-    },
-    {
-     "allowed": [
       "zadok_court"
      ],
      "records": [
       "atlas:50:jer_se_corner",
-      "atlas:50:title"
+      "atlas:50:title",
+      "translation:X 17:x17_landmark"
      ],
      "lines": [
       "X 17"
@@ -1234,7 +1221,9 @@
      ]
     }
    ],
-   "one_meaning_fits_all": []
+   "one_meaning_fits_all": [
+    "zadok_court"
+   ]
   },
   "xii10_opening": {
    "needs": [
@@ -4405,52 +4394,6 @@
    "same_line": true,
    "level": "tension",
    "relation": "alternative_vs_project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "x17_landmark",
-   "a": "atlas:50:jer_se_corner",
-   "b": "translation:X 17:x17_landmark",
-   "a_allowed": [
-    "zadok_court"
-   ],
-   "b_allowed": [
-    "upper_pool"
-   ],
-   "a_lines": [
-    "X 17"
-   ],
-   "b_lines": [
-    "X 17"
-   ],
-   "same_line": true,
-   "level": "hard",
-   "relation": "project",
-   "strict_only": false,
-   "consistent_if": [],
-   "soft": false
-  },
-  {
-   "expr": "x17_landmark",
-   "a": "atlas:50:title",
-   "b": "translation:X 17:x17_landmark",
-   "a_allowed": [
-    "zadok_court"
-   ],
-   "b_allowed": [
-    "upper_pool"
-   ],
-   "a_lines": [
-    "X 17"
-   ],
-   "b_lines": [
-    "X 17"
-   ],
-   "same_line": true,
-   "level": "hard",
-   "relation": "project",
    "strict_only": false,
    "consistent_if": [],
    "soft": false
@@ -7757,23 +7700,11 @@
      "west_bank"
     ]
    },
-   "verdict": "needs choices contradicted elsewhere",
+   "verdict": "consistent with the project’s other records",
    "several": false,
-   "conflicting_expressions": [
-    "x17_landmark"
-   ],
+   "conflicting_expressions": [],
    "conditional_expressions": [],
-   "conflicts": [
-    {
-     "expr": "x17_landmark",
-     "mine": "atlas:50:jer_se_corner",
-     "other": "translation:X 17:x17_landmark",
-     "level": "hard",
-     "strict_only": false,
-     "consistent_if": [],
-     "other_entry": "50"
-    }
-   ]
+   "conflicts": []
   },
   {
    "candidate": "atlas:51:jer_kidron_mon",

@@ -15,6 +15,8 @@ export type Line = { ref: string; w: Word[]; tr: TrSeg[]; from: number; to: numb
 type Reading = { who: string; reading: string; meaning: string; ref: string };
 type Note = { label?: string; readings?: Reading[]; note?: string; entry: string; at: [string, number[]][]; lemma?: string[]; src?: string[] };
 export type TextData = { gloss: Record<string, string>; notes: Record<string, Note>; entries: Record<string, Line[]> };
+// Words shown that are not Abegg's: tools/build_scroll_text.py replaces them (OVERRIDES).
+export const departures: Record<string, { words: number[]; who: string }> = { "X 17": { words: [0, 1], who: "Puech 2015" } };
 export type Selection = { line: string; word?: number; note?: string } | null;
 
 const research = "https://github.com/quadrin/CopperScroll/blob/main/";
@@ -150,7 +152,7 @@ export default function EntryText({ entryId, onOpenScroll }: { entryId: string; 
         {sel?.line === l.ref && <ReadingCard data={data} line={l} sel={sel} notesFor={notesFor} lineWords={lineWords} onClose={() => setSel(null)}/>}
       </li>;
     })}</ol>
-    <p className="st-credit">Hebrew: M. G. Abegg Jr.’s transcription, ETCBC Dead Sea Scrolls dataset, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>. Translation and notes written for this project. Select a word or an underlined phrase for the editions’ readings.</p>
+    <p className="st-credit">Hebrew: M. G. Abegg Jr.’s transcription, ETCBC Dead Sea Scrolls dataset, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>.{lines.some(l => departures[l.ref]?.words.some(i => i >= l.from && i < l.to)) && " Changed here: two words at X 17 follow Puech’s reading, “in the court of Zadok”, not Abegg’s."} Translation and notes written for this project. Select a word or an underlined phrase for the editions’ readings.</p>
   </section>;
 }
 
@@ -177,11 +179,12 @@ export function ReadingCard({ data, line, sel, notesFor, lineWords, onClose, aro
     {ids.map(id => {
       const n = data.notes[id]; if (!n) return null;
       const shown = n.at.map(([ln, words]) => words.map(i => { const x = lineWords[ln]?.[i]; return x ? (x.n != null ? String(x.n) : plain(x)) : ""; }).join(" ")).join(" … ");
+      const other = n.at.map(([ln, words]) => departures[ln]?.words.some(i => words.includes(i)) ? departures[ln].who : "").find(Boolean);
       const said = around ? imageChecks(n.note).rest : n.note;
       return <section key={id} className="st-note">
         <h4>{n.label ?? id}</h4>
         {!around && <ul className="st-readings">
-          {shown && <li className="shown"><span className="who">Text shown <em>Abegg</em></span><span className="rd" lang="he" dir="rtl">{shown}</span></li>}
+          {shown && <li className="shown"><span className="who">Text shown <em>{other ?? "Abegg"}</em></span><span className="rd" lang="he" dir="rtl">{shown}</span></li>}
           {(n.readings ?? []).map((r, i) => <li key={i}><span className="who">{r.who}{r.ref && <em> {r.ref}</em>}</span>{r.reading && <span className="rd" {...script(r.reading)}>{r.reading}</span>}{r.meaning && <span className="mn">{r.meaning}</span>}</li>)}
         </ul>}
         {said && <p>{said}</p>}
