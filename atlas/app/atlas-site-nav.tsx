@@ -58,7 +58,7 @@ const Roll=()=><svg viewBox="0 0 34 32" fill="none" stroke="currentColor" stroke
  <path d="M16 16a2.5 2.5 0 0 1 5 0a5 5 0 0 1-10 0a7.5 7.5 0 0 1 15 0a10 10 0 0 1-20 0A12.5 12.5 0 0 1 18.5 3.5H32"/>
 </svg>;
 // The folded corner names the page, and is as wide as the name.
-const tabs={home:['Menu','10.6rem'],introduction:['What is it?','13.9rem'],map:['Map','9.4rem'],scroll:['Scroll','10.7rem'],notes:['Field notes','14.3rem'],tool:['Research','12.6rem'],missing:['Menu','10.6rem']} as const;
+const tabs={home:['Menu','8rem'],introduction:['What is it?','11.3rem'],map:['Map','6.8rem'],scroll:['Scroll','8.1rem'],notes:['Field notes','11.7rem'],tool:['Research','10rem'],missing:['Menu','8rem']} as const;
 // When the open sheet was last folded. The header of the next page goes on from there.
 let folded=-Infinity;
 
@@ -125,7 +125,7 @@ export default function AtlasSiteNav({entry,active,record,place,onSelect,opening
    early.menu=!!opening&&open;
    if(!open)setListed(false);
   }}>
-   <summary aria-label="Menu and research tools" aria-current={tool&&tool!=='compare'?'true':undefined}><span>{label}</span><Roll/><X className="atlas-menu-close" size={30} aria-hidden/></summary>
+   <summary aria-label="Menu and research tools" aria-current={tool&&tool!=='compare'?'true':undefined}><span>{label}</span><X className="atlas-menu-close" size={30} aria-hidden/></summary>
    <div data-tools={listed?'':undefined} onClick={event=>{if(menu.current&&(event.target as Element).closest('a')){folded=performance.now();menu.current.open=false;}}}>
     <nav aria-label="Atlas sections">
      <a className="atlas-intro-link" href={routes.introduction} title="What is the Copper Scroll?" aria-current={here(section==='introduction')}>What is it?</a>

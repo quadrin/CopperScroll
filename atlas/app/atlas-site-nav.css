@@ -2,7 +2,7 @@
    it unfolds over the corner of the page with the sections in large letters.
    Nothing else is drawn behind the header: each page runs up to the window's edge. */
 .atlas-site-nav{
-  --tab-rem:10.6rem;--tab-w:var(--tab-rem);--tab:var(--tab-w);--tab-h:calc(var(--nav-h) + 1px);
+  --tab-rem:8rem;--tab-w:var(--tab-rem);--tab:var(--tab-w);--tab-h:calc(var(--nav-h) + 1px);
   --sheet-w:min(27.5rem,88vw);--sheet-h:min(31rem,100dvh - 10px);
   --cut-ink:#210d05;--cut-light:#ffd3a488;
   position:relative;z-index:70;flex:none;box-sizing:border-box;
@@ -71,7 +71,6 @@
 }
 .atlas-research-menu>summary::-webkit-details-marker{display:none}
 .atlas-research-menu>summary:focus-visible{outline-offset:-6px}
-.atlas-research-menu>summary svg{flex:none;width:1.9rem;height:1.9rem}
 .atlas-research-menu>summary .atlas-menu-close{display:none}
 /* Open, the name of the page is in the list, and the key that folds the sheet
    again stands at its torn side. */
@@ -134,7 +133,6 @@
   .atlas-site-nav .atlas-site-brand{column-gap:8px;font-size:1.25rem}
   .atlas-site-brand>svg{width:27px}
   .atlas-research-menu>summary{padding-right:1rem;gap:.55rem;font-size:1.5rem}
-  .atlas-research-menu>summary svg{width:1.55rem;height:1.55rem}
   .atlas-research-menu>div{padding-right:1.35rem;padding-left:1.5rem}
   .atlas-research-menu[open]>summary{right:calc(var(--sheet-w) - 4.3rem)}
 }
