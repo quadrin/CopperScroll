@@ -15,11 +15,15 @@ export type Line = { ref: string; w: Word[]; tr: TrSeg[]; from: number; to: numb
 type Reading = { who: string; reading: string; meaning: string; ref: string };
 type Note = { label?: string; readings?: Reading[]; note?: string; entry: string; at: [string, number[]][]; lemma?: string[]; src?: string[] };
 export type TextData = { gloss: Record<string, string>; notes: Record<string, Note>; entries: Record<string, Line[]> };
+/** Says which words of a line are not Abegg's, and why. */
+export const departed = (ref: string) => `${departures[ref].words.length === 1 ? "One word at " + ref + " is" : "Two words at " + ref + " are"} not Abegg’s: ${departures[ref].how}.`;
 // Words shown that are not Abegg's: tools/build_scroll_text.py replaces them (OVERRIDES).
 export const departures: Record<string, { words: number[]; who: string; how: string }> = {
   "IX 12": { words: [0, 1], who: "Puech 2015", how: "they follow the letters on the metal, as Puech reads them, without the letter that Abegg adds to give “on the east, facing them”" },
   "X 8": { words: [3, 5], who: "this project", how: "the valley’s name is left unread, and “beside its(?) spring” follows an alternative that Puech lists (2015 p. 88)" },
   "X 17": { words: [0, 1], who: "Puech 2015", how: "they follow Puech’s reading, “in the court of Zadok”" },
+  "XII 3": { words: [0], who: "Puech 2015", how: "it follows Puech’s letters, “the burial niche(?)”; or, correcting the last letter, “the cistern”, as Abegg reads" },
+  "XII 8": { words: [3, 5], who: "Puech 2015", how: "they follow Puech’s letters, “the Bezek(?)” and “the burial niche(?)”; or, correcting letters, “the cistern” twice, as Abegg reads" },
 };
 export type Selection = { line: string; word?: number; note?: string } | null;
 
@@ -156,7 +160,7 @@ export default function EntryText({ entryId, onOpenScroll }: { entryId: string; 
         {sel?.line === l.ref && <ReadingCard data={data} line={l} sel={sel} notesFor={notesFor} lineWords={lineWords} onClose={() => setSel(null)}/>}
       </li>;
     })}</ol>
-    <p className="st-credit">Hebrew: M. G. Abegg Jr.’s transcription, ETCBC Dead Sea Scrolls dataset, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>.{lines.filter(l => departures[l.ref]?.words.some(i => i >= l.from && i < l.to)).map(l => ` Two words at ${l.ref} are not Abegg’s: ${departures[l.ref].how}.`)} Translation and notes written for this project. Select a word or an underlined phrase for the editions’ readings.</p>
+    <p className="st-credit">Hebrew: M. G. Abegg Jr.’s transcription, ETCBC Dead Sea Scrolls dataset, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>.{lines.filter(l => departures[l.ref]?.words.some(i => i >= l.from && i < l.to)).map(l => ` ${departed(l.ref)}`)} Translation and notes written for this project. Select a word or an underlined phrase for the editions’ readings.</p>
   </section>;
 }
 

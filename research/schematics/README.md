@@ -105,7 +105,7 @@ The scripts in `entries/` draw with the shared kit `lib/schematic.py`, which use
 | 56 | XI 16 - XII 3 | the burial chamber | [entry_56.svg](entry_56.svg) · [png](png/entry_56.png) |
 | 57 | XII 4-5 | under the steps of the upper pit, Mount Gerizim | [entry_57.svg](entry_57.svg) · [png](png/entry_57.png) |
 | 58 | XII 6-7 | at the mouth of the spring of Beth Sham | [entry_58.svg](entry_58.svg) · [png](png/entry_58.png) |
-| 59 | XII 8-9 | the great drain of the cistern (Bezek?) | [entry_59.svg](entry_59.svg) · [png](png/entry_59.png) |
+| 59 | XII 8-9 | the great drain of the Bezek(?) | [entry_59.svg](entry_59.svg) · [png](png/entry_59.png) |
 | 60 | XII 10-13 | Koḥlit's pool (11) and the final pit (60): a qualifying site, plus all 12 variants | [entry_11_60_kohlit.svg](entry_11_60_kohlit.svg) · [png](png/entry_11_60_kohlit.png) |
 
 Drawn 8 October 2026. Eight parallel drafting agents worked from the repo's records using one brief and the shared kit. Every page was rendered and checked for layout. No new evidence was sought; the pages add no identification, outcome or confidence change.
