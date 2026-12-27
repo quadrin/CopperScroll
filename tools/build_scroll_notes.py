@@ -167,7 +167,7 @@ def write_atlas_text(lines, order, tr, gloss, notes, entries):
         by_entry[eid] = out
     used = {m[1] for ls in by_entry.values() for l in ls for w in l['w'] for m in w.get('m', [])}
     data = {
-        'source': 'Hebrew: Abegg, Bowley and Cook, ETCBC dss 2.0.1 (CC BY-NC 4.0); two words each at IX 12, X 8, X 17 and XII 8, and one at XII 3, are changed, after Puech 2015. Translation, glosses and notes: this project.',
+        'source': 'Hebrew: Abegg, Bowley and Cook, ETCBC dss 2.0.1 (CC BY-NC 4.0); two words each at IX 12, X 8, X 17 and XII 8, and one at XII 3, are changed, after Puech 2015, and one at XI 15 after the metal. Translation, glosses and notes: this project.',
         'gloss': {k: v for k, v in gloss.items() if k in used},
         'notes': notes,
         'entries': by_entry,
