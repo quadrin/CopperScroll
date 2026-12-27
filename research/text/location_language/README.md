@@ -148,3 +148,7 @@ The shown text of X 8 changed from "of the Valley of Zered(?), on its west side"
 ## IX 12, 27 December 2026
 
 The shown text of IX 12 changed from "on the east, facing them" to "at a wide place(?) by their mouth". Abegg's ז, which makes the word "east", is not on the metal. The `dir_bare` and `pi` occurrences follow the new text, and the `dir_bare` one now holds only if the ז is added. The shown text no longer gives a direction at IX 12; only Milik and Abegg do. No verdict, grade, status or coordinate changed.
+
+## XII 3 and XII 8, 27 December 2026
+
+The shown text changed from "the cistern" to "the burial niche(?)" at XII 3, and from "of the cistern, inside the cistern" to "of the Bezek(?), inside the burial niche(?)" at XII 8. All three words end in ך on the metal, not ר. The three `bor` occurrences stay listed, but each now holds only if letters are corrected. The shown text no longer has a cistern in entries 56 and 59. No verdict, grade, status or coordinate changed.
