@@ -9284,21 +9284,22 @@
   "anchor_words": [
    "ביבא הגדולא",
    "הבזך",
-   "בית הבזך / הכוך"
+   "הכוך"
   ],
   "R": {
    "level": 1,
    "limiting_word": "הבזך (Bezek)",
-   "basis": "Puech, Lefkovits and Allegro read הבזך. Milik reads הברך (Hebron). Wolters, Beyer, Wilmot and Wise read other letters, and the text shown has הבור. The landmark ביבא 'conduit' is agreed apart from a reading Puech rejects. No plate check of XII 8. Puech adopts Bezek 'for lack of anything better'. Round 5 plate check (30 Nov 2026): the second letter of the name is ב ('supports'; not כ); the third leans to ו (not ז, not ר); the last leans to final ך. The same sequence repeats at the end of the line. Neither reader recovers the conduit words. R 1: the plate leans against הבזך, and the conduit words are not read.",
+   "basis": "The text shown since 27 Dec 2026 is 'in the great drain of the Bezek(?), inside the burial niche(?)' (הבזך ... הכוך). Puech, Lefkovits and Allegro read הבזך for the name; Milik reads הברך (Hebron), Wolters הכוך, Beyer הכרך, Wilmot and Wise הבור. Checked on the images 27 Dec 2026 (not blind): both words end in final ך; the second letter is ב in the first word and כ in the last. The third letter of the name is open: this check leans to ז, the blind round-5 plate check (P121, 30 Nov 2026) leaned to ו. R 1: an anchor letter is ambiguous. ביבא 'conduit' is agreed apart from a reading Puech rejects; neither check read the conduit words.",
    "sources": [
     "text/readings.json e59-great-conduit, e59-bezek, e59-house",
     "tables/phase5_assessments.csv line 36 (landmark_disputed; Puech 2015 p. 110 nn. 494-498)",
     "tables/landmark_lexicon_index.csv line 110 (bezek: low to medium)",
-    "tables/plate_check.csv (no row for XII 8)",
-    "registration/plate_check/round5/RESULTS.md (code P121); research/text/plate_check.md §Round 5"
+    "registration/plate_check/round5/RESULTS.md (code P121); research/text/plate_check.md §Round 5",
+    "tables/plate_check.csv (XII 8, R5-P121)",
+    "Metal check of XII 8, 27 Dec 2026: https://drive.google.com/file/d/13LHkwgyIlX3gOr21mL1_7MW84ONqerLy/view"
    ],
    "previous_level": 2,
-   "a1": "Graded from the plate (round 5): anchor letters ambiguous or leaning against the reading."
+   "a1": "Graded from the plate and images: the third letter of the name is ambiguous."
   },
   "P": {
    "level": "u",
@@ -9313,13 +9314,13 @@
    "a1": "The toponym match depends on a reading the plate leans against or an edition rejects (edit-log row B522; as 40 Beth-Horon and 49 Siloam).",
    "metadata": {
     "kind": "conditional_toponym",
-    "detail": "Bezek: Judg 1:4-5; 1 Sam 11:8; Eusebius; the name survives at Ibziq. Round 5 plate check (P121): the third letter leans to ו, not ז, so the plate leans against הבזך.",
+    "detail": "Bezek: Judg 1:4-5; 1 Sam 11:8; Eusebius; the name survives at Ibziq. The third letter of the name is open: the blind round 5 check (P121) leaned to ו, against הבזך; the image check of 27 Dec 2026 leans to ז.",
     "level_if_reading_holds": 2
    }
   },
   "F": {
    "level": "u",
-   "basis": "No conduit, drain or channel is reported at Upper or Lower Ibziq (Zertal 2008 vol. 2 pp. 191-198), at Kh. Salhab (pp. 151-153, page images), or by SWP, Guérin or Gaß. The 1st-2nd-c. CE kokhim tomb matches only Puech's alternative 'burial chamber' in type; the conduit is still required. Gophna and Porat 1972 (ASI 1, Hebrew pp. 213, 215; read 12 Nov 2026 from page photographs): site 51 (1878 1971) and site 52 (1881 1980), both Kh. Ibziq, each have a courtyard house with a cistern and a hewn storage cave; site 65, Kh. Salhab (1854 1955), is a small village on a ruin. No drain, channel or conduit at any of the three, and no Roman sherds are listed.",
+   "basis": "No conduit, drain or channel is reported at Upper or Lower Ibziq (Zertal 2008 vol. 2 pp. 191-198), at Kh. Salhab (pp. 151-153, page images), or by SWP, Guérin or Gaß. The 1st-2nd-c. CE kokhim tomb at Kh. Ibziq (HA 40 p. 22) matches the burial niche of the text now shown, in type only; the conduit is still required. Gophna and Porat 1972 (ASI 1, Hebrew pp. 213, 215; read 12 Nov 2026 from page photographs): site 51 (1878 1971) and site 52 (1881 1980), both Kh. Ibziq, each have a courtyard house with a cistern and a hewn storage cave; site 65, Kh. Salhab (1854 1955), is a small village on a ruin. No drain, channel or conduit at any of the three, and no Roman sherds are listed.",
    "sources": [
     "research/sites/entry59_bezek_review.md lines 8, 12, 65-67",
     "research/logs/findings_log.md lines 575, 623, 656 (F9.2, F10.7, F11.5)",
@@ -9330,7 +9331,7 @@
   },
   "D": {
    "level": 1,
-   "basis": "F is 0, so D rates the site. HA 40 (1971) p. 22 reports one robbed kokhim tomb with 1st-2nd-c. CE pottery at Upper Ibziq. Zertal's surface counts show 0% Early Roman, with two illustrated sherds, and Lower Ibziq begins in the Byzantine period. This is thin evidence for the window.",
+   "basis": "F is open, so D rates the site. HA 40 (1971) p. 22 reports one robbed kokhim tomb with 1st-2nd-c. CE pottery at Upper Ibziq. Zertal's surface counts show 0% Early Roman, with two illustrated sherds, and Lower Ibziq begins in the Byzantine period. This is thin evidence for the window.",
    "sources": [
     "research/sites/entry59_bezek_review.md lines 9-11, 36, 85-88",
     "tables/phase5_reports.csv line 260"
@@ -9352,7 +9353,7 @@
   ],
   "decisive_next": "A dated drain or channel at Upper Ibziq in Zori 1977 (nos. 50-51; not held) or in the SOA licence file L-52/1971. Gophna and Porath 1972 nos. 51-53 were read on 12 Nov 2026: none.",
   "flags": [
-   "Atlas keeps Kh. Ibziq at 'possible, medium' although no conduit is reported and the 'medium' rests on a tomb that fits only an alternative reading in type (F 0).",
+   "Atlas keeps Kh. Ibziq at 'possible, medium' although no conduit is reported. The 'medium' rests on the tomb, which matches the burial niche of the text shown since 27 Dec 2026 in type only (F is open).",
    "site_identification_review.md line 70 still says 'Ibziq (59): possible, low, unchanged' in the second-run extractions section (with an on-merge note); the HA 40 URL also differs between phase5_reports line 260 (ha_hebrew_series/17) and entry59_bezek_review line 81 (article=1016).",
    "Plate check round 5 (P121, 30 Nov 2026) leans to ו against ז in הבזך: the readers have ח/ה-ב-ו-ך. P is not moved on a plate result; the owner keeps P unchanged (30 Nov 2026) and the flag stays for review."
   ],
@@ -9376,21 +9377,22 @@
   "anchor_words": [
    "ביבא הגדולא",
    "הבזך",
-   "בית הבזך / הכוך"
+   "הכוך"
   ],
   "R": {
    "level": 1,
    "limiting_word": "הבזך (Bezek)",
-   "basis": "Puech, Lefkovits and Allegro read הבזך. Milik reads הברך (Hebron). Wolters, Beyer, Wilmot and Wise read other letters, and the text shown has הבור. The landmark ביבא 'conduit' is agreed apart from a reading Puech rejects. No plate check of XII 8. Puech adopts Bezek 'for lack of anything better'. Round 5 plate check (30 Nov 2026): the second letter of the name is ב ('supports'; not כ); the third leans to ו (not ז, not ר); the last leans to final ך. The same sequence repeats at the end of the line. Neither reader recovers the conduit words. R 1: the plate leans against הבזך, and the conduit words are not read.",
+   "basis": "The text shown since 27 Dec 2026 is 'in the great drain of the Bezek(?), inside the burial niche(?)' (הבזך ... הכוך). Puech, Lefkovits and Allegro read הבזך for the name; Milik reads הברך (Hebron), Wolters הכוך, Beyer הכרך, Wilmot and Wise הבור. Checked on the images 27 Dec 2026 (not blind): both words end in final ך; the second letter is ב in the first word and כ in the last. The third letter of the name is open: this check leans to ז, the blind round-5 plate check (P121, 30 Nov 2026) leaned to ו. R 1: an anchor letter is ambiguous. ביבא 'conduit' is agreed apart from a reading Puech rejects; neither check read the conduit words.",
    "sources": [
     "text/readings.json e59-great-conduit, e59-bezek, e59-house",
     "tables/phase5_assessments.csv line 36 (landmark_disputed; Puech 2015 p. 110 nn. 494-498)",
     "tables/landmark_lexicon_index.csv line 110 (bezek: low to medium)",
-    "tables/plate_check.csv (no row for XII 8)",
-    "registration/plate_check/round5/RESULTS.md (code P121); research/text/plate_check.md §Round 5"
+    "registration/plate_check/round5/RESULTS.md (code P121); research/text/plate_check.md §Round 5",
+    "tables/plate_check.csv (XII 8, R5-P121)",
+    "Metal check of XII 8, 27 Dec 2026: https://drive.google.com/file/d/13LHkwgyIlX3gOr21mL1_7MW84ONqerLy/view"
    ],
    "previous_level": 2,
-   "a1": "Graded from the plate (round 5): anchor letters ambiguous or leaning against the reading."
+   "a1": "Graded from the plate and images: the third letter of the name is ambiguous."
   },
   "P": {
    "level": "u",
@@ -9408,7 +9410,7 @@
   },
   "F": {
    "level": "u",
-   "basis": "No conduit, drain or channel is reported at Upper or Lower Ibziq (Zertal 2008 vol. 2 pp. 191-198), at Kh. Salhab (pp. 151-153, page images), or by SWP, Guérin or Gaß. The 1st-2nd-c. CE kokhim tomb matches only Puech's alternative 'burial chamber' in type; the conduit is still required. Gophna and Porat 1972 (ASI 1, Hebrew pp. 213, 215; read 12 Nov 2026 from page photographs): site 51 (1878 1971) and site 52 (1881 1980), both Kh. Ibziq, each have a courtyard house with a cistern and a hewn storage cave; site 65, Kh. Salhab (1854 1955), is a small village on a ruin. No drain, channel or conduit at any of the three, and no Roman sherds are listed.",
+   "basis": "No conduit, drain or channel is reported at Upper or Lower Ibziq (Zertal 2008 vol. 2 pp. 191-198), at Kh. Salhab (pp. 151-153, page images), or by SWP, Guérin or Gaß. The 1st-2nd-c. CE kokhim tomb at Kh. Ibziq (HA 40 p. 22) matches the burial niche of the text now shown, in type only; the conduit is still required. Gophna and Porat 1972 (ASI 1, Hebrew pp. 213, 215; read 12 Nov 2026 from page photographs): site 51 (1878 1971) and site 52 (1881 1980), both Kh. Ibziq, each have a courtyard house with a cistern and a hewn storage cave; site 65, Kh. Salhab (1854 1955), is a small village on a ruin. No drain, channel or conduit at any of the three, and no Roman sherds are listed.",
    "sources": [
     "research/sites/entry59_bezek_review.md lines 8, 12, 65-67",
     "research/logs/findings_log.md lines 575, 623, 656 (F9.2, F10.7, F11.5)",
@@ -9419,7 +9421,7 @@
   },
   "D": {
    "level": "u",
-   "basis": "F is 0, so D rates the site. The window rests on surface pottery only (ER 15% of Zertal's collection; sample size not given in the repo), with no excavation.",
+   "basis": "F is open, so D rates the site. The window rests on surface pottery only (ER 15% of Zertal's collection; sample size not given in the repo), with no excavation.",
    "sources": [
     "research/sites/entry59_bezek_review.md line 51",
     "tables/phase5_archaeology_index.csv line 28"
@@ -9463,86 +9465,84 @@
   "atlas_confidence": "low",
   "anchor_words": [
    "ביבא הגדולא",
-   "הבור",
-   "בתוך הבור"
+   "הכוך"
   ],
   "R": {
    "level": 1,
-   "limiting_word": "הבור (the cistern)",
-   "basis": "This row reads the common noun הבור 'the cistern', the sequence in the project text (Wilmot, Wise); Puech, Lefkovits and Allegro read הבזך (Bezek), Milik הברך. ביבא 'conduit, drain' is agreed apart from a reading Puech rejects. Round 5 plate check (P121, 30 Nov 2026): second letter ב, third leans to ו, last leans to final ך. That is against Bezek and does not confirm the ר of הבור. R 1: a minority reading, not confirmed on the plate.",
+   "limiting_word": "הכוך (the burial niche)",
+   "basis": "The text shown since 27 Dec 2026 is 'in the great drain of the Bezek(?), inside the burial niche(?)'. This row was added under הבור 'the cistern' (Wilmot, Wise), which is now only a noted alternative: it needs the last letter corrected in both words, and the second letter in the last word. The image check of 27 Dec 2026 (not blind) reads הכוך at the end of the line, with the third letter faint. ביבא 'conduit, drain' is agreed apart from a reading Puech rejects. R 1: an anchor letter is ambiguous on the plate, and the older reading needs a correction of the engraved letters.",
    "sources": [
     "text/readings.json e59-great-conduit, e59-bezek, e59-house",
     "registration/plate_check/round5/RESULTS.md (code P121); research/text/plate_check.md §Round 5",
-    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md"
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md",
+    "Metal check of XII 8, 27 Dec 2026: https://drive.google.com/file/d/13LHkwgyIlX3gOr21mL1_7MW84ONqerLy/view",
+    "research/assessments/evidence_components/sources/entry59_burial_niche_review_2026-12-27.md"
    ],
-   "a1": "Graded from the plate (round 5): anchor letters ambiguous or leaning against the reading."
+   "a1": "Graded from the plate and images: an anchor letter is ambiguous."
   },
   "P": {
    "level": "u",
-   "basis": "Under the common-noun reading the entry names no place. Jerusalem is chosen on feature grounds (a recorded great drain running through cisterns).",
+   "basis": "The text now shown names a place or thing, 'the Bezek(?)', and nothing ties that name to this drain. Jerusalem is chosen on feature grounds.",
    "sources": [
-    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md"
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md",
+    "research/assessments/evidence_components/sources/entry59_burial_niche_review_2026-12-27.md"
    ],
-   "a1": "The entry names no place.",
+   "a1": "No evidence ties the name to this place.",
    "metadata": {
-    "kind": "no_place_name",
-    "detail": "Under the common-noun reading the entry names no place. Any placement from entry order or from an editor is in the basis."
+    "kind": "no_name_tie",
+    "detail": "The name read as Bezek(?) has no recorded link to Jerusalem or to this drain. Under the older common-noun reading 'the cistern' the entry named no place."
    }
   },
   "F": {
-   "level": 2,
-   "basis": "Warren (Recovery 1871 pp. 80–83) records the rock-cut canal under Robinson's Arch running through a circular rock-cut cistern 16 ft across and 14 ft 4 in high, with a masonry manhole from the pavement and its bottom 3 ft below the passages, and a second pool 12 ft 9 in across with a manhole and its bottom 3 ft below the canal; a third is cut by the Haram wall. Shukron and Reich 2011 (pp. 160–162) give 4.9 m and 3.87 m and read them as older cisterns breached by the drain, holding water only below the channel floor. A specific great drain through specific cisterns, with sumps, is recorded. The deposit point is unknown, and 'the drain of the cistern' is not the same as 'a drain through the cistern'.",
+   "level": 1,
+   "basis": "Drain: the rock-cut drain under Robinson's Arch is a great one, about 1.2-1.3 m wide and 3.85 m high (Reich and Shukron 2012, NSJ 17, p. 223). Niche: not established. The drain runs through two round rock-cut chambers. B. Mazar called both Iron Age tombs taken into the drain (1971, p. 25, Fig. 2:19a and 19b; the southern is L. 7098 in Qedem 29, p. 54 and Plan 23). They are Warren's south and north cisterns. The later excavators read them as cisterns, 'not as graves' (Shukron and Reich 2011, p. 180); the southern (L15) is clay-plastered on floor, walls and ceiling, with a draw-hole (2012, p. 224). No human remains were reported in the group (Qedem 29, p. 49), and Plan 23 draws no loculus. F 1: the great drain is recorded, but no burial niche in it is.",
    "sources": [
-    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'The feature'"
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'The feature'",
+    "research/assessments/evidence_components/sources/entry59_burial_niche_review_2026-12-27.md"
    ],
    "relations": {
     "described": [
      "great",
-     "belongs to the cistern",
-     "lies inside the cistern"
+     "lies inside the burial niche"
     ],
     "matched": [
-     "great",
-     "lies inside the cistern"
+     "great"
     ],
     "contradicted": []
    },
-   "rival": {
-    "name": "Cistern near Bir Eyyub",
-    "candidate": null,
-    "matched": [
-     "lies inside the cistern"
-    ],
-    "basis": "Fed by two aqueducts that enter above its floor; undated (Warren, Recovery pp. 202–205, as cited in the U basis). \"Great\" is not recorded, so the margin rests on that word alone."
-   }
+   "previous_level": 2
   },
   "D": {
    "level": 1,
-   "basis": "D rates the cisterns, not the drain. Evidence that they were usable in the window is thin. They are older than the drain, which cut through them; the south one (L15) is dated to Iron Age II by its clay plaster and 'no longer served any purpose' once breached (Reich and Shukron 2012, NSJ 17, p. 224). Access from the street is contested: the 2012 report, after digging there, says the paving passes over the south shaft and cuts off access from the street, and HA-ESI 123 agrees; the 2011 article joins both shafts to the street (pp. 160–161), and Warren 1884 Pl. XXVIII draws the south one open. The north shaft has not been re-examined. No dated fill is reported in either chamber (Warren's 8 ft 6 in of mud in 1868 is undated). What is dated is the drain and street: cut after the first course of the Herodian south-west corner, paved after 26–36 CE (Pilate coins under the paving), used until 70 CE (Shukron and Reich 2011 pp. 179–181). The chambers could still be reached from inside the drain, so D is not 0.",
+   "basis": "D rates the two chambers, not the drain. No burial use in the window is recorded in either. Evidence that they were usable in the window is thin. They are older than the drain, which cut through them; the south one (L15) is dated to Iron Age II by its clay plaster and 'no longer served any purpose' once breached (Reich and Shukron 2012, NSJ 17, p. 224). Access from the street is contested: the 2012 report, after digging there, says the paving passes over the south shaft and cuts off access from the street, and HA-ESI 123 agrees; the 2011 article joins both shafts to the street (pp. 160–161), and Warren 1884 Pl. XXVIII draws the south one open. The north shaft has not been re-examined. No dated fill is reported in either chamber (Warren's 8 ft 6 in of mud in 1868 is undated). What is dated is the drain and street: cut after the first course of the Herodian south-west corner, paved after 26–36 CE (Pilate coins under the paving), used until 70 CE (Shukron and Reich 2011 pp. 179–181). The chambers could still be reached from inside the drain, so D is not 0.",
    "sources": [
     "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md 'Date of the drain', 'The owner's test'",
-    "research/assessments/evidence_components/sources/entry59_drain_review_2026-12-22.md"
+    "research/assessments/evidence_components/sources/entry59_drain_review_2026-12-22.md",
+    "research/assessments/evidence_components/sources/entry59_burial_niche_review_2026-12-27.md"
    ],
    "date_class": "A-"
   },
   "U": {
-   "value": "not unique",
-   "basis": "Not unique (owner decision, 6 Dec 2026; edit-log row B515). Named rival: Warren's rock-cut cistern near Bir Eyyub, fed by two Kedron aqueducts, with its entry 9 ft or more above the floor, which he calls 'similar … to those found under Robinson's Arch' (Recovery pp. 202–205). It is undated and Warren says the work was 'never completed'. Under the m ≠ no rule an undated feature is not excluded from 50 BCE–70 CE, so it meets the same drain-and-sump subset. In Sprint 3 relation scoring (Amendment 4) it is the one independent unit besides the candidate's own exit passage (k_J = 2). RUBRIC.md U counts a named rival feature as 'not unique' without a ledger run.",
+   "value": "untested",
+   "basis": "The named rival, Warren's cistern near Bir Eyyub (B515), matched only 'inside the cistern', which the text no longer says. No other site has been compared for a great drain with a burial niche. Kh. Ibziq has a kokhim tomb of the period but no reported drain.",
    "sources": [
-    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md"
+    "research/assessments/evidence_components/sources/entry59_wall_drain_cisterns_2026-12-04.md",
+    "research/assessments/evidence_components/sources/entry59_burial_niche_review_2026-12-27.md"
    ]
   },
-  "decisive_next": "IAA permit file A-6131 (Reich and Shukron 2011): a photograph or section of the paving over the south cistern's shaft; and any record of the north cistern's shaft, plaster and fill. A window-dated deposit in either chamber, or a north shaft open to the street, would raise D. Both shafts sealed by the paving, or fills dated wholly outside 50 BCE–135 CE, would defeat the row.",
+  "decisive_next": "IAA permit file A-6131 (Reich and Shukron 2011) and B. Mazar's locus cards for L. 7098: any loculus, bench or burial find in either chamber, and the plaster of the north chamber. A loculus cut opening off this drain and accessible in 50 BCE-135 CE would raise F. Clay plaster throughout the north chamber as well would leave no burial feature here.",
   "flags": [
-   "Added 4 Dec 2026 by owner decision under the minority reading הבור ('cistern'). The drain was a refuge and a Roman search target in 70 CE (Josephus, War 6.429ff).",
+   "Added 4 Dec 2026 by owner decision under the reading הבור ('the cistern'), which since 27 Dec 2026 is only a noted alternative. The drain was a refuge and a Roman search target in 70 CE (Josephus, War 6.429ff).",
    "No coordinate assigned. The southern chamber is under the Robinson's Arch pavement, about 12–20 ft from the Western Wall.",
    "Review flag, 6 Dec 2026 (Sprint 3 relation scoring, Amendment 4; U stays untested): named rival. Warren records a rock-cut cistern near Bir Eyyub, fed by the Kedron aqueducts, which he calls 'similar … to those found under Robinson's Arch'. Two aqueducts enter it, and its entry is 9 ft or more above the floor, so 9 ft of water stays in it (Recovery pp. 202–205). It is undated, and Warren says the work was 'never completed'. In the Jerusalem drain-and-cistern set it is the one independent unit besides the candidate's own exit passage (k_J = 2). Decided 6 Dec 2026: U set to 'not unique' (B515).",
-   "22 Dec 2026 (B535): D no longer relies on manholes reached from the street. Alternative not taken: refocus the row on the drain and keep D 2."
+   "22 Dec 2026 (B535): D no longer relies on manholes reached from the street. Alternative not taken: refocus the row on the drain and keep D 2.",
+   "27 Dec 2026: the Bir Eyyub rival (B515) was matched on 'inside the cistern', which the text no longer says, so it no longer sets U."
   ],
   "review": [
    "4 Dec 2026: candidate added (owner decision); rated from Warren 1871 pp. 80–83 and Shukron and Reich 2011 pp. 158–185",
    "6 Dec 2026 (owner decision, Alex 05:12Z): U untested → not unique on a named rival; levels, label and status unchanged (edit-log row B515).",
-   "22 Dec 2026 (owner decision, 21:08 UTC): D 2 → 1, class A- kept; the row stays on the cisterns. F, U, label and status unchanged; limited by R and D (edit-log row B535)."
+   "22 Dec 2026 (owner decision, 21:08 UTC): D 2 → 1, class A- kept; the row stays on the cisterns. F, U, label and status unchanged; limited by R and D (edit-log row B535).",
+   "27 Dec 2026 (owner decision, 21:31 UTC): audit under the burial-niche reading. F 2 → 1, U not unique → untested; R, P, D, D class, label and status unchanged; limited by R, F and D (edit-log row B552)."
   ],
   "open": [
    "P"
@@ -9551,6 +9551,7 @@
   "label": "weak",
   "limited_by": [
    "R",
+   "F",
    "D"
   ]
  },
