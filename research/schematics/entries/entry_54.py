@@ -98,7 +98,7 @@ lx = ax0 + 560
 S.label(c, lx, ay0 + 110, ["tomb · קבר", "of the common people · בני העם", "which is ritually pure · טהור"],
         P["grave_d"], 12, 700)
 S.leader(c, lx - 6, ay0 + 118, tx + 140, ty - 70)
-S.label(c, lx, ty - 4, ["× vessels of offering, fourteen", "“in it”: inside the tomb"], P["red_d"], 12, 700)
+S.label(c, lx, ty - 4, ["× vessels of offering, fourteen(?)", "“in it”: inside the tomb"], P["red_d"], 12, 700)
 S.leader(c, lx - 6, ty - 8, tx - 12, ty + 8, P["red_d"])
 S.label(c, lx, ty + 48, ["their record beside them", "the translation's reading (as Pfann)"], P["ink"], 12, 700)
 S.leader(c, lx - 6, ty + 44, tx + 40, ty + 14)
@@ -116,7 +116,7 @@ note_rows(c, qx0 + 14, qy0 + 46, [
     ("Landmark", "a tomb · קבר, named by its owners (see the readings, right)"),
     ("Direction, distance", "none given"),
     ("Position of the deposit", "“in it”: inside the tomb; no depth"),
-    ("Deposit", "vessels of offering, fourteen, with their record beside them"),
+    ("Deposit", "vessels of offering, fourteen(?), with their record beside them"),
 ], col2=170)
 
 # ---------------- side panels ----------------
@@ -165,7 +165,7 @@ S.label(c, x0 + 20, cy + 62, ["Milik 1960: “and near there”", "opens his ite
 # ---------------- footer ----------------
 S.footer(c, L["footer_y"], [
     ("Text (XI 9–11)", "“In the tomb of the common people, which is ritually pure: in it, vessels of offering, "
-     "fourteen. Their record beside them.”"),
+     "fourteen(?). Their record beside them.”"),
     ("What the plan assumes", "One tomb with the deposit inside it; the record lies with the vessels, as the "
      "translation reads the closing phrase. No direction, distance or depth; the tomb plan is generic."),
     ("Project placement", "Possible only, low. Candidates kept for comparison: Kidron valley, east slope (Silwan "

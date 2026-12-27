@@ -6310,6 +6310,46 @@
     ]
   },
   {
+    "id": "e54-number",
+    "entry": "54",
+    "line": "XI 10",
+    "words": [
+      3,
+      4
+    ],
+    "label": "א{ר}רבע עסרה: fourteen?",
+    "readings": [
+      {
+        "who": "Wilmot",
+        "reading": "א{ר}רב<ע> עסרה",
+        "meaning": "fourteen",
+        "ref": "via Puech 2015 p. 102 n. 450"
+      },
+      {
+        "who": "Puech 2015",
+        "reading": "א<ר>ז דמע סוח",
+        "meaning": "of pine resin; the last word is perhaps a resin too",
+        "ref": "pp. 101–102"
+      },
+      {
+        "who": "Lefkovits 2000",
+        "reading": "ʾw dmʿ swt",
+        "meaning": "or dedicated garments",
+        "ref": "via Puech 2015 p. 102 n. 450"
+      },
+      {
+        "who": "Allegro",
+        "reading": "ʾw dmʿ syḥ",
+        "meaning": "or tithe refuse",
+        "ref": "via Puech 2015 p. 101"
+      }
+    ],
+    "note": "The number is poorly supported. It needs one sign struck out and one letter, ע, supplied. Checked on the images 27 December 2026 (not a blind test): the sign after א is a narrow upright, 3 to 4 mm wide, and none of 51 clear ר in columns III–XII is that narrow. It fits ז or ו. The signs that follow lean to דמע, so Puech's letters fit the metal better, but his ‘pine’ needs a letter supplied too, and the last word stays obscure. So this number is not solid evidence against Sarfatti's view (1972 pp. 109–111) that ‘their record beside them’ (XI 11) marks a label and not a quantity. It does not prove his view either.",
+    "sources": [
+      "research/text/edition_confusions/variants.csv"
+    ]
+  },
+  {
     "id": "e55-bethesda",
     "entry": "55",
     "line": "XI 12",
@@ -6401,6 +6441,47 @@
       "tables/phase5_assessments.csv",
       "tables/phase5_reports.csv",
       "tables/landmark_lexicon_index.csv"
+    ]
+  },
+  {
+    "id": "e55-number",
+    "entry": "55",
+    "line": "XI 14",
+    "words": [
+      3,
+      4,
+      5
+    ],
+    "label": "לאחד {מ} עס{ו}רא: eleven?",
+    "readings": [
+      {
+        "who": "Wilmot",
+        "reading": "{l} ʾḥd {m} ʿsr{r}h",
+        "meaning": "eleven",
+        "ref": "via Puech 2015 p. 104 n. 463"
+      },
+      {
+        "who": "Puech 2015",
+        "reading": "לאה דמע סירא",
+        "meaning": "perhaps ‘aloes’, or ‘full’ (מלאה); the last word is uncertain",
+        "ref": "pp. 104–105"
+      },
+      {
+        "who": "Allegro; Luria",
+        "reading": "lʾḥ",
+        "meaning": "liquid (tithe)",
+        "ref": "via Puech 2015 p. 104"
+      },
+      {
+        "who": "Wolters 1996",
+        "reading": "dm(ʿ) lʾh, dmʿ syrʾ",
+        "meaning": "of Leah's tribute, Sira's tribute",
+        "ref": "via Puech 2015 p. 104 n. 461"
+      }
+    ],
+    "note": "The number is poorly supported. Checked on the images 27 December 2026 (not a blind test): the metal has ל, א, a sign that leans to ח over ה, ד, מ, ס, a narrow י or ו, ר and א. ‘One’ (אחד) can be read, but ‘ten’ needs the מ and the narrow sign struck out and an ע supplied. The scroll's own ‘eleven’, at VIII 15, is the feminine אחת עסרה. The other readings only supply an ע, but none has an agreed meaning. So this number is not solid evidence against Sarfatti's view (1972 pp. 109–111) that ‘their record beside them’ (XI 15) marks a label and not a quantity. It does not prove his view either.",
+    "sources": [
+      "research/text/edition_confusions/variants.csv"
     ]
   },
   {
