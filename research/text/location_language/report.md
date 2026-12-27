@@ -840,7 +840,7 @@ Hebrew as shown in `data/scroll-text.js`: [ ] restored, { } cancelled, < > suppl
 
 - **nuweimeh**: Wadi Nuweiʿimeh, north-east of Jericho. Proposed by: Milik 1960, 1962 (ADAJ p. 143; DJD D3 p. 262); Puech 2006 (p. 179).
 - **buqeia**: el-Buqeiʿa. Proposed by: Allegro (via Lefkovits p. 29); Eshel 2002 (CSS ch. 6).
-- **no_valley**: no valley: עבור “go past”. Proposed by: Pixner; García Martínez–Tigchelaar (I 1 only (via text/readings.json e1-achor)).
+- **no_valley**: no valley: עבור “go past”. Proposed by: Pixner (I 1 only (via text/readings.json e1-achor)).
 
 | Line | Entry | Hebrew shown | Link | Membership | Project | Puech 2015 | Puech 2006 | Lefkovits 2000 |
 |---|---|---|---|---|---|---|---|---|
