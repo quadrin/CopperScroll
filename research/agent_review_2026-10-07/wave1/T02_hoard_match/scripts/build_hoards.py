@@ -360,9 +360,9 @@ add(id="H64", name="Sebastia 1910 hoard", site="Samaria-Sebaste", scope="in", la
 add(id="X01", name="'Isfiya (Mt Carmel) hoard 1960", site="'Isfiya", scope="out_region", lat=32.721, lon=35.059, prec_km=1.0, coord_src="CHRE 7657",
     provenance="farmers' find", year_found=1960, tpq=52, date_text="Tyrian silver 41/40 BCE-52/53 CE",
     contents=["silver_coins"], contents_text="3,850 Tyrian tetradrachms, 110 drachms, 275 Roman denarii (c. 4,500 total)", count=4560,
-    mass_g=[55600, 56100], mass_basis="nominal (INFERENCE); Leonard 1999 quoted 7.8 kg = 0.366 talent, which is inconsistent with this count",
+    mass_g=[55600, 56100], mass_basis="nominal (INFERENCE); Leonard gives 62.47 kg = 2.933 talents (10 Dec 1999), correcting the 7.8 kg he gave on 9 Dec, which is the Qumran hoard",
     container="pot", container_text="pot", findspot=["unknown"], findspot_text="below the surface near the ancient synagogue",
-    source=f"CHRE {C}7657; Kadman 1960, 1961, 1962; CH I no. 118; https://orion.huji.ac.il/orion/archives/1999b/msg00557.html")
+    source=f"CHRE {C}7657; Kadman 1960, 1961, 1962; CH I no. 118; https://orion.huji.ac.il/orion/archives/1999b/msg00557.html; https://orion.huji.ac.il/orion/archives/1999b/msg00564.html")
 add(id="X02", name="'Northern Israel' Tyrian shekels (trade)", site="unknown, N Israel", scope="out_region", lat=None, lon=None, prec_km=None, coord_src="",
     provenance="trade", year_found=None, tpq=40, date_text="year 166 (40/41 CE)", contents=["silver_coins"], contents_text="100+ Tyrian shekels", count=100,
     container="none", container_text="", findspot=["unknown"], findspot_text="", source=f"CHRE {C}7955; CH VIII no. 551")
