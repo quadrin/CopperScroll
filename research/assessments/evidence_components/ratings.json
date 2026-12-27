@@ -760,14 +760,17 @@
    }
   },
   "D": {
-   "level": 3,
-   "basis": "Court and central cistern belong to the Herodian construction phase, c. 30 BCE (ADAJ 59 p. 449; Leibner 2020 p. 111). Vörös has the palace demolished in 36 CE, so use of the court in 66–71 is not shown.",
+   "level": 2,
+   "basis": "The court lies above a filled Hasmonean ritual bath and below garrison and revolt walls with coins of 67–68 CE (ADAJ 59 p. 449; SHAJ XV p. 701). Those coins date the ruin above it, not its construction. Its date of c. 30 BCE rests on style, parallels and written history, not on finds (Leibner 2020 p. 111; LA 61 pp. 564–568). It was probably dismantled before the Roman garrison, c. 36 CE according to Vörös (Leibner 2020 p. 114).",
    "sources": [
-    "gs://copper-scroll-cog-1030/open-sources/doa-jordan-publications-2026-12-18/DoA43_ADAJ_2018_59.pdf (pp. 437, 448–449, Figs. 20–21)",
-    "Leibner 2020, Qadmoniot 160, pp. 109–111: https://drive.google.com/file/d/1t45vnPil0EPaIXewwh-sikxTstc-2YJY/view",
-    "research/assessments/evidence_components/sources/entry03_machaerus_review_2026-12-23.md"
+    "gs://copper-scroll-cog-1030/open-sources/doa-jordan-publications-2026-12-18/DoA43_ADAJ_2018_59.pdf (pp. 448–449)",
+    "Leibner 2020, Qadmoniot 160, pp. 111, 114–115: https://drive.google.com/file/d/1t45vnPil0EPaIXewwh-sikxTstc-2YJY/view",
+    "Vörös 2011, LA 61, pp. 564–568: https://drive.google.com/file/d/1yU8qRXuETNyaDpZVyVrjbVjKWyExLvDO/view",
+    "Vörös, SHAJ XV, p. 701: https://publication.doa.gov.jo/uploads/publications/224/Binder1-en-699-722.pdf",
+    "E03 D audit, 27 Dec 2026: https://drive.google.com/file/d/18JDnIB5nzNZA9Ymd8fafJRMGd2fctaH_/view",
+    "research/assessments/evidence_components/sources/entry03_machaerus_d_review_2026-12-27.md"
    ],
-   "date_class": "A"
+   "date_class": "A-"
   },
   "U": {
    "value": "not unique",
@@ -780,14 +783,16 @@
   "weakest": 2,
   "label": "weak",
   "limited_by": [
-   "F"
+   "F",
+   "D"
   ],
-  "decisive_next": "Vörös, Machaerus I–III (2013, 2015, 2019; not held): a description and date for the floor sump, the vault and its opening, and the state of the court in 66–71.",
+  "decisive_next": "Vörös, Machaerus I–III (2013, 2015, 2019; not held): a description and date for the floor sump, the vault and its opening, and the state of the court in 66–71. For D: Corbo 1980, Liber Annuus 30, p. 368 (on the acquisition list): finds from the ritual-bath fill under the court floor.",
   "flags": [
    "Atlas point approved on 23 December 2026 (edit-log row B547): derived position of the court, about 20 m."
   ],
   "review": [
-   "23 Dec 2026 (owner's word, 23 Dec 2026, 21:07 UTC): row added as a rival to the Temple enclosure. Edit-log row B544."
+   "23 Dec 2026 (owner's word, 23 Dec 2026, 21:07 UTC): row added as a rival to the Temple enclosure. Edit-log row B544.",
+   "27 Dec 2026 (owner's word, 27 Dec 2026, 19:32 UTC): D 3 → 2, date class A → A-; basis rewritten. F 2, label and coordinate unchanged. Edit-log row B551."
   ],
   "open": [
    "R",
