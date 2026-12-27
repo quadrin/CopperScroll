@@ -85,6 +85,7 @@ All 93 candidates were re-rated under [rubric amendment A1](RUBRIC.md#amendment-
 - **24 December 2026** (flags only; no level, label, class or U change): entry 26 `x35_cave13` is flagged as tied in the wrong-district test, F 2 kept for now. Entry 55 `jer_bethesda` is flagged as narrowly ahead after a correction to its test note (edit-log row D105).
 - **24 December 2026** (text only, owner decision; no level, label or class change): D basis and next step for entry 31 `doq` ([note](https://drive.google.com/file/d/1ou_krGHN2HkLqA5Mql-AU2JSQ6Z8Ybn8/view)). Meshel 1978 was still named as a source to get. It is held, and p. 46 is now logged as supporting surface context. D stays 1. Edit-log row D106.
 - **27 December 2026** (owner decision): entry 3 `machaerus` D 3 → 2, D_class A → A- ([review](sources/entry03_machaerus_d_review_2026-12-27.md)). The coins of 67–68 CE date the ruin above the court, not its construction, and the date of c. 30 BCE rests on style, parallels and written history. F 2 and the coordinate are kept. No row now has D 3. Label unchanged (weak), now limited by F and D. Edit-log row B551.
+- **27 December 2026** (text only, owner decision; no level, label or class change): R basis and flag for entry 47 `jer_bir_ayyub`. They still called Wolters's זרד, Zered, the text shown. The text shown at X 8 has left the name unread since that day ([letter check](https://drive.google.com/file/d/1SEoH2rBalZ4_RYiMCgCsB485d02d7m0E/view)). The relation "on its west side" stays in the F list, so the count is still 0 of 3.
 
 ## Files
 
