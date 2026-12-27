@@ -144,3 +144,7 @@ The shown text of X 17 changed from Wise's restored "in the upper pool" to Puech
 ## X 8, 27 December 2026
 
 The shown text of X 8 changed from "of the Valley of Zered(?), on its west side" to "of the valley of […], beside its(?) spring". The `dir_side`, `tseriah` and `gay` occurrences follow it. The shown text no longer gives a direction at X 8; only Milik and Lefkovits do. It still has no underground chamber, which only Puech reads. No verdict, grade, status or coordinate changed.
+
+## IX 12, 27 December 2026
+
+The shown text of IX 12 changed from "on the east, facing them" to "at a wide place(?) by their mouth". Abegg's ז, which makes the word "east", is not on the metal. The `dir_bare` and `pi` occurrences follow the new text, and the `dir_bare` one now holds only if the ז is added. The shown text no longer gives a direction at IX 12; only Milik and Abegg do. No verdict, grade, status or coordinate changed.
