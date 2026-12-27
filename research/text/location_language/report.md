@@ -253,7 +253,7 @@ Hebrew as shown in `data/scroll-text.js`: [ ] restored, { } cancelled, < > suppl
 | Line | Entry | Hebrew shown | Link | Membership | Project | Puech 2015 | Puech 2006 | Lefkovits 2000 |
 |---|---|---|---|---|---|---|---|---|
 | VI 11 | 27 | בצד המערבי | explicit | certain | on the west side | on the west side (p. 131) | du côté ouest (p. 211) | at the western side (p. 213) |
-| X 8 | 47 | בצדו המער°ב°י | explicit | conditional: Puech reads בצריח מעינו here and has no direction (text/readings.json e47-west-or-spring). | on its west side | in the underground (near) its spring (p. 139) [בצריח מעינו] | dans le souterrain (près) de sa source (p. 214) | at its western side (p. 335) |
+| X 8 | 47 | בצדו המעי°נ°ו° | explicit | conditional: Only Milik and Lefkovits read a direction here. The shown text, בצדו המעינו, and Puech, בצריח מעינו, have none (text/readings.json e47-west-or-spring). | beside its(?) spring | in the underground (near) its spring (p. 139) [בצריח מעינו] | dans le souterrain (près) de sa source (p. 214) | at its western side (p. 335) |
 | X 12 | 48 | מן הצד המערבי | explicit | certain | on the west side | from the west side (p. 139) | du côté ouest (p. 214) | on the western side (p. 348) |
 
 ### `dir_adj`: “the northern/eastern … X” (direction adjective)
@@ -658,7 +658,7 @@ Hebrew as shown in `data/scroll-text.js`: [ ] restored, { } cancelled, < > suppl
 | IX 4 | 39 | בצריח | explicit | certain | chamber | the underground chamber (p. 137) | l’hypogée (p. 213) | the catacomb (p. 284) |
 | IX 7 | 40 | בצריחי | explicit | certain | chambers | underground chambers (p. 137) | les hypogées (p. 213) | the catacombs (p. 288) |
 | IX 7 | 40 | ב<צ>ריח | explicit | conditional: Only Milik’s printed text inserts a ṣade (ב<צ>ריח); his drawing and Puech read ברוח (text/readings.json e40-side). | chamber | on the side (p. 137) [ברוח] | dans le côté (p. 213) | in the direction (p. 288) |
-| X 8 | 47 | בצדו | explicit | conditional: Only Puech reads a chamber here. | on its west side | in the underground (near) its spring (p. 139) [בצריח מעינו] | dans le souterrain (p. 214) | at its western side (p. 335) |
+| X 8 | 47 | בצדו | explicit | conditional: Only Puech reads a chamber here. | beside its(?) spring | in the underground (near) its spring (p. 139) [בצריח מעינו] | dans le souterrain (p. 214) | at its western side (p. 335) |
 
 ### `yagar`: יגר “cairn / dam”
 
@@ -788,7 +788,7 @@ Hebrew as shown in `data/scroll-text.js`: [ ] restored, { } cancelled, < > suppl
 | V 1 | 21 | [גי] | restored: the shown text (Abegg); not in Puech, Lefkovits or Milik | conditional: No restoration recorded in the project files has “valley” here (text/readings.json e21-link). | [of the valley of] | [to the west of (?)] (p. 129) [ש[במערב]] | [à l’ouest de (?)] (p. 210) | [that goes to] (p. 185) |
 | VIII 4 | 34 | בגי | explicit | certain | valley | the outer valley (p. 135) | la vallée extérieure (p. 212) | the Outer Valley (p. 253) |
 | IX 15 | 43 | גי | explicit | conditional: Puech and Lefkovits read גר, not גי. | Valley | of Pelaʾ (p. 137) [גר] | de Pelaʿ (p. 213) | the deep depression (p. 305) |
-| X 8 | 47 | גי | explicit | certain | Valley | the valley (p. 139) | la vallée (p. 214) | the Pure Valley (p. 335) |
+| X 8 | 47 | גי | explicit | certain | valley | the valley (p. 139) | la vallée (p. 214) | the Pure Valley (p. 335) |
 
 ### `migreh`: מקרה / ניקרת at I 12 and VII 8: “cool room” or “rock cleft”
 

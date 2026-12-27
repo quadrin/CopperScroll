@@ -72,7 +72,7 @@ const unavailable='Translation unavailable';
 // line. One dictionary sense would hide the dispute. The readings are in text/readings.json.
 const disputed=new Set([
   'II 3 2','III 8 1','III 11 1','V 9 2','VI 8 1','VIII 3 3','VIII 4 2','VIII 4 3','VIII 14 0',
-  'X 17 1','XI 5 0','XI 8 2','XI 13 1','XII 4 5','XII 8 3','XII 8 5'
+  'X 8 3','X 8 5','X 17 1','XI 5 0','XI 8 2','XI 13 1','XII 4 5','XII 8 3','XII 8 5'
 ]);
 // No edition reads the letters of the transcription here, so its sense is not given.
 const rival=new Map([['IV 6 2','disputed: “cavities” (Puech), “tamarisks” (Milik) or “buildings” (Lefkovits)']]);

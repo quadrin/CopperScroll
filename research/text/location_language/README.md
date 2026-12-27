@@ -1,6 +1,6 @@
 # Recurring location language: one meaning for every occurrence
 
-8 October 2026; project records brought up to date 24 and 26 December 2026 (see the last sections). Exploratory. Nothing here identifies a place, scores a candidate or changes a registered result.
+8 October 2026; project records brought up to date 24, 26 and 27 December 2026 (see the last sections). Exploratory. Nothing here identifies a place, scores a candidate or changes a registered result.
 
 ## What this is
 
@@ -140,3 +140,7 @@ Eliminated candidates stay listed, because the dependency is still true, but the
 ## X 17, 26 December 2026
 
 The shown text of X 17 changed from Wise's restored "in the upper pool" to Puech's "in the court of Zadok", still marked as restored. The four X 17 occurrences and the translation record follow it. The word for "pool" at X 17 now exists only in the restorations of Milik and Wise. `x17_landmark` is no longer inconsistent. No grade, status or coordinate changed.
+
+## X 8, 27 December 2026
+
+The shown text of X 8 changed from "of the Valley of Zered(?), on its west side" to "of the valley of […], beside its(?) spring". The `dir_side`, `tseriah` and `gay` occurrences follow it. The shown text no longer gives a direction at X 8; only Milik and Lefkovits do. It still has no underground chamber, which only Puech reads. No verdict, grade, status or coordinate changed.

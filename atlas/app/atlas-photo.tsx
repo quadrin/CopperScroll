@@ -220,7 +220,7 @@ export default function PhotoReader({ entryId, onEntry, onText, onUnavailable }:
           <p><strong>{layer.id === "photo" ? "Original photograph." : "Computed photograph transform."}</strong> {viewDescriptions[layer.id]} Eight mapped words in VII 7–11; the rest of the surface is unaligned. Solid strokes follow grooves visible in the photograph; dashed strokes are supported by the separately published radiograph.</p>
           <p>The Grooves and Relief images and the tracings are derived from the photograph and use the same licence.</p>
           <p>{photo.alignmentReference} A facsimile photographs a copy; it is not the original metal. Grooves and Relief are computed transforms of the museum photograph, not X-rays or infrared images. {photo.imageProcessing}</p>
-          <p>Hebrew: Abegg / ETCBC, CC BY-NC 4.0 (two words at X 17 follow Puech). Translation and edition summaries: this project. Tracings are provisional, not a diplomatic transcription.</p>
+          <p>Hebrew: Abegg / ETCBC, CC BY-NC 4.0 (two words at X 8 and two at X 17 are changed, after Puech). Translation and edition summaries: this project. Tracings are provisional, not a diplomatic transcription.</p>
         </details>
       </aside>
     </div>

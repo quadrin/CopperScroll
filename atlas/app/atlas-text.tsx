@@ -16,7 +16,10 @@ type Reading = { who: string; reading: string; meaning: string; ref: string };
 type Note = { label?: string; readings?: Reading[]; note?: string; entry: string; at: [string, number[]][]; lemma?: string[]; src?: string[] };
 export type TextData = { gloss: Record<string, string>; notes: Record<string, Note>; entries: Record<string, Line[]> };
 // Words shown that are not Abegg's: tools/build_scroll_text.py replaces them (OVERRIDES).
-export const departures: Record<string, { words: number[]; who: string }> = { "X 17": { words: [0, 1], who: "Puech 2015" } };
+export const departures: Record<string, { words: number[]; who: string; how: string }> = {
+  "X 8": { words: [3, 5], who: "this project", how: "the valley’s name is left unread, and “beside its(?) spring” follows an alternative that Puech lists (2015 p. 88)" },
+  "X 17": { words: [0, 1], who: "Puech 2015", how: "they follow Puech’s reading, “in the court of Zadok”" },
+};
 export type Selection = { line: string; word?: number; note?: string } | null;
 
 const research = "https://github.com/quadrin/CopperScroll/blob/main/";
@@ -152,7 +155,7 @@ export default function EntryText({ entryId, onOpenScroll }: { entryId: string; 
         {sel?.line === l.ref && <ReadingCard data={data} line={l} sel={sel} notesFor={notesFor} lineWords={lineWords} onClose={() => setSel(null)}/>}
       </li>;
     })}</ol>
-    <p className="st-credit">Hebrew: M. G. Abegg Jr.’s transcription, ETCBC Dead Sea Scrolls dataset, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>.{lines.some(l => departures[l.ref]?.words.some(i => i >= l.from && i < l.to)) && " Changed here: two words at X 17 follow Puech’s reading, “in the court of Zadok”, not Abegg’s."} Translation and notes written for this project. Select a word or an underlined phrase for the editions’ readings.</p>
+    <p className="st-credit">Hebrew: M. G. Abegg Jr.’s transcription, ETCBC Dead Sea Scrolls dataset, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>.{lines.filter(l => departures[l.ref]?.words.some(i => i >= l.from && i < l.to)).map(l => ` Two words at ${l.ref} are not Abegg’s: ${departures[l.ref].how}.`)} Translation and notes written for this project. Select a word or an underlined phrase for the editions’ readings.</p>
   </section>;
 }
 
