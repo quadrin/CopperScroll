@@ -5,7 +5,7 @@ morphology by Martin G. Abegg Jr., with James E. Bowley and Edward M. Cook;
 converted by Jarod Jacobs, Martijn Naaijer and Dirk Roorda). Licence: CC BY-NC 4.0.
 This is the only complete 3Q15 text the repository may publish: the Puech,
 Lefkovits and Milik texts are kept out of it (see README.md). Single readings are
-cited, and IX 12, X 8, X 17, XII 3 and XII 8 show one (below).
+cited, and IX 12, X 8, X 17, XI 15, XII 3 and XII 8 show one (below).
 
 Get the data first:
     git clone --filter=blob:none --sparse https://github.com/ETCBC/dss
@@ -33,6 +33,10 @@ Changes made to the source, as the licence asks us to state them:
 - X 17, words 1-2: the dataset restores [בברכא] [העליונ]ה, "in the upper pool".
   Shown here as [בגנת] [צדו]ק, "in the court of Zadok" (reading: Puech 2015
   pp. 94, 139), with ק marked damaged. This is a project choice, not Abegg's text.
+- XI 15, word 2: the dataset reads אצלם. Shown here as אצלן, "beside them", with the same
+  sense: the metal has one long stroke, a final nun, and no box for a mem. Milik's drawing
+  (DJD III pl. LXVIII), Puech (2015 p. 105 n. 465) and Lefkovits (p. 546) have ן; the
+  ם of Milik's printed text is an error. This is a project choice, not Abegg's text.
 - XII 3, word 1, and XII 8, words 4 and 6: the dataset reads הבור, "the cistern", three
   times. Shown here as הכוך, "the burial niche(?)", at XII 3; הבזך, "the Bezek(?)", at
   XII 8, word 4; and הכוך at XII 8, word 6. All three words end in a long ך on the metal,
@@ -88,6 +92,11 @@ OVERRIDES = {
         [[['בברכא', 'r']], [['העליונ', 'r'], ['ה', '']]],
         [{'h': [['בגנת', 'r']], 'm': [['ב', 'בְּ', 'ptcl'], ['גנת', 'גַּנָּה', 'subs']]},
          {'h': [['צדו', 'r'], ['ק', 'u']], 'm': [['צדוק', 'צָדֹוק', 'subs']]}],
+    ),
+    (11, 15): (
+        [[['כתבן', '']], [['אצלם', '']]],
+        [{'h': [['כתבן', '']], 'm': [['כתבן', 'כְּתָב', 'suff']]},
+         {'h': [['אצלן', '']], 'm': [['אצלן', 'אֵצֶל', 'suff']]}],
     ),
     (12, 3): (
         [[['הבור', '']]],
@@ -204,6 +213,7 @@ def main():
                   'Changed: IX 12, words 1-2 (the letters of Puech 2015, without the added ז of “east”); '
                   'X 8, words 4 and 6 (left unread for “Zered”; an alternative in Puech 2015 for “western”); '
                   'X 17, words 1-2 (Puech 2015 for the restored “in the upper pool”); '
+                  'XI 15, word 2 (final ן for ם, as on the metal; the sense is the same); '
                   'XII 3, word 1, and XII 8, words 4 and 6 (the letters of Puech 2015 for “the cistern”)',
         'columns': columns,
     }
@@ -213,8 +223,9 @@ def main():
                 '   Conversion: Jarod Jacobs, Martijn Naaijer and Dirk Roorda. Licence: CC BY-NC 4.0,\n'
                 '   https://creativecommons.org/licenses/by-nc/4.0/ . Changed for display by\n'
                 '   tools/build_scroll_text.py, which lists the changes. IX 12, words 1-2,\n'
-                '   X 8, words 4 and 6, X 17, words 1-2, XII 3, word 1, and XII 8, words 4\n'
-                '   and 6, are not Abegg\'s text: they follow Puech 2015 or leave a name unread. */\n')
+                '   X 8, words 4 and 6, X 17, words 1-2, XI 15, word 2, XII 3, word 1, and\n'
+                '   XII 8, words 4 and 6, are not Abegg\'s text: they follow Puech 2015 or the\n'
+                '   metal, or leave a name unread. */\n')
         f.write('window.SCROLL_TEXT = ')
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
         f.write(';\n')
