@@ -2,6 +2,17 @@
 
 Owner decision, 27 December 2026 (21:31 UTC): keep F 1 and D 2 at `jer_bethesda` (weak), rest F on the chamber found under St Anne's church in 1889 instead of the cistern, lower D_class from A to C, and change "threshold of the cistern" to "threshold of the burial niche" on both entry 56 rows. Edit-log row B553. The full audit, with crops, is the [audit note](https://drive.google.com/file/d/1PD4EoF1MQ4dLQRAQuFfns9TE5nU9nAE4/view).
 
+## Update, later on 27 December 2026: F 1 → u
+
+Owner decision, 27 December 2026 (22:16 UTC): F at `jer_bethesda` drops from 1 to u and the label goes from weak to open. R u, P u, D 2 (class C), U and the status stay. Edit-log row B554. Evidence, with crops: [recheck note](https://drive.google.com/file/d/12cooCEhb3nxDZPwLWbsIFNjw2JUAVXwU/view). Where the sections below say F 1, this update replaces them.
+
+- **Same crypt, or indistinguishable from it.** Cré, who found the chamber, says it is "bien la crypte vénérée et décrite dans les récits de pèlerinages" (p. 272). Abbot Daniel (1113–15) puts the tomb of Joachim and Anne in a small rock-cut cave under the altar (Cré p. 258). Theoderich, about 1170, goes down "gradibus … fere viginti" to Anne's tomb (Huygens 1994, pp. 172–173, lines 936–945). Mandeville and Anselm of Cracow count 22 steps (Cré pp. 254–255).
+- **Depth.** On Vincent's section CD the chamber's rock floor is about 5.4 m below the nave floor. At the height of the 15 steps Bassi counted to the upper crypt, that is about 20–21 steps. This assumes Bassi started at nave level.
+- **No independent burial evidence.** No bones, ossuary, kokh or datable burial find is reported. Vincent's "chambre sépulcrale" is the room "en son dernier état" (p. 230), which a medieval shrine would also explain.
+- **Not shown to be medieval.** The cave was cut before 1113–15. Nothing dates the cutting, so F is u and not 0.
+- **Case for F 1, not taken.** The rubric leaves dating to D, and Vincent thought the room was probably sepulchral.
+- **What would raise F.** A burial find from the window would bring F back to 1. With an original entrance from the west it would be 2.
+
 ## Why the basis changes
 
 XII 3 is now shown as "the burial niche(?)" (הכוך(?)), with the cistern as the alternative. F had been raised from 0 to 1 on 16 October because a cistern and grottoes were reported at the pools. A cistern is no longer the feature the entry asks for.
@@ -24,7 +35,7 @@ Duprez 1970 (p. 41) puts a threshold and part of a jamb between grotto 6 and cis
 
 Class A is for a feature dated by its own finds. The pools installation is dated to the window, but the chamber and the threshold are not. D stays 2 for the site.
 
-## Alternative not taken
+## Alternative not taken at first (adopted later the same day, see Update)
 
 F u, because the burial use is inferred and the niches are restored. The label would then be open.
 
@@ -35,7 +46,8 @@ F u, because the burial use is inferred and the niches are restored. The label w
 
 ## Sources
 
-- L. Cré, *Revue Biblique* 2 (1893), pp. 272–273, `gs://copper-scroll-cog-1030/open-sources/ecole-biblique/pdf/revuebiblique2189unse.pdf`, PDF 280–281.
+- R. B. C. Huygens (ed.), *Peregrinationes tres*, CCCM 139 (1994), pp. 172–173, `gs://copper-scroll-cog-1030/unheld_jstor_acquisition_2026-12-27/huygens_1994_peregrinationes_tres_cccm139.pdf`, PDF 174–175.
+- L. Cré, *Revue Biblique* 2 (1893), pp. 245–274, plan p. 273, `gs://copper-scroll-cog-1030/open-sources/ecole-biblique/pdf/revuebiblique2189unse.pdf`, PDF 253–282.
 - H. Vincent, *Revue Biblique* n.s. 1 (1904), pp. 228–241, `gs://copper-scroll-cog-1030/open-sources/ecole-biblique/pdf/revuebiblique1319unse.pdf`, PDF 232–261.
 - A. Duprez, *Jésus et les dieux guérisseurs* (1970), pp. 39–42, Pls. II and IX, [Drive](https://drive.google.com/file/d/1TqTLKOpBPU6jAWL76uUqpM8kmIzTCsnP/view).
 - C. Mauss, *La piscine de Béthesda* (1888), p. 33, Fig. 24, [HathiTrust](https://babel.hathitrust.org/cgi/pt?id=oxu1.603073662).
