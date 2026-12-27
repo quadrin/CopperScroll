@@ -5,7 +5,7 @@ morphology by Martin G. Abegg Jr., with James E. Bowley and Edward M. Cook;
 converted by Jarod Jacobs, Martijn Naaijer and Dirk Roorda). Licence: CC BY-NC 4.0.
 This is the only complete 3Q15 text the repository may publish: the Puech,
 Lefkovits and Milik texts are kept out of it (see README.md). Single readings are
-cited, and X 8 and X 17 show one (below).
+cited, and IX 12, X 8 and X 17 show one (below).
 
 Get the data first:
     git clone --filter=blob:none --sparse https://github.com/ETCBC/dss
@@ -22,6 +22,10 @@ Changes made to the source, as the licence asks us to state them:
   the dataset stores them.
 - Text-critical marks are turned into classes for display; the source keeps
   them as bracket characters.
+- IX 12, words 1-2: the dataset reads מזרח כלפיהם, "on the east, facing them", with the
+  ז supplied as a correction. Shown here as מרחב לפיהם, "at a wide place(?) by their mouth":
+  the metal has no ז. The letters are Puech's (2015 p. 75); the ב is marked damaged, because
+  כ is also possible. This is a project choice, not Abegg's text.
 - X 8, words 4 and 6: the dataset reads זרד, "Zered", and המערבי, "western". Shown
   here as ◦◦◦, because the three signs of the name are not identified, and המעינו,
   "its(?) spring", with the last three letters marked damaged. בצדו המעינו is an
@@ -59,6 +63,11 @@ def sign_class(s, F):
 # Lines where the reader shows another reading than the dataset. The dataset's own
 # words are checked first, so a new dataset version cannot be overwritten unseen.
 OVERRIDES = {
+    (9, 12): (
+        [[['מ', ''], ['ז', 'c'], ['רח', '']], [['כלפיהם', '']]],
+        [{'h': [['מרח', ''], ['ב', 'u']], 'm': [['מרחב', 'מֶרְחָב', 'subs']]},
+         {'h': [['לפיהם', '']], 'm': [['ל', 'לְ', 'ptcl'], ['פיהם', 'פֶּה', 'suff']]}],
+    ),
     (10, 8): (
         [[['בים', '']], [['של', '']], [['גי', '']], [['זרד', '']], [['בצדו', '']],
          [['המע', ''], ['רב', 'u'], ['י', '']]],
@@ -173,7 +182,8 @@ def main():
 
     data = {
         'source': 'ETCBC dss 2.0.1, scroll 3Q15 (Abegg, Bowley and Cook; CC BY-NC 4.0). '
-                  'Changed: X 8, words 4 and 6 (left unread for “Zered”; an alternative in Puech 2015 for “western”); '
+                  'Changed: IX 12, words 1-2 (the letters of Puech 2015, without the added ז of “east”); '
+                  'X 8, words 4 and 6 (left unread for “Zered”; an alternative in Puech 2015 for “western”); '
                   'X 17, words 1-2 (Puech 2015 for the restored “in the upper pool”)',
         'columns': columns,
     }
@@ -182,8 +192,9 @@ def main():
                 '   Transcription and morphology: Martin G. Abegg Jr., James E. Bowley and Edward M. Cook.\n'
                 '   Conversion: Jarod Jacobs, Martijn Naaijer and Dirk Roorda. Licence: CC BY-NC 4.0,\n'
                 '   https://creativecommons.org/licenses/by-nc/4.0/ . Changed for display by\n'
-                '   tools/build_scroll_text.py, which lists the changes. X 8, words 4 and 6, and\n'
-                '   X 17, words 1-2, are not Abegg\'s text: they follow Puech 2015 or leave a name unread. */\n')
+                '   tools/build_scroll_text.py, which lists the changes. IX 12, words 1-2,\n'
+                '   X 8, words 4 and 6, and X 17, words 1-2, are not Abegg\'s text: they follow\n'
+                '   Puech 2015 or leave a name unread. */\n')
         f.write('window.SCROLL_TEXT = ')
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
         f.write(';\n')

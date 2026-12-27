@@ -325,7 +325,7 @@ Hebrew as shown in `data/scroll-text.js`: [ ] restored, { } cancelled, < > suppl
 | VIII 1 | 33 | מזרח | explicit | certain | east of | to the east of (p. 135) | à l’est de (p. 212) | east of (p. 245) |
 | VIII 2 | 33 | <שמזרח> | explicit | certain | which is east of | which is to the east of (p. 135) | qui est à l’est de (p. 212) | which is east of (p. 245) |
 | VIII 11 | 36 | בדרום | explicit | certain | on the south | in the southern part (p. 135) | dans la partie sud (p. 212) | [facing] southwest (p. 263) |
-| IX 12 | 42 | מ<ז>רח | explicit | conditional: Only Milik’s letters (מזרח) give a direction; Puech reads מרחב “distance”. | east | at some distance from (p. 137) [מרחב] | à quelque distance de (p. 213) | an open area (p. 297) |
+| IX 12 | 42 | מרחב° | explicit | conditional: Only Milik and Abegg read a direction here, with an added ז (מזרח). The shown text, מרחב, and Puech have none (text/readings.json e42-east). | at a wide place(?) | at some distance from (p. 137) [מרחב] | à quelque distance de (p. 213) | an open area (p. 297) |
 | X 1 | 44 | דרום בתח[ום] | explicit | certain | south | in the southern dist[rict] (p. 139) | dans le dist[rict du] sud (p. 214) | o[n the] south (p. 317) |
 
 ### `yam`: ים: “the sea” (= west) or “basin”
@@ -410,7 +410,7 @@ Hebrew as shown in `data/scroll-text.js`: [ ] restored, { } cancelled, < > suppl
 |---|---|---|---|---|---|---|---|---|
 | VII 14 | 32 | פי | explicit | certain | the mouth of | the mouth of (p. 133) | débouché (p. 211) | the mouth of (p. 236) |
 | VIII 8 | 35 | פי | explicit | certain | mouth of the | the entrance to the gorge (p. 135) | l’entrée de la gorge (p. 212) | the edge of the peak (p. 259) |
-| IX 12 | 42 | כלפיהם | explicit | conditional: The shown text reads כלפיהם “facing them”; Puech and Lefkovits read “its mouth”. | facing them | from its mouth (p. 137) [לפיהמ (index p. 147)] | son débouché (p. 213) | at its orifice (p. 297) |
+| IX 12 | 42 | לפיהם | explicit | conditional: Abegg and Milik read כלפיהם, “facing them”. The shown text, Puech and Lefkovits read לפיהם, “mouth”. | by their mouth | from its mouth (p. 137) [לפיהמ (index p. 147)] | son débouché (p. 213) | at its orifice (p. 297) |
 | IX 14 | 43 | פי | explicit | certain | the mouth of the gorge | the entrance to the gorge (p. 137) | l’entrée de la gorge (p. 213) | the northern edge of the peak (p. 305) |
 | XII 6 | 58 | בפי | explicit | certain | At the mouth of | At the mouth of (p. 143) | A l’orifice de (p. 216) | At the mouth of (p. 413) |
 | XII 11 | 60 | פיה | explicit | certain | at its mouth | at its entrance (p. 143) | à son entrée (p. 216) | upon its opening (p. 425) |

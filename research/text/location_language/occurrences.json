@@ -2483,15 +2483,15 @@
       0
      ],
      "also": [],
-     "hebrew_shown": "מ<ז>רח",
-     "hebrew_letters": "מזרח",
-     "translation_project": "east",
+     "hebrew_shown": "מרחב°",
+     "hebrew_letters": "מרחב",
+     "translation_project": "at a wide place(?)",
      "link": "explicit",
      "proposer": null,
      "link_note": "",
      "reading_status": "disputed",
      "membership": "conditional",
-     "condition": "Only Milik’s letters (מזרח) give a direction; Puech reads מרחב “distance”.",
+     "condition": "Only Milik and Abegg read a direction here, with an added ז (מזרח). The shown text, מרחב, and Puech have none (text/readings.json e42-east).",
      "editions": {
       "puech2015": {
        "rendering": "at some distance from",
@@ -2610,12 +2610,6 @@
      "word": 0,
      "letters": "מזרח",
      "state": "excluded"
-    },
-    {
-     "line": "IX 12",
-     "word": 0,
-     "letters": "מזרח",
-     "state": "listed"
     },
     {
      "line": "X 1",
@@ -4371,15 +4365,15 @@
       1
      ],
      "also": [],
-     "hebrew_shown": "כלפיהם",
-     "hebrew_letters": "כלפיהם",
-     "translation_project": "facing them",
+     "hebrew_shown": "לפיהם",
+     "hebrew_letters": "לפיהם",
+     "translation_project": "by their mouth",
      "link": "explicit",
      "proposer": null,
      "link_note": "",
      "reading_status": "disputed",
      "membership": "conditional",
-     "condition": "The shown text reads כלפיהם “facing them”; Puech and Lefkovits read “its mouth”.",
+     "condition": "Abegg and Milik read כלפיהם, “facing them”. The shown text, Puech and Lefkovits read לפיהם, “mouth”.",
      "editions": {
       "puech2015": {
        "rendering": "from its mouth",
