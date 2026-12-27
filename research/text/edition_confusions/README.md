@@ -6,6 +6,27 @@
 
 Everything here is exploratory and edition-based. No new reading is proposed. No registered result changes.
 
+## Note of 27 December 2026: García Martínez–Tigchelaar
+
+The rows for García Martínez–Tigchelaar 1997 come from Puech 2015's notes. The page images of the 1999 printing (pp. 232–239) read differently in these places. The text may have been revised between the two printings, and the 1997 one has not been checked. [Reading note](https://drive.google.com/file/d/1VLEbVSy6s8E2OQHioljkVwMp6UJBWP3m/view).
+
+| Line | 1997 printing, as Puech 2015 reports it | 1999 printing |
+|---|---|---|
+| I 1 | ʿbwr (p. 26 n. 76) | ʿkwr (p. 232) |
+| V 9 | hrgm (p. 57 n. 229) | hrgb (p. 234) |
+| VI 8 | hrgm (p. 60 n. 237) | hrgb (p. 234) |
+| VIII 2 | ʾḥṣr (p. 70 n. 280) | ʾwṣr (p. 236) |
+| VIII 2 | ʾhwd (p. 70 n. 284) | ʾḥyh (p. 236) |
+| VIII 8 | hqdrwh (p. 73 n. 300) | hqdrwn (p. 236) |
+| IX 10 | bqwbʿh (p. 81 n. 346) | bqwmʿh (p. 236) |
+| IX 10 | mnh ḥrm (p. 82 n. 352) | mnḥh rb (p. 236) |
+| XI 1 | mqṣwʿwtyhm (p. 94 n. 416) | mqṣwʿwt zhb (p. 238) |
+| XI 9 | hʿm ṭhwrtw (p. 100 n. 445) | hʿbṭ hyrḥw (p. 238) |
+| XI 12 | {ʾ}ʾšdtyn (p. 103 n. 453) | hʾšwḥyn (p. 238) |
+| XI 1, 11, 15 | ktbn (nn. 418, 452, 465) | ktkn (p. 238) |
+
+The data and counts of this study stay as built, because they record what Puech reports. A trial build with the 1999 readings changes one of the ten leading pairs, ח–ת, from 11 places to 10. The order of the ten does not change.
+
 ## The hard exclusion
 
 - No reading located in column XII lines 8–12 is in any file of this folder. Nothing about the segment 21/22 cut is either. The frozen XII 10 test stays clean.

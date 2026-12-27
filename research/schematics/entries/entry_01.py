@@ -112,7 +112,7 @@ c.text(e0 + 40, by + bh / 2 + 4, "Milik deletes the word: 40 cubits", 11, P["sub
 
 # V3: "go past" removes the valley
 cx_, cy_, cw_, ch_ = S.panel(c, sx, sy + 2 * (ph + gap), sw, ph, "Variant: “go past” · עבור",
-                             ["Pixner and García Martínez–Tigchelaar read “go past”,",
+                             ["Pixner reads “go past”,",
                               "which removes the Valley of Achor."],
                              "Not adopted", "warn")
 rx0, ry0 = cx_ + 24, cy_ + 14
