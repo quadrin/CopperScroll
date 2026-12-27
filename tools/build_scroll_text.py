@@ -5,7 +5,7 @@ morphology by Martin G. Abegg Jr., with James E. Bowley and Edward M. Cook;
 converted by Jarod Jacobs, Martijn Naaijer and Dirk Roorda). Licence: CC BY-NC 4.0.
 This is the only complete 3Q15 text the repository may publish: the Puech,
 Lefkovits and Milik texts are kept out of it (see README.md). Single readings are
-cited, and IX 12, X 8 and X 17 show one (below).
+cited, and IX 12, X 8, X 17, XII 3 and XII 8 show one (below).
 
 Get the data first:
     git clone --filter=blob:none --sparse https://github.com/ETCBC/dss
@@ -33,6 +33,12 @@ Changes made to the source, as the licence asks us to state them:
 - X 17, words 1-2: the dataset restores [בברכא] [העליונ]ה, "in the upper pool".
   Shown here as [בגנת] [צדו]ק, "in the court of Zadok" (reading: Puech 2015
   pp. 94, 139), with ק marked damaged. This is a project choice, not Abegg's text.
+- XII 3, word 1, and XII 8, words 4 and 6: the dataset reads הבור, "the cistern", three
+  times. Shown here as הכוך, "the burial niche(?)", at XII 3; הבזך, "the Bezek(?)", at
+  XII 8, word 4; and הכוך at XII 8, word 6. All three words end in a long ך on the metal,
+  not in ר. The letters are Puech's (2015 pp. 106-107, 110-111). The כ at XII 3 and the ז
+  at XII 8 are marked damaged, because ב and ו are also possible. This is a project
+  choice, not Abegg's text.
 """
 import json, sys, os, unicodedata
 from tf.fabric import Fabric
@@ -82,6 +88,19 @@ OVERRIDES = {
         [[['בברכא', 'r']], [['העליונ', 'r'], ['ה', '']]],
         [{'h': [['בגנת', 'r']], 'm': [['ב', 'בְּ', 'ptcl'], ['גנת', 'גַּנָּה', 'subs']]},
          {'h': [['צדו', 'r'], ['ק', 'u']], 'm': [['צדוק', 'צָדֹוק', 'subs']]}],
+    ),
+    (12, 3): (
+        [[['הבור', '']]],
+        [{'h': [['ה', ''], ['כ', 'u'], ['וך', '']], 'm': [['ה', 'הַ', 'ptcl'], ['כוך', 'כּוּךְ', 'subs']]}],
+    ),
+    (12, 8): (
+        [[['בביבא', '']], [['הגדולא', '']], [['של', '']], [['הבור', '']], [['מלבית', '']], [['הבור', '']]],
+        [{'h': [['בביבא', '']], 'm': [['ב', 'בְּ', 'ptcl'], ['ביבא', 'בִּיבָה', 'subs']]},
+         {'h': [['הגדולא', '']], 'm': [['ה', 'הַ', 'ptcl'], ['גדולא', 'גָּדֹול', 'adjv']]},
+         {'h': [['של', '']], 'm': [['של', 'שֶׁל', 'ptcl']]},
+         {'h': [['הב', ''], ['ז', 'u'], ['ך', '']], 'm': [['ה', 'הַ', 'ptcl'], ['בזך', 'בֶּזֶךְ', 'subs']]},
+         {'h': [['מלבית', '']], 'm': [['מ', 'מִן', 'ptcl'], ['ל', 'לְ', 'ptcl'], ['בית', 'בֵּית', 'subs']]},
+         {'h': [['הכוך', '']], 'm': [['ה', 'הַ', 'ptcl'], ['כוך', 'כּוּךְ', 'subs']]}],
     ),
 }
 
@@ -184,7 +203,8 @@ def main():
         'source': 'ETCBC dss 2.0.1, scroll 3Q15 (Abegg, Bowley and Cook; CC BY-NC 4.0). '
                   'Changed: IX 12, words 1-2 (the letters of Puech 2015, without the added ז of “east”); '
                   'X 8, words 4 and 6 (left unread for “Zered”; an alternative in Puech 2015 for “western”); '
-                  'X 17, words 1-2 (Puech 2015 for the restored “in the upper pool”)',
+                  'X 17, words 1-2 (Puech 2015 for the restored “in the upper pool”); '
+                  'XII 3, word 1, and XII 8, words 4 and 6 (the letters of Puech 2015 for “the cistern”)',
         'columns': columns,
     }
     with open(OUT, 'w', encoding='utf-8') as f:
@@ -193,8 +213,8 @@ def main():
                 '   Conversion: Jarod Jacobs, Martijn Naaijer and Dirk Roorda. Licence: CC BY-NC 4.0,\n'
                 '   https://creativecommons.org/licenses/by-nc/4.0/ . Changed for display by\n'
                 '   tools/build_scroll_text.py, which lists the changes. IX 12, words 1-2,\n'
-                '   X 8, words 4 and 6, and X 17, words 1-2, are not Abegg\'s text: they follow\n'
-                '   Puech 2015 or leave a name unread. */\n')
+                '   X 8, words 4 and 6, X 17, words 1-2, XII 3, word 1, and XII 8, words 4\n'
+                '   and 6, are not Abegg\'s text: they follow Puech 2015 or leave a name unread. */\n')
         f.write('window.SCROLL_TEXT = ')
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
         f.write(';\n')

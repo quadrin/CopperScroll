@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { EDITORS, entryPage, sharers, signed, type Editor, type Remark } from "./atlas-entry-page-model";
-import { departures, plain, ReadingCard, script, Segments, Translation, type Selection, type TextData, type Word } from "./atlas-text";
+import { departed, departures, plain, ReadingCard, script, Segments, Translation, type Selection, type TextData, type Word } from "./atlas-text";
 import type { Entry } from "./atlas-types";
 import "./atlas-entry-page.css";
 
@@ -125,7 +125,7 @@ export default function EntryPage({ data, entry, english, sel, teach, onSelect, 
               {w.n != null ? <>{w.n}{w.h.length > 0 && <> <Segments w={w}/></>}</> : <Segments w={w}/>}</button></Fragment>;
           })}
         </p>)}</div>
-        {changed && <p className="st-small">Two words at {changed.ref} are not Abegg’s: {departures[changed.ref].how}.</p>}
+        {changed && <p className="st-small">{departed(changed.ref)}</p>}
         {english && <p className="page-en"><Translation tr={page.english} on={note => held.includes(note)} onPhrase={(note, from) => choose({ line: lineOf(note), note }, from)}/></p>}
         <div aria-live="polite">
           {sel && <ReadingCard around data={data} line={{ ref: sel.line, w: lineWords[sel.line] ?? [] }} sel={sel} notesFor={notesFor} lineWords={lineWords} onClose={onClose}>

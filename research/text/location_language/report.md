@@ -581,9 +581,9 @@ Hebrew as shown in `data/scroll-text.js`: [ ] restored, { } cancelled, < > suppl
 | II 10 | 10 | בבור | explicit | certain | cistern | cistern (p. 123) | citerne (p. 209) | cistern (p. 130) |
 | IV 1 | 15 | בבור | explicit | certain | great cistern | large cistern (p. 127) | grande citerne (p. 210) | la[rge] cistern (p. 154) |
 | X 3 | 45 | בבור | explicit | certain | cistern | (re)cemented cistern (p. 139) | citerne (re)cimentée (p. 214) | cistern (p. 323) |
-| XII 3 | 56 | הבור | explicit | conditional: Milik and the shown text read הבור; Puech and Lefkovits read כוך “burial niche”. | cistern | burial chamber (p. 143) [כוך] | niche (funéraire) (p. 216) | burial niche (p. 399) |
-| XII 8 | 59 | הבור | explicit | conditional: The shown text has הבור (Wilmot, Wise); Puech, Lefkovits and Allegro read הבזך. | cistern | Bezek (p. 143) [הבזך] | Bezek (p. 216) | the Bezek (p. 418) |
-| XII 8 | 59 | הבור | explicit | conditional: As the previous word. | inside the cistern | Bezek/Kwk (p. 143) [הבזך / הכוך] | Bezek/Kwk (p. 216) | the burial niche (p. 418) |
+| XII 3 | 56 | הכ°וך | explicit | conditional: Milik and Abegg read הבור, which needs the last letter corrected. The shown text, Puech and Lefkovits read הכוך, “burial niche”. | burial niche(?) | burial chamber (p. 143) [כוך] | niche (funéraire) (p. 216) | burial niche (p. 399) |
+| XII 8 | 59 | הבז°ך | explicit | conditional: Abegg, Wilmot and Wise read הבור, which needs the last letter corrected. The shown text, Puech, Lefkovits and Allegro read הבזך. | Bezek(?) | Bezek (p. 143) [הבזך] | Bezek (p. 216) | the Bezek (p. 418) |
+| XII 8 | 59 | הכוך | explicit | conditional: Abegg, Wilmot and Wise read הבור, which needs letters corrected. The shown text and Lefkovits read הכוך; Puech gives הבזך or הכוך. | inside the burial niche(?) | Bezek/Kwk (p. 143) [הבזך / הכוך] | Bezek/Kwk (p. 216) | the burial niche (p. 418) |
 
 ### `berekha`: ברכא “pool”
 

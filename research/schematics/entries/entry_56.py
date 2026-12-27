@@ -44,7 +44,7 @@ def cave_outline(c, x, y, rx, ry):
 # ---------------- main panel ----------------
 S.panel(c, mx, my, mw, mh, "Project reading: one entry; the first deposit at the western chamber",
         ["The platform at the entrance of the ledge holds the first group; the chamber is entered from the",
-         "west. The black stone and the cistern have no stated position, so they are drawn apart (below)."])
+         "west. The black stone and the niche have no stated position, so they are drawn apart (below)."])
 ax0, ay0, aw = mx + 20, my + 74, mw - 40
 ah = 486
 c.rect(ax0, ay0, aw, ah, fill="#f7f3ec", stroke=P["border"], width=0.8)
@@ -118,12 +118,12 @@ S.deposit(c, sx_ + 6, cy + 36, 6)
 juglets(c, sx_ - 18, cy + 40)
 S.label(c, sx_ + 60, cy - 14, ["Under the black stone · אבן", "juglets · כוזין", "× under the stone"], P["ink"],
         12, 700)
-# cistern with its threshold
+# burial niche with its threshold
 cx_ = bx0 + 560
-S.cistern(c, cx_, cy, r=34)
+c.rect(cx_ - 34, cy - 14, 74, 28, fill="#efe6d6", stroke=P["grave_d"], width=1.8)
 threshold(c, cx_ - 40, cy, 12, 40)
 S.deposit(c, cx_ - 40, cy, 6)
-S.label(c, cx_ + 50, cy - 14, ["Under the threshold of the", "cistern · בור", "× 42 talents, under it"],
+S.label(c, cx_ + 54, cy - 14, ["Under the threshold of the", "burial niche(?) · הכוך", "× 42 talents, under it"],
         P["ink"], 12, 700)
 
 # ---------------- side panels ----------------
@@ -156,11 +156,11 @@ for k, (title, lines) in enumerate((("item 58", ["ledge, platform:", "900; gold 
     if k < 2:
         c.line(x0 + 42, cy, x0 + cw - 42, cy, P["faint"], 1, dash="3 4")
 
-# V2: Puech — a burial niche, not a cistern
-ix, iy, iw, ih = S.panel(c, sx0, sy0 + ph3 + 10, sw, ph3, "Puech 2006: a burial niche at XII 3",
-                         ["כוך, a burial niche, for Milik's הבור: the landmark",
-                          "moves from a water installation to a tomb feature."],
-                         "Alternative reading · the text shows הבור", "neutral")
+# V2: Milik, Abegg — a cistern, by correcting the last letter
+ix, iy, iw, ih = S.panel(c, sx0, sy0 + ph3 + 10, sw, ph3, "Milik, Abegg: a cistern at XII 3",
+                         ["הבור, the text shown until 27 December 2026. It needs the",
+                          "last letter, a long ך on the metal, changed to ר."],
+                         "Alternative reading · not the text shown", "neutral")
 cy = iy + ih / 2 - 10
 x0 = ix + 60
 c.rect(x0 - 40, cy - 50, 150, 100, fill="#f3ece0", stroke=P["grave_d"], width=1.8)
@@ -168,13 +168,13 @@ c.rect(x0 + 110, cy - 10, 60, 20, fill="#efe6d6", stroke=P["grave_d"], width=1.4
 c.text(x0 + 35, cy + 4, "chamber", 11, P["grave_d"], 600, anchor="middle")
 threshold(c, x0 + 114, cy, 8, 26)
 S.deposit(c, x0 + 114, cy, 5)
-S.label(c, x0 + 50, cy + 74, ["niche · כוך, threshold at", "its mouth: 42 talents"], P["ink"], 11, 700,
+S.label(c, x0 + 50, cy + 74, ["text shown: niche(?) · כוך,", "threshold at its mouth"], P["muted"], 11, 700,
         anchor="middle")
 x1 = ix + iw - 90
 S.cistern(c, x1, cy, r=24)
 threshold(c, x1 - 28, cy, 8, 28)
 S.deposit(c, x1 - 28, cy, 5)
-S.label(c, x1, cy + 74, ["project text:", "cistern · בור"], P["muted"], 11, 700, anchor="middle")
+S.label(c, x1, cy + 74, ["Milik, Abegg:", "cistern · בור"], P["ink"], 11, 700, anchor="middle")
 
 # V3: Lefkovits — alley, entrance from the city
 ix, iy, iw, ih = S.panel(c, sx0, sy0 + 2 * (ph3 + 10), sw, ph3, "Lefkovits 2000: an alley, entered from the city",
@@ -197,9 +197,10 @@ S.label(c, x0 + 240, cy - 10, ["from the city:", "direction not fixed"], P["ochr
 S.footer(c, L["footer_y"], [
     ("Text (XI 16–XII 3)", "“In the entrance of the [ledge] of the western resting chamber, a platform(?) on ◦ […]: "
      "nine hundred; of gold, 5 talents; sixty talents. Its entrance is from the west. Under the black stone: "
-     "juglets. Under the threshold of the cistern: 42 talents.”"),
+     "juglets. Under the threshold of the burial niche(?): 42 talents.”"),
     ("What the plan assumes", "One entry. The ledge is drawn as steps before the chamber's west door, with the "
-     "platform at its entrance; “western” implies another chamber. The stone and cistern are not placed."),
+     "platform at its entrance; “western” implies another chamber. The stone and the niche are not placed; the niche could be one "
+     "of the chamber's own."),
     ("Project placement", "Possible only, low. Candidates kept for comparison: Pools of Bethesda (St Anne's) and "
      "Kidron valley, east slope (Silwan necropolis). No landmark is uniquely identified."),
     ("What the records show", "No phase-5 assessment or feature constraint is recorded. The lexicon rates בית המשכב "
