@@ -1,4 +1,4 @@
-"""Entry 47 (X 8–11): the basin in the valley, a black stone on its west side.
+"""Entry 47 (X 8–11): the basin in the valley, a black stone beside its spring.
 
 Sources: text/translation_en.json X 8–11; text/readings.json e47-basin, e47-valley, e47-west-or-spring, e47-cups;
 tables/landmark_lexicon_index.csv (yam_basin, mayan, gay, tseriah, even, petah, gay_ikh);
@@ -11,7 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 import schematic as S  # noqa: E402
 
 P = S.P
-c, L = S.page("47", "the basin in the valley", "X 8–11")
+c, L = S.page("47", "the basin in the valley, beside its spring", "X 8–11",
+              "Schematic plan. The text gives no direction, so the orientation is arbitrary. "
+              "One arrangement the text allows; not a reconstruction of any real site.")
 mx, my, mw, mh = L["main"]
 
 
@@ -21,10 +23,10 @@ def black_stone(c, x, y, w, h):
 
 # ---------------- main panel ----------------
 ix, iy, iw, ih = S.panel(
-    c, mx, my, mw, mh, "Project west-side model; Lefkovits distance alternative",
-    ["Lefkovits retains a western-side marker; two cubits measure a distance.",
-     "Milik 1960 instead describes a joined stone with two clamps."],
-    "Project text · west side", "counted")
+    c, mx, my, mw, mh, "Project text: a black stone beside the spring",
+    ["The shown text has בצדו המעינו, “beside its(?) spring”, an alternative that Puech lists (2015 p. 88).",
+     "It gives no direction and no underground chamber. How the spring and the basin join is not said."],
+    "Project text · spring, no direction", "counted")
 
 px0, py0, pw, ph = ix + 10, iy + 6, 450, ih - 12
 c.rect(px0, py0, pw, ph, fill="url(#rockfill)", fill_opacity=0.5, stroke=P["border"], width=0.8)
@@ -35,70 +37,66 @@ c.path(f"M{px0 + 150},{py0 + 1} C{px0 + 120},{py0 + 200} {px0 + 110},{py0 + 380}
        f"L{px0 + 330},{py0 + ph - 1} C{px0 + 360},{py0 + 380} {px0 + 350},{py0 + 200} {px0 + 320},{py0 + 1} Z",
        fill="#efe6d6", stroke="#c2ae8a", width=1)
 S.wadi(c, [(px0 + 236, py0 + 2), (px0 + 228, py0 + 160), (px0 + 236, py0 + 330), (px0 + 230, py0 + ph - 2)])
-S.label(c, px0 + 344, py0 + 470, ["Valley of", "Zered(?) · גי זרד", "name disputed"], "#7d6a4a", 12, 700)
+S.label(c, px0 + 344, py0 + 470, ["valley of […]", "גי ◦◦◦", "name not read"], "#7d6a4a", 12, 700)
 
-# basin in the valley, with compass quarters
-bcx, bcy, bw, bh = px0 + 232, py0 + 260, 150, 96
-S.quarters(c, bcx, bcy, 175, highlight={"W": "ochre"}, ring=False)
+# basin in the valley, with the spring that feeds it
+bcx, bcy, bw, bh = px0 + 262, py0 + 290, 130, 90
+spx, spy = px0 + 190, py0 + 180
+c.line(spx + 6, spy + 10, bcx - bw / 2 + 14, bcy - bh / 2, P["water_d"], 1.6, dash="4 3")
 S.pool(c, bcx, bcy, bw, bh)
-S.label(c, bcx + 52, bcy + bh / 2 + 18, ["basin · ים", "size not given"], P["water_d"], 12, 700, anchor="middle")
-S.label(c, px0 + 18, bcy - 130, ["WEST side · בצדו המערבי"], P["ochre_d"], 12, 700)
+S.spring(c, spx, spy, 10)
+S.label(c, bcx + 10, bcy + bh / 2 + 18, ["basin · ים", "size not given"], P["water_d"], 12, 700, anchor="middle")
+S.label(c, spx + 26, spy - 22, ["spring · מעין", "link to basin not stated"], P["water_d"], 12, 700)
 
-# black stone on the west side, the entrance, the deposit
-stx = bcx - bw / 2 - 8
-black_stone(c, stx, bcy + 6, 9, 30)
-S.deposit(c, stx - 22, bcy + 6, size=6)
-S.leader(c, stx - 28, bcy + 14, px0 + 70, bcy + 76, P["red_d"])
-S.label(c, px0 + 18, bcy + 92, ["300 talents of gold,", "twenty cups"], P["red_d"], 11.5, 700)
-S.leader(c, stx, bcy - 10, px0 + 96, bcy - 64, P["ink"])
-S.label(c, px0 + 18, bcy - 92, ["black-stone marker", "entrance relation varies"], P["ink"], 11.5, 700)
-S.north_arrow(c, px0 + pw - 30, py0 + 60)
-c.text(px0 + pw - 12, py0 + ph - 12, "Not to scale; basin and stone enlarged.", 10.5, P["muted"], anchor="end")
+# black stone beside the spring, the entrance, the deposit
+stx, sty = spx - 40, spy + 6
+black_stone(c, stx, sty, 9, 30)
+S.deposit(c, stx - 22, sty, size=6)
+S.leader(c, stx - 28, sty + 8, px0 + 76, sty + 74, P["red_d"])
+S.label(c, px0 + 18, sty + 90, ["300 talents of gold,", "twenty cups"], P["red_d"], 11.5, 700)
+S.leader(c, stx, sty - 16, px0 + 96, sty - 70, P["ink"])
+S.label(c, px0 + 18, sty - 96, ["black-stone marker", "entrance relation varies"], P["ink"], 11.5, 700)
+c.text(px0 + pw - 12, py0 + ph - 12, "Not to scale; no direction is given.", 10.5, P["muted"], anchor="end")
 
-# detail inset: the west side enlarged
-dx0, dy0, dw0, dh0 = px0 + pw + 20, py0, iw - pw - 40, 380
+# detail inset: the two cubits
+dx0, dy0, dw0, dh0 = px0 + pw + 20, py0, iw - pw - 40, 330
 c.rect(dx0, dy0, dw0, dh0, fill=P["paper"], stroke=P["border"], width=0.8)
-c.text(dx0 + 12, dy0 + 22, "DETAIL · the west side, enlarged", 12, P["ink"], 700)
-c.text(dx0 + 12, dy0 + 38, "linear relation; axis illustrative, not surveyed", 10.5, P["muted"], italic=True)
-edge = dx0 + dw0 - 70
-c.rect(edge, dy0 + 60, dx0 + dw0 - 1 - edge, dh0 - 70, fill=P["water"], stroke="none")
-c.line(edge, dy0 + 60, edge, dy0 + dh0 - 10, P["water_d"], 2.2)
-c.text(edge + 8, dy0 + 80, "basin", 11, P["water_d"])
+c.text(dx0 + 12, dy0 + 22, "DETAIL · the two cubits", 12, P["ink"], 700)
+c.text(dx0 + 12, dy0 + 38, "axis illustrative, not surveyed", 10.5, P["muted"], italic=True)
 cub = 55                                     # px per cubit in the detail
-sy_mid = dy0 + 210
-black_stone(c, edge - 14 - 2 * cub, sy_mid, 18, 30)
-c.rect(edge - 21, sy_mid - 20, 14, 40, fill=P["paper"], stroke=P["grave_d"], width=1, dash="3 3")
-S.dim(c, edge - 14 - 2 * cub, sy_mid + 40, edge - 14, sy_mid + 40, "2 cubits: distance", P["ink"])
-S.label(c, edge - 4, sy_mid - cub - 40, ["marker → entrance: one Lefkovits branch", "stone dimensions are unknown"],
-        P["ink"], 11.5, 700, anchor="end")
-# the deposit just behind (west of) the entrance
-
-
-
-S.label(c, dx0 + 12, sy_mid + 100, ["Alternative: two cubits to the", "stone / entrance; origin unknown."], P["muted"], 10.5)
+sy_mid = dy0 + 170
+ex = dx0 + 220
+black_stone(c, ex - 2 * cub, sy_mid, 18, 30)
+c.rect(ex - 7, sy_mid - 20, 14, 40, fill=P["paper"], stroke=P["grave_d"], width=1, dash="3 3")
+c.text(ex + 14, sy_mid + 4, "entrance", 11, P["grave_d"], 600)
+S.dim(c, ex - 2 * cub, sy_mid + 40, ex, sy_mid + 40, "2 cubits: distance", P["ink"])
+S.label(c, dx0 + 12, dy0 + 84, ["stone → entrance: one Lefkovits branch", "stone dimensions are unknown"], P["ink"], 11.5, 700)
+S.label(c, dx0 + 12, sy_mid + 82, ["Alternative: two cubits to the", "stone / entrance; origin unknown."], P["muted"], 10.5)
 S.label(c, dx0 + 12, dy0 + dh0 - 14, ["What the entrance leads to is not said."], P["muted"], 10.5)
 
 ny = dy0 + dh0 + 26
 c.text(dx0, ny, "Reading the words", 12.5, P["ink"], 700)
-ny = c.wrap(dx0, ny + 20, "ים here is a basin or pool, not “sea” or “west” as at IX 7 (lexicon: medium). "
-            "The text shown follows Milik's בצדו המערבי.", 46, 11.5)
-c.wrap(dx0, ny + 6, "Lefkovits p345 gives two offset alternatives. Puech2015 pp85,89–90 leaves the measuring origin unspecified. Neither fixes stone length.", 46, 11.5)
+ny = c.wrap(dx0, ny + 20, "ים here is a basin or pool, not “sea” or “west” as at IX 7 (lexicon: medium).", 46, 11.5)
+ny = c.wrap(dx0, ny + 6, "On the metal the end of the line fits ינו, as in “its spring”. No roof is seen for the ב of “western”. "
+            "“Its” is doubtful: the word would have both an article and a pronoun.", 46, 11.5)
+c.wrap(dx0, ny + 6, "Lefkovits p. 345 gives two offset alternatives. Puech 2015 pp. 85, 89–90 leaves the measuring origin "
+       "unspecified. Neither fixes stone length.", 46, 11.5)
 
 # ---------------- side panels ----------------
 sx, sy, sw, sh = L["side"]
 gap = 10
-ph1, ph2 = 270, 280
-ph3 = sh - ph1 - ph2 - 2 * gap
+ph1, phw, ph2 = 210, 170, 215
+ph3 = sh - ph1 - phw - ph2 - 3 * gap
 
 # V1: Puech's spring and chamber
-ix, iy, iw, ih = S.panel(c, sx, sy, sw, ph1, "Puech 2006: the chamber by its spring",
-                         ["Puech reads מעינו, “(the chamber by) its spring”, for “west side”:",
-                          "an underground chamber · צריח, and no direction at this point."],
+ix, iy, iw, ih = S.panel(c, sx, sy, sw, ph1, "Puech: the underground chamber near its spring",
+                         ["Puech 2006 and 2015 (pp. 85, 88): בצריח מעינו. The spring fits the metal;",
+                          "the chamber does not: its last letter has the ה form."],
                          "Alternative reading · not the text shown", "neutral")
-spx, spy = ix + 70, iy + ih / 2 + 4
+spx, spy = ix + 70, iy + ih / 2 - 6
 S.spring(c, spx, spy, 9)
 c.text(spx, spy + 34, "spring · מעין", 11, P["water_d"], 600, anchor="middle")
-chx, chy, chw, chh = ix + 150, iy + 34, 130, 100
+chx, chy, chw, chh = ix + 150, iy + 12, 130, 88
 c.rect(chx, chy, chw, chh, fill="#efe6d6", stroke=P["grave_d"], width=1.5, dash="5 3")
 c.text(chx + chw / 2, chy + 18, "chamber", 11, P["grave_d"], 600, anchor="middle")
 c.text(chx + chw / 2, chy + 32, "(underground)", 10.5, P["grave_d"], anchor="middle")
@@ -107,12 +105,23 @@ S.deposit(c, chx + 40, chy + chh / 2 + 18, size=5)
 c.line(spx + 22, spy, chx - 8, chy + chh / 2 + 8, P["water_d"], 1, dash="3 3")
 S.label(c, chx + chw + 14, chy + 30, ["black stone at", "its entrance", "(one choice)"], P["ink"], 11.5)
 
+# V1b: the west side
+ix, iy, iw, ih = S.panel(c, sx, sy + ph1 + gap, sw, phw, "Milik, Lefkovits: on its west side",
+                         ["The text shown until 27 December 2026: בצדו המערבי.", "Poorly supported on the metal."],
+                         "Alternative reading · not the text shown", "neutral")
+wx, wy = ix + 200, iy + ih / 2
+S.quarters(c, wx, wy, 44, highlight={"W": "ochre"}, ring=False)
+S.pool(c, wx, wy, 50, 32)
+black_stone(c, wx - 31, wy, 6, 18)
+S.label(c, ix + 8, wy - 2, ["black stone on the", "WEST side of the basin"], P["ochre_d"], 11.5)
+S.north_arrow(c, ix + iw - 40, wy)
+
 # V2: the valley's name
-ix, iy, iw, ih = S.panel(c, sx, sy + ph1 + gap, sw, ph2, "The valley's name: the setting, not the plan",
-                         ["Retained basin/chamber readings; the setting remains disputed."],
+ix, iy, iw, ih = S.panel(c, sx, sy + ph1 + phw + 2 * gap, sw, ph2, "The valley's name: the setting, not the plan",
+                         ["Not read in the text shown. Of its three signs, the second is too narrow for ר."],
                          "Changes the setting only", "neutral")
-yy = iy + 16
-for who, what in (("Wolters", "Valley of Zered · גי זרד (text shown)"),
+yy = iy + 12
+for who, what in (("Wolters, Abegg", "Valley of Zered · גי זרד (shown until 27 Dec 2026)"),
                   ("Puech 2006, 2015", "valley of Job, south-east of Jerusalem"),
                   ("Milik 1962 Addenda", "Vale of Job = Bîr Ayyûb · גי איך for איב"),
                   ("Milik 1956–57", "Gihon · גיחן"),
@@ -120,21 +129,20 @@ for who, what in (("Wolters", "Valley of Zered · גי זרד (text shown)"),
                   ("Lefkovits 2000", "Pure Valley")):
     c.text(ix + 8, yy, who, 11.5, P["ink"], 700)
     c.text(ix + 150, yy, what, 11.5, P["sub"])
-    yy += 21
-c.text(ix + 8, yy + 4, "The research rates the name low to medium.", 11, P["muted"], italic=True)
+    yy += 17
 
 # V3: cups
-ix, iy, iw, ih = S.panel(c, sx, sy + ph1 + ph2 + 2 * gap, sw, ph3, "Twenty cups or ten?",
-                         None, "No change to the plan", "neutral")
+ix, iy, iw, ih = S.panel(c, sx, sy + ph1 + phw + ph2 + 3 * gap, sw, ph3, "Twenty cups or ten?",
+                         None, None)
 c.wrap(ix + 8, iy + 14, "Puech 20, Lefkovits 10; the facsimile drawings themselves show 10 or 20. "
        "The text shown has twenty · עסרין.", 70, 11.5)
 
 # ---------------- footer ----------------
 S.footer(c, L["footer_y"], [
-    ("Text (X 8–11)", "“In the basin of the Valley of Zered(?), on its west side, a black stone, two cubits; "
+    ("Text (X 8–11)", "“In the basin of the valley of […], beside its(?) spring, a black stone, two cubits; "
      "that is the entrance: three hundred talents of gold, and twenty cups.”"),
-    ("What the plan assumes", "A basin in the valley floor; the stone on its west side marks the entrance and the "
-     "deposit lies just behind it. Basin size, the valley's course and what the entrance leads to are not given."),
+    ("What the plan assumes", "A basin in the valley floor with a spring beside it; the stone by the spring marks the entrance "
+     "and the deposit lies just behind it. Basin size, direction and what the entrance leads to are not given."),
     ("Project placement", "Possible only, low: Bir Ayyub (En-Rogel), Kidron–Hinnom junction, on the “Vale of Job” "
      "readings. The atlas names no individual feature."),
     ("What the records show", "No phase-5 assessment or feature-constraint row is recorded for this entry. The atlas "

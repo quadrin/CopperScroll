@@ -196,7 +196,7 @@ export default function AtlasLanding({entry='21'}:{entry?:string}){
           follow the X-rays taken after treatment. The columns stand one below the other here on a single sheet; on the scroll they run side by side. The cut segments of
           columns I, XI and XII are drawn closed up, and worn outer edges are filled in. The copper is a modern illustration.
           Readings adapted from Martin G. Abegg Jr., James E. Bowley and Edward M. Cook, ETCBC DSS 2.0.1,
-          CC BY-NC 4.0. At X 17 two words differ from their text and follow Puech’s reading, “in the court of Zadok”. Where one word ends and the next begins is approximate.
+          CC BY-NC 4.0. At X 17 two words differ from their text and follow Puech’s reading, “in the court of Zadok”. At X 8 a valley’s name is left unread, though its three signs are drawn, and “beside its(?) spring” follows an alternative that Puech lists. Where one word ends and the next begins is approximate.
           Sentences give the Atlas translation, single words their entry in its glossary.
           The Scroll section includes the edition and its notes.</p>
       </details>

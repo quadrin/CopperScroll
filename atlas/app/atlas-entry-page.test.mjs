@@ -27,7 +27,7 @@ test('Every stored reading stands on its page once, under the name it is stored 
   const general=Object.entries(data.notes).filter(([,n])=>!ids.includes(n.entry));
   for(const [note] of general)assert(ids.some(id=>pages[id].general.includes(note)),note);
   shown+=general.reduce((sum,[,n])=>sum+(n.readings??[]).length,0);
-  assert.equal(shown,613);
+  assert.equal(shown,616);
 });
 
 test('No editor is given another voice',()=>{

@@ -93,7 +93,7 @@ The scripts in `entries/` draw with the shared kit `lib/schematic.py`, which use
 | 44 | IX 17 - X 2 | the dovecote in the fort's second upper storey | [entry_44.svg](entry_44.svg) · [png](png/entry_44.png) |
 | 45 | X 3-4 | the ravine cistern | [entry_45.svg](entry_45.svg) · [png](png/entry_45.png) |
 | 46 | X 5-7 | the reservoir in Beth ha-Kerem | [entry_46.svg](entry_46.svg) · [png](png/entry_46.png) |
-| 47 | X 8-11 | the basin in the valley | [entry_47.svg](entry_47.svg) · [png](png/entry_47.png) |
+| 47 | X 8-11 | the basin in the valley, beside its spring | [entry_47.svg](entry_47.svg) · [png](png/entry_47.png) |
 | 48 | X 12-14 | Absalom's monument | [entry_48.svg](entry_48.svg) · [png](png/entry_48.png) |
 | 49 | X 15-16 | the basin of the bathhouse (Siloam?) | [entry_49.svg](entry_49.svg) · [png](png/entry_49.png) |
 | 50 | X 17 - XI 1 | the court of Zadok(?), at its four corners | [entry_50.svg](entry_50.svg) · [png](png/entry_50.png) |

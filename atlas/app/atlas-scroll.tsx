@@ -25,7 +25,7 @@ const Scroll3d = lazy(() => import("./atlas-scroll-3d"));
 // On a wide window the chosen entry is a page of its own, with its readers
 // around the text. On a narrow one a word's reading stands under its line.
 
-const transcriptionCredit = <>Modern Hebrew transcription by M. G. Abegg Jr. (ETCBC, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>). Two words at X 17 are changed from it: they follow Puech’s reading, “in the court of Zadok”. Translation and notes by this project.</>;
+const transcriptionCredit = <>Modern Hebrew transcription by M. G. Abegg Jr. (ETCBC, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>). Four words are changed from it. Two at X 17 follow Puech’s reading, “in the court of Zadok”. At X 8 the valley’s name is left unread, and “beside its(?) spring” follows an alternative that Puech lists. Translation and notes by this project.</>;
 type Row = { ref: string; no: number; w: Word[]; tr: TrSeg[]; owner: string[] };
 type Props = { onInspect?: (view: ContextEvidenceView, record?: string) => void; entry: Entry; entries: Entry[]; places: Record<string, Place>; onEntry: (id: string) => void; photograph?: boolean; column?: number; onColumn?: (column: number) => void; onView?: (column: number) => void; again?: number; onPhotograph?: (show: boolean, id?: string) => void; object3d?: boolean; onObject3d?: (show: boolean) => void };
 type Head = { id: string; continued: boolean; midLine: boolean };
