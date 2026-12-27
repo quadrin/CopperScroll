@@ -17,6 +17,7 @@ type Note = { label?: string; readings?: Reading[]; note?: string; entry: string
 export type TextData = { gloss: Record<string, string>; notes: Record<string, Note>; entries: Record<string, Line[]> };
 // Words shown that are not Abegg's: tools/build_scroll_text.py replaces them (OVERRIDES).
 export const departures: Record<string, { words: number[]; who: string; how: string }> = {
+  "IX 12": { words: [0, 1], who: "Puech 2015", how: "they follow the letters on the metal, as Puech reads them, without the letter that Abegg adds to give “on the east, facing them”" },
   "X 8": { words: [3, 5], who: "this project", how: "the valley’s name is left unread, and “beside its(?) spring” follows an alternative that Puech lists (2015 p. 88)" },
   "X 17": { words: [0, 1], who: "Puech 2015", how: "they follow Puech’s reading, “in the court of Zadok”" },
 };
