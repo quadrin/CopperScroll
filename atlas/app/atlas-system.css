@@ -1,8 +1,8 @@
 /* Shared materials and controls.
 
    Two metals carry the meaning of the interface. Patina is structure: map
-   pins and primary actions. The menu is a torn corner of the scroll. Worn copper is your place in it: the
-   current page, the selected entry, the word under the lamp. Reading happens
+   pins and primary actions. Gold marks the current page in the header. Worn copper
+   marks a selection on the page. Reading happens
    on plain sheets, in ink. A control never uses copper for decoration. */
 :root{
   --ink:#17211d;
@@ -44,7 +44,7 @@
   --key-copper-side:inset -3px 0 var(--copper);
   --sheet-shadow:0 1px 1px #0f1f1a1f,0 12px 32px -12px #0f1f1a5c;
   --corner:2px;
-  --nav-h:64px;
+  --nav-h:clamp(64px,6.6vw,6.5rem);
   --ease:cubic-bezier(.2,.7,.2,1);
 
   /* The arrow of every select. */
@@ -59,6 +59,7 @@
   --mark-note:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 5h10v2H1z'/%3E%3C/svg%3E");
 }
 @media(max-width:760px){:root{--nav-h:58px}}
+@media(max-width:22em){:root{--nav-h:5.5rem}}
 body{font-family:var(--atlas-text);color:var(--ink);background:var(--sheet);text-rendering:optimizeLegibility}
 ::selection{background:var(--copper-worn);color:var(--on-copper)}
 /* An empty <i> is a drawn mark. Set upright, it does not fetch the italic. */

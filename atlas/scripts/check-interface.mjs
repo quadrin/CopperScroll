@@ -26,12 +26,19 @@ assert(!protectedHeader.includes('inventory.html'));
 // Every page has the same header: the sections, one search button and one menu
 // of research tools. No edition links the candidate register or the inventory.
 const limited=navigation({...options,limitedTools:true});
-for(const edition of [nav,protectedNav,limited])for(const props of [{active:'map',onSelect(){}},{active:'scroll'},{active:'home'}]){
- const header=renderToStaticMarkup(React.createElement(edition.default,{entry:'25',...props}));
+const labels={home:'Copper Scroll',introduction:'What is it?',map:'Map',scroll:'Scroll',notes:'Field notes'};
+for(const edition of [nav,protectedNav,limited])for(const active of Object.keys(labels)){
+ const header=renderToStaticMarkup(React.createElement(edition.default,{entry:'25',active}));
  assert.equal((header.match(/aria-label="Search entries and places"/g)??[]).length,1);
  assert.equal((header.match(/aria-label="Menu and research tools"/g)??[]).length,1);
  assert.equal((header.match(/<nav aria-label="Atlas sections">/g)??[]).length,1);
- assert(header.includes('Field notes'));
+ // All primary destinations must remain available with the menu closed.
+ assert.match(header,/<a class="atlas-site-brand" href="#home"[^>]*>Copper Scroll<\/a>/);
+ assert.match(header,/<\/details>\s*<nav aria-label="Atlas sections">/);
+ const sections=header.match(/<nav aria-label="Atlas sections">(.*?)<\/nav>/)[1];
+ assert.deepEqual([...sections.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(match=>match[1]),Object.values(labels).slice(1));
+ assert.equal((header.match(/aria-current="page"/g)??[]).length,1);
+ assert.equal(header.match(/aria-current="page"[^>]*>([^<]+)/)[1],labels[active]);
  assert.doesNotMatch(header,/(candidate-register|inventory|reviewed-map)\.html/);
  const tools=edition===limited?['Compare candidates','Candidate assessment','Survey evidence and sources']:
   ['Connection graph','Saved tests','Change impact','Source catalogue','Names &amp; attestations','Feature workbench','Changelog'];
