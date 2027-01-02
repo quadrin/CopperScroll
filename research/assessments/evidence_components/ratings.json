@@ -485,6 +485,96 @@
   ]
  },
  {
+  "entry": "2",
+  "lines": "I 5-6",
+  "candidate": "hyrcania_mird_monument",
+  "candidate_name": "Mird Monument, about 300 m south-west of Khirbet el-Mird (Hyrcania)",
+  "atlas_status": "possible",
+  "atlas_confidence": "low",
+  "anchor_words": [
+   "נפש",
+   "נדבך"
+  ],
+  "R": {
+   "level": "u",
+   "limiting_word": "נדבך",
+   "basis": "נפש 'funerary monument' is secure. For the third datum, Puech reads נדבך as a masonry course and Lefkovits as a gravestone, a change in the kind of thing looked for. Milik 1960/1962 reads other letters (בן רבה השלשי), a personal name; Puech calls the dalet and final kaf certain.",
+   "sources": [
+    "text/readings.json e2-monument (line 355)",
+    "text/readings.json e2-course (line 385; Puech 2015 p. 29; Lefkovits p. 50; Milik 1960 pp. 139, 144)",
+    "research/text/edition_confusions/variants.csv V0022-V0023 (I 5)",
+    "tables/landmark_lexicon_index.csv lines 36 (nefesh, high), 49 (nidbakh, medium)",
+    "research/feature_workbench/edition_predicates_2026-10-13/entries2_26/README.md lines 9-11"
+   ],
+   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
+   "provisional": true
+  },
+  "P": {
+   "level": "u",
+   "basis": "The entry names no place. Wright went to the monument because of the Copper Scroll (Wright and Milik 1961 p. 14), so its name is no independent witness. Position, in words only: about 300 m south-west of the fortress. Wright's printed reference, 1845/1250 on the Palestine Grid (p. 2 n. 3), fixes a 100 m square and no point, so no coordinate is given.",
+   "sources": [
+    "Wright and Milik 1961, Biblica 42: https://drive.google.com/file/d/1g_b-gs8bKzSCWcfxjbBwORDV4kcPooVR/view (pp. 2, 14)",
+    "E02 Mird Monument audit, 2 Jan 2027: https://drive.google.com/file/d/1BUxNlkKwEpbwXb28sPN_NdYaUTj7nrHr/view"
+   ],
+   "a1": "The entry names no place.",
+   "metadata": {
+    "kind": "no_place_name",
+    "detail": "The entry names no place. The project added this row for the feature."
+   }
+  },
+  "F": {
+   "level": 1,
+   "basis": "A third course exists. The section (Wright and Milik 1961 Fig. 4) draws four courses in the south-east retaining wall and three in the north-west one; the count is read from the drawing. This meets the course reading (Puech). That the building is a tomb monument is not shown: Wright calls it \"a funerary monument or high place or both combined\" (p. 15), Husseini had called it the \"remains of a watch tower\" (p. 14), and \"no chamber or deposits were located\" (p. 15). The gravestone (Lefkovits) and name (Milik) readings are untested.",
+   "sources": [
+    "Wright and Milik 1961, Biblica 42: https://drive.google.com/file/d/1g_b-gs8bKzSCWcfxjbBwORDV4kcPooVR/view (pp. 14–16, Fig. 4)",
+    "E02 Mird Monument audit, 2 Jan 2027: https://drive.google.com/file/d/1BUxNlkKwEpbwXb28sPN_NdYaUTj7nrHr/view",
+    "research/assessments/evidence_components/sources/entry02_mird_monument_review_2027-01-02.md"
+   ],
+   "relations": {
+    "described": [
+     "has a third course of stones"
+    ],
+    "matched": [
+     "has a third course of stones"
+    ],
+    "contradicted": []
+   }
+  },
+  "D": {
+   "level": 2,
+   "basis": "Sherds from gaps in the construction fill \"demonstrate that it was constructed in Herodian times\" (Wright and Milik 1961 p. 15); the most useful were necks of \"lekythoi\" like one from a Herodian grave on the site (n. 2). They date the building and not only the site. They are not published as a group, and nobody has checked them since. F 1 holds D at 2.",
+   "sources": [
+    "Wright and Milik 1961, Biblica 42: https://drive.google.com/file/d/1g_b-gs8bKzSCWcfxjbBwORDV4kcPooVR/view (p. 15 and n. 2)",
+    "E02 Mird Monument audit, 2 Jan 2027: https://drive.google.com/file/d/1BUxNlkKwEpbwXb28sPN_NdYaUTj7nrHr/view"
+   ],
+   "date_class": "A"
+  },
+  "U": {
+   "value": "not unique",
+   "basis": "Absalom's monument and Herod's mausoleum at Herodium also have a third course, so the course does not pick out this building.",
+   "sources": [
+    "research/assessments/evidence_components/ratings.json entry 2 jer_kidron_mon, F and U",
+    "E02 Mird Monument audit, 2 Jan 2027: https://drive.google.com/file/d/1BUxNlkKwEpbwXb28sPN_NdYaUTj7nrHr/view"
+   ]
+  },
+  "weakest": 1,
+  "label": "weak",
+  "limited_by": [
+   "F"
+  ],
+  "decisive_next": "Wright's 1960 field record, and photographs of the four faces that show each stone. A burial, an inscription or a tomb chamber would raise F to 2. Sherds later than 135 CE in the construction fill, or proof that it was a watch tower, would defeat the row. A secure reading of a personal name at I 5 would remove the course clause.",
+  "flags": [
+   "No atlas point: the printed grid reference fixes a 100 m square only. A GPS reading on the crag, or the 1:20,000 sheet 18-12, would place it."
+  ],
+  "review": [
+   "2 Jan 2027 (owner's word, 2 Jan 2027, 03:16 UTC): row added as the third entry 2 candidate, without a coordinate. Edit-log row B557."
+  ],
+  "open": [
+   "R",
+   "P"
+  ]
+ },
+ {
   "entry": "3",
   "lines": "I 6-8",
   "candidate": "jer_temple",

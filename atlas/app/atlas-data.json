@@ -67,10 +67,15 @@
           "placeId": "jer_kidron_mon",
           "status": "possible",
           "confidence": "low"
+        },
+        {
+          "placeId": "hyrcania_mird_monument",
+          "status": "possible",
+          "confidence": "low"
         }
       ],
-      "evidence": "The editions disagree on the third datum: a third masonry course (Puech 2015 p. 29), a third gravestone (Lefkovits 2000 p. 50) or a personal name (Milik 1960 pp. 139, 144). The entry names no place; Puech groups it with entry 1, and the Kidron monuments are kept as funerary monuments.",
-      "caution": "Zechariah’s monument is monolithic and Absalom’s lower body is rock-cut, so neither supplies a built third course (Kloner–Zissu 2003 pp. 142, 146). This excludes that branch only; the gravestone and name branches are untested. No monument is identified. EBAF 411 and Matson 00932 document a monument also discussed at E48. Their photographic correspondence leaves the E02 identification open.",
+      "evidence": "The editions disagree on the third datum: a third masonry course (Puech 2015 p. 29), a third gravestone (Lefkovits 2000 p. 50) or a personal name (Milik 1960 pp. 139, 144). The entry names no place; Puech groups it with entry 1, and the Kidron monuments are kept as funerary monuments. The Mird Monument near Hyrcania has a third course and Herodian sherds in its fill; the project added it on 2 January 2027.",
+      "caution": "Zechariah’s monument is monolithic and Absalom’s lower body is rock-cut, so neither supplies a built third course (Kloner–Zissu 2003 pp. 142, 146). This excludes that branch only; the gravestone and name branches are untested. At the Mird Monument no burial was found, so its use as a tomb is not shown. No monument is identified. EBAF 411 and Matson 00932 document a monument also discussed at E48. Their photographic correspondence leaves the E02 identification open.",
       "landmark": "",
       "period": "Not established in the public archaeology index",
       "sources": "Phase 3 site index; Phase 2 landmark lexicon; Project register v102, 15 December 2026, E2",
@@ -2311,6 +2316,18 @@
       "region": "region",
       "note": "A paved Herodian peristyle court, 23 × 28 m, built over a cistern of 570 m³. The court and this cistern are dated to the building phase of about 30 BCE. A second cistern of 110 m³, with its round mouth in place in the southern portico, is Hasmonean and stayed in use. The entry names no place, so this is a rival for the feature and not an identification.",
       "source": "Vörös, ADAJ 54 pp. 508–511 and ADAJ 59 pp. 437, 448–449; Leibner 2020, Qadmoniot 160, pp. 109–111. Position: middle of the court, derived from the published plans, the Copernicus elevation model and Sentinel-2 images; no surveyed coordinate is held"
+    },
+    {
+      "id": "hyrcania_mird_monument",
+      "name": "Mird Monument, south-west of Khirbet el-Mird (Hyrcania)",
+      "shortName": "Mird Monument · Hyrcania",
+      "lat": null,
+      "lon": null,
+      "precision": "no atlas point; printed grid reference to a 100 m square only",
+      "kind": "unplaced",
+      "region": "region",
+      "note": "A rock pinnacle clad in coursed rubble, slightly more than 10 m square, about 300 m south-west of the fortress. Wright’s section shows at least three courses, and sherds in the construction fill are Herodian. He called it “a funerary monument or high place or both combined”; no chamber or deposit was found. The entry names no place, so this is a rival for the feature and not an identification.",
+      "source": "Wright and Milik 1961, Biblica 42, pp. 2, 14–16, Figs. 1 and 4"
     }
   ],
   "registerReview": {
