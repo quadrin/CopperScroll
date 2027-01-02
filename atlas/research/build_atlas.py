@@ -303,6 +303,12 @@ register_entries = {row['entry']: row for row in review['entries']}
 for entry in entries:
     decisions = {row['placeId']: row['decision'] for row in register_entries[entry['id']]['candidates']
                  if 'decision' in row}
+    # An elimination lifted after v102 leaves the candidate possible, listed after the one that leads.
+    lifted = review['decisionsLiftedAfter'].get(entry['id'], {})
+    assert lifted.keys() <= decisions.keys()
+    for pid in lifted:
+        del decisions[pid]
+    entry['candidates'].sort(key=lambda candidate: candidate['placeId'] in lifted)
     for candidate in entry['candidates']:
         if decision := decisions.get(candidate['placeId']):
             candidate.update(status='eliminated', statusBasis=f'Register v102, decision {decision}')

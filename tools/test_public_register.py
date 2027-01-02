@@ -40,12 +40,15 @@ class PublicRegisterTests(unittest.TestCase):
         self.assertEqual(len(set(self.page.sections)), 61)
         # The register file is a dated v102 record. Rows added later are listed apart from it.
         added = self.register['candidatesAddedAfter']
+        lifted = self.register['decisionsLiftedAfter']
         for slot in slots:
             row = entries[slot['entry']]
             self.assertCountEqual([c['placeId'] for c in row['candidates']],
                                   [c['placeId'] for c in slot['candidates']] + added.get(slot['entry'], []))
             retired = {c['placeId'] for c in slot['candidates'] if 'decision' in c}
-            self.assertEqual(retired, {c['placeId'] for c in row['candidates']
+            since = set(lifted.get(slot['entry'], {}))
+            self.assertLessEqual(since, retired)
+            self.assertEqual(retired - since, {c['placeId'] for c in row['candidates']
                                        if c['status'] == 'eliminated'})
 
     def test_source_coverage_and_unplaced_records(self):

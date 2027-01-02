@@ -441,13 +441,12 @@
       "region": "jericho",
       "candidates": [
         {
-          "placeId": "tell_es_sultan",
-          "status": "eliminated",
-          "confidence": "low",
-          "statusBasis": "Register v102, decision B379"
+          "placeId": "hyrcania",
+          "status": "possible",
+          "confidence": "low"
         },
         {
-          "placeId": "hyrcania",
+          "placeId": "tell_es_sultan",
           "status": "possible",
           "confidence": "low"
         }
@@ -1141,13 +1140,12 @@
       "region": "region",
       "candidates": [
         {
-          "placeId": "natuf",
-          "status": "eliminated",
-          "confidence": "low",
-          "statusBasis": "Register v102, decision B392"
+          "placeId": "beth_horon",
+          "status": "possible",
+          "confidence": "low"
         },
         {
-          "placeId": "beth_horon",
+          "placeId": "natuf",
           "status": "possible",
           "confidence": "low"
         }

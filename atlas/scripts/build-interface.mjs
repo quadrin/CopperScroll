@@ -210,6 +210,8 @@ const placing=[
 ];
 // Places the register gained after these copies were published: the entry, and the place.
 const added=[['3','machaerus']];
+// Candidates whose elimination was lifted after these copies were published: the entry, and the place.
+const lifted=[['16','tell_es_sultan'],['40','natuf']];
 // Entry texts the register corrected after these copies were published.
 const corrected=[['45','evidence'],['47','caution'],['50','description'],['50','caution'],['56','caution'],['59','caution']];
 const hidden='The Atlas does not show where this place is.';
@@ -230,6 +232,17 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
       for(const key of words)entry[key]=source[key];
     }
   };
+  // They are possible again, and come after the candidate that leads, as in the register.
+  const restore=copy=>{
+    for(const [entryId,placeId] of lifted){
+      const [entry,source]=[copy,register].map(list=>list.entries.find(item=>item.id===entryId));
+      const [candidate,reviewedCandidate]=[entry,source].map(item=>item?.candidates.find(row=>row.placeId===placeId));
+      if(!candidate||reviewedCandidate?.status!=='possible')throw Error(`${placeId} is not a possible place for entry ${entryId}. Check the records before building.`);
+      candidate.status=reviewedCandidate.status;
+      const order=source.candidates.map(row=>row.placeId);
+      entry.candidates.sort((a,b)=>order.indexOf(a.placeId)-order.indexOf(b.placeId));
+    }
+  };
   const prefix='export default ',shown=read(published(map+records));
   const data=JSON.parse(shown.slice(shown.indexOf(prefix)+prefix.length).trim().replace(/;$/,''));
   const earlier=data.places.filter(place=>place.locationStatus==='historical');
@@ -244,6 +257,7 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
   if(earlier.length!==9||withheld.length!==17||data.places.filter(unplaced).length!==17)throw Error('The place records have changed. Check them before building.');
   // This copy leaves the evidence and the cautions to the other one.
   extend(data,[]);
+  restore(data);
   for(const [entryId,key] of corrected.filter(([,key])=>key==='description')){
     const [entry,source]=[data,register].map(list=>list.entries.find(item=>item.id===entryId));
     if(!entry?.[key]||!source?.[key])throw Error(`The ${key} of entry ${entryId} is missing. Check the records before building.`);
@@ -267,6 +281,7 @@ const moved=code=>code.replace(/((?:from|import)\s*"|import\(`)\.\//g,'$1'+asset
     Object.assign(place,{name,shortName,lat:null,lon:null,precision,note:sentences(place.note,why),source});
   }
   extend(archive,['evidence','caution']);
+  restore(archive);
   for(const [entryId,key] of corrected){
     const [entry,source]=[archive,register].map(list=>list.entries.find(item=>item.id===entryId));
     if(!entry?.[key]||!source?.[key])throw Error(`The ${key} of entry ${entryId} is missing. Check the records before building.`);
