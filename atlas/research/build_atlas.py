@@ -84,6 +84,8 @@ jericho_gerizim = {
 }
 places={}
 for r in rows('phase3_places.csv'):
+    if r['place_id'] == 'ain_natuf':  # a row in the table only, with no entry; not drawn on the map (B556)
+        continue
     places[r['place_id']]={'id':r['place_id'],'name':r['name'],'lat':float(r['lat']) if r['lat'] else None,'lon':float(r['lon']) if r['lon'] else None,'precision':r['precision'],'kind':r['kind'],'region':r['map_group'],'note':r['note'],'source':r['coord_source']}
     if r['place_id'] == 'gerizim':
         places['jericho_gerizim'] = jericho_gerizim
