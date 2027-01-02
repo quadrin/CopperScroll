@@ -80,6 +80,8 @@ test('Every word of the edition, and every mark on the sheet, can be opened',()=
   assert.equal(tokens.find(t=>t.ref==='VI 1').letters.map(([part])=>part).join(''),'[במ]ערת');
   assert.equal(original('II 2','41'),'');
   assert.equal(original('IX 12','מרחב'),'מרחב');
+  assert.equal(original('IX 15','בצחיאת'),'בצחיאת');
+  assert.equal(original('IX 15','גר'),'גר');
   assert.equal(original('X 8','◦◦◦'),'◦◦◦');
   assert.equal(original('X 8','המעינו'),'המעינו');
   assert.equal(original('X 17','\u2002\u2002\u2002ק'),'[צדו]ק');

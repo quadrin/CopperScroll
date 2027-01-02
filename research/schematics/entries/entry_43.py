@@ -14,17 +14,17 @@ import schematic as S  # noqa: E402
 P = S.P
 
 FOOTER = [
-    ("Text (IX 14–16)", "“In the pit that is north of the mouth of the gorge of Beth Tamar, at the outlet of "
-     "the Valley of Peleʿ(?): all that is in it is devoted.”"),
+    ("Text (IX 14–16)", "“In the pit that is north of the mouth of the gorge of Beth Tamar, in the rocky "
+     "ground of the limestone(?) of Pelaʿ(?): all that is in it is devoted.”"),
     ("What the plan assumes", "Milik 1962's “north of the mouth of the gorge”, as in the text shown. The gorge's "
-     "own bearing is not given; it is drawn opening east onto lower ground, with the Valley of Peleʿ(?) as its "
-     "upper course, so that the gorge's mouth is the valley's outlet. No distance or depth is given."),
+     "own bearing is not given; it is drawn opening east onto lower ground. The pit stands in bare, rocky "
+     "ground north of the mouth. No distance or depth is given."),
     ("Project placement", "Possible only, low. Tell el-Ful (Gibeah), after Milik's “near Gibeah”, and the "
      "Tekoa–Herodium sector, Puech's area: both possible, low. No Beth Tamar has been located (atlas-data.json; "
      "readings.json)."),
     ("What the records show", "Natural caves and gorges are reported in Wadi Khureitun, but no “Beth Tamar” is "
      "located and the pit is not identified (phase5_assessments.csv, DN 39-45). The lexicon rates the gorge word "
-     "medium, the stony-ground word medium-high and the name Peleʿ low."),
+     "medium, the stony-ground word medium-high and the name Pelaʿ low."),
 ]
 
 
@@ -54,8 +54,8 @@ def gorge(c, x0, x1, y, half_w, valley=None, stony=False):
     S.wadi(c, [((valley[0] if valley else x0) + 6, y + 2), (x0, y), (x1, y), (x1 + 60, y + 14), (x1 + 130, y + 30)])
     if stony:
         for i in range(26):
-            px = x1 - 30 + (i * 37) % 150
-            py = y - half_w - 26 - (i * 23) % 90
+            px = x1 - 30 + (i * 67) % 150
+            py = y - half_w - 26 - (i * 41) % 90
             c.circle(px, py, 2.2 + (i % 3) * 0.6, fill="#cdbfa5", stroke=P["stone_d"], width=0.6)
     return x1, y
 
@@ -68,21 +68,21 @@ mh = sh = ft - 20 - my
 
 # ---------------- main panel ----------------
 S.panel(c, mx, my, mw, mh, "Main reading (Milik 1962): the pit north of the mouth of the gorge",
-        ["The gorge · צוק of Beth Tamar opens at the outlet of the Valley of Peleʿ(?); the pit · שית lies",
-         "north of its mouth. All that is in the pit is devoted · חרם: no sum and no depth are given."])
+        ["The pit · שית lies north of the mouth of the gorge · צוק of Beth Tamar, in the rocky ground of the",
+         "limestone(?) of Pelaʿ(?). All that is in the pit is devoted · חרם: no sum and no depth are given."])
 top, bot = my + 78, my + mh - 50
 pw = 560
 c.rect(mx + 20, top, pw, bot - top, fill="#f4efe6")
 gy = top + (bot - top) * 0.52
 gx0, gx1 = mx + 200, mx + 410
 S.quarters(c, gx1, gy, 112, highlight={"N": "ochre"}, ring=True)
-gorge(c, gx0, gx1, gy, 18, valley=(mx + 40, 110))
-S.label(c, mx + 46, gy - 130, ["Valley of Peleʿ(?)", "גי פלע · its upper course"], "#7d6a4a", 11.5, 700)
+gorge(c, gx0, gx1, gy, 18, stony=True)
+S.label(c, mx + 46, gy - 130, ["rocky ground of the limestone(?)", "of Pelaʿ(?) · בצחיאת גר פלע"], "#7d6a4a", 11.5, 700)
 c.text(gx0 + 8, gy - 30, "gorge · צוק", 11.5, P["ink"], 700)
 S.label(c, gx0 + 8, gy + 40, ["of Beth Tamar", "בית תמר"], P["sub"], 11)
 # mouth
 c.circle(gx1, gy, 6, fill=P["paper"], stroke=P["ink"], width=1.4)
-S.label(c, gx1 + 4, gy + 40, ["mouth of the gorge = the", "outlet of the valley (assumed)"], P["ink"], 11, 600)
+S.label(c, gx1 + 4, gy + 40, ["mouth of the gorge"], P["ink"], 11, 600)
 # pit north of the mouth
 px, py = gx1, gy - 86
 S.pit(c, px, py, kind="shaft", r=8)
@@ -103,7 +103,7 @@ c.text(mx + 20, bot + 36, "The gorge could run in any direction; only the pit's 
 kx = mx + pw + 40
 S.key(c, kx, top + 10, [
     (lambda cc, x, y: S.ridge(cc, [(x - 10, y - 3), (x + 10, y - 3)]), "cliff or slope edge, hatched downhill"),
-    (lambda cc, x, y: S.wadi(cc, [(x - 10, y), (x + 10, y)]), "valley bed"),
+    (lambda cc, x, y: S.wadi(cc, [(x - 10, y), (x + 10, y)]), "stream bed"),
     (lambda cc, x, y: S.pit(cc, x, y, kind="shaft", r=6), "pit · שית"),
     (lambda cc, x, y: cc.rect(x - 9, y - 7, 18, 14, fill=P["ochre"], fill_opacity=0.2, stroke=P["ochre_d"],
                               width=0.8), "north quarter of the mouth"),
@@ -152,16 +152,16 @@ S.deposit(c, x1 + 20, y - 12, size=4)
 S.label(c, ix + 250, y - 30, ["the pit lies in the gorge's mouth;", "no side of the mouth is named.",
                               "The place and the deposit", "do not change."], P["sub"], 11)
 
-# B: Puech / Lefkovits letters
-ix, iy, iw2, ih2 = S.panel(c, sx, sy + ph + gap, sw, ph, "Puech, Lefkovits: “in stony ground”",
-                           ["Both read בצחיאת גר פלע, not the valley's outlet; the sense",
-                            "is unclear, and גר פלע may be a place name."],
-                           "Alternative letters · not the text shown", "neutral")
-x1, y = mini_gorge(ix, iy, iw2, ih2, stony=True, valley=False)
+# B: Abegg's letters, the text shown until January 2027
+ix, iy, iw2, ih2 = S.panel(c, sx, sy + ph + gap, sw, ph, "Allegro, Wilmot, Abegg: “Valley”",
+                           ["They read גי, “valley”, for גר; with Abegg's ביצ{ה}יאת the",
+                            "pit is “at the outlet of the Valley of Peleʿ(?)”."],
+                           "Alternative letters · the metal has גר", "neutral")
+x1, y = mini_gorge(ix, iy, iw2, ih2)
 S.pit(c, x1, y - 44, kind="shaft", r=6)
 S.deposit(c, x1 + 10, y - 54, size=4)
-S.label(c, ix + 250, y - 40, ["no Valley of Peleʿ: the pit is", "north of the gorge's mouth, in",
-                              "bare, stony ground (Phase 5:", "“in stony ground”)."], P["sub"], 11)
+S.label(c, ix + 250, y - 40, ["the gorge's mouth is the valley's", "outlet; the pit is north of it.",
+                              "Qumran-Digital still allows", "“valley”."], P["sub"], 11)
 
 # C: the place, not the plan
 ix, iy, iw2, ih2 = S.panel(c, sx, sy + 2 * (ph + gap), sw, ph, "Beth Tamar: the name is secure, the site is not",

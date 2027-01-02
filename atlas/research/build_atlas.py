@@ -221,7 +221,7 @@ reading_notes={
 '29':'The title follows Puech’s restoration, a collection of the waters (2015 pp. 62–63); the Text tab leaves the word damaged (קי◦) and restores no Jericho.',
 '33':'The title follows Puech’s house of the treasury and Aḥiyah (2015 p. 69). Milik reads place names (Bet Ḥaṣor, Ḥazor), Lefkovits reads Ahim, and the Text tab shows אחור, “Aḥor”.',
 '34':'The title follows Puech’s and Lefkovits’s engraved inscription (Puech 2015 p. 69); the Text tab shows other letters, translated “in the middle of the ◦”.',
-'43':'The exposed rock follows Puech’s “rocky ground” (2015 p. 75), on letters Lefkovits shares; the Text tab reads “at the outlet of the Valley of Peleʿ(?)”.',
+'43':'The exposed rock follows Puech’s “rocky ground” (2015 p. 75), on letters Lefkovits shares; the Text tab reads “in the rocky ground of the limestone(?) of Pelaʿ(?)”.',
 '46':'The description’s large reservoir follows Milik’s gloss (C70), which has not been rechecked; Puech reads a pool or basin (2015 p. 85), Lefkovits a pool or a deep pit (p. 331).',
 '47':'The spring and chamber follow Puech’s “underground (near) its spring” (2015 p. 85). The Text tab keeps the spring without the chamber, “beside its(?) spring”; Milik and Lefkovits read “on its west side”.',
 '49':'The title and the water outlet follow Puech’s “spring (?) of Siloam waters” (2015 p. 86); the Text tab shows Milik’s letters, “basin(?) of the bathhouse(?) of Raḥil(?)”.',

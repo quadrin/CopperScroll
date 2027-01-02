@@ -5,7 +5,7 @@ morphology by Martin G. Abegg Jr., with James E. Bowley and Edward M. Cook;
 converted by Jarod Jacobs, Martijn Naaijer and Dirk Roorda). Licence: CC BY-NC 4.0.
 This is the only complete 3Q15 text the repository may publish: the Puech,
 Lefkovits and Milik texts are kept out of it (see README.md). Single readings are
-cited, and IX 12, X 8, X 17, XI 15, XII 3 and XII 8 show one (below).
+cited, and IX 12, IX 15, X 8, X 17, XI 15, XII 3 and XII 8 show one (below).
 
 Get the data first:
     git clone --filter=blob:none --sparse https://github.com/ETCBC/dss
@@ -26,6 +26,13 @@ Changes made to the source, as the licence asks us to state them:
   ז supplied as a correction. Shown here as מרחב לפיהם, "at a wide place(?) by their mouth":
   the metal has no ז. The letters are Puech's (2015 p. 75); the ב is marked damaged, because
   כ is also possible. This is a project choice, not Abegg's text.
+- IX 15, words 2-3: the dataset reads ביצ{ה}יאת גי, "at the outlet of the Valley". Shown here
+  as בצחיאת גר, "in the rocky ground of the limestone(?)", the letters on the metal (Puech 2015
+  pp. 75, 84-85; Lefkovits 2000). גר taken as gir, "limestone", also follows Goettingen's
+  Qumran-Digital, גר II (14 Oct 2022), which still allows גי, "valley". This is a project
+  choice, not Abegg's text.
+- IX 6, word 1: the dataset reads ומחצא, "and a half". The word is kept, but its ו is marked as
+  an editors' correction: the metal has ר (Puech 2015 pp. 75, 79; Qumran-Digital, 11 Mar 2025).
 - X 8, words 4 and 6: the dataset reads זרד, "Zered", and המערבי, "western". Shown
   here as ◦◦◦, because the three signs of the name are not identified, and המעינו,
   "its(?) spring", with the last three letters marked damaged. בצדו המעינו is an
@@ -73,10 +80,20 @@ def sign_class(s, F):
 # Lines where the reader shows another reading than the dataset. The dataset's own
 # words are checked first, so a new dataset version cannot be overwritten unseen.
 OVERRIDES = {
+    (9, 6): (
+        [[['ומחצא', '']]],
+        [{'h': [['ו', 'c'], ['מחצא', '']], 'm': [['ו', 'וְ', 'ptcl'], ['מחצא', 'מֶחֱצָה', 'subs']]}],
+    ),
     (9, 12): (
         [[['מ', ''], ['ז', 'c'], ['רח', '']], [['כלפיהם', '']]],
         [{'h': [['מרח', ''], ['ב', 'u']], 'm': [['מרחב', 'מֶרְחָב', 'subs']]},
          {'h': [['לפיהם', '']], 'm': [['ל', 'לְ', 'ptcl'], ['פיהם', 'פֶּה', 'suff']]}],
+    ),
+    (9, 15): (
+        [[['תמר', '']], [['ב', ''], ['י', 'c'], ['צ', ''], ['ה', 'x'], ['י', 'u'], ['את', '']], [['גי', '']]],
+        [{'h': [['תמר', '']], 'm': [['תמר', 'תָּמָר_3', 'subs']]},
+         {'h': [['בצחיאת', '']], 'm': [['ב', 'בְּ', 'ptcl'], ['צחיאת', 'צְחִיאָה', 'subs']]},
+         {'h': [['גר', '']], 'm': [['גר', 'גִּיר', 'subs']]}],
     ),
     (10, 8): (
         [[['בים', '']], [['של', '']], [['גי', '']], [['זרד', '']], [['בצדו', '']],
@@ -211,6 +228,8 @@ def main():
     data = {
         'source': 'ETCBC dss 2.0.1, scroll 3Q15 (Abegg, Bowley and Cook; CC BY-NC 4.0). '
                   'Changed: IX 12, words 1-2 (the letters of Puech 2015, without the added ז of “east”); '
+                  'IX 15, words 2-3 (the letters of Puech 2015, “in the rocky ground of the limestone(?)”, for “at the outlet of the Valley”); '
+                  'IX 6, word 1 (the same word, with its ו marked as an editors’ correction of ר); '
                   'X 8, words 4 and 6 (left unread for “Zered”; an alternative in Puech 2015 for “western”); '
                   'X 17, words 1-2 (Puech 2015 for the restored “in the upper pool”); '
                   'XI 15, word 2 (final ן for ם, as on the metal; the sense is the same); '
@@ -223,9 +242,10 @@ def main():
                 '   Conversion: Jarod Jacobs, Martijn Naaijer and Dirk Roorda. Licence: CC BY-NC 4.0,\n'
                 '   https://creativecommons.org/licenses/by-nc/4.0/ . Changed for display by\n'
                 '   tools/build_scroll_text.py, which lists the changes. IX 12, words 1-2,\n'
+                '   IX 15, words 2-3,\n'
                 '   X 8, words 4 and 6, X 17, words 1-2, XI 15, word 2, XII 3, word 1, and\n'
                 '   XII 8, words 4 and 6, are not Abegg\'s text: they follow Puech 2015 or the\n'
-                '   metal, or leave a name unread. */\n')
+                '   metal, or leave a name unread. At IX 6 the ו is marked as a correction. */\n')
         f.write('window.SCROLL_TEXT = ')
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
         f.write(';\n')

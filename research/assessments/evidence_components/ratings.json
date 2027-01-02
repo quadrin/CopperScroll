@@ -2141,96 +2141,6 @@
  {
   "entry": "16",
   "lines": "IV 3-5",
-  "candidate": "tell_es_sultan",
-  "candidate_name": "Tell es-Sultan (Old Jericho, Elisha's spring)",
-  "atlas_status": "possible",
-  "atlas_confidence": "low",
-  "anchor_words": [
-   "אמא",
-   "הבאה ל[…]",
-   "בביאתך"
-  ],
-  "R": {
-   "level": 1,
-   "limiting_word": "ל[בר]כא (restored goal)",
-   "basis": "No place name survives. The goal of the conduit is restored: Puech's pool, Eshel's Hyrcania, blank in Milik and Lefkovits. The distance (14/40/41) is also restored. The plate check finds a lacuna with no traces.",
-   "sources": [
-    "text/readings.json e16-goal, e16-distance",
-    "tables/plate_check.csv lines 5–6 (IV 3–4: cannot decide)",
-    "research/measurements/cycle6/puech_entry16.md (Puech 2015 pp. 48, 50–51)"
-   ],
-   "previous_level": 1,
-   "a1": "Goal of the conduit: a lacuna with no traces."
-  },
-  "P": {
-   "level": "u",
-   "basis": "There is no place name. Puech infers Koḥlit from the neighbouring cistern entry, and Koḥlit = Tell es-Sultan is itself an unlocated hypothesis. The basis is context only. Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence).",
-   "sources": [
-    "text/readings.json e16-goal puech2015_original_page_audit (location_inference)",
-    "research/phases/phase3_summary.md §4.2"
-   ],
-   "previous_level": 0,
-   "a1": "The entry names no place.",
-   "metadata": {
-    "kind": "no_place_name",
-    "detail": "The entry names no place. Any placement from entry order or from an editor is in the basis."
-   }
-  },
-  "F": {
-   "level": 1,
-   "basis": "The spring channels below the tell are undated. SWP dates the aqueducts from ʿAin es-Sultan to Byzantine/Crusader times. Dated Hasmonean–Herodian conduits serve the palaces to the south. Conduits are generic in the oasis, with no specific match.",
-   "sources": [
-    "tables/phase5_assessments.csv line 18 (SWP III pp. 177, 179, 222–223; Eshel pp. 99–100)"
-   ],
-   "relations": {
-    "described": [
-     "comes in to the named place",
-     "forty-one cubits in from the entry"
-    ],
-    "matched": [],
-    "contradicted": []
-   }
-  },
-  "D": {
-   "level": 1,
-   "basis": "No conduit at the tell is dated to the period, and the tell was not occupied in the Roman period. Only the oasis district shows dated conduits.",
-   "sources": [
-    "tables/phase5_assessments.csv line 18",
-    "research/agent_review_2026-10-07/followup/C_kenyon_jericho_II_and_kh_yanun.md line 28"
-   ],
-   "date_class": "E"
-  },
-  "U": {
-   "value": "untested",
-   "basis": "No control comparison for entry 16 at Tell es-Sultan.",
-   "sources": [
-    "tables/phase5_assessments.csv line 18"
-   ]
-  },
-  "weakest": 1,
-  "label": "weak",
-  "limited_by": [
-   "R",
-   "F",
-   "D"
-  ],
-  "decisive_next": "A new imaging source for the IV 3 lacuna (pool vs Hyrcania). The plate check on the radiographs could not decide (tables/plate_check.csv, IV 3); without a reading the TS branch has no place anchor.",
-  "flags": [
-   "Eliminated as a rival 29 Nov 2026 (row B379); elimination lifted 22 Dec 2026 (row B531, owner's word 22 Dec 2026, 04:29 UTC). Levels unchanged."
-  ],
-  "review": [
-   "P 1→0: Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence).",
-   "29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B379): row eliminated as a rival; levels unchanged",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F1 D1, none.",
-   "22 Dec 2026 (owner's word 22 Dec 2026, 04:29 UTC, row B531): elimination B379 lifted, status possible; levels unchanged"
-  ],
-  "open": [
-   "P"
-  ]
- },
- {
-  "entry": "16",
-  "lines": "IV 3-5",
   "candidate": "hyrcania",
   "candidate_name": "Hyrcania (Kh. el-Mird) and its aqueducts",
   "atlas_status": "possible",
@@ -2325,6 +2235,96 @@
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F2 D2, weak.",
    "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed",
    "24 Dec 2026 (owner decision, Alex 20:25Z): F 2 → 1 after the wrong-district recheck. F, D and U basis and next step rewritten around tunnel 49, because the station-48 crossing is by the present-day path (https://drive.google.com/file/d/191DdL5WQGXtDAvswLkVrFKWOsYuft5vt/view). R, P, D, D_class, U and label unchanged; limited by R and F. Edit-log row B549."
+  ],
+  "open": [
+   "P"
+  ]
+ },
+ {
+  "entry": "16",
+  "lines": "IV 3-5",
+  "candidate": "tell_es_sultan",
+  "candidate_name": "Tell es-Sultan (Old Jericho, Elisha's spring)",
+  "atlas_status": "possible",
+  "atlas_confidence": "low",
+  "anchor_words": [
+   "אמא",
+   "הבאה ל[…]",
+   "בביאתך"
+  ],
+  "R": {
+   "level": 1,
+   "limiting_word": "ל[בר]כא (restored goal)",
+   "basis": "No place name survives. The goal of the conduit is restored: Puech's pool, Eshel's Hyrcania, blank in Milik and Lefkovits. The distance (14/40/41) is also restored. The plate check finds a lacuna with no traces.",
+   "sources": [
+    "text/readings.json e16-goal, e16-distance",
+    "tables/plate_check.csv lines 5–6 (IV 3–4: cannot decide)",
+    "research/measurements/cycle6/puech_entry16.md (Puech 2015 pp. 48, 50–51)"
+   ],
+   "previous_level": 1,
+   "a1": "Goal of the conduit: a lacuna with no traces."
+  },
+  "P": {
+   "level": "u",
+   "basis": "There is no place name. Puech infers Koḥlit from the neighbouring cistern entry, and Koḥlit = Tell es-Sultan is itself an unlocated hypothesis. The basis is context only. Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence).",
+   "sources": [
+    "text/readings.json e16-goal puech2015_original_page_audit (location_inference)",
+    "research/phases/phase3_summary.md §4.2"
+   ],
+   "previous_level": 0,
+   "a1": "The entry names no place.",
+   "metadata": {
+    "kind": "no_place_name",
+    "detail": "The entry names no place. Any placement from entry order or from an editor is in the basis."
+   }
+  },
+  "F": {
+   "level": 1,
+   "basis": "The spring channels below the tell are undated. SWP dates the aqueducts from ʿAin es-Sultan to Byzantine/Crusader times. Dated Hasmonean–Herodian conduits serve the palaces to the south. Conduits are generic in the oasis, with no specific match.",
+   "sources": [
+    "tables/phase5_assessments.csv line 18 (SWP III pp. 177, 179, 222–223; Eshel pp. 99–100)"
+   ],
+   "relations": {
+    "described": [
+     "comes in to the named place",
+     "forty-one cubits in from the entry"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
+  },
+  "D": {
+   "level": 1,
+   "basis": "No conduit at the tell is dated to the period, and the tell was not occupied in the Roman period. Only the oasis district shows dated conduits.",
+   "sources": [
+    "tables/phase5_assessments.csv line 18",
+    "research/agent_review_2026-10-07/followup/C_kenyon_jericho_II_and_kh_yanun.md line 28"
+   ],
+   "date_class": "E"
+  },
+  "U": {
+   "value": "untested",
+   "basis": "No control comparison for entry 16 at Tell es-Sultan.",
+   "sources": [
+    "tables/phase5_assessments.csv line 18"
+   ]
+  },
+  "weakest": 1,
+  "label": "weak",
+  "limited_by": [
+   "R",
+   "F",
+   "D"
+  ],
+  "decisive_next": "A new imaging source for the IV 3 lacuna (pool vs Hyrcania). The plate check on the radiographs could not decide (tables/plate_check.csv, IV 3); without a reading the TS branch has no place anchor.",
+  "flags": [
+   "Eliminated as a rival 29 Nov 2026 (row B379); elimination lifted 22 Dec 2026 (row B531, owner's word 22 Dec 2026, 04:29 UTC). Levels unchanged."
+  ],
+  "review": [
+   "P 1→0: Review: the entry names no place here, so P is 0 under the rubric (a location taken from entry order alone counts as no place evidence).",
+   "29 Nov 2026 (owner's word 29 Nov 2026, 17:42 PT, row B379): row eliminated as a rival; levels unchanged",
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F1 D1, none.",
+   "22 Dec 2026 (owner's word 22 Dec 2026, 04:29 UTC, row B531): elimination B379 lifted, status possible; levels unchanged"
   ],
   "open": [
    "P"
@@ -6534,105 +6534,6 @@
  {
   "entry": "40",
   "lines": "IX 7-9",
-  "candidate": "natuf",
-  "candidate_name": "ʿAin en-Naṭuf, Wadi Khareitun (cave of St Chariton)",
-  "atlas_status": "possible",
-  "atlas_confidence": "low",
-  "anchor_words": [
-   "החורין",
-   "צריחי",
-   "הצופא ים/דרום",
-   "זרב"
-  ],
-  "R": {
-   "level": "u",
-   "limiting_word": "החורון / החורין",
-   "basis": "Beth-Horon needs Milik's printed waw (החורון), which his own drawing does not show (it shows yod, as Puech), plus his article-for-'Beth' rule. 'Chamber' (ב<צ>ריח) is Milik's inserted ṣade; his drawing and Puech have ברוח. זרב has no editor's gloss (meaning low). The direction is ים (Milik, Lefkovits) or דרום (Puech); the plates lean to ים.",
-   "sources": [
-    "text/readings.json e40-horon, e40-side, e40-direction, e40-zarav",
-    "tables/plate_check.csv IX 7 (P28, 'leans A')",
-    "tables/feature_constraints.csv entry 40",
-    "research/sites/entry40_bethhoron_review.md 'Confidence by axis'",
-    "tables/landmark_lexicon_index.csv horon (low), zarav (low), yam_west (medium-low)"
-   ],
-   "previous_level": 1,
-   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
-   "provisional": true
-  },
-  "P": {
-   "level": "u",
-   "basis": "No source ties the Horites or Horon to this spring. Naṭuf is kept only because Puech's sequence stays in the same region (entry order). Review: the name read (Horon) points to Beth-Horon, not to this spring, so no evidence puts the named place here; P is 0.",
-   "sources": [
-    "research/sites/entry40_bethhoron_review.md table row 'ʿAin en-Naṭuf' ('sequence only')",
-    "atlas/app/atlas-data.json entry 40 evidence ('Naṭuf rests on the order of the entries')",
-    "research/logs/findings_log.md F8.4"
-   ],
-   "previous_level": 0,
-   "a1": "The entry names no place.",
-   "metadata": {
-    "kind": "no_place_name",
-    "detail": "The entry names no place. Any placement from entry order or from an editor is in the basis."
-   }
-  },
-  "F": {
-   "level": 1,
-   "basis": "Natural caves only at the spring; no tombs are reported there. Rock-cut tombs are reported in the district at Tekoa (undated). No chamber facing west or south, no channel and no 16-cubit depth anywhere. Hirschfeld 1985 (searched 12 Nov 2026): no rock-cut burial chamber with a channel near the spring. The nearest hewn burial cave is under the chapel of Juwar el-Qasr (site 40, about 1.8 km south): a stepped dromos and a chamber of 2.8 x 2.3 m, robbed and undated; the Hebrew edition calls it earlier than the church, the English 'an early stage of the church'.",
-   "sources": [
-    "research/sites/entry40_bethhoron_review.md table row 'ʿAin en-Naṭuf'",
-    "tables/phase5_reports.csv line 249 (SWP III pp. 368-369, Tekoa tombs)",
-    "atlas/app/atlas-data.json entry 40 caution"
-   ],
-   "relations": {
-    "described": [
-     "facing the sea (west)",
-     "has a channel(?)"
-    ],
-    "matched": [],
-    "contradicted": []
-   }
-  },
-  "D": {
-   "level": 1,
-   "basis": "F is 1, so D rates the site. Dated remains at the spring are late antique and medieval; only the district (Herodium) shows occupation in the window.",
-   "sources": [
-    "tables/phase5_assessments.csv line 33 (DN 38)",
-    "tables/phase5_assessments.csv row DN 39-45 (line 38)"
-   ],
-   "date_class": "E"
-  },
-  "U": {
-   "value": "untested",
-   "basis": "No tombs are recorded at the spring, so no comparison was made.",
-   "sources": [
-    "research/sites/entry40_bethhoron_review.md",
-    "research/progress/outcome_ledger.json (no entry 40 record)"
-   ]
-  },
-  "weakest": 1,
-  "label": "weak",
-  "limited_by": [
-   "F",
-   "D"
-  ],
-  "decisive_next": "Any rock-cut burial chamber with a channel near ʿAin en-Naṭuf in a source other than Hirschfeld 1985 (searched 12 Nov 2026: none).",
-  "flags": [
-   "phase3_site_index.csv row 40 lists natuf as the only possible place; Beth-Horon was added after Phase 3 (F8.4) and Beit Guvrin is recorded but not mapped. The atlas has no row for the Horite tombs.",
-   "Eliminated as a rival 29 Nov 2026 (row B392); elimination lifted 22 Dec 2026 (row B532, owner's word 22 Dec 2026, 04:29 UTC). Levels unchanged."
-  ],
-  "review": [
-   "P 1→0: Review: the name read (Horon) points to Beth-Horon, not to this spring, so no evidence puts the named place here; P is 0.",
-   "29 Nov 2026 (owner's word 29 Nov 2026, 18:46 PT, row B392): row eliminated as a rival for entry 40; levels unchanged",
-   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F1 D1, none.",
-   "22 Dec 2026 (owner's word 22 Dec 2026, 04:29 UTC, row B532): elimination B392 lifted, status possible; levels unchanged"
-  ],
-  "open": [
-   "R",
-   "P"
-  ]
- },
- {
-  "entry": "40",
-  "lines": "IX 7-9",
   "candidate": "beth_horon",
   "candidate_name": "Upper Beth-Horon (Beit ʿUr el-Foqa)",
   "atlas_status": "possible",
@@ -6727,6 +6628,105 @@
    "30 Oct 2026: HA locators explained (Benjamin survey site 22; Eitam 1984 notice); wording only, levels kept",
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P3 F1 D1, weak.",
    "11 Dec 2026 (owner's word 11 Dec 2026, 06:19 UTC): B263 flag reworded: P has been open since A1 (B521); no level changed"
+  ],
+  "open": [
+   "R",
+   "P"
+  ]
+ },
+ {
+  "entry": "40",
+  "lines": "IX 7-9",
+  "candidate": "natuf",
+  "candidate_name": "ʿAin en-Naṭuf, Wadi Khareitun (cave of St Chariton)",
+  "atlas_status": "possible",
+  "atlas_confidence": "low",
+  "anchor_words": [
+   "החורין",
+   "צריחי",
+   "הצופא ים/דרום",
+   "זרב"
+  ],
+  "R": {
+   "level": "u",
+   "limiting_word": "החורון / החורין",
+   "basis": "Beth-Horon needs Milik's printed waw (החורון), which his own drawing does not show (it shows yod, as Puech), plus his article-for-'Beth' rule. 'Chamber' (ב<צ>ריח) is Milik's inserted ṣade; his drawing and Puech have ברוח. זרב has no editor's gloss (meaning low). The direction is ים (Milik, Lefkovits) or דרום (Puech); the plates lean to ים.",
+   "sources": [
+    "text/readings.json e40-horon, e40-side, e40-direction, e40-zarav",
+    "tables/plate_check.csv IX 7 (P28, 'leans A')",
+    "tables/feature_constraints.csv entry 40",
+    "research/sites/entry40_bethhoron_review.md 'Confidence by axis'",
+    "tables/landmark_lexicon_index.csv horon (low), zarav (low), yam_west (medium-low)"
+   ],
+   "previous_level": 1,
+   "a1": "The anchor words were not verified on the plate or photographs. The edition readings stay in the basis as metadata.",
+   "provisional": true
+  },
+  "P": {
+   "level": "u",
+   "basis": "No source ties the Horites or Horon to this spring. Naṭuf is kept only because Puech's sequence stays in the same region (entry order). Review: the name read (Horon) points to Beth-Horon, not to this spring, so no evidence puts the named place here; P is 0.",
+   "sources": [
+    "research/sites/entry40_bethhoron_review.md table row 'ʿAin en-Naṭuf' ('sequence only')",
+    "atlas/app/atlas-data.json entry 40 evidence ('Naṭuf rests on the order of the entries')",
+    "research/logs/findings_log.md F8.4"
+   ],
+   "previous_level": 0,
+   "a1": "The entry names no place.",
+   "metadata": {
+    "kind": "no_place_name",
+    "detail": "The entry names no place. Any placement from entry order or from an editor is in the basis."
+   }
+  },
+  "F": {
+   "level": 1,
+   "basis": "Natural caves only at the spring; no tombs are reported there. Rock-cut tombs are reported in the district at Tekoa (undated). No chamber facing west or south, no channel and no 16-cubit depth anywhere. Hirschfeld 1985 (searched 12 Nov 2026): no rock-cut burial chamber with a channel near the spring. The nearest hewn burial cave is under the chapel of Juwar el-Qasr (site 40, about 1.8 km south): a stepped dromos and a chamber of 2.8 x 2.3 m, robbed and undated; the Hebrew edition calls it earlier than the church, the English 'an early stage of the church'.",
+   "sources": [
+    "research/sites/entry40_bethhoron_review.md table row 'ʿAin en-Naṭuf'",
+    "tables/phase5_reports.csv line 249 (SWP III pp. 368-369, Tekoa tombs)",
+    "atlas/app/atlas-data.json entry 40 caution"
+   ],
+   "relations": {
+    "described": [
+     "facing the sea (west)",
+     "has a channel(?)"
+    ],
+    "matched": [],
+    "contradicted": []
+   }
+  },
+  "D": {
+   "level": 1,
+   "basis": "F is 1, so D rates the site. Dated remains at the spring are late antique and medieval; only the district (Herodium) shows occupation in the window.",
+   "sources": [
+    "tables/phase5_assessments.csv line 33 (DN 38)",
+    "tables/phase5_assessments.csv row DN 39-45 (line 38)"
+   ],
+   "date_class": "E"
+  },
+  "U": {
+   "value": "untested",
+   "basis": "No tombs are recorded at the spring, so no comparison was made.",
+   "sources": [
+    "research/sites/entry40_bethhoron_review.md",
+    "research/progress/outcome_ledger.json (no entry 40 record)"
+   ]
+  },
+  "weakest": 1,
+  "label": "weak",
+  "limited_by": [
+   "F",
+   "D"
+  ],
+  "decisive_next": "Any rock-cut burial chamber with a channel near ʿAin en-Naṭuf in a source other than Hirschfeld 1985 (searched 12 Nov 2026: none).",
+  "flags": [
+   "phase3_site_index.csv row 40 lists natuf as the only possible place; Beth-Horon was added after Phase 3 (F8.4) and Beit Guvrin is recorded but not mapped. The atlas has no row for the Horite tombs.",
+   "Eliminated as a rival 29 Nov 2026 (row B392); elimination lifted 22 Dec 2026 (row B532, owner's word 22 Dec 2026, 04:29 UTC). Levels unchanged."
+  ],
+  "review": [
+   "P 1→0: Review: the name read (Horon) points to Beth-Horon, not to this spring, so no evidence puts the named place here; P is 0.",
+   "29 Nov 2026 (owner's word 29 Nov 2026, 18:46 PT, row B392): row eliminated as a rival for entry 40; levels unchanged",
+   "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R1 P0 F1 D1, none.",
+   "22 Dec 2026 (owner's word 22 Dec 2026, 04:29 UTC, row B532): elimination B392 lifted, status possible; levels unchanged"
   ],
   "open": [
    "R",
@@ -6879,7 +6879,7 @@
   "R": {
    "level": "u",
    "limiting_word": "בצחיאת גר פלע",
-   "basis": "Beth Tamar is read by Milik and Puech (lexicon high); Lefkovits's reading of the name is not recorded (unknown). Puech and Lefkovits agree on בצחיאת גר פלע, but its sense is unclear: 'rocky ground of Pelaʾ' (Puech) or a place name (גר פלע, low). The text shown has other letters (ביצ{ה}יאת גי).",
+   "basis": "Beth Tamar is read by Milik and Puech (lexicon high); Lefkovits's reading of the name is not recorded (unknown). Puech and Lefkovits agree on בצחיאת גר פלע, but its sense is unclear: 'rocky ground of Pelaʾ' (Puech) or a place name (גר פלע, low). Since v179 the text shown has these letters and reads 'in the rocky ground of the limestone(?) of Pelaʿ(?)', after Puech 2015 (pp. 75, 84–85) and Göttingen's Qumran-Digital, גר II (14 Oct 2022, https://lexicon.qumran-digital.org/articles/3753/2022-10-14/de_DE/index.html), which still allows 'valley' (גי).",
    "sources": [
     "text/readings.json e43-bet-tamar, e43-stony-ground (Puech 2015 p. 75), e43-north-gorge",
     "tables/landmark_lexicon_index.csv bet_tamar (high), tsuq (medium), shit (medium), tsehiah (medium-high), pela (low)"
@@ -6949,7 +6949,7 @@
   ],
   "decisive_next": "None on the held maps: the gorge check was made on 12 Nov 2026 (no gorge within 2 km). A different, argued meaning of the gorge word, or a located Beth Tamar, would be needed.",
   "flags": [
-   "The atlas Text tab shows letters (ביצ{ה}יאת גי, 'outlet of the Valley of Peleʿ') that neither Puech nor Lefkovits reads; readings.json e43-stony-ground says so, and the atlas caution repeats it."
+   "Until 2 January 2027 the atlas Text tab showed letters (ביצ{ה}יאת גי, 'outlet of the Valley of Peleʿ') that neither Puech nor Lefkovits reads. It now shows בצחיאת גר; readings.json e43-stony-ground gives the alternatives."
   ],
   "review": [
    "30 Nov 2026: re-rated under rubric amendment A1 (owner decisions of 30 Nov). Before: R2 P1 F0 D1, none."
@@ -6976,7 +6976,7 @@
   "R": {
    "level": "u",
    "limiting_word": "בצחיאת גר פלע",
-   "basis": "Beth Tamar is read by Milik and Puech (lexicon high); Lefkovits's reading of the name is not recorded (unknown). Puech and Lefkovits agree on בצחיאת גר פלע, but its sense is unclear: 'rocky ground of Pelaʾ' (Puech) or a place name (גר פלע, low). The text shown has other letters (ביצ{ה}יאת גי).",
+   "basis": "Beth Tamar is read by Milik and Puech (lexicon high); Lefkovits's reading of the name is not recorded (unknown). Puech and Lefkovits agree on בצחיאת גר פלע, but its sense is unclear: 'rocky ground of Pelaʾ' (Puech) or a place name (גר פלע, low). Since v179 the text shown has these letters and reads 'in the rocky ground of the limestone(?) of Pelaʿ(?)', after Puech 2015 (pp. 75, 84–85) and Göttingen's Qumran-Digital, גר II (14 Oct 2022, https://lexicon.qumran-digital.org/articles/3753/2022-10-14/de_DE/index.html), which still allows 'valley' (גי).",
    "sources": [
     "text/readings.json e43-bet-tamar, e43-stony-ground (Puech 2015 p. 75), e43-north-gorge",
     "tables/landmark_lexicon_index.csv bet_tamar (high), tsuq (medium), shit (medium), tsehiah (medium-high), pela (low)"

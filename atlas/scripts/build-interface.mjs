@@ -213,7 +213,7 @@ const added=[['3','machaerus']];
 // Candidates whose elimination was lifted after these copies were published: the entry, and the place.
 const lifted=[['16','tell_es_sultan'],['40','natuf']];
 // Entry texts the register corrected after these copies were published.
-const corrected=[['45','evidence'],['47','caution'],['50','description'],['50','caution'],['56','caution'],['59','caution']];
+const corrected=[['43','caution'],['45','evidence'],['47','caution'],['50','description'],['50','caution'],['56','caution'],['59','caution']];
 const hidden='The Atlas does not show where this place is.';
 const instruction=/^(?:The old anchor|Use|Display|Suppress|Only a coarse)\b/;
 const sentences=(...texts)=>texts.map(text=>text?.trim()).filter(Boolean).map(text=>/[.”]$/.test(text)?text:text+'.').join(' ');

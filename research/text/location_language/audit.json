@@ -6308,7 +6308,7 @@
    "candidate": "atlas:16:tell_es_sultan",
    "entry": "16",
    "place": "tell_es_sultan",
-   "status": "eliminated",
+   "status": "possible",
    "tier": "alternative",
    "registry_branch": "P16-A",
    "branches_tried": [
@@ -8051,7 +8051,7 @@
   {
    "expr": "kohlit",
    "label": "Koḥlit (כחלת)",
-   "score": 16,
+   "score": 18,
    "sensitive_records": 8,
    "entries": 6,
    "occurrences": 5,
@@ -8219,6 +8219,16 @@
    "rank": 21
   },
   {
+   "expr": "enter_number",
+   "label": "“as you enter … N cubits”: the number after “as you enter”",
+   "score": 8,
+   "sensitive_records": 4,
+   "entries": 3,
+   "occurrences": 3,
+   "meanings": 2,
+   "rank": 22
+  },
+  {
    "expr": "shovakh",
    "label": "שובך “dovecote”",
    "score": 7,
@@ -8226,7 +8236,7 @@
    "entries": 2,
    "occurrences": 2,
    "meanings": 4,
-   "rank": 22
+   "rank": 23
   },
   {
    "expr": "biah",
@@ -8236,7 +8246,7 @@
    "entries": 5,
    "occurrences": 5,
    "meanings": 2,
-   "rank": 23
+   "rank": 24
   },
   {
    "expr": "dir_min",
@@ -8246,7 +8256,7 @@
    "entries": 4,
    "occurrences": 4,
    "meanings": 2,
-   "rank": 24
+   "rank": 25
   },
   {
    "expr": "yam",
@@ -8255,16 +8265,6 @@
    "sensitive_records": 5,
    "entries": 4,
    "occurrences": 4,
-   "meanings": 2,
-   "rank": 25
-  },
-  {
-   "expr": "enter_number",
-   "label": "“as you enter … N cubits”: the number after “as you enter”",
-   "score": 6,
-   "sensitive_records": 4,
-   "entries": 3,
-   "occurrences": 3,
    "meanings": 2,
    "rank": 26
   },

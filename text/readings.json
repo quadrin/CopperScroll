@@ -4521,6 +4521,37 @@
     ]
   },
   {
+    "id": "e39-and-a-half",
+    "entry": "39",
+    "line": "IX 6",
+    "words": [
+      0
+    ],
+    "label": "ומחצא: and a half, a correction",
+    "readings": [
+      {
+        "who": "Puech 2015",
+        "reading": "ומחצא",
+        "meaning": "and a half; the ו is written like ר",
+        "ref": "pp. 75, 79"
+      },
+      {
+        "who": "Qumran-Digital (Göttingen)",
+        "reading": "ומחצא",
+        "meaning": "and a half; marked as a correction",
+        "ref": "text since 11 Mar 2025, https://lexicon.qumran-digital.org/transcriptions/3Q15/2026-11-25/index.html"
+      },
+      {
+        "who": "Milik 1962",
+        "reading": "דמ⟨ע⟩ הצא",
+        "meaning": "no half cubit",
+        "ref": "DJD III p. 293"
+      }
+    ],
+    "note": "The metal has רמחצא. ומחצא, ‘and a half’, is an editors’ correction: Qumran-Digital marks it with ! in its text since 11 Mar 2025, https://lexicon.qumran-digital.org/transcriptions/3Q15/2026-11-25/index.html, and its entry מחצה (25 Aug 2025), https://lexicon.qumran-digital.org/articles/6420/2025-08-25/de_DE/index.html, says the ו is written like ר. So Puech 2015, pp. 75 and 79. Milik instead read דמ⟨ע⟩ הצא, which has no half cubit (DJD III, p. 293).",
+    "sources": []
+  },
+  {
     "id": "e39-half",
     "entry": "39",
     "line": "IX 6",
@@ -4986,7 +5017,7 @@
       2,
       3
     ],
-    "label": "ביצ{ה}יאת גי פלע: the stony ground",
+    "label": "בצחיאת גר פלע: the rocky ground of the limestone(?)",
     "readings": [
       {
         "who": "Puech 2006",
@@ -5008,12 +5039,24 @@
       },
       {
         "who": "Puech 2015",
-        "reading": "",
-        "meaning": "'in the rocky ground of Pelaʾ'",
-        "ref": "p. 75"
+        "reading": "בצחיאת גר פלע",
+        "meaning": "'in the rocky ground of Pelaʾ'; גר is taken as gir, 'limestone'",
+        "ref": "pp. 75, 84–85"
+      },
+      {
+        "who": "Qumran-Digital (Göttingen)",
+        "reading": "בצחיאת גי (גר) פלע",
+        "meaning": "'in the limestone area of Pela'; the spelling is short, so 'valley' (גי) is still allowed",
+        "ref": "גר II, 14 Oct 2022, https://lexicon.qumran-digital.org/articles/3753/2022-10-14/de_DE/index.html"
+      },
+      {
+        "who": "Allegro; Wilmot; Abegg",
+        "reading": "גי",
+        "meaning": "the valley",
+        "ref": ""
       }
     ],
-    "note": "Puech and Lefkovits agree on the letters but not on the sense; the research lexicon rates צחיאה medium-high and גר פלע, perhaps a place name, low. The text shown differs in letters: ביצ{ה}יאת and גי where Puech has בצחיאת and גר. The translation follows the letters shown ('at the outlet of the Valley of Peleʿ(?)'); the atlas description's exposed rock follows Puech.",
+    "note": "The metal has בצחיאת גר. גר, taken as gir, ‘limestone’, follows Puech 2015, pp. 75 and 84–85, and Qumran-Digital, גר II (14 Oct 2022), https://lexicon.qumran-digital.org/articles/3753/2022-10-14/de_DE/index.html, which translates ‘in the limestone area of Pela’. Qumran-Digital still prints גי (גר) and allows ‘valley’, because the spelling is short. Allegro, Wilmot and Abegg read גי, ‘valley’. The letter ר is well supported. The sense ‘limestone’ and the name Pelaʿ are less certain. Until 2 January 2027 the text shown was Abegg’s ביצ{ה}יאת גי, ‘at the outlet of the Valley of Peleʿ(?)’.",
     "sources": [
       "research/phases/phase1_summary.md",
       "tables/phase5_assessments.csv",

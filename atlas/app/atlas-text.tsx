@@ -20,6 +20,7 @@ export const departed = (ref: string) => `${departures[ref].words.length === 1 ?
 // Words shown that are not Abegg's: tools/build_scroll_text.py replaces them (OVERRIDES).
 export const departures: Record<string, { words: number[]; who: string; how: string }> = {
   "IX 12": { words: [0, 1], who: "Puech 2015", how: "they follow the letters on the metal, as Puech reads them, without the letter that Abegg adds to give “on the east, facing them”" },
+  "IX 15": { words: [1, 2], who: "Puech 2015; Qumran-Digital (Göttingen)", how: "they follow the letters on the metal, as Puech reads them, “in the rocky ground of the limestone(?)”; Abegg has “at the outlet of the Valley”" },
   "X 8": { words: [3, 5], who: "this project", how: "the valley’s name is left unread, and “beside its(?) spring” follows an alternative that Puech lists (2015 p. 88)" },
   "X 17": { words: [0, 1], who: "Puech 2015", how: "they follow Puech’s reading, “in the court of Zadok”" },
   "XI 15": { words: [1], who: "Abegg; at XI 15 the ן follows the metal", how: "it ends in ן, as on the metal, in Milik’s drawing and in Puech; Abegg has אצלם, with the same sense, “beside them”" },
